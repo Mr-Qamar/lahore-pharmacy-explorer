@@ -1,0 +1,291 @@
+// Pharmacy detail card — shown when a marker is clicked
+
+import { useState } from 'react';
+import {
+  X, MapPin, Phone, Clock, CheckCircle, AlertCircle, ExternalLink,
+  Edit3, Save, XCircle, Trash2
+} from 'lucide-react';
+import { usePharmacyStore } from '../store/pharmacyStore';
+import { MARKER_COLORS, MARKER_LABELS, getZoneName, getOpenInAppleMapsUrl, formatDistance } from '../utils/geoUtils';
+import type { Pharmacy, HoursStatus, ContactStatus } from '../types';
+
+const HOURS_OPTIONS: HoursStatus[] = ['VERIFIED_24_7', 'REPORTED_24_7', 'REGULAR_HOURS', 'UNKNOWN', 'CLOSED'];
+const CONTACT_OPTIONS: ContactStatus[] = ['NOT_CONTACTED', 'CONTACTED', 'INTERESTED', 'REGISTERED', 'NOT_INTERESTED'];
+
+const CONTACT_LABELS: Record<ContactStatus, string> = {
+  NOT_CONTACTED: 'Not Contacted',
+  CONTACTED: 'Contacted',
+  INTERESTED: 'Interested',
+  REGISTERED: 'Registered',
+  NOT_INTERESTED: 'Not Interested',
+};
+
+const CONTACT_COLORS: Record<ContactStatus, string> = {
+  NOT_CONTACTED: 'text-gis-muted',
+  CONTACTED: 'text-blue-400',
+  INTERESTED: 'text-yellow-400',
+  REGISTERED: 'text-green-400',
+  NOT_INTERESTED: 'text-red-400',
+};
+
+export function PharmacyDetail() {
+  const { getSelectedPharmacy, selectPharmacy, updatePharmacy, removePharmacy } = usePharmacyStore();
+  const pharmacy = getSelectedPharmacy();
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState<Partial<Pharmacy>>({});
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+
+  if (!pharmacy) return null;
+
+  const startEdit = () => {
+    setDraft({
+      phone: pharmacy.phone,
+      hoursRaw: pharmacy.hoursRaw,
+      hoursStatus: pharmacy.hoursStatus,
+      contactStatus: pharmacy.contactStatus,
+      notes: pharmacy.notes,
+      verificationStatus: pharmacy.verificationStatus,
+    });
+    setEditing(true);
+  };
+
+  const saveEdit = () => {
+    updatePharmacy(pharmacy.id, draft);
+    setEditing(false);
+    setDraft({});
+  };
+
+  const cancelEdit = () => { setEditing(false); setDraft({}); };
+
+  const handleDelete = () => {
+    removePharmacy(pharmacy.id);
+    selectPharmacy(null);
+  };
+
+  const markerColor = MARKER_COLORS[pharmacy.hoursStatus];
+
+  return (
+    <div className="absolute bottom-4 right-4 z-30 w-80 bg-gis-panel border border-gis-border rounded-xl shadow-2xl overflow-hidden">
+      {/* Header strip */}
+      <div className="px-4 py-3 flex items-start justify-between gap-2"
+        style={{ borderLeft: `4px solid ${markerColor}` }}>
+        <div className="min-w-0">
+          <h3 className="text-sm font-bold text-gis-text leading-tight truncate">{pharmacy.name}</h3>
+          <p className="text-xs text-gis-muted mt-0.5 leading-tight">{pharmacy.address}</p>
+        </div>
+        <div className="flex items-center gap-1 flex-shrink-0">
+          <button onClick={startEdit} title="Edit"
+            className="p-1 text-gis-muted hover:text-gis-accent rounded transition-colors">
+            <Edit3 size={13} />
+          </button>
+          <button onClick={() => selectPharmacy(null)} title="Close"
+            className="p-1 text-gis-muted hover:text-gis-text rounded transition-colors">
+            <X size={13} />
+          </button>
+        </div>
+      </div>
+
+      <div className="px-4 pb-4 space-y-3 max-h-[65vh] overflow-y-auto">
+        {/* Status badges */}
+        <div className="flex flex-wrap gap-1.5 pt-1">
+          <Badge color={markerColor}>{MARKER_LABELS[pharmacy.hoursStatus]}</Badge>
+          <Badge color={pharmacy.verificationStatus === 'VERIFIED' ? '#22c55e' : '#6b7280'}>
+            {pharmacy.verificationStatus === 'VERIFIED' ? '✓ Verified' : 'Unverified'}
+          </Badge>
+          <Badge color={CONTACT_COLORS[pharmacy.contactStatus].replace('text-', '#').replace('gis-muted', '6b7280').replace('blue-400', '60a5fa').replace('yellow-400', 'facc15').replace('green-400', '4ade80').replace('red-400', 'f87171')}>
+            {CONTACT_LABELS[pharmacy.contactStatus]}
+          </Badge>
+        </div>
+
+        {/* Coordinates */}
+        <InfoRow icon={<MapPin size={12} />} label="Coordinates">
+          <span className="font-mono text-xs">{pharmacy.lat.toFixed(6)}, {pharmacy.lng.toFixed(6)}</span>
+        </InfoRow>
+
+        {/* Phone */}
+        {editing ? (
+          <label className="block">
+            <span className="text-xs text-gis-muted">Phone</span>
+            <input
+              className="w-full bg-gis-bg border border-gis-border rounded px-2 py-1 text-xs text-gis-text mt-0.5 focus:border-gis-accent outline-none"
+              value={draft.phone || ''}
+              onChange={(e) => setDraft((d) => ({ ...d, phone: e.target.value }))}
+              placeholder="+92-42-XXXXXXX"
+            />
+          </label>
+        ) : pharmacy.phone ? (
+          <InfoRow icon={<Phone size={12} />} label="Phone">
+            <a href={`tel:${pharmacy.phone}`} className="text-gis-accent hover:underline text-xs">
+              {pharmacy.phone}
+            </a>
+          </InfoRow>
+        ) : (
+          <InfoRow icon={<Phone size={12} />} label="Phone">
+            <span className="text-gis-muted text-xs italic">Not available</span>
+          </InfoRow>
+        )}
+
+        {/* Hours */}
+        {editing ? (
+          <div className="space-y-1.5">
+            <label className="block">
+              <span className="text-xs text-gis-muted">Hours Status</span>
+              <select
+                className="w-full bg-gis-bg border border-gis-border rounded px-2 py-1 text-xs text-gis-text mt-0.5 focus:border-gis-accent outline-none"
+                value={draft.hoursStatus}
+                onChange={(e) => setDraft((d) => ({ ...d, hoursStatus: e.target.value as HoursStatus }))}
+              >
+                {HOURS_OPTIONS.map((h) => <option key={h} value={h}>{MARKER_LABELS[h]}</option>)}
+              </select>
+            </label>
+            <label className="block">
+              <span className="text-xs text-gis-muted">Hours (text)</span>
+              <input
+                className="w-full bg-gis-bg border border-gis-border rounded px-2 py-1 text-xs text-gis-text mt-0.5 focus:border-gis-accent outline-none"
+                value={draft.hoursRaw || ''}
+                onChange={(e) => setDraft((d) => ({ ...d, hoursRaw: e.target.value }))}
+                placeholder="e.g. Mon-Sat 8am-10pm"
+              />
+            </label>
+          </div>
+        ) : (
+          <InfoRow icon={<Clock size={12} />} label="Hours">
+            <span className="text-xs" style={{ color: markerColor }}>
+              {pharmacy.hoursRaw || MARKER_LABELS[pharmacy.hoursStatus]}
+            </span>
+          </InfoRow>
+        )}
+
+        {/* Verification */}
+        {editing && (
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={draft.verificationStatus === 'VERIFIED'}
+              onChange={(e) => setDraft((d) => ({ ...d, verificationStatus: e.target.checked ? 'VERIFIED' : 'UNVERIFIED' }))}
+              className="accent-gis-accent"
+            />
+            <span className="text-xs text-gis-text">Mark as manually verified</span>
+          </label>
+        )}
+
+        {/* Contact status */}
+        {editing ? (
+          <label className="block">
+            <span className="text-xs text-gis-muted">Contact Status</span>
+            <select
+              className="w-full bg-gis-bg border border-gis-border rounded px-2 py-1 text-xs text-gis-text mt-0.5 focus:border-gis-accent outline-none"
+              value={draft.contactStatus}
+              onChange={(e) => setDraft((d) => ({ ...d, contactStatus: e.target.value as ContactStatus }))}
+            >
+              {CONTACT_OPTIONS.map((c) => <option key={c} value={c}>{CONTACT_LABELS[c]}</option>)}
+            </select>
+          </label>
+        ) : (
+          <InfoRow icon={<CheckCircle size={12} />} label="Contact">
+            <span className={`text-xs ${CONTACT_COLORS[pharmacy.contactStatus]}`}>
+              {CONTACT_LABELS[pharmacy.contactStatus]}
+            </span>
+          </InfoRow>
+        )}
+
+        {/* Notes */}
+        {editing ? (
+          <label className="block">
+            <span className="text-xs text-gis-muted">Notes</span>
+            <textarea
+              rows={3}
+              className="w-full bg-gis-bg border border-gis-border rounded px-2 py-1 text-xs text-gis-text mt-0.5 focus:border-gis-accent outline-none resize-none"
+              value={draft.notes || ''}
+              onChange={(e) => setDraft((d) => ({ ...d, notes: e.target.value }))}
+              placeholder="Field notes…"
+            />
+          </label>
+        ) : pharmacy.notes ? (
+          <div className="bg-gis-bg border border-gis-border rounded p-2">
+            <p className="text-xs text-gis-muted leading-relaxed">{pharmacy.notes}</p>
+          </div>
+        ) : null}
+
+        {/* Meta */}
+        <div className="border-t border-gis-border pt-2 space-y-0.5">
+          <MetaRow label="Zone" value={getZoneName(pharmacy.zone)} />
+          <MetaRow label="Source" value={pharmacy.dataSource.replace(/_/g, ' ')} />
+          <MetaRow label="Discovered" value={new Date(pharmacy.discoveredAt).toLocaleDateString()} />
+          <MetaRow label="Confidence" value={pharmacy.hoursConfidence.toUpperCase()} />
+        </div>
+
+        {/* Actions */}
+        {editing ? (
+          <div className="flex gap-2 pt-1">
+            <button onClick={saveEdit}
+              className="flex-1 flex items-center justify-center gap-1.5 bg-gis-accent hover:bg-blue-500 text-white rounded py-1.5 text-xs font-medium transition-colors">
+              <Save size={12} /> Save
+            </button>
+            <button onClick={cancelEdit}
+              className="flex-1 flex items-center justify-center gap-1.5 bg-gis-bg border border-gis-border hover:border-gis-muted text-gis-muted rounded py-1.5 text-xs transition-colors">
+              <XCircle size={12} /> Cancel
+            </button>
+          </div>
+        ) : (
+          <div className="flex gap-2 pt-1">
+            <a
+              href={getOpenInAppleMapsUrl(pharmacy.lat, pharmacy.lng, pharmacy.name)}
+              target="_blank" rel="noopener noreferrer"
+              className="flex-1 flex items-center justify-center gap-1.5 bg-gis-bg border border-gis-border hover:border-gis-accent text-gis-muted hover:text-gis-accent rounded py-1.5 text-xs transition-colors"
+            >
+              <ExternalLink size={12} /> Open in Maps
+            </a>
+            {showDeleteConfirm ? (
+              <div className="flex gap-1">
+                <button onClick={handleDelete}
+                  className="px-2 py-1.5 bg-red-700 hover:bg-red-600 text-white rounded text-xs transition-colors">
+                  Confirm Delete
+                </button>
+                <button onClick={() => setShowDeleteConfirm(false)}
+                  className="px-2 py-1.5 bg-gis-bg border border-gis-border text-gis-muted rounded text-xs transition-colors">
+                  Cancel
+                </button>
+              </div>
+            ) : (
+              <button onClick={() => setShowDeleteConfirm(true)}
+                className="p-1.5 text-gis-muted hover:text-gis-red rounded border border-gis-border hover:border-gis-red transition-colors">
+                <Trash2 size={13} />
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Badge({ children, color }: { children: React.ReactNode; color: string }) {
+  return (
+    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium border"
+      style={{ color, borderColor: color + '55', background: color + '22' }}>
+      {children}
+    </span>
+  );
+}
+
+function InfoRow({ icon, label, children }: { icon: React.ReactNode; label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex items-start gap-2">
+      <span className="text-gis-muted mt-0.5 flex-shrink-0">{icon}</span>
+      <div className="min-w-0">
+        <span className="text-[10px] text-gis-muted uppercase tracking-wide block">{label}</span>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function MetaRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex justify-between items-center">
+      <span className="text-[10px] text-gis-muted">{label}</span>
+      <span className="text-[10px] text-gis-text font-mono">{value}</span>
+    </div>
+  );
+}

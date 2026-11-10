@@ -1,0 +1,126 @@
+// Minimal MapKit JS type declarations to supplement @types/mapkit-js
+// Full types: https://developer.apple.com/documentation/mapkitjs
+
+declare namespace mapkit {
+  function init(options: { authorizationCallback: (done: (token: string) => void) => void; language?: string }): void;
+  function addEventListener(event: string, handler: (e?: unknown) => void): void;
+  function removeEventListener(event: string, handler: (e?: unknown) => void): void;
+
+  class Coordinate {
+    constructor(latitude: number, longitude: number);
+    latitude: number;
+    longitude: number;
+  }
+
+  class CoordinateSpan {
+    constructor(latitudeDelta: number, longitudeDelta: number);
+  }
+
+  class CoordinateRegion {
+    constructor(center: Coordinate, span: CoordinateSpan);
+  }
+
+  class CameraZoomRange {
+    constructor(minCameraDistance?: number, maxCameraDistance?: number);
+    minCameraDistance: number;
+    maxCameraDistance: number;
+  }
+
+  class Map {
+    constructor(element: HTMLElement, options?: Record<string, unknown>);
+    center: Coordinate;
+    region: CoordinateRegion;
+    cameraZoomRange?: CameraZoomRange;
+    mapType: string;
+    addAnnotation(annotation: MarkerAnnotation): void;
+    removeAnnotation(annotation: MarkerAnnotation): void;
+    addOverlay(overlay: CircleOverlay | PolygonOverlay | unknown): void;
+    removeOverlay(overlay: CircleOverlay | PolygonOverlay | unknown): void;
+    setCenterAnimated(coord: Coordinate, animate?: boolean): void;
+    setRegionAnimated(region: CoordinateRegion, animate?: boolean): void;
+    setCameraZoomRangeAnimated(cameraZoomRange: CameraZoomRange, animate?: boolean): void;
+    addEventListener(event: string, handler: (e?: unknown) => void): void;
+    convertPointOnPageToCoordinate?(point: DOMPoint): Coordinate;
+    static MapTypes: { Standard: string; Satellite: string; Hybrid: string };
+  }
+
+  class MarkerAnnotation {
+    constructor(coord: Coordinate, options?: {
+      title?: string;
+      subtitle?: string;
+      color?: string;
+      glyphText?: string;
+      selected?: boolean;
+      titleVisibility?: string;
+      subtitleVisibility?: string;
+      calloutEnabled?: boolean;
+      data?: Record<string, unknown>;
+    });
+    addEventListener(event: string, handler: (e?: unknown) => void): void;
+    selected: boolean;
+    color: string;
+    titleVisibility: string;
+    subtitleVisibility: string;
+    data: Record<string, unknown>;
+    element?: HTMLElement;
+  }
+
+  class CircleOverlay {
+    constructor(coord: Coordinate, radius: number, options?: { style?: Style });
+    style: Style;
+  }
+
+  class PolygonOverlay {
+    constructor(points: Coordinate[][] | Coordinate[], options?: { style?: Style });
+    style: Style;
+  }
+
+  class PolylineOverlay {
+    constructor(points: Coordinate[], options?: { style?: Style });
+    style: Style;
+  }
+
+  class Style {
+    constructor(options?: {
+      strokeColor?: string;
+      strokeOpacity?: number;
+      lineWidth?: number;
+      fillColor?: string;
+      fillOpacity?: number;
+    });
+  }
+
+  class Search {
+    constructor(options?: { region?: CoordinateRegion; includePointsOfInterest?: boolean; includeAddresses?: boolean });
+    search(query: string, callback: (err: unknown, data: { places: Place[] }) => void): void;
+  }
+
+  class PointsOfInterestSearch {
+    constructor(options?: { region?: CoordinateRegion; pointOfInterestFilter?: PointOfInterestFilter });
+    search(callback: (err: unknown, data: { places: Place[] }) => void): void;
+  }
+
+  class PointOfInterestFilter {
+    static including(categories: string[]): PointOfInterestFilter;
+  }
+
+  namespace PointOfInterestCategory {
+    const pharmacy: string;
+  }
+
+  namespace FeatureVisibility {
+    const Adaptive: string;
+    const Hidden: string;
+    const Visible: string;
+  }
+
+  interface Place {
+    name: string;
+    coordinate: Coordinate;
+    formattedAddress: string;
+    locality?: string;
+    country?: string;
+    pointOfInterestCategory?: string;
+  }
+}
+

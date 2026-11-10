@@ -1,0 +1,377 @@
+// Left sidebar: filters, pharmacy list, settings
+
+import { useState } from 'react';
+import {
+  Search, Filter, List, BarChart2, Upload, ChevronDown, ChevronUp,
+  RefreshCw, Layers, Eye, EyeOff, Sliders
+} from 'lucide-react';
+import { usePharmacyStore } from '../store/pharmacyStore';
+import { usePharmacySearch } from '../hooks/usePharmacySearch';
+import { LAHORE_ZONES } from '../data/lahoreZones';
+import { MARKER_COLORS, MARKER_LABELS, getZoneName, computeZoneCoverageSummary } from '../utils/geoUtils';
+import { PharmacyList } from './PharmacyList';
+import { CoverageAnalysis } from './CoverageAnalysis';
+import { ImportExport } from './ImportExport';
+import type { HoursStatus, LahoreZone } from '../types';
+
+const HOURS_FILTERS: { status: HoursStatus; label: string }[] = [
+  { status: 'VERIFIED_24_7', label: 'Verified 24/7' },
+  { status: 'REPORTED_24_7', label: 'Reported 24/7' },
+  { status: 'REGULAR_HOURS', label: 'Regular Hours' },
+  { status: 'UNKNOWN', label: 'Hours Unknown' },
+  { status: 'CLOSED', label: 'Closed' },
+];
+
+export function Sidebar() {
+  const {
+    pharmacies,
+    sidebarTab, setSidebarTab,
+    filter, setFilter, resetFilter,
+    mapSettings, setMapSettings,
+    mapkitStatus, isSearching,
+    coverageMode, setCoverageMode,
+  } = usePharmacyStore();
+  const { runCityWideSearch } = usePharmacySearch();
+  const [mapControlsOpen, setMapControlsOpen] = useState(true);
+
+  const selectedZoneSummary = filter.zone !== 'all'
+    ? computeZoneCoverageSummary(filter.zone, pharmacies, coverageMode)
+    : null;
+
+  const tabs = [
+    { id: 'filters' as const, icon: <Filter size={14} />, label: 'Filters' },
+    { id: 'list' as const, icon: <List size={14} />, label: 'List' },
+    { id: 'analysis' as const, icon: <BarChart2 size={14} />, label: 'Analysis' },
+    { id: 'import' as const, icon: <Upload size={14} />, label: 'Import' },
+  ];
+
+  const toggleHoursFilter = (status: HoursStatus) => {
+    const current = filter.hoursStatus;
+    if (current.includes(status)) {
+      setFilter({ hoursStatus: current.filter((s) => s !== status) });
+    } else {
+      setFilter({ hoursStatus: [...current, status] });
+    }
+  };
+
+  return (
+    <aside className="w-72 flex-shrink-0 bg-gis-panel border-r border-gis-border flex flex-col overflow-hidden">
+      {/* Tab bar */}
+      <div className="flex border-b border-gis-border flex-shrink-0">
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            onClick={() => setSidebarTab(tab.id)}
+            className={`flex-1 flex flex-col items-center gap-0.5 py-2 text-[10px] transition-colors ${
+              sidebarTab === tab.id
+                ? 'text-gis-accent border-b-2 border-gis-accent bg-gis-accent/5'
+                : 'text-gis-muted hover:text-gis-text'
+            }`}
+          >
+            {tab.icon}
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Tab content */}
+      <div className="flex-1 overflow-y-auto">
+        {sidebarTab === 'filters' && (
+          <div className="p-3 space-y-4">
+            {/* Search */}
+            <div className="relative">
+              <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gis-muted" />
+              <input
+                className="w-full bg-gis-bg border border-gis-border rounded pl-8 pr-3 py-1.5 text-xs text-gis-text placeholder:text-gis-muted focus:border-gis-accent outline-none"
+                placeholder="Search pharmacy or area…"
+                value={filter.searchQuery}
+                onChange={(e) => setFilter({ searchQuery: e.target.value })}
+              />
+            </div>
+
+            {/* Hours status filters */}
+            <div>
+              <SectionLabel>Hours Status</SectionLabel>
+              <div className="space-y-1 mt-1.5">
+                {HOURS_FILTERS.map(({ status, label }) => (
+                  <label key={status} className="flex items-center gap-2 cursor-pointer group">
+                    <div
+                      onClick={() => toggleHoursFilter(status)}
+                      className={`w-3.5 h-3.5 rounded border-2 flex items-center justify-center cursor-pointer flex-shrink-0 transition-colors ${
+                        filter.hoursStatus.includes(status)
+                          ? 'border-transparent'
+                          : 'border-gis-border group-hover:border-gis-muted'
+                      }`}
+                      style={filter.hoursStatus.includes(status) ? { background: MARKER_COLORS[status] } : {}}
+                    >
+                      {filter.hoursStatus.includes(status) && (
+                        <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+                          <path d="M1 4L3 6L7 2" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+                        </svg>
+                      )}
+                    </div>
+                    <span className="flex items-center gap-1.5 text-xs text-gis-text flex-1 min-w-0">
+                      <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: MARKER_COLORS[status] }} />
+                      {label}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            {/* Zone filter */}
+            <div>
+              <SectionLabel>Lahore Zone</SectionLabel>
+              <select
+                className="w-full bg-gis-bg border border-gis-border rounded px-2 py-1.5 text-xs text-gis-text mt-1.5 focus:border-gis-accent outline-none"
+                value={filter.zone}
+                onChange={(e) => setFilter({ zone: e.target.value as LahoreZone | 'all' })}
+              >
+                <option value="all">All Zones</option>
+                {LAHORE_ZONES.map((z) => (
+                  <option key={z.id} value={z.id}>{z.name}</option>
+                ))}
+              </select>
+
+              {/* Zone Coverage Statistics Detail Card */}
+              {selectedZoneSummary && (
+                <div className="mt-2.5 p-2.5 rounded-lg bg-gis-bg border border-gis-border text-xs space-y-2">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: selectedZoneSummary.color }} />
+                      <span className="font-semibold text-white text-[11px]">{selectedZoneSummary.zoneName}</span>
+                    </div>
+                    <span className={`text-[10px] font-mono font-bold ${
+                      selectedZoneSummary.coveragePercentage >= 80 ? 'text-emerald-400' : selectedZoneSummary.coveragePercentage >= 50 ? 'text-amber-400' : 'text-red-400'
+                    }`}>
+                      {selectedZoneSummary.coveragePercentage}% Covered
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-1.5 text-[10px]">
+                    <div className="bg-gis-panel p-1.5 rounded border border-gis-border/50">
+                      <span className="text-gis-muted block">Total Area</span>
+                      <span className="font-mono text-white font-bold">{selectedZoneSummary.totalAreaKm2} km²</span>
+                    </div>
+                    <div className="bg-gis-panel p-1.5 rounded border border-gis-border/50">
+                      <span className="text-gis-muted block">Covered Area</span>
+                      <span className="font-mono text-emerald-400 font-bold">{selectedZoneSummary.coveredAreaKm2} km²</span>
+                    </div>
+                  </div>
+
+                  {/* Progress Bar */}
+                  <div className="space-y-1">
+                    <div className="w-full h-1.5 bg-gis-panel rounded-full overflow-hidden border border-gis-border/50">
+                      <div
+                        className="h-full rounded-full transition-all duration-500 bg-gradient-to-r from-emerald-500 to-teal-400"
+                        style={{ width: `${selectedZoneSummary.coveragePercentage}%` }}
+                      />
+                    </div>
+                    <div className="flex justify-between text-[9px] text-gis-muted font-mono">
+                      <span>Covered: {selectedZoneSummary.coveredAreaKm2} km²</span>
+                      <span>Gap: {selectedZoneSummary.uncoveredAreaKm2} km²</span>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-between items-center text-[10px] text-gis-muted pt-1 border-t border-gis-border/40">
+                    <span>{selectedZoneSummary.totalPharmacies} Pharmacies</span>
+                    <span className="text-emerald-400 font-mono font-semibold">{selectedZoneSummary.verified247Count} Verified 24/7</span>
+                  </div>
+
+                  {/* Warning button if circles or pins are turned off */}
+                  {(!mapSettings.showCoverageCircles || !mapSettings.showMarkers) && (
+                    <div className="pt-1.5 border-t border-gis-border/40 flex flex-col gap-1">
+                      {!mapSettings.showCoverageCircles && (
+                        <button
+                          onClick={() => setMapSettings({ showCoverageCircles: true })}
+                          className="w-full py-1 text-[10px] text-blue-400 bg-blue-900/20 hover:bg-blue-900/40 border border-blue-700/40 rounded text-center transition-colors font-medium"
+                        >
+                          👁️ Show 1.5 km Coverage Circles
+                        </button>
+                      )}
+                      {!mapSettings.showMarkers && (
+                        <button
+                          onClick={() => setMapSettings({ showMarkers: true })}
+                          className="w-full py-1 text-[10px] text-emerald-400 bg-emerald-900/20 hover:bg-emerald-900/40 border border-emerald-700/40 rounded text-center transition-colors font-medium"
+                        >
+                          📍 Show Pharmacy Markers
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Verification filter */}
+            <div>
+              <SectionLabel>Verification</SectionLabel>
+              <div className="flex gap-2 mt-1.5">
+                {(['VERIFIED', 'UNVERIFIED'] as const).map((v) => (
+                  <button
+                    key={v}
+                    onClick={() => {
+                      const cur = filter.verificationStatus;
+                      setFilter({
+                        verificationStatus: cur.includes(v)
+                          ? cur.filter((x) => x !== v)
+                          : [...cur, v],
+                      });
+                    }}
+                    className={`flex-1 py-1 rounded text-xs transition-colors border ${
+                      filter.verificationStatus.includes(v)
+                        ? 'bg-gis-accent border-gis-accent text-white'
+                        : 'border-gis-border text-gis-muted hover:border-gis-muted'
+                    }`}
+                  >
+                    {v === 'VERIFIED' ? '✓ Verified' : 'Unverified'}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Reset */}
+            {(filter.hoursStatus.length > 0 || filter.verificationStatus.length > 0 || filter.zone !== 'all' || filter.searchQuery) && (
+              <button
+                onClick={resetFilter}
+                className="w-full py-1.5 rounded border border-gis-border text-gis-muted hover:border-gis-accent hover:text-gis-accent text-xs transition-colors"
+              >
+                Reset All Filters
+              </button>
+            )}
+
+            {/* Map Controls */}
+            <div className="border-t border-gis-border pt-3">
+              <button
+                onClick={() => setMapControlsOpen(!mapControlsOpen)}
+                className="w-full flex items-center justify-between text-xs text-gis-muted hover:text-gis-text transition-colors"
+              >
+                <span className="flex items-center gap-1.5"><Layers size={12} /> Map Controls</span>
+                {mapControlsOpen ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+              </button>
+
+              {mapControlsOpen && (
+                <div className="mt-2 space-y-2">
+                  <Toggle
+                    label="Coverage Circles"
+                    checked={mapSettings.showCoverageCircles}
+                    onChange={(v) => setMapSettings({ showCoverageCircles: v })}
+                  />
+                  {mapSettings.showCoverageCircles && (
+                    <>
+                      <div>
+                        <span className="text-[10px] text-gis-muted">Circle Mode</span>
+                        <select
+                          className="w-full bg-gis-bg border border-gis-border rounded px-2 py-1 text-xs text-gis-text mt-1 focus:border-gis-accent outline-none"
+                          value={mapSettings.coverageCircleMode}
+                          onChange={(e) => setMapSettings({ coverageCircleMode: e.target.value as 'all' | 'verified_247' | 'selected' })}
+                        >
+                          <option value="all">All Pharmacies</option>
+                          <option value="verified_247">24/7 Only</option>
+                          <option value="selected">Selected Only</option>
+                        </select>
+                      </div>
+                      <div>
+                        <div className="flex justify-between text-[10px] text-gis-muted mb-1">
+                          <span>Opacity</span>
+                          <span>{Math.round(mapSettings.coverageOpacity * 100)}%</span>
+                        </div>
+                        <input
+                          type="range" min={0} max={100} step={5}
+                          value={Math.round(mapSettings.coverageOpacity * 100)}
+                          onChange={(e) => setMapSettings({ coverageOpacity: parseInt(e.target.value) / 100 })}
+                          className="w-full accent-gis-accent"
+                        />
+                      </div>
+                    </>
+                  )}
+                  <Toggle
+                    label="Pharmacy Markers"
+                    checked={mapSettings.showMarkers}
+                    onChange={(v) => setMapSettings({ showMarkers: v })}
+                  />
+                  <Toggle
+                    label="Uncovered Areas"
+                    checked={mapSettings.showUncoveredAreas}
+                    onChange={(v) => setMapSettings({ showUncoveredAreas: v })}
+                  />
+
+                  {/* Coverage Mode */}
+                  <div className="border-t border-gis-border pt-2">
+                    <span className="text-[10px] text-gis-muted">Coverage Analysis Mode</span>
+                    <div className="flex gap-1 mt-1">
+                      <button
+                        onClick={() => setCoverageMode('all')}
+                        className={`flex-1 py-1 rounded text-[10px] border transition-colors ${
+                          coverageMode === 'all'
+                            ? 'bg-gis-accent border-gis-accent text-white'
+                            : 'border-gis-border text-gis-muted'
+                        }`}
+                      >
+                        All Pharmacies
+                      </button>
+                      <button
+                        onClick={() => setCoverageMode('247_only')}
+                        className={`flex-1 py-1 rounded text-[10px] border transition-colors ${
+                          coverageMode === '247_only'
+                            ? 'bg-green-700 border-green-600 text-white'
+                            : 'border-gis-border text-gis-muted'
+                        }`}
+                      >
+                        24/7 Only
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Discover button */}
+            <div className="border-t border-gis-border pt-3">
+              <button
+                onClick={runCityWideSearch}
+                disabled={isSearching || mapkitStatus.mode !== 'live'}
+                className={`w-full flex items-center justify-center gap-2 py-2 rounded text-xs font-medium transition-colors ${
+                  mapkitStatus.mode === 'live' && !isSearching
+                    ? 'bg-gis-accent hover:bg-blue-500 text-white'
+                    : 'bg-gis-bg border border-gis-border text-gis-muted cursor-not-allowed'
+                }`}
+              >
+                <RefreshCw size={12} className={isSearching ? 'animate-spin' : ''} />
+                {isSearching ? 'Searching…' : 'Discover Pharmacies'}
+              </button>
+              {mapkitStatus.mode !== 'live' && (
+                <p className="text-[10px] text-gis-muted text-center mt-1.5">
+                  Requires Apple Maps credentials
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+
+        {sidebarTab === 'list' && <PharmacyList />}
+        {sidebarTab === 'analysis' && <CoverageAnalysis />}
+        {sidebarTab === 'import' && <ImportExport />}
+      </div>
+    </aside>
+  );
+}
+
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return <p className="text-[10px] font-semibold text-gis-muted uppercase tracking-widest">{children}</p>;
+}
+
+function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <label className="flex items-center justify-between cursor-pointer">
+      <span className="text-xs text-gis-text">{checked ? <Eye size={11} className="inline mr-1 text-gis-muted" /> : <EyeOff size={11} className="inline mr-1 text-gis-muted" />}{label}</span>
+      <button
+        role="switch" aria-checked={checked}
+        onClick={() => onChange(!checked)}
+        className={`relative w-8 h-4 rounded-full transition-colors ${checked ? 'bg-gis-accent' : 'bg-gis-border'}`}
+      >
+        <span className={`absolute top-0.5 w-3 h-3 bg-white rounded-full shadow transition-transform ${checked ? 'translate-x-4' : 'translate-x-0.5'}`} />
+      </button>
+    </label>
+  );
+}

@@ -1,0 +1,975 @@
+// Interactive GIS Map View supporting official Apple MapKit JS
+// with fallback/toggle to Leaflet (Dark Matter, OpenStreetMap, Satellite).
+
+import { useEffect, useRef, useState } from 'react';
+import L from 'leaflet';
+import { usePharmacyStore } from '../store/pharmacyStore';
+import { LAHORE_CENTER, LAHORE_ZONES, LAHORE_SPAN } from '../data/lahoreZones';
+import { MARKER_COLORS, MARKER_LABELS, computeZoneCoverageSummary, computeMeasurement } from '../utils/geoUtils';
+import type { Pharmacy, LahoreZone, MeasurePoint } from '../types';
+import { Layers, MapPin, Plus, Sparkles, Ruler, X } from 'lucide-react';
+
+const COVERAGE_RADIUS_M = 1500; // 1.5 km geodesic radius
+
+const TILE_PROVIDERS = {
+  dark: {
+    url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+    attribution: '&copy; CARTO &copy; OpenStreetMap',
+    subdomains: 'abcd',
+    maxZoom: 19,
+  },
+  streets: {
+    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    attribution: '&copy; OpenStreetMap contributors',
+    maxZoom: 19,
+  },
+  satellite: {
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Tiles &copy; Esri',
+    maxZoom: 18,
+  },
+};
+
+export function MapView() {
+  const leafletContainerRef = useRef<HTMLDivElement>(null);
+  const appleContainerRef = useRef<HTMLDivElement>(null);
+
+  const leafletMapRef = useRef<L.Map | null>(null);
+  const appleMapRef = useRef<mapkit.Map | null>(null);
+
+  const currentTileLayerRef = useRef<L.TileLayer | null>(null);
+  const leafletMarkersGroupRef = useRef<L.LayerGroup | null>(null);
+  const leafletCirclesGroupRef = useRef<L.LayerGroup | null>(null);
+  const leafletZonesGroupRef = useRef<L.LayerGroup | null>(null);
+  const leafletMeasureGroupRef = useRef<L.LayerGroup | null>(null);
+
+  const appleAnnotationsRef = useRef<Map<string, mapkit.MarkerAnnotation>>(new Map());
+  const appleCirclesRef = useRef<Map<string, mapkit.CircleOverlay>>(new Map());
+  const applePolygonsRef = useRef<Map<string, mapkit.PolygonOverlay>>(new Map());
+  const appleMeasureOverlaysRef = useRef<{ overlays: unknown[]; annotations: mapkit.MarkerAnnotation[] }>({
+    overlays: [],
+    annotations: [],
+  });
+
+  // Measure Distance State
+  const [isMeasuring, setIsMeasuring] = useState(false);
+  const [measurePoints, setMeasurePoints] = useState<MeasurePoint[]>([]);
+  const isMeasuringRef = useRef(isMeasuring);
+  isMeasuringRef.current = isMeasuring;
+
+  const handleMeasureClickRef = useRef<(pt: MeasurePoint) => void>(() => {});
+  handleMeasureClickRef.current = (pt: MeasurePoint) => {
+    setMeasurePoints((prev) => {
+      if (prev.length >= 2) {
+        return [pt];
+      }
+      return [...prev, pt];
+    });
+  };
+
+  const {
+    pharmacies,
+    selectedPharmacyId,
+    mapSettings,
+    setMapSettings,
+    mapkitStatus,
+    filter,
+    setFilter,
+    coverageMode,
+    selectPharmacy,
+    hoverPharmacy,
+    setAddModalCoords,
+    getFilteredPharmacies,
+  } = usePharmacyStore();
+
+  const filtered = getFilteredPharmacies();
+  const isApple = mapSettings.mapProvider === 'apple';
+
+  const zoneSummary = filter.zone !== 'all'
+    ? computeZoneCoverageSummary(filter.zone, pharmacies, coverageMode)
+    : null;
+
+  const measureResult = measurePoints.length === 2
+    ? computeMeasurement(measurePoints[0], measurePoints[1])
+    : null;
+
+  // ── Leaflet Map Setup ──────────────────────────────────────────────────────
+  useEffect(() => {
+    if (!leafletContainerRef.current) return;
+    if (leafletMapRef.current) return;
+
+    const map = L.map(leafletContainerRef.current, {
+      center: [LAHORE_CENTER.lat, LAHORE_CENTER.lng],
+      zoom: 12,
+      zoomControl: true,
+      attributionControl: false,
+    });
+
+    const initialConfig = TILE_PROVIDERS[mapSettings.tileLayer] || TILE_PROVIDERS.dark;
+    const tileLayer = L.tileLayer(initialConfig.url, initialConfig).addTo(map);
+    currentTileLayerRef.current = tileLayer;
+
+    leafletCirclesGroupRef.current = L.layerGroup().addTo(map);
+    leafletZonesGroupRef.current = L.layerGroup().addTo(map);
+    leafletMarkersGroupRef.current = L.layerGroup().addTo(map);
+    leafletMeasureGroupRef.current = L.layerGroup().addTo(map);
+
+    leafletMapRef.current = map;
+
+    map.on('click', (e: L.LeafletMouseEvent) => {
+      if (isMeasuringRef.current) {
+        handleMeasureClickRef.current({
+          lat: e.latlng.lat,
+          lng: e.latlng.lng,
+          name: `Map Point (${e.latlng.lat.toFixed(4)}, ${e.latlng.lng.toFixed(4)})`,
+        });
+        return;
+      }
+      selectPharmacy(null);
+    });
+    map.on('contextmenu', (e: L.LeafletMouseEvent) => {
+      setAddModalCoords({ lat: e.latlng.lat, lng: e.latlng.lng });
+    });
+
+    return () => {
+      map.remove();
+      leafletMapRef.current = null;
+    };
+  }, []);
+
+  // Update Leaflet tile layer
+  useEffect(() => {
+    const map = leafletMapRef.current;
+    if (!map) return;
+    if (currentTileLayerRef.current) map.removeLayer(currentTileLayerRef.current);
+    const config = TILE_PROVIDERS[mapSettings.tileLayer] || TILE_PROVIDERS.dark;
+    const newTile = L.tileLayer(config.url, config).addTo(map);
+    currentTileLayerRef.current = newTile;
+    newTile.bringToBack();
+  }, [mapSettings.tileLayer]);
+
+  // Leaflet Zones
+  useEffect(() => {
+    const group = leafletZonesGroupRef.current;
+    if (!group) return;
+    group.clearLayers();
+    if (!mapSettings.showZones) return;
+
+    const selectedZoneId = filter.zone;
+
+    for (const zone of LAHORE_ZONES) {
+      const isCurrent = selectedZoneId === zone.id;
+      const isAll = selectedZoneId === 'all';
+      const latLngs = zone.polygon.map(([lng, lat]) => [lat, lng] as [number, number]);
+      const polygon = L.polygon(latLngs, {
+        color: zone.color,
+        weight: isCurrent ? 3.5 : isAll ? 1.8 : 1.0,
+        opacity: isCurrent ? 1.0 : isAll ? 0.6 : 0.25,
+        fillColor: zone.color,
+        fillOpacity: isCurrent ? 0.16 : isAll ? 0.05 : 0.015,
+        dashArray: isCurrent ? undefined : '4, 4',
+      });
+      polygon.bindTooltip(
+        `<div class="text-[11px] font-bold text-white">${zone.name}</div><div class="text-[10px] text-gray-300">${zone.description}</div>`,
+        { sticky: true, className: 'gis-zone-tooltip' }
+      );
+      group.addLayer(polygon);
+    }
+  }, [mapSettings.showZones, filter.zone]);
+
+  // Leaflet Circles
+  useEffect(() => {
+    const group = leafletCirclesGroupRef.current;
+    if (!group) return;
+    group.clearLayers();
+    if (!mapSettings.showCoverageCircles) return;
+
+    let targets = filtered;
+    if (mapSettings.coverageCircleMode === 'verified_247') {
+      targets = filtered.filter((p) => p.hoursStatus === 'VERIFIED_24_7' || p.hoursStatus === 'REPORTED_24_7');
+    } else if (mapSettings.coverageCircleMode === 'selected') {
+      targets = filtered.filter((p) => mapSettings.selectedPharmacyIds.has(p.id));
+    }
+
+    for (const p of targets) {
+      const color = MARKER_COLORS[p.hoursStatus];
+      const is247 = p.hoursStatus === 'VERIFIED_24_7';
+      const circle = L.circle([p.lat, p.lng], {
+        radius: COVERAGE_RADIUS_M,
+        color,
+        weight: is247 ? 1.8 : 1.2,
+        opacity: 0.65,
+        fillColor: color,
+        fillOpacity: mapSettings.coverageOpacity,
+        interactive: false,
+      });
+      group.addLayer(circle);
+    }
+  }, [filtered, mapSettings.showCoverageCircles, mapSettings.coverageCircleMode, mapSettings.coverageOpacity, mapSettings.selectedPharmacyIds]);
+
+  // Leaflet Markers
+  useEffect(() => {
+    const group = leafletMarkersGroupRef.current;
+    if (!group) return;
+    group.clearLayers();
+    if (!mapSettings.showMarkers) return;
+
+    for (const p of filtered) {
+      const isSelected = p.id === selectedPharmacyId;
+      const color = MARKER_COLORS[p.hoursStatus];
+      const glyph = p.hoursStatus === 'VERIFIED_24_7' ? '24' : p.hoursStatus === 'REPORTED_24_7' ? '★' : '＋';
+
+      const icon = L.divIcon({
+        className: 'custom-pharmacy-pin',
+        html: `
+          <div style="
+            display: flex; align-items: center; justify-content: center;
+            width: ${isSelected ? '32px' : '26px'}; height: ${isSelected ? '32px' : '26px'};
+            border-radius: 50%; background: ${color};
+            border: ${isSelected ? '3px solid #fff' : '2px solid rgba(255,255,255,0.85)'};
+            box-shadow: 0 0 ${isSelected ? '14px' : '6px'} ${color};
+            color: #fff; font-size: ${isSelected ? '12px' : '10px'};
+            font-weight: bold; font-family: monospace; cursor: pointer;
+          ">
+            ${glyph}
+          </div>
+        `,
+        iconSize: [isSelected ? 32 : 26, isSelected ? 32 : 26],
+        iconAnchor: [isSelected ? 16 : 13, isSelected ? 16 : 13],
+      });
+
+      const marker = L.marker([p.lat, p.lng], { icon });
+      marker.on('click', (e) => {
+        L.DomEvent.stopPropagation(e);
+        if (isMeasuringRef.current) {
+          handleMeasureClickRef.current({
+            lat: p.lat,
+            lng: p.lng,
+            name: p.name,
+            address: p.address,
+            pharmacyId: p.id,
+          });
+          return;
+        }
+        selectPharmacy(p.id);
+      });
+      marker.on('mouseover', () => hoverPharmacy(p.id));
+      marker.on('mouseout', () => hoverPharmacy(null));
+      marker.bindTooltip(
+        `<div class="font-bold text-xs">${p.name}</div>
+         <div class="text-[10px] text-gray-400">${MARKER_LABELS[p.hoursStatus]} • ${p.address || 'Lahore'}</div>`,
+        { direction: 'top', offset: [0, -14], className: 'gis-marker-tooltip' }
+      );
+      group.addLayer(marker);
+    }
+  }, [filtered, selectedPharmacyId, mapSettings.showMarkers, selectPharmacy]);
+
+  // Pan Leaflet on select
+  useEffect(() => {
+    const map = leafletMapRef.current;
+    if (!map || !selectedPharmacyId || isApple) return;
+    const p = pharmacies.find((ph) => ph.id === selectedPharmacyId);
+    if (p) map.flyTo([p.lat, p.lng], 14.5, { duration: 1.2 });
+  }, [selectedPharmacyId, pharmacies, isApple]);
+
+  // ── Invalidate Leaflet size when switching to Leaflet ─────────────────────
+  useEffect(() => {
+    if (!isApple && leafletMapRef.current) {
+      const timer = setTimeout(() => {
+        try {
+          leafletMapRef.current?.invalidateSize();
+        } catch {}
+      }, 150);
+      return () => clearTimeout(timer);
+    }
+  }, [isApple]);
+
+  // ── Apple MapKit JS Setup ──────────────────────────────────────────────────
+  useEffect(() => {
+    let unmounted = false;
+    let timer: NodeJS.Timeout | null = null;
+
+    const tryInitAppleMap = () => {
+      if (unmounted || appleMapRef.current || !appleContainerRef.current) return;
+      if (typeof window === 'undefined' || !window.mapkit || typeof window.mapkit.Map !== 'function') return;
+
+      try {
+        const appleMap = new window.mapkit.Map(appleContainerRef.current, {
+          center: new window.mapkit.Coordinate(LAHORE_CENTER.lat, LAHORE_CENTER.lng),
+          region: new window.mapkit.CoordinateRegion(
+            new window.mapkit.Coordinate(LAHORE_CENTER.lat, LAHORE_CENTER.lng),
+            new window.mapkit.CoordinateSpan(LAHORE_SPAN.latDelta, LAHORE_SPAN.lngDelta)
+          ),
+          showsCompass: window.mapkit.FeatureVisibility.Adaptive,
+          showsZoomControl: true,
+          showsMapTypeControl: true,
+          isScrollEnabled: true,
+          isZoomEnabled: true,
+          mapType: window.mapkit.Map.MapTypes.Standard,
+        });
+
+        if (
+          typeof window.mapkit.CameraZoomRange === 'function' &&
+          typeof appleMap.setCameraZoomRangeAnimated === 'function'
+        ) {
+          try {
+            const zoomRange = new window.mapkit.CameraZoomRange(650, 150000);
+            appleMap.setCameraZoomRangeAnimated(zoomRange, false);
+          } catch (e) {
+            console.warn('Camera zoom range notice:', e);
+          }
+        }
+
+        appleMapRef.current = appleMap;
+        appleMap.addEventListener('single-tap', (e: unknown) => {
+          if (isMeasuringRef.current) {
+            const evt = e as { pointOnPage?: DOMPoint };
+            if (evt?.pointOnPage && typeof appleMap.convertPointOnPageToCoordinate === 'function') {
+              try {
+                const coord = appleMap.convertPointOnPageToCoordinate(evt.pointOnPage);
+                handleMeasureClickRef.current({
+                  lat: coord.latitude,
+                  lng: coord.longitude,
+                  name: `Map Point (${coord.latitude.toFixed(4)}, ${coord.longitude.toFixed(4)})`,
+                });
+              } catch {}
+            }
+            return;
+          }
+          selectPharmacy(null);
+        });
+      } catch (err) {
+        console.warn('Apple MapKit mount retry notice:', err);
+      }
+    };
+
+    tryInitAppleMap();
+
+    // In case mapkit.js was still loading asynchronously from the Apple CDN
+    if (!appleMapRef.current) {
+      timer = setInterval(() => {
+        if (appleMapRef.current) {
+          if (timer) clearInterval(timer);
+          return;
+        }
+        tryInitAppleMap();
+      }, 200);
+    }
+
+    return () => {
+      unmounted = true;
+      if (timer) clearInterval(timer);
+    };
+  }, [mapkitStatus.mode, isApple]);
+
+  // Apple MapKit Zones (Polygons) Sync
+  useEffect(() => {
+    const map = appleMapRef.current;
+    if (!map || !window.mapkit) return;
+
+    // Remove old polygons
+    for (const [, poly] of applePolygonsRef.current) {
+      try {
+        map.removeOverlay(poly);
+      } catch {}
+    }
+    applePolygonsRef.current.clear();
+
+    if (!mapSettings.showZones) return;
+
+    const selectedZoneId = filter.zone;
+
+    for (const zone of LAHORE_ZONES) {
+      try {
+        const isCurrent = selectedZoneId === zone.id;
+        const isAll = selectedZoneId === 'all';
+        const coords = zone.polygon.map(([lng, lat]) => new window.mapkit.Coordinate(lat, lng));
+        const polygon = new window.mapkit.PolygonOverlay([coords]);
+        polygon.style = new window.mapkit.Style({
+          strokeColor: zone.color,
+          strokeOpacity: isCurrent ? 1.0 : isAll ? 0.65 : 0.2,
+          lineWidth: isCurrent ? 3.5 : isAll ? 1.8 : 1.0,
+          fillColor: zone.color,
+          fillOpacity: isCurrent ? 0.16 : isAll ? 0.05 : 0.015,
+        });
+        map.addOverlay(polygon);
+        applePolygonsRef.current.set(zone.id, polygon);
+      } catch (e) {
+        console.warn('Zone polygon notice:', e);
+      }
+    }
+  }, [mapSettings.showZones, filter.zone, mapkitStatus.mode]);
+
+  // Apple MapKit Markers & Circles Sync
+  useEffect(() => {
+    const map = appleMapRef.current;
+    if (!map || !window.mapkit) return;
+
+    // Remove old annotations
+    for (const [, annot] of appleAnnotationsRef.current) {
+      map.removeAnnotation(annot);
+    }
+    appleAnnotationsRef.current.clear();
+
+    // Remove old circles
+    for (const [, circ] of appleCirclesRef.current) {
+      map.removeOverlay(circ);
+    }
+    appleCirclesRef.current.clear();
+
+    // Add circles
+    if (mapSettings.showCoverageCircles) {
+      let targets = filtered;
+      if (mapSettings.coverageCircleMode === 'verified_247') {
+        targets = filtered.filter((p) => p.hoursStatus === 'VERIFIED_24_7' || p.hoursStatus === 'REPORTED_24_7');
+      } else if (mapSettings.coverageCircleMode === 'selected') {
+        targets = filtered.filter((p) => mapSettings.selectedPharmacyIds.has(p.id));
+      }
+
+      for (const p of targets) {
+        const coord = new window.mapkit.Coordinate(p.lat, p.lng);
+        const circle = new window.mapkit.CircleOverlay(coord, COVERAGE_RADIUS_M);
+        const color = MARKER_COLORS[p.hoursStatus];
+        circle.style = new window.mapkit.Style({
+          strokeColor: color,
+          strokeOpacity: 0.65,
+          lineWidth: p.hoursStatus === 'VERIFIED_24_7' ? 2 : 1.2,
+          fillColor: color,
+          fillOpacity: mapSettings.coverageOpacity,
+        });
+        map.addOverlay(circle);
+        appleCirclesRef.current.set(p.id, circle);
+      }
+    }
+
+    // Add markers
+    if (mapSettings.showMarkers) {
+      for (const p of filtered) {
+        const coord = new window.mapkit.Coordinate(p.lat, p.lng);
+        const glyph = p.hoursStatus === 'VERIFIED_24_7' ? '24' : p.hoursStatus === 'REPORTED_24_7' ? '★' : '＋';
+        const annot = new window.mapkit.MarkerAnnotation(coord, {
+          title: p.name,
+          subtitle: p.address,
+          color: MARKER_COLORS[p.hoursStatus],
+          glyphText: glyph,
+          titleVisibility: window.mapkit.FeatureVisibility.Hidden,
+          subtitleVisibility: window.mapkit.FeatureVisibility.Hidden,
+          calloutEnabled: true,
+        });
+
+        annot.addEventListener('select', () => {
+          if (isMeasuringRef.current) {
+            handleMeasureClickRef.current({
+              lat: p.lat,
+              lng: p.lng,
+              name: p.name,
+              address: p.address,
+              pharmacyId: p.id,
+            });
+            setTimeout(() => {
+              try { annot.selected = false; } catch {}
+            }, 50);
+            return;
+          }
+          if (usePharmacyStore.getState().selectedPharmacyId !== p.id) {
+            selectPharmacy(p.id);
+          }
+        });
+        map.addAnnotation(annot);
+        appleAnnotationsRef.current.set(p.id, annot);
+
+        // Hover interaction: Show name/detail only on hover
+        setTimeout(() => {
+          if (annot.element) {
+            annot.element.style.cursor = 'pointer';
+            annot.element.title = `${p.name} • ${MARKER_LABELS[p.hoursStatus]}`;
+            annot.element.addEventListener('mouseenter', () => {
+              try {
+                annot.titleVisibility = window.mapkit.FeatureVisibility.Visible;
+              } catch {}
+              hoverPharmacy(p.id);
+            });
+            annot.element.addEventListener('mouseleave', () => {
+              try {
+                annot.titleVisibility = window.mapkit.FeatureVisibility.Hidden;
+              } catch {}
+              hoverPharmacy(null);
+            });
+          }
+        }, 150);
+      }
+    }
+  }, [filtered, mapSettings.showCoverageCircles, mapSettings.coverageCircleMode, mapSettings.coverageOpacity, mapSettings.showMarkers, selectPharmacy, hoverPharmacy]);
+
+  // Sync selected annotation state without re-creating all annotations
+  useEffect(() => {
+    if (!appleMapRef.current || !window.mapkit) return;
+    for (const [id, annot] of appleAnnotationsRef.current) {
+      if (id === selectedPharmacyId && !annot.selected) {
+        annot.selected = true;
+      } else if (id !== selectedPharmacyId && annot.selected) {
+        annot.selected = false;
+      }
+    }
+  }, [selectedPharmacyId]);
+
+  // Pan Apple Map on select
+  useEffect(() => {
+    const map = appleMapRef.current;
+    if (!map || !selectedPharmacyId || !window.mapkit || !isApple) return;
+    const p = pharmacies.find((ph) => ph.id === selectedPharmacyId);
+    if (p) {
+      map.setCenterAnimated(new window.mapkit.Coordinate(p.lat, p.lng), true);
+    }
+  }, [selectedPharmacyId, pharmacies, isApple]);
+
+  // Auto-fit & Highlight Zone Boundary when zone is selected
+  useEffect(() => {
+    const zoneId = filter.zone;
+
+    if (zoneId === 'all') {
+      if (isApple && appleMapRef.current && window.mapkit) {
+        appleMapRef.current.setRegionAnimated(
+          new window.mapkit.CoordinateRegion(
+            new window.mapkit.Coordinate(LAHORE_CENTER.lat, LAHORE_CENTER.lng),
+            new window.mapkit.CoordinateSpan(LAHORE_SPAN.latDelta, LAHORE_SPAN.lngDelta)
+          ),
+          true
+        );
+      } else if (leafletMapRef.current) {
+        leafletMapRef.current.flyTo([LAHORE_CENTER.lat, LAHORE_CENTER.lng], 12, { duration: 1.2 });
+      }
+      return;
+    }
+
+    const zone = LAHORE_ZONES.find((z) => z.id === zoneId);
+    if (!zone) return;
+
+    // Calculate bounding box coordinates
+    let minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
+    for (const [lng, lat] of zone.polygon) {
+      if (lat < minLat) minLat = lat;
+      if (lat > maxLat) maxLat = lat;
+      if (lng < minLng) minLng = lng;
+      if (lng > maxLng) maxLng = lng;
+    }
+
+    if (isApple && appleMapRef.current && window.mapkit) {
+      const centerLat = (minLat + maxLat) / 2;
+      const centerLng = (minLng + maxLng) / 2;
+      const latDelta = Math.max((maxLat - minLat) * 1.5, 0.045);
+      const lngDelta = Math.max((maxLng - minLng) * 1.5, 0.045);
+      const center = new window.mapkit.Coordinate(centerLat, centerLng);
+      const span = new window.mapkit.CoordinateSpan(latDelta, lngDelta);
+      appleMapRef.current.setRegionAnimated(new window.mapkit.CoordinateRegion(center, span), true);
+    } else if (leafletMapRef.current) {
+      leafletMapRef.current.fitBounds(
+        [[minLat, minLng], [maxLat, maxLng]],
+        { padding: [50, 50], maxZoom: 14, animate: true }
+      );
+    }
+  }, [filter.zone, isApple]);
+
+  // ── Measurement Line & Points Sync (Leaflet + Apple Maps) ─────────────────
+  useEffect(() => {
+    // 1. Update Leaflet Measurement Layer
+    const lGroup = leafletMeasureGroupRef.current;
+    if (lGroup) {
+      lGroup.clearLayers();
+      measurePoints.forEach((pt, idx) => {
+        const isFirst = idx === 0;
+        const pinIcon = L.divIcon({
+          className: 'custom-measure-pin',
+          html: `<div style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:${isFirst ? '#06b6d4' : '#f43f5e'};border:2px solid #fff;color:#fff;font-weight:bold;font-size:12px;box-shadow:0 0 12px rgba(0,0,0,0.6);">${isFirst ? 'A' : 'B'}</div>`,
+          iconSize: [28, 28],
+          iconAnchor: [14, 14],
+        });
+        const m = L.marker([pt.lat, pt.lng], { icon: pinIcon });
+        if (pt.name) {
+          m.bindTooltip(pt.name, { direction: 'top', offset: [0, -14] });
+        }
+        lGroup.addLayer(m);
+      });
+
+      if (measurePoints.length === 2 && measureResult) {
+        const line = L.polyline(
+          [
+            [measurePoints[0].lat, measurePoints[0].lng],
+            [measurePoints[1].lat, measurePoints[1].lng],
+          ],
+          { color: '#06b6d4', weight: 4, dashArray: '8, 6', opacity: 0.95 }
+        );
+        line.bindTooltip(
+          `<div class="font-bold text-xs text-cyan-300">${measureResult.displacementKm} km direct</div><div class="text-[10px] text-gray-300">~${measureResult.estimatedRoadKm} km road • ~${measureResult.estimatedBikeMinutes}m</div>`,
+          { permanent: true, direction: 'center', className: 'gis-marker-tooltip' }
+        );
+        lGroup.addLayer(line);
+      }
+    }
+
+    // 2. Update Apple MapKit Measurement Layer
+    const appleMap = appleMapRef.current;
+    if (appleMap && window.mapkit) {
+      for (const ov of appleMeasureOverlaysRef.current.overlays) {
+        try { appleMap.removeOverlay(ov); } catch {}
+      }
+      for (const ann of appleMeasureOverlaysRef.current.annotations) {
+        try { appleMap.removeAnnotation(ann); } catch {}
+      }
+      appleMeasureOverlaysRef.current = { overlays: [], annotations: [] };
+
+      measurePoints.forEach((pt, idx) => {
+        try {
+          const isFirst = idx === 0;
+          const coord = new window.mapkit.Coordinate(pt.lat, pt.lng);
+          const ann = new window.mapkit.MarkerAnnotation(coord, {
+            title: `${isFirst ? 'Point A' : 'Point B'}: ${pt.name || 'Selected Point'}`,
+            color: isFirst ? '#06b6d4' : '#f43f5e',
+            glyphText: isFirst ? 'A' : 'B',
+            titleVisibility: window.mapkit.FeatureVisibility.Visible,
+          });
+          appleMap.addAnnotation(ann);
+          appleMeasureOverlaysRef.current.annotations.push(ann);
+        } catch {}
+      });
+
+      if (measurePoints.length === 2 && typeof window.mapkit.PolylineOverlay === 'function') {
+        try {
+          const coords = [
+            new window.mapkit.Coordinate(measurePoints[0].lat, measurePoints[0].lng),
+            new window.mapkit.Coordinate(measurePoints[1].lat, measurePoints[1].lng),
+          ];
+          const polyline = new window.mapkit.PolylineOverlay(coords, {
+            style: new window.mapkit.Style({
+              strokeColor: '#06b6d4',
+              strokeOpacity: 0.95,
+              lineWidth: 4,
+            }),
+          });
+          appleMap.addOverlay(polyline);
+          appleMeasureOverlaysRef.current.overlays.push(polyline);
+        } catch {}
+      }
+    }
+  }, [measurePoints, measureResult]);
+
+  // Jump to Area helper
+  const jumpToZone = (zoneId: string) => {
+    setFilter({ zone: zoneId as LahoreZone });
+  };
+
+  return (
+    <div className="relative w-full h-full bg-gis-bg overflow-hidden">
+      {/* ── Leaflet Container ── */}
+      <div
+        ref={leafletContainerRef}
+        className={`w-full h-full transition-opacity duration-300 ${isApple ? 'hidden pointer-events-none' : 'block'}`}
+      />
+
+      {/* ── Apple MapKit Container ── */}
+      <div
+        ref={appleContainerRef}
+        id="pharmacy-map"
+        className={`w-full h-full transition-opacity duration-300 ${isApple ? 'block' : 'hidden pointer-events-none'}`}
+      />
+
+      {/* ── Floating Zone Coverage Details HUD ── */}
+      {zoneSummary && (
+        <div className="absolute top-3 left-3 z-[1000] bg-gis-panel/95 backdrop-blur-md border border-gis-border rounded-xl p-3.5 shadow-2xl text-gis-text max-w-[320px] transition-all">
+          {/* Zone Title & Close Button */}
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-gis-border/60">
+            <div className="flex items-center gap-2">
+              <span
+                className="w-3 h-3 rounded-full shadow-sm animate-pulse"
+                style={{ backgroundColor: zoneSummary.color }}
+              />
+              <h3 className="font-bold text-xs text-white tracking-wide">
+                {zoneSummary.zoneName}
+              </h3>
+            </div>
+            <button
+              onClick={() => setFilter({ zone: 'all' })}
+              className="text-gis-muted hover:text-white px-1.5 py-0.5 rounded bg-gis-bg border border-gis-border text-[10px] transition-colors"
+              title="Reset to All Zones"
+            >
+              ✕ All Zones
+            </button>
+          </div>
+
+          {/* Metric Cards Grid */}
+          <div className="grid grid-cols-2 gap-2 mb-2.5">
+            <div className="bg-gis-bg/80 border border-gis-border/50 rounded-lg p-2">
+              <span className="text-[10px] text-gis-muted block font-medium">Zone Total Area</span>
+              <span className="text-sm font-bold text-white font-mono">
+                {zoneSummary.totalAreaKm2} <span className="text-[10px] font-normal text-gis-muted">km²</span>
+              </span>
+            </div>
+
+            <div className="bg-gis-bg/80 border border-gis-border/50 rounded-lg p-2">
+              <span className="text-[10px] text-gis-muted block font-medium">Covered Area</span>
+              <span className="text-sm font-bold text-emerald-400 font-mono">
+                {zoneSummary.coveredAreaKm2} <span className="text-[10px] font-normal text-gis-muted">km²</span>
+              </span>
+            </div>
+
+            <div className="bg-gis-bg/80 border border-gis-border/50 rounded-lg p-2">
+              <span className="text-[10px] text-gis-muted block font-medium">Coverage Level</span>
+              <div className="flex items-baseline gap-1">
+                <span className={`text-sm font-bold font-mono ${
+                  zoneSummary.coveragePercentage >= 80 ? 'text-emerald-400' : zoneSummary.coveragePercentage >= 50 ? 'text-amber-400' : 'text-red-400'
+                }`}>
+                  {zoneSummary.coveragePercentage}%
+                </span>
+                <span className="text-[9px] text-gis-muted uppercase">
+                  {zoneSummary.coveragePercentage >= 80 ? 'High' : zoneSummary.coveragePercentage >= 50 ? 'Med' : 'Low'}
+                </span>
+              </div>
+            </div>
+
+            <div className="bg-gis-bg/80 border border-gis-border/50 rounded-lg p-2">
+              <span className="text-[10px] text-gis-muted block font-medium">Pharmacies</span>
+              <span className="text-sm font-bold text-blue-400 font-mono">
+                {zoneSummary.totalPharmacies} <span className="text-[10px] font-normal text-gis-muted font-sans">({zoneSummary.verified247Count} 24/7)</span>
+              </span>
+            </div>
+          </div>
+
+          {/* Coverage Progress Bar */}
+          <div className="space-y-1 mb-2">
+            <div className="flex justify-between text-[10px] text-gis-muted">
+              <span>Coverage (1.5 km radius)</span>
+              <span className="font-mono text-white font-semibold">{zoneSummary.coveragePercentage}%</span>
+            </div>
+            <div className="w-full h-2 bg-gis-bg rounded-full overflow-hidden border border-gis-border/60">
+              <div
+                className="h-full rounded-full transition-all duration-700 bg-gradient-to-r from-emerald-500 to-teal-400"
+                style={{ width: `${zoneSummary.coveragePercentage}%` }}
+              />
+            </div>
+            <div className="flex justify-between text-[9px] text-gis-muted">
+              <span>Covered: {zoneSummary.coveredAreaKm2} km²</span>
+              <span>Gap: {zoneSummary.uncoveredAreaKm2} km²</span>
+            </div>
+          </div>
+
+          {/* Quick Visibility Helper if circles or markers are turned off */}
+          {(!mapSettings.showCoverageCircles || !mapSettings.showMarkers) && (
+            <div className="pt-2 border-t border-gis-border/50 flex flex-col gap-1.5">
+              {!mapSettings.showCoverageCircles && (
+                <button
+                  onClick={() => setMapSettings({ showCoverageCircles: true })}
+                  className="w-full py-1 px-2 rounded bg-blue-600/30 hover:bg-blue-600/50 border border-blue-500/50 text-[10px] font-medium text-blue-300 flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  <span>👁️ Click to Show 1.5 km Coverage Circles</span>
+                </button>
+              )}
+              {!mapSettings.showMarkers && (
+                <button
+                  onClick={() => setMapSettings({ showMarkers: true })}
+                  className="w-full py-1 px-2 rounded bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-500/50 text-[10px] font-medium text-emerald-300 flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  <span>📍 Click to Show Pharmacy Markers</span>
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ── Top Map Action Toolbar ── */}
+      <div className="absolute top-3 right-3 z-[1000] flex items-center gap-2">
+        {/* Map Engine Toggle */}
+        <div className="bg-gis-panel/90 backdrop-blur-md border border-gis-border rounded-lg shadow-lg flex items-center p-0.5">
+          <button
+            onClick={() => setMapSettings({ mapProvider: 'apple' })}
+            className={`flex items-center gap-1.5 px-3 py-1 rounded text-xs font-semibold transition-all ${
+              isApple
+                ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow'
+                : 'text-gis-muted hover:text-gis-text'
+            }`}
+            title="Official Apple Maps Engine"
+          >
+            <span> Apple Maps</span>
+            {mapkitStatus.mode === 'live' && (
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            )}
+          </button>
+          <button
+            onClick={() => setMapSettings({ mapProvider: 'leaflet' })}
+            className={`flex items-center gap-1.5 px-3 py-1 rounded text-xs font-semibold transition-all ${
+              !isApple
+                ? 'bg-gis-accent text-white shadow'
+                : 'text-gis-muted hover:text-gis-text'
+            }`}
+            title="Dark GIS Tile Engine"
+          >
+            <Sparkles size={11} />
+            <span>Dark GIS</span>
+          </button>
+        </div>
+
+        {/* Quick Area Jump */}
+        <div className="bg-gis-panel/90 backdrop-blur-md border border-gis-border rounded-lg shadow-lg flex items-center px-2 py-1">
+          <MapPin size={12} className="text-gis-accent mr-1.5" />
+          <select
+            className="bg-transparent text-xs text-gis-text outline-none cursor-pointer"
+            value={filter.zone === 'all' ? '' : filter.zone}
+            onChange={(e) => {
+              jumpToZone(e.target.value || 'all');
+            }}
+          >
+            <option value="" className="bg-gis-panel text-gis-text">All Zones / Overview</option>
+            {LAHORE_ZONES.map((z) => (
+              <option key={z.id} value={z.id} className="bg-gis-panel text-gis-text">
+                {z.name}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* Basemap Switcher (when on Leaflet) */}
+        {!isApple && (
+          <div className="bg-gis-panel/90 backdrop-blur-md border border-gis-border rounded-lg shadow-lg flex items-center p-0.5">
+            {(['dark', 'streets', 'satellite'] as const).map((layer) => (
+              <button
+                key={layer}
+                onClick={() => setMapSettings({ tileLayer: layer })}
+                className={`px-2.5 py-1 rounded text-[11px] font-medium capitalize transition-colors ${
+                  mapSettings.tileLayer === layer
+                    ? 'bg-gis-accent text-white shadow-sm'
+                    : 'text-gis-muted hover:text-gis-text'
+                }`}
+              >
+                {layer}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Measure Distance Button */}
+        <button
+          onClick={() => {
+            const next = !isMeasuring;
+            setIsMeasuring(next);
+            if (!next) setMeasurePoints([]);
+          }}
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold shadow-lg transition-all ${
+            isMeasuring
+              ? 'bg-cyan-600 border-cyan-400 text-white animate-pulse'
+              : 'bg-gis-panel/90 backdrop-blur-md border-gis-border text-gis-text hover:border-cyan-400 hover:text-white'
+          }`}
+          title="Measure Distance between 2 Pharmacies or Map Points"
+        >
+          <Ruler size={13} />
+          <span>{isMeasuring ? 'Measuring ON' : 'Measure Distance'}</span>
+        </button>
+
+        {/* Add Pharmacy Pin Button */}
+        <button
+          onClick={() => setAddModalCoords({ lat: LAHORE_CENTER.lat, lng: LAHORE_CENTER.lng })}
+          className="flex items-center gap-1 bg-gis-accent hover:bg-blue-600 text-white px-2.5 py-1.5 rounded-lg text-xs font-medium shadow-lg transition-colors"
+          title="Add a new pharmacy"
+        >
+          <Plus size={13} />
+          <span>Add</span>
+        </button>
+      </div>
+
+      {/* Floating Instructions Banner (hidden when zone HUD is shown) */}
+      {!zoneSummary && (
+        <div className="absolute top-3 left-4 z-[1000] bg-gis-panel/80 backdrop-blur-md border border-gis-border rounded-md px-2.5 py-1 text-[11px] text-gis-muted flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span>Right-click anywhere to add pharmacy • Click pin to inspect</span>
+        </div>
+      )}
+
+      {/* ── Distance Measurement HUD ── */}
+      {isMeasuring && (
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-[1000] bg-gis-panel/95 backdrop-blur-md border border-cyan-500/50 rounded-xl p-3.5 shadow-2xl text-gis-text min-w-[330px] max-w-[440px]">
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-gis-border/60">
+            <div className="flex items-center gap-2 text-cyan-400 font-bold text-xs">
+              <Ruler size={14} />
+              <span>Distance & Route Displacement</span>
+            </div>
+            <button
+              onClick={() => {
+                setIsMeasuring(false);
+                setMeasurePoints([]);
+              }}
+              className="text-gis-muted hover:text-white p-0.5 rounded transition-colors"
+              title="Exit Measure Mode"
+            >
+              <X size={14} />
+            </button>
+          </div>
+
+          {measurePoints.length === 0 && (
+            <p className="text-xs text-gis-muted">
+              Click any <span className="text-white font-semibold">Pharmacy Pin</span> or any point on the map as <span className="text-cyan-400 font-bold">Point A</span>.
+            </p>
+          )}
+
+          {measurePoints.length === 1 && (
+            <div className="space-y-1.5 text-xs">
+              <div className="flex items-center gap-2">
+                <span className="w-5 h-5 rounded-full bg-cyan-600 text-white font-bold flex items-center justify-center text-[10px]">A</span>
+                <span className="text-white font-medium truncate">{measurePoints[0].name}</span>
+              </div>
+              <p className="text-gis-muted text-[11px]">
+                Now click any other <span className="text-white font-semibold">Pharmacy</span> or map point as <span className="text-rose-400 font-bold">Point B</span>.
+              </p>
+            </div>
+          )}
+
+          {measurePoints.length === 2 && measureResult && (
+            <div className="space-y-2.5">
+              <div className="space-y-1 text-[11px]">
+                <div className="flex items-center gap-2">
+                  <span className="w-4 h-4 rounded-full bg-cyan-600 text-white font-bold flex items-center justify-center text-[9px] flex-shrink-0">A</span>
+                  <span className="text-white truncate">{measureResult.from.name}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="w-4 h-4 rounded-full bg-rose-600 text-white font-bold flex items-center justify-center text-[9px] flex-shrink-0">B</span>
+                  <span className="text-white truncate">{measureResult.to.name}</span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2">
+                <div className="bg-gis-bg border border-gis-border rounded-lg p-2 text-center">
+                  <span className="text-[9px] text-gis-muted block uppercase">Displacement</span>
+                  <span className="text-sm font-bold text-cyan-400 font-mono">{measureResult.displacementKm} km</span>
+                </div>
+                <div className="bg-gis-bg border border-gis-border rounded-lg p-2 text-center">
+                  <span className="text-[9px] text-gis-muted block uppercase">Est. Road</span>
+                  <span className="text-sm font-bold text-white font-mono">~{measureResult.estimatedRoadKm} km</span>
+                </div>
+                <div className="bg-gis-bg border border-gis-border rounded-lg p-2 text-center">
+                  <span className="text-[9px] text-gis-muted block uppercase">Bike Time</span>
+                  <span className="text-sm font-bold text-emerald-400 font-mono">~{measureResult.estimatedBikeMinutes}m</span>
+                </div>
+              </div>
+
+              <div className="flex gap-2 pt-1">
+                <button
+                  onClick={() => setMeasurePoints([])}
+                  className="flex-1 py-1.5 px-2 rounded-lg bg-gis-bg hover:bg-gis-border text-xs font-medium text-white border border-gis-border transition-colors"
+                >
+                  Clear / Measure New
+                </button>
+                <button
+                  onClick={() => {
+                    setIsMeasuring(false);
+                    setMeasurePoints([]);
+                  }}
+                  className="px-3 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/40 text-xs font-medium text-rose-300 border border-rose-500/40 transition-colors"
+                >
+                  Exit
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

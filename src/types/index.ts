@@ -1,0 +1,192 @@
+// ============================================================
+// Core Types for Lahore Pharmacy Coverage Explorer
+// ============================================================
+
+export type HoursStatus =
+  | 'VERIFIED_24_7'
+  | 'REPORTED_24_7'
+  | 'REGULAR_HOURS'
+  | 'UNKNOWN'
+  | 'CLOSED';
+
+export type VerificationStatus = 'VERIFIED' | 'UNVERIFIED' | 'NEEDS_REVIEW';
+
+export type DataSource =
+  | 'APPLE_MAPS_SEARCH'
+  | 'APPLE_MAPS_POI'
+  | 'MANUAL_ENTRY'
+  | 'CSV_IMPORT'
+  | 'OPENSTREETMAP'
+  | 'OFFICIAL_REGISTRY'
+  | 'SAMPLE_DATASET';
+
+export type ContactStatus =
+  | 'NOT_CONTACTED'
+  | 'CONTACTED'
+  | 'INTERESTED'
+  | 'REGISTERED'
+  | 'NOT_INTERESTED';
+
+export type LahoreZone =
+  | 'central_lahore'
+  | 'gulberg'
+  | 'model_town'
+  | 'johar_town'
+  | 'faisal_town'
+  | 'township'
+  | 'dha'
+  | 'cantt'
+  | 'iqbal_town'
+  | 'samanabad'
+  | 'wapda_town'
+  | 'valencia'
+  | 'bahria_town'
+  | 'shahdara'
+  | 'shalimar'
+  | 'green_town_bagrian'
+  | 'chungi_amar_sidhu'
+  | 'kahna_gajjumatta'
+  | 'thokar_societies'
+  | 'lake_city_raiwind'
+  | 'sabzazar_band_road'
+  | 'harbanspura_barki'
+  | 'dha_phase9_bedian'
+  | 'karol_mehmood_booti'
+  | 'unknown';
+
+export interface Pharmacy {
+  id: string;                          // Unique internal ID
+  appleMapPlaceId?: string;            // Apple Maps Place ID (for dedup)
+  name: string;
+  address: string;
+  lat: number;
+  lng: number;
+  phone?: string;
+  website?: string;
+
+  // Opening hours
+  hoursStatus: HoursStatus;
+  hoursRaw?: string;                   // Raw string from source (e.g., "Mon-Sat 8am-10pm")
+  hoursConfidence: 'high' | 'medium' | 'low';  // How reliable the hours data is
+
+  // Verification
+  verificationStatus: VerificationStatus;
+  verifiedBy?: string;
+  verifiedAt?: string;                 // ISO timestamp
+
+  // Source tracking
+  dataSource: DataSource;
+  discoveredAt: string;                // ISO timestamp
+  lastUpdated: string;                 // ISO timestamp
+
+  // Research tracking
+  contactStatus: ContactStatus;
+  notes?: string;
+  fieldTeamNotes?: string;
+
+  // Classification
+  zone: LahoreZone;
+
+  // Computed at runtime
+  distanceFromSelected?: number;       // km
+}
+
+export interface PharmacyFilter {
+  hoursStatus: HoursStatus[];
+  verificationStatus: VerificationStatus[];
+  contactStatus: ContactStatus[];
+  zone: LahoreZone | 'all';
+  searchQuery: string;
+  showOnlyCurrentlyOpen: boolean;
+  showOnlyCurrentlyClosed: boolean;
+}
+
+export interface MapSettings {
+  showCoverageCircles: boolean;
+  coverageCircleMode: 'all' | 'verified_247' | 'selected';
+  coverageOpacity: number;             // 0–1
+  showHeatmap: boolean;
+  showMarkers: boolean;
+  showUncoveredAreas: boolean;
+  selectedPharmacyIds: Set<string>;
+  mapProvider: 'leaflet' | 'apple';
+  tileLayer: 'dark' | 'streets' | 'satellite';
+  showZones: boolean;
+}
+
+export interface LahoreZoneDefinition {
+  id: LahoreZone;
+  name: string;
+  description: string;
+  color: string;
+  // Approximate center for zone labels
+  center: { lat: number; lng: number };
+  // GeoJSON polygon coordinates [lng, lat] pairs
+  polygon: [number, number][];
+}
+
+export interface CoverageStats {
+  totalPharmacies: number;
+  verified247: number;
+  reported247: number;
+  regularHours: number;
+  unknownHours: number;
+  closed: number;
+  verified: number;
+  unverified: number;
+  coverageAreaKm2: number;
+  lahoreAreaKm2: number;
+  coveragePercentage: number;
+  uncoveredAreaKm2: number;
+}
+
+export interface ZoneCoverageSummary {
+  zoneId: LahoreZone;
+  zoneName: string;
+  color: string;
+  totalAreaKm2: number;
+  coveredAreaKm2: number;
+  uncoveredAreaKm2: number;
+  coveragePercentage: number;
+  totalPharmacies: number;
+  verified247Count: number;
+  reported247Count: number;
+  regularHoursCount: number;
+  closedCount: number;
+}
+
+export interface MeasurePoint {
+  lat: number;
+  lng: number;
+  name?: string;
+  address?: string;
+  pharmacyId?: string;
+}
+
+export interface MeasureResult {
+  from: MeasurePoint;
+  to: MeasurePoint;
+  displacementKm: number;
+  estimatedRoadKm: number;
+  estimatedBikeMinutes: number;
+}
+
+export interface SearchResult {
+  pharmacies: Pharmacy[];
+  source: DataSource;
+  searchRegion: string;
+  timestamp: string;
+  error?: string;
+}
+
+export interface MapkitInitStatus {
+  mode: 'live' | 'demo' | 'loading' | 'error';
+  message?: string;
+}
+
+// MapKit JS type extensions (supplement @types/mapkit-js)
+declare global {
+  interface Window {
+    mapkit: typeof mapkit;
+  }
+}

@@ -1,0 +1,87 @@
+// Hook to initialize Apple MapKit JS with backend token
+// Designed to run once without triggering re-render loops.
+
+import { useEffect, useRef } from 'react';
+import { usePharmacyStore } from '../store/pharmacyStore';
+
+export function useMapkitInit() {
+  const initialized = useRef(false);
+
+  useEffect(() => {
+    if (initialized.current) return;
+
+    const fetchToken = async (done: (token: string) => void) => {
+      try {
+        const res = await fetch('/api/map-token');
+        const data = await res.json();
+
+        if (data.mode === 'live' && data.token) {
+          const store = usePharmacyStore.getState();
+          if (store.mapkitStatus.mode !== 'live') {
+            store.setMapkitStatus({ mode: 'live' });
+          }
+          if (store.mapSettings.mapProvider !== 'apple') {
+            store.setMapSettings({ mapProvider: 'apple' });
+          }
+          done(data.token);
+          return;
+        }
+
+        usePharmacyStore.getState().setMapkitStatus({
+          mode: 'demo',
+          message: data.message || 'Running in demo mode.',
+        });
+      } catch {
+        usePharmacyStore.getState().setMapkitStatus({
+          mode: 'demo',
+          message: 'Backend token server offline. Running on GIS Tile Engine.',
+        });
+      }
+    };
+
+    // Quick initial check to update badge
+    fetch('/api/map-token')
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.mode === 'live' && data.token) {
+          const store = usePharmacyStore.getState();
+          if (store.mapkitStatus.mode !== 'live') {
+            store.setMapkitStatus({ mode: 'live' });
+          }
+        }
+      })
+      .catch(() => {});
+
+    function tryInit() {
+      if (initialized.current) return;
+      if (typeof window !== 'undefined' && window.mapkit && typeof window.mapkit.init === 'function') {
+        initialized.current = true;
+        try {
+          window.mapkit.init({
+            authorizationCallback: fetchToken,
+            language: 'en',
+          });
+        } catch (e) {
+          console.warn('MapKit initialization notice:', e);
+        }
+      }
+    }
+
+    if (typeof window !== 'undefined' && window.mapkit && typeof window.mapkit.init === 'function') {
+      tryInit();
+    } else {
+      const interval = setInterval(() => {
+        if (typeof window !== 'undefined' && window.mapkit && typeof window.mapkit.init === 'function') {
+          clearInterval(interval);
+          tryInit();
+        }
+      }, 150);
+
+      const timeout = setTimeout(() => clearInterval(interval), 6000);
+      return () => {
+        clearInterval(interval);
+        clearTimeout(timeout);
+      };
+    }
+  }, []);
+}
