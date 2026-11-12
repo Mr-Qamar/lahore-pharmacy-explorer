@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import { usePharmacyStore } from '../store/pharmacyStore';
-import { LAHORE_CENTER, LAHORE_ZONES, LAHORE_SPAN } from '../data/lahoreZones';
+import { LAHORE_CENTER, LAHORE_ZONES, LAHORE_SPAN, LAHORE_BOUNDARY } from '../data/lahoreZones';
 import { MARKER_COLORS, MARKER_LABELS, computeZoneCoverageSummary, computeMeasurement } from '../utils/geoUtils';
 import type { Pharmacy, LahoreZone, MeasurePoint } from '../types';
 import { Layers, MapPin, Plus, Sparkles, Ruler, X } from 'lucide-react';
@@ -181,11 +181,25 @@ export function MapView() {
     newTile.bringToBack();
   }, [mapSettings.tileLayer]);
 
-  // Leaflet Zones
+  // Leaflet Zones & Default Overall Lahore Boundary
   useEffect(() => {
     const group = leafletZonesGroupRef.current;
     if (!group) return;
     group.clearLayers();
+
+    // Always draw overall Lahore administrative city boundary (red dashed line like Google Maps)
+    const cityLatLngs = LAHORE_BOUNDARY.map(([lng, lat]) => [lat, lng] as [number, number]);
+    const cityBoundary = L.polygon(cityLatLngs, {
+      color: '#ef4444',
+      weight: 2,
+      opacity: 0.9,
+      fillColor: '#ef4444',
+      fillOpacity: 0.01,
+      dashArray: '5, 5',
+      interactive: false,
+    });
+    group.addLayer(cityBoundary);
+
     if (!mapSettings.showZones) return;
 
     const selectedZoneId = filter.zone;
@@ -197,11 +211,11 @@ export function MapView() {
       const latLngs = zone.polygon.map(([lng, lat]) => [lat, lng] as [number, number]);
       const polygon = L.polygon(latLngs, {
         color: zone.color,
-        weight: isCurrent ? 3.5 : isAll ? 1.8 : 1.0,
-        opacity: isCurrent ? 1.0 : isAll ? 0.6 : 0.18,
+        weight: isCurrent ? 2.5 : isAll ? 1.2 : 0.8,
+        opacity: isCurrent ? 0.95 : isAll ? 0.55 : 0.18,
         fillColor: zone.color,
-        fillOpacity: isCurrent ? 0.18 : isAll ? 0.05 : 0.01,
-        dashArray: isCurrent ? undefined : '4, 4',
+        fillOpacity: isCurrent ? 0.14 : isAll ? 0.04 : 0.01,
+        dashArray: '4, 4',
       });
       polygon.bindTooltip(
         `<div class="text-[11px] font-bold text-white">${zone.name}</div><div class="text-[10px] text-gray-300">${zone.description}</div>`,
@@ -406,7 +420,7 @@ export function MapView() {
     };
   }, [mapkitStatus.mode, isApple]);
 
-  // Apple MapKit Zones (Polygons) Sync
+  // Apple MapKit Zones & Default Overall Lahore Boundary Sync
   useEffect(() => {
     const map = appleMapRef.current;
     if (!map || !window.mapkit) return;
@@ -418,6 +432,24 @@ export function MapView() {
       } catch {}
     }
     applePolygonsRef.current.clear();
+
+    // Always draw overall Lahore administrative city boundary (red outline like Google Maps)
+    try {
+      const cityCoords = LAHORE_BOUNDARY.map(([lng, lat]) => new window.mapkit.Coordinate(lat, lng));
+      const cityPoly = new window.mapkit.PolygonOverlay([cityCoords]);
+      cityPoly.style = new window.mapkit.Style({
+        strokeColor: '#ef4444',
+        strokeOpacity: 0.9,
+        lineWidth: 2,
+        lineDash: [5, 5],
+        fillColor: '#ef4444',
+        fillOpacity: 0.01,
+      });
+      map.addOverlay(cityPoly);
+      applePolygonsRef.current.set('__lahore_city_boundary__', cityPoly);
+    } catch (e) {
+      console.warn('City boundary notice:', e);
+    }
 
     if (!mapSettings.showZones) return;
 
@@ -432,10 +464,11 @@ export function MapView() {
         const polygon = new window.mapkit.PolygonOverlay([coords]);
         polygon.style = new window.mapkit.Style({
           strokeColor: zone.color,
-          strokeOpacity: isCurrent ? 1.0 : isAll ? 0.65 : 0.15,
-          lineWidth: isCurrent ? 3.5 : isAll ? 1.8 : 1.0,
+          strokeOpacity: isCurrent ? 0.95 : isAll ? 0.55 : 0.18,
+          lineWidth: isCurrent ? 2.5 : isAll ? 1.2 : 0.8,
+          lineDash: [4, 4],
           fillColor: zone.color,
-          fillOpacity: isCurrent ? 0.18 : isAll ? 0.05 : 0.01,
+          fillOpacity: isCurrent ? 0.14 : isAll ? 0.04 : 0.01,
         });
         map.addOverlay(polygon);
         applePolygonsRef.current.set(zone.id, polygon);

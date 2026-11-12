@@ -85,6 +85,7 @@ declare namespace mapkit {
       strokeColor?: string;
       strokeOpacity?: number;
       lineWidth?: number;
+      lineDash?: number[];
       fillColor?: string;
       fillOpacity?: number;
     });

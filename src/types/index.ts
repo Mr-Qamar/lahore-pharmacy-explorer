@@ -53,6 +53,7 @@ export type LahoreZone =
   | 'harbanspura_barki'
   | 'dha_phase9_bedian'
   | 'karol_mehmood_booti'
+  | 'defence_road_halloki'
   | 'unknown';
 
 export interface Pharmacy {
