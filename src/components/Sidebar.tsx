@@ -31,7 +31,7 @@ export function Sidebar() {
     mapkitStatus, isSearching,
     coverageMode, setCoverageMode,
   } = usePharmacyStore();
-  const { runCityWideSearch } = usePharmacySearch();
+  const { runCityWideSearch, runZoneSearch } = usePharmacySearch();
   const [mapControlsOpen, setMapControlsOpen] = useState(true);
 
   const selectedZoneSummary = filter.zone !== 'all'
@@ -131,6 +131,7 @@ export function Sidebar() {
                 {LAHORE_ZONES.map((z) => (
                   <option key={z.id} value={z.id}>{z.name}</option>
                 ))}
+                <option value="unknown">Other / Outer Lahore</option>
               </select>
 
               {/* Zone Coverage Statistics Detail Card */}
@@ -326,8 +327,22 @@ export function Sidebar() {
               )}
             </div>
 
-            {/* Discover button */}
-            <div className="border-t border-gis-border pt-3">
+            {/* Discover buttons */}
+            <div className="border-t border-gis-border pt-3 space-y-2">
+              {selectedZoneSummary && (
+                <button
+                  onClick={() => runZoneSearch(selectedZoneSummary.zoneId)}
+                  disabled={isSearching || mapkitStatus.mode !== 'live'}
+                  className={`w-full flex items-center justify-center gap-2 py-2 rounded text-xs font-medium transition-colors ${
+                    mapkitStatus.mode === 'live' && !isSearching
+                      ? 'bg-emerald-600 hover:bg-emerald-500 text-white'
+                      : 'bg-gis-bg border border-gis-border text-gis-muted cursor-not-allowed'
+                  }`}
+                >
+                  <RefreshCw size={12} className={isSearching ? 'animate-spin' : ''} />
+                  {isSearching ? 'Scanning Zone…' : `Discover in ${selectedZoneSummary.zoneName}`}
+                </button>
+              )}
               <button
                 onClick={runCityWideSearch}
                 disabled={isSearching || mapkitStatus.mode !== 'live'}
@@ -338,7 +353,7 @@ export function Sidebar() {
                 }`}
               >
                 <RefreshCw size={12} className={isSearching ? 'animate-spin' : ''} />
-                {isSearching ? 'Searching…' : 'Discover Pharmacies'}
+                {isSearching ? 'Searching…' : 'Discover All Lahore'}
               </button>
               {mapkitStatus.mode !== 'live' && (
                 <p className="text-[10px] text-gis-muted text-center mt-1.5">

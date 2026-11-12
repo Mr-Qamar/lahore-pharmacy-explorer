@@ -39,7 +39,7 @@ export function useMapkitInit() {
       }
     };
 
-    // Quick initial check to update badge
+    // Only switch to Apple Maps automatically once BOTH token & Apple SDK are loaded
     fetch('/api/map-token')
       .then((r) => r.json())
       .then((data) => {
@@ -47,6 +47,11 @@ export function useMapkitInit() {
           const store = usePharmacyStore.getState();
           if (store.mapkitStatus.mode !== 'live') {
             store.setMapkitStatus({ mode: 'live' });
+          }
+          if (typeof window !== 'undefined' && window.mapkit && typeof window.mapkit.Map === 'function') {
+            if (store.mapSettings.mapProvider !== 'apple') {
+              store.setMapSettings({ mapProvider: 'apple' });
+            }
           }
         }
       })
@@ -61,6 +66,10 @@ export function useMapkitInit() {
             authorizationCallback: fetchToken,
             language: 'en',
           });
+          const store = usePharmacyStore.getState();
+          if (store.mapkitStatus.mode === 'live' && typeof window.mapkit.Map === 'function') {
+            store.setMapSettings({ mapProvider: 'apple' });
+          }
         } catch (e) {
           console.warn('MapKit initialization notice:', e);
         }
@@ -77,7 +86,7 @@ export function useMapkitInit() {
         }
       }, 150);
 
-      const timeout = setTimeout(() => clearInterval(interval), 6000);
+      const timeout = setTimeout(() => clearInterval(interval), 15000);
       return () => {
         clearInterval(interval);
         clearTimeout(timeout);

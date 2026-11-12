@@ -13,9 +13,9 @@ const COVERAGE_RADIUS_M = 1500; // 1.5 km geodesic radius
 
 const TILE_PROVIDERS = {
   dark: {
-    url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-    attribution: '&copy; CARTO &copy; OpenStreetMap',
-    subdomains: 'abcd',
+    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    attribution: '&copy; OpenStreetMap contributors',
+    className: 'dark-gis-tiles',
     maxZoom: 19,
   },
   streets: {
@@ -477,10 +477,13 @@ export function MapView() {
         });
         map.addAnnotation(annot);
         appleAnnotationsRef.current.set(p.id, annot);
+      }
 
-        // Hover interaction: Show name/detail only on hover
-        setTimeout(() => {
-          if (annot.element) {
+      // Attach hover interactions in one batched pass
+      setTimeout(() => {
+        for (const p of filtered) {
+          const annot = appleAnnotationsRef.current.get(p.id);
+          if (annot?.element) {
             annot.element.style.cursor = 'pointer';
             annot.element.title = `${p.name} • ${MARKER_LABELS[p.hoursStatus]}`;
             annot.element.addEventListener('mouseenter', () => {
@@ -496,8 +499,8 @@ export function MapView() {
               hoverPharmacy(null);
             });
           }
-        }, 150);
-      }
+        }
+      }, 200);
     }
   }, [filtered, mapSettings.showCoverageCircles, mapSettings.coverageCircleMode, mapSettings.coverageOpacity, mapSettings.showMarkers, selectPharmacy, hoverPharmacy]);
 
@@ -777,7 +780,7 @@ export function MapView() {
       )}
 
       {/* ── Top Map Action Toolbar ── */}
-      <div className="absolute top-3 right-3 z-[1000] flex items-center gap-2">
+      <div className="absolute top-3 right-3 z-[1000] flex flex-wrap justify-end items-center gap-2 max-w-[calc(100%-24px)]">
         {/* Map Engine Toggle */}
         <div className="bg-gis-panel/90 backdrop-blur-md border border-gis-border rounded-lg shadow-lg flex items-center p-0.5">
           <button
@@ -875,9 +878,9 @@ export function MapView() {
         </button>
       </div>
 
-      {/* Floating Instructions Banner (hidden when zone HUD is shown) */}
-      {!zoneSummary && (
-        <div className="absolute top-3 left-4 z-[1000] bg-gis-panel/80 backdrop-blur-md border border-gis-border rounded-md px-2.5 py-1 text-[11px] text-gis-muted flex items-center gap-2">
+      {/* Floating Instructions Banner (bottom-right so top toolbar never overlaps) */}
+      {!zoneSummary && !isMeasuring && (
+        <div className="absolute bottom-3 right-14 z-[1000] bg-gis-panel/80 backdrop-blur-md border border-gis-border rounded-md px-2.5 py-1 text-[11px] text-gis-muted hidden md:flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           <span>Right-click anywhere to add pharmacy • Click pin to inspect</span>
         </div>

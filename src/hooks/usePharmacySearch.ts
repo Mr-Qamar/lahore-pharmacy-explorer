@@ -4,6 +4,7 @@ import { useCallback } from 'react';
 import { usePharmacyStore } from '../store/pharmacyStore';
 import {
   LAHORE_SEARCH_GRID,
+  LAHORE_ZONES,
   PHARMACY_SEARCH_TERMS,
 } from '../data/lahoreZones';
 import {
@@ -12,7 +13,7 @@ import {
   normalizePharmacyName,
   haversineDistance,
 } from '../utils/geoUtils';
-import type { Pharmacy } from '../types';
+import type { Pharmacy, LahoreZone } from '../types';
 
 const COVERAGE_RADIUS_KM = 1.5;
 
@@ -184,6 +185,58 @@ export function usePharmacySearch() {
     setIsSearching(false, `Found ${unique.length} unique pharmacies`);
   }, [mapkitStatus.mode, searchPOICategory, searchSingleRegion, deduplicate, addPharmacies, setIsSearching]);
 
-  return { runCityWideSearch };
+  /**
+   * Deep sub-grid Apple Maps discovery inside a single selected zone
+   */
+  const runZoneSearch = useCallback(async (zoneId: LahoreZone) => {
+    if (mapkitStatus.mode !== 'live') return;
+    const zone = LAHORE_ZONES.find((z) => z.id === zoneId);
+    if (!zone) return;
+
+    setIsSearching(true, `Scanning ${zone.name} via Apple Maps…`);
+    let minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
+    for (const [lng, lat] of zone.polygon) {
+      if (lat < minLat) minLat = lat;
+      if (lat > maxLat) maxLat = lat;
+      if (lng < minLng) minLng = lng;
+      if (lng > maxLng) maxLng = lng;
+    }
+
+    const points: Array<{ lat: number; lng: number }> = [];
+    for (const r of [0.25, 0.5, 0.75]) {
+      for (const c of [0.25, 0.5, 0.75]) {
+        points.push({
+          lat: minLat + (maxLat - minLat) * r,
+          lng: minLng + (maxLng - minLng) * c,
+        });
+      }
+    }
+
+    const allFound: Pharmacy[] = [];
+    const zoneTerms = ['pharmacy', 'medical store', 'chemist', '24 hour pharmacy'];
+    let done = 0;
+    const total = points.length * (1 + zoneTerms.length);
+
+    for (const pt of points) {
+      const poiResults = await searchPOICategory(pt.lat, pt.lng, 2.5);
+      allFound.push(...poiResults);
+      done++;
+      setIsSearching(true, `Scanning ${zone.name}… (${done}/${total})`);
+
+      for (const term of zoneTerms) {
+        const res = await searchSingleRegion(pt.lat, pt.lng, `${term} ${zone.name} Lahore`, 2.5);
+        allFound.push(...res);
+        done++;
+        setIsSearching(true, `Scanning ${zone.name}… (${done}/${total})`);
+        await new Promise((r) => setTimeout(r, 150));
+      }
+    }
+
+    const unique = deduplicate(allFound);
+    addPharmacies(unique);
+    setIsSearching(false, `Added ${unique.length} live places near ${zone.name}`);
+  }, [mapkitStatus.mode, searchPOICategory, searchSingleRegion, deduplicate, addPharmacies, setIsSearching]);
+
+  return { runCityWideSearch, runZoneSearch };
 }
 

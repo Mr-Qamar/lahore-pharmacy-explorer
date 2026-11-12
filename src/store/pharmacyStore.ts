@@ -199,7 +199,7 @@ export const usePharmacyStore = create<PharmacyStore>()(
       },
     }),
     {
-      name: 'lahore-pharmacy-store-v12',
+      name: 'lahore-pharmacy-store-v15',
       // Don't persist transient UI state or set objects
       partialize: (state) => ({
         pharmacies: state.pharmacies,
@@ -214,6 +214,9 @@ export const usePharmacyStore = create<PharmacyStore>()(
           state.mapSettings.showCoverageCircles = true;
           state.mapSettings.showMarkers = true;
           state.mapSettings.showZones = true;
+          if (typeof window === 'undefined' || !window.mapkit || typeof window.mapkit.Map !== 'function') {
+            state.mapSettings.mapProvider = 'leaflet';
+          }
           state.mapSettings.selectedPharmacyIds = new Set(
             (state.mapSettings.selectedPharmacyIds as unknown as string[]) || []
           );
