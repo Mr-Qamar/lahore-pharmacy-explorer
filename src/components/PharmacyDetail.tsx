@@ -29,7 +29,14 @@ const CONTACT_COLORS: Record<ContactStatus, string> = {
 };
 
 export function PharmacyDetail() {
-  const { getSelectedPharmacy, selectPharmacy, updatePharmacy, removePharmacy } = usePharmacyStore();
+  const {
+    getSelectedPharmacy,
+    selectPharmacy,
+    updatePharmacy,
+    removePharmacy,
+    mapSettings,
+    togglePharmacyCircle,
+  } = usePharmacyStore();
   const pharmacy = getSelectedPharmacy();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<Partial<Pharmacy>>({});
@@ -96,6 +103,49 @@ export function PharmacyDetail() {
             {CONTACT_LABELS[pharmacy.contactStatus]}
           </Badge>
         </div>
+
+        {/* Individual 1.5 km Coverage Circle Control & Internal Details */}
+        {(() => {
+          const isGlobalOn = mapSettings.showCoverageCircles && mapSettings.coverageCircleMode === 'all';
+          const isIndividuallyOn = mapSettings.selectedPharmacyIds.has(pharmacy.id);
+          const isCircleActive = isGlobalOn || isIndividuallyOn;
+          return (
+            <div className="rounded-lg border border-gis-border/80 bg-gis-bg/70 p-2.5 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <div className="text-[11px] font-semibold text-gis-text">
+                  1.5 km Coverage Circle
+                </div>
+                <button
+                  type="button"
+                  onClick={() => togglePharmacyCircle(pharmacy.id)}
+                  disabled={isGlobalOn}
+                  className={`px-2.5 py-1 rounded text-[11px] font-semibold border transition-colors ${
+                    isCircleActive
+                      ? 'bg-emerald-600/25 border-emerald-500/60 text-emerald-300 hover:bg-emerald-600/40'
+                      : 'bg-gis-panel border-gis-border text-gis-muted hover:text-white hover:border-gis-accent'
+                  } ${isGlobalOn ? 'opacity-60 cursor-not-allowed' : ''}`}
+                  title={isGlobalOn ? 'All circles are enabled globally' : 'Toggle 1.5 km circle for this pharmacy'}
+                >
+                  {isGlobalOn ? 'Global ON' : isIndividuallyOn ? 'Circle: ON' : 'Circle: OFF'}
+                </button>
+              </div>
+              <div className="grid grid-cols-3 gap-1.5 text-center text-[10px]">
+                <div className="rounded bg-gis-panel/80 border border-gis-border/50 px-1.5 py-1">
+                  <div className="text-gis-muted">Radius</div>
+                  <div className="font-mono font-semibold text-white">1.5 km</div>
+                </div>
+                <div className="rounded bg-gis-panel/80 border border-gis-border/50 px-1.5 py-1">
+                  <div className="text-gis-muted">Diameter</div>
+                  <div className="font-mono font-semibold text-white">3.0 km</div>
+                </div>
+                <div className="rounded bg-gis-panel/80 border border-gis-border/50 px-1.5 py-1">
+                  <div className="text-gis-muted">Area</div>
+                  <div className="font-mono font-semibold text-emerald-300">~7.07 km²</div>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
 
         {/* Coordinates */}
         <InfoRow icon={<MapPin size={12} />} label="Coordinates">

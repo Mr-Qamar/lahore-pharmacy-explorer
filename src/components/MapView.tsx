@@ -1,7 +1,7 @@
 // Interactive GIS Map View supporting official Apple MapKit JS
 // with fallback/toggle to Leaflet (Dark Matter, OpenStreetMap, Satellite).
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import { usePharmacyStore } from '../store/pharmacyStore';
 import { LAHORE_CENTER, LAHORE_ZONES, LAHORE_SPAN, LAHORE_BOUNDARY } from '../data/lahoreZones';
@@ -78,11 +78,37 @@ export function MapView() {
     coverageMode,
     selectPharmacy,
     hoverPharmacy,
+    clearSelectedCircles,
     setAddModalCoords,
     getFilteredPharmacies,
   } = usePharmacyStore();
 
-  const filtered = getFilteredPharmacies();
+  const filtered = useMemo(
+    () => getFilteredPharmacies(),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [pharmacies, filter]
+  );
+
+  const getCircleTargets = () => {
+    if (mapSettings.showCoverageCircles) {
+      if (mapSettings.coverageCircleMode === 'verified_247') {
+        return filtered.filter(
+          (p) =>
+            p.hoursStatus === 'VERIFIED_24_7' ||
+            p.hoursStatus === 'REPORTED_24_7' ||
+            mapSettings.selectedPharmacyIds.has(p.id)
+        );
+      }
+      if (mapSettings.coverageCircleMode === 'selected') {
+        return filtered.filter((p) => mapSettings.selectedPharmacyIds.has(p.id));
+      }
+      return filtered;
+    }
+    if (mapSettings.selectedPharmacyIds.size > 0) {
+      return filtered.filter((p) => mapSettings.selectedPharmacyIds.has(p.id));
+    }
+    return [];
+  };
   const isApple = mapSettings.mapProvider === 'apple';
 
   const zoneSummary = filter.zone !== 'all'
@@ -230,14 +256,9 @@ export function MapView() {
     const group = leafletCirclesGroupRef.current;
     if (!group) return;
     group.clearLayers();
-    if (!mapSettings.showCoverageCircles) return;
 
-    let targets = filtered;
-    if (mapSettings.coverageCircleMode === 'verified_247') {
-      targets = filtered.filter((p) => p.hoursStatus === 'VERIFIED_24_7' || p.hoursStatus === 'REPORTED_24_7');
-    } else if (mapSettings.coverageCircleMode === 'selected') {
-      targets = filtered.filter((p) => mapSettings.selectedPharmacyIds.has(p.id));
-    }
+    const targets = getCircleTargets();
+    if (targets.length === 0) return;
 
     for (const p of targets) {
       const color = MARKER_COLORS[p.hoursStatus];
@@ -478,16 +499,10 @@ export function MapView() {
     }
   }, [mapSettings.showZones, filter.zone, mapkitStatus.mode, isSearchActive, matchingZoneKey]);
 
-  // Apple MapKit Markers & Circles Sync
+  // Apple MapKit Circles Sync (isolated so toggling individual circles does not rebuild all markers)
   useEffect(() => {
     const map = appleMapRef.current;
     if (!map || !window.mapkit) return;
-
-    // Remove old annotations
-    for (const [, annot] of appleAnnotationsRef.current) {
-      map.removeAnnotation(annot);
-    }
-    appleAnnotationsRef.current.clear();
 
     // Remove old circles
     for (const [, circ] of appleCirclesRef.current) {
@@ -496,15 +511,9 @@ export function MapView() {
     appleCirclesRef.current.clear();
 
     // Add circles
-    if (mapSettings.showCoverageCircles) {
-      let targets = filtered;
-      if (mapSettings.coverageCircleMode === 'verified_247') {
-        targets = filtered.filter((p) => p.hoursStatus === 'VERIFIED_24_7' || p.hoursStatus === 'REPORTED_24_7');
-      } else if (mapSettings.coverageCircleMode === 'selected') {
-        targets = filtered.filter((p) => mapSettings.selectedPharmacyIds.has(p.id));
-      }
-
-      for (const p of targets) {
+    const circleTargets = getCircleTargets();
+    if (circleTargets.length > 0) {
+      for (const p of circleTargets) {
         const coord = new window.mapkit.Coordinate(p.lat, p.lng);
         const circle = new window.mapkit.CircleOverlay(coord, COVERAGE_RADIUS_M);
         const color = MARKER_COLORS[p.hoursStatus];
@@ -519,6 +528,18 @@ export function MapView() {
         appleCirclesRef.current.set(p.id, circle);
       }
     }
+  }, [filtered, mapSettings.showCoverageCircles, mapSettings.coverageCircleMode, mapSettings.coverageOpacity, mapSettings.selectedPharmacyIds, mapkitStatus.mode]);
+
+  // Apple MapKit Markers Sync
+  useEffect(() => {
+    const map = appleMapRef.current;
+    if (!map || !window.mapkit) return;
+
+    // Remove old annotations
+    for (const [, annot] of appleAnnotationsRef.current) {
+      map.removeAnnotation(annot);
+    }
+    appleAnnotationsRef.current.clear();
 
     // Add markers
     const showSearchTitles = isSearchActive && filtered.length <= 60;
@@ -584,7 +605,7 @@ export function MapView() {
         }
       }, 200);
     }
-  }, [filtered, mapSettings.showCoverageCircles, mapSettings.coverageCircleMode, mapSettings.coverageOpacity, mapSettings.showMarkers, selectPharmacy, hoverPharmacy, isSearchActive]);
+  }, [filtered, mapSettings.showMarkers, mapkitStatus.mode, selectPharmacy, hoverPharmacy, isSearchActive]);
 
   // Sync selected annotation state without re-creating all annotations
   useEffect(() => {
@@ -966,6 +987,17 @@ export function MapView() {
               </button>
             ))}
           </div>
+        )}
+
+        {/* Clear Individual Circles Button */}
+        {!mapSettings.showCoverageCircles && mapSettings.selectedPharmacyIds.size > 0 && (
+          <button
+            onClick={clearSelectedCircles}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-blue-500/60 bg-blue-600/20 hover:bg-blue-600/40 text-blue-200 text-xs font-semibold shadow-lg transition-all"
+            title="Clear all individual pharmacy coverage circles"
+          >
+            <span>Clear {mapSettings.selectedPharmacyIds.size} {mapSettings.selectedPharmacyIds.size === 1 ? 'Circle' : 'Circles'}</span>
+          </button>
         )}
 
         {/* Measure Distance Button */}

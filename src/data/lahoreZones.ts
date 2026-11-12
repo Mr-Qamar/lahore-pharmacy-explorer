@@ -191,14 +191,25 @@ export const LAHORE_ZONES: LahoreZoneDefinition[] = [
     ],
   },
   {
-    id: 'green_town_bagrian',
-    name: 'Bagrian & Green Town',
-    description: 'Bagrian Chowk, Green Town, Maryam Colony, Hamdard Chowk, Sector D-II',
+    id: 'green_town',
+    name: 'Green Town',
+    description: 'Green Town Main Road, Hamdard Chowk, Sector D-II, Madar-e-Millat Rd North',
     color: '#22c55e',
-    center: { lat: 31.4360, lng: 74.3100 },
+    center: { lat: 31.4390, lng: 74.3120 },
     polygon: [
-      [74.290, 31.422], [74.335, 31.422], [74.336, 31.448],
-      [74.290, 31.448], [74.290, 31.422],
+      [74.290, 31.430], [74.336, 31.430], [74.336, 31.448],
+      [74.290, 31.448], [74.290, 31.430],
+    ],
+  },
+  {
+    id: 'bagrian',
+    name: 'Bagrian',
+    description: 'Bagrian Chowk, Bagrian Road, Maryam Colony, Tehaty, Sector D-I South',
+    color: '#14b8a6',
+    center: { lat: 31.4240, lng: 74.3050 },
+    polygon: [
+      [74.290, 31.418], [74.336, 31.418], [74.336, 31.430],
+      [74.290, 31.430], [74.290, 31.418],
     ],
   },
   {

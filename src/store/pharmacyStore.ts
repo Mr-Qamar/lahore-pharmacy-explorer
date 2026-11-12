@@ -46,6 +46,8 @@ interface PharmacyStore {
 
   // ── Actions: Map ─────────────────────────────────────────────
   setMapSettings: (settings: Partial<MapSettings>) => void;
+  togglePharmacyCircle: (id: string) => void;
+  clearSelectedCircles: () => void;
   setMapkitStatus: (status: MapkitInitStatus) => void;
   setIsSearching: (val: boolean, progress?: string) => void;
   setAddModalCoords: (coords: { lat: number; lng: number } | null) => void;
@@ -76,7 +78,7 @@ const DEFAULT_FILTER: PharmacyFilter = {
 };
 
 const DEFAULT_MAP_SETTINGS: MapSettings = {
-  showCoverageCircles: true,
+  showCoverageCircles: false,
   coverageCircleMode: 'all',
   coverageOpacity: 0.18,
   showHeatmap: false,
@@ -141,7 +143,36 @@ export const usePharmacyStore = create<PharmacyStore>()(
       setPharmacies: (pharmacies) => set({ pharmacies }),
 
       selectPharmacy: (id) =>
-        set({ selectedPharmacyId: id, showPharmacyDetail: id !== null }),
+        set((state) => {
+          if (id !== null && !state.mapSettings.showCoverageCircles) {
+            const nextIds = new Set(state.mapSettings.selectedPharmacyIds);
+            nextIds.add(id);
+            return {
+              selectedPharmacyId: id,
+              showPharmacyDetail: true,
+              mapSettings: { ...state.mapSettings, selectedPharmacyIds: nextIds },
+            };
+          }
+          return { selectedPharmacyId: id, showPharmacyDetail: id !== null };
+        }),
+
+      togglePharmacyCircle: (id) =>
+        set((state) => {
+          const nextIds = new Set(state.mapSettings.selectedPharmacyIds);
+          if (nextIds.has(id)) {
+            nextIds.delete(id);
+          } else {
+            nextIds.add(id);
+          }
+          return {
+            mapSettings: { ...state.mapSettings, selectedPharmacyIds: nextIds },
+          };
+        }),
+
+      clearSelectedCircles: () =>
+        set((state) => ({
+          mapSettings: { ...state.mapSettings, selectedPharmacyIds: new Set<string>() },
+        })),
 
       hoverPharmacy: (id) => set({ hoveredPharmacyId: id }),
 
@@ -199,7 +230,7 @@ export const usePharmacyStore = create<PharmacyStore>()(
       },
     }),
     {
-      name: 'lahore-pharmacy-store-v18',
+      name: 'lahore-pharmacy-store-v19',
       // Don't persist transient UI state or set objects
       partialize: (state) => ({
         pharmacies: state.pharmacies,
@@ -211,7 +242,6 @@ export const usePharmacyStore = create<PharmacyStore>()(
       }),
       onRehydrateStorage: () => (state) => {
         if (state) {
-          state.mapSettings.showCoverageCircles = true;
           state.mapSettings.showMarkers = true;
           state.mapSettings.showZones = true;
           if (typeof window === 'undefined' || !window.mapkit || typeof window.mapkit.Map !== 'function') {
@@ -220,11 +250,15 @@ export const usePharmacyStore = create<PharmacyStore>()(
           state.mapSettings.selectedPharmacyIds = new Set(
             (state.mapSettings.selectedPharmacyIds as unknown as string[]) || []
           );
-          // Always ensure the latest sample pharmacies with the 15 separated zones are loaded
+          // Always ensure the latest sample pharmacies with the separated zones are loaded
           const sampleMap = new Map(SAMPLE_PHARMACIES.map((p) => [p.id, p]));
           state.pharmacies = state.pharmacies.map((p) => {
             const updated = sampleMap.get(p.id);
-            return updated ? { ...p, zone: updated.zone, hoursStatus: updated.hoursStatus } : p;
+            if (updated) return { ...p, zone: updated.zone, hoursStatus: updated.hoursStatus };
+            if ((p.zone as string) === 'green_town_bagrian') {
+              return { ...p, zone: p.lat >= 31.430 ? 'green_town' : 'bagrian' };
+            }
+            return p;
           });
           const existingIds = new Set(state.pharmacies.map((p) => p.id));
           const missing = SAMPLE_PHARMACIES.filter((p) => !existingIds.has(p.id));

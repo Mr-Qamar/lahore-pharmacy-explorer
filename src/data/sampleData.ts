@@ -5522,7 +5522,7 @@ export const SAMPLE_PHARMACIES: Pharmacy[] = [
     "discoveredAt": "2026-11-12T13:51:20.345Z",
     "lastUpdated": "2026-11-12T13:51:20.345Z",
     "contactStatus": "NOT_CONTACTED",
-    "zone": "green_town_bagrian"
+    "zone": "green_town"
   },
   {
     "id": "amk-I8F2AD110CCCF9064",
@@ -9825,7 +9825,7 @@ export const SAMPLE_PHARMACIES: Pharmacy[] = [
     "discoveredAt": "2026-11-12T13:51:20.345Z",
     "lastUpdated": "2026-11-12T13:51:20.345Z",
     "contactStatus": "NOT_CONTACTED",
-    "zone": "green_town_bagrian"
+    "zone": "bagrian"
   },
   {
     "id": "amk-I268E8C0291D49C63",
@@ -10065,7 +10065,7 @@ export const SAMPLE_PHARMACIES: Pharmacy[] = [
     "discoveredAt": "2026-11-12T13:51:20.345Z",
     "lastUpdated": "2026-11-12T13:51:20.345Z",
     "contactStatus": "NOT_CONTACTED",
-    "zone": "green_town_bagrian"
+    "zone": "bagrian"
   },
   {
     "id": "amk-IDFBC826B0BC0431D",
@@ -13889,7 +13889,7 @@ export const SAMPLE_PHARMACIES: Pharmacy[] = [
     "discoveredAt": "2026-11-12T13:51:20.345Z",
     "lastUpdated": "2026-11-12T13:51:20.345Z",
     "contactStatus": "NOT_CONTACTED",
-    "zone": "green_town_bagrian"
+    "zone": "green_town"
   },
   {
     "id": "amk-I4E757973D57A388D",
@@ -13905,7 +13905,7 @@ export const SAMPLE_PHARMACIES: Pharmacy[] = [
     "discoveredAt": "2026-11-12T13:51:20.345Z",
     "lastUpdated": "2026-11-12T13:51:20.345Z",
     "contactStatus": "NOT_CONTACTED",
-    "zone": "green_town_bagrian"
+    "zone": "green_town"
   },
   {
     "id": "amk-I79EC9C61AF558817",
@@ -13969,7 +13969,7 @@ export const SAMPLE_PHARMACIES: Pharmacy[] = [
     "discoveredAt": "2026-11-12T13:51:20.345Z",
     "lastUpdated": "2026-11-12T13:51:20.345Z",
     "contactStatus": "NOT_CONTACTED",
-    "zone": "green_town_bagrian"
+    "zone": "green_town"
   },
   {
     "id": "amk-I5EBFDBC5AAE7B4F3",
@@ -14001,7 +14001,7 @@ export const SAMPLE_PHARMACIES: Pharmacy[] = [
     "discoveredAt": "2026-11-12T13:51:20.345Z",
     "lastUpdated": "2026-11-12T13:51:20.345Z",
     "contactStatus": "NOT_CONTACTED",
-    "zone": "green_town_bagrian"
+    "zone": "bagrian"
   },
   {
     "id": "amk-I991F83423F55C087",
@@ -14017,7 +14017,7 @@ export const SAMPLE_PHARMACIES: Pharmacy[] = [
     "discoveredAt": "2026-11-12T13:51:20.345Z",
     "lastUpdated": "2026-11-12T13:51:20.345Z",
     "contactStatus": "NOT_CONTACTED",
-    "zone": "green_town_bagrian"
+    "zone": "bagrian"
   },
   {
     "id": "amk-IDBAA8BCA50D37020",
@@ -14033,7 +14033,7 @@ export const SAMPLE_PHARMACIES: Pharmacy[] = [
     "discoveredAt": "2026-11-12T13:51:20.345Z",
     "lastUpdated": "2026-11-12T13:51:20.345Z",
     "contactStatus": "NOT_CONTACTED",
-    "zone": "green_town_bagrian"
+    "zone": "bagrian"
   },
   {
     "id": "amk-I7C8ED24F5D05DB2A",
@@ -14049,7 +14049,7 @@ export const SAMPLE_PHARMACIES: Pharmacy[] = [
     "discoveredAt": "2026-11-12T13:51:20.345Z",
     "lastUpdated": "2026-11-12T13:51:20.345Z",
     "contactStatus": "NOT_CONTACTED",
-    "zone": "green_town_bagrian"
+    "zone": "green_town"
   },
   {
     "id": "amk-IB202E2BE0FAF9B01",
@@ -14065,7 +14065,7 @@ export const SAMPLE_PHARMACIES: Pharmacy[] = [
     "discoveredAt": "2026-11-12T13:51:20.345Z",
     "lastUpdated": "2026-11-12T13:51:20.345Z",
     "contactStatus": "NOT_CONTACTED",
-    "zone": "green_town_bagrian"
+    "zone": "bagrian"
   },
   {
     "id": "amk-IE4CD8C94604F16A0",
@@ -14081,7 +14081,7 @@ export const SAMPLE_PHARMACIES: Pharmacy[] = [
     "discoveredAt": "2026-11-12T13:51:20.345Z",
     "lastUpdated": "2026-11-12T13:51:20.345Z",
     "contactStatus": "NOT_CONTACTED",
-    "zone": "green_town_bagrian"
+    "zone": "bagrian"
   },
   {
     "id": "amk-ID7CDC9101CCEB961",
@@ -14113,7 +14113,7 @@ export const SAMPLE_PHARMACIES: Pharmacy[] = [
     "discoveredAt": "2026-11-12T13:51:20.345Z",
     "lastUpdated": "2026-11-12T13:51:20.345Z",
     "contactStatus": "NOT_CONTACTED",
-    "zone": "green_town_bagrian"
+    "zone": "green_town"
   },
   {
     "id": "amk-I377634BDC05866A5",
@@ -14145,7 +14145,7 @@ export const SAMPLE_PHARMACIES: Pharmacy[] = [
     "discoveredAt": "2026-11-12T13:51:20.345Z",
     "lastUpdated": "2026-11-12T13:51:20.345Z",
     "contactStatus": "NOT_CONTACTED",
-    "zone": "green_town_bagrian"
+    "zone": "green_town"
   },
   {
     "id": "amk-IAF53C4B5D5A81FF5",
@@ -14161,7 +14161,7 @@ export const SAMPLE_PHARMACIES: Pharmacy[] = [
     "discoveredAt": "2026-11-12T13:51:20.345Z",
     "lastUpdated": "2026-11-12T13:51:20.345Z",
     "contactStatus": "NOT_CONTACTED",
-    "zone": "green_town_bagrian"
+    "zone": "green_town"
   },
   {
     "id": "amk-I2293830530326059",
@@ -14193,7 +14193,7 @@ export const SAMPLE_PHARMACIES: Pharmacy[] = [
     "discoveredAt": "2026-11-12T13:51:20.345Z",
     "lastUpdated": "2026-11-12T13:51:20.345Z",
     "contactStatus": "NOT_CONTACTED",
-    "zone": "green_town_bagrian"
+    "zone": "green_town"
   },
   {
     "id": "amk-IA01C31D738C14B1",
@@ -14209,7 +14209,7 @@ export const SAMPLE_PHARMACIES: Pharmacy[] = [
     "discoveredAt": "2026-11-12T13:51:20.345Z",
     "lastUpdated": "2026-11-12T13:51:20.345Z",
     "contactStatus": "NOT_CONTACTED",
-    "zone": "green_town_bagrian"
+    "zone": "bagrian"
   },
   {
     "id": "amk-ID48F6757DCC6F34F",
@@ -14225,7 +14225,7 @@ export const SAMPLE_PHARMACIES: Pharmacy[] = [
     "discoveredAt": "2026-11-12T13:51:20.345Z",
     "lastUpdated": "2026-11-12T13:51:20.345Z",
     "contactStatus": "NOT_CONTACTED",
-    "zone": "green_town_bagrian"
+    "zone": "green_town"
   },
   {
     "id": "amk-I9555364FEB9666F2",
@@ -14257,7 +14257,7 @@ export const SAMPLE_PHARMACIES: Pharmacy[] = [
     "discoveredAt": "2026-11-12T13:51:20.345Z",
     "lastUpdated": "2026-11-12T13:51:20.345Z",
     "contactStatus": "NOT_CONTACTED",
-    "zone": "green_town_bagrian"
+    "zone": "green_town"
   },
   {
     "id": "amk-IFAE50EF766DAEB72",
@@ -19644,7 +19644,7 @@ export const SAMPLE_PHARMACIES: Pharmacy[] = [
     "discoveredAt": "2026-11-12T13:51:20.345Z",
     "lastUpdated": "2026-11-12T13:51:20.345Z",
     "contactStatus": "NOT_CONTACTED",
-    "zone": "green_town_bagrian"
+    "zone": "bagrian"
   },
   {
     "id": "amk-I5F3FB343D2C783B",
@@ -19660,7 +19660,7 @@ export const SAMPLE_PHARMACIES: Pharmacy[] = [
     "discoveredAt": "2026-11-12T13:51:20.345Z",
     "lastUpdated": "2026-11-12T13:51:20.345Z",
     "contactStatus": "NOT_CONTACTED",
-    "zone": "green_town_bagrian"
+    "zone": "bagrian"
   },
   {
     "id": "amk-IED839349EA4F0F9",
