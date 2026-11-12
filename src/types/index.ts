@@ -28,6 +28,7 @@ export type ContactStatus =
   | 'NOT_INTERESTED';
 
 export type LahoreZone =
+  | 'purana_lahore'
   | 'central_lahore'
   | 'gulberg'
   | 'model_town'

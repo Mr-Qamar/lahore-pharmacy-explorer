@@ -199,7 +199,7 @@ export const usePharmacyStore = create<PharmacyStore>()(
       },
     }),
     {
-      name: 'lahore-pharmacy-store-v15',
+      name: 'lahore-pharmacy-store-v16',
       // Don't persist transient UI state or set objects
       partialize: (state) => ({
         pharmacies: state.pharmacies,

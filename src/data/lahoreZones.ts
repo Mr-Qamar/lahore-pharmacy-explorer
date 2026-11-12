@@ -5,11 +5,23 @@ import type { LahoreZoneDefinition } from '../types';
 
 export const LAHORE_ZONES: LahoreZoneDefinition[] = [
   {
+    id: 'purana_lahore',
+    name: 'Purana Lahore (Walled City)',
+    description: 'Androon Lahore, 13 Gates, Bhati, Lohari, Shah Alam, Delhi Gate, Data Darbar, Gawalmandi',
+    color: '#f59e0b',
+    center: { lat: 31.5810, lng: 74.3170 },
+    polygon: [
+      [74.303, 31.568], [74.331, 31.568], [74.333, 31.584],
+      [74.326, 31.594], [74.306, 31.594], [74.301, 31.580],
+      [74.303, 31.568],
+    ],
+  },
+  {
     id: 'central_lahore',
     name: 'Central Lahore',
-    description: 'Walled City, Anarkali, Mall Road, Data Darbar, Mozang',
+    description: 'Mall Road, Mayo, Ganga Ram, Mozang, Shimla Pahari, Lawrence Rd, Garhi Shahu',
     color: '#8b5cf6',
-    center: { lat: 31.5700, lng: 74.3180 },
+    center: { lat: 31.5580, lng: 74.3250 },
     polygon: [
       [74.295, 31.540], [74.335, 31.540], [74.348, 31.565],
       [74.340, 31.595], [74.310, 31.605], [74.288, 31.570],

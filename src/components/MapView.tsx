@@ -89,6 +89,39 @@ export function MapView() {
     ? computeZoneCoverageSummary(filter.zone, pharmacies, coverageMode)
     : null;
 
+  const isSearchActive = filter.searchQuery.trim().length > 0;
+  const matchingZoneIds = new Set(isSearchActive ? filtered.map((p) => p.zone) : []);
+  const matchingZoneKey = Array.from(matchingZoneIds).sort().join(',');
+
+  const fitSearchResults = () => {
+    if (filtered.length === 0) return;
+    let minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
+    for (const p of filtered) {
+      if (p.lat < minLat) minLat = p.lat;
+      if (p.lat > maxLat) maxLat = p.lat;
+      if (p.lng < minLng) minLng = p.lng;
+      if (p.lng > maxLng) maxLng = p.lng;
+    }
+    if (isApple && appleMapRef.current && window.mapkit) {
+      const cLat = (minLat + maxLat) / 2;
+      const cLng = (minLng + maxLng) / 2;
+      const dLat = Math.max((maxLat - minLat) * 1.4, 0.03);
+      const dLng = Math.max((maxLng - minLng) * 1.4, 0.03);
+      appleMapRef.current.setRegionAnimated(
+        new window.mapkit.CoordinateRegion(
+          new window.mapkit.Coordinate(cLat, cLng),
+          new window.mapkit.CoordinateSpan(dLat, dLng)
+        ),
+        true
+      );
+    } else if (leafletMapRef.current) {
+      leafletMapRef.current.fitBounds(
+        [[minLat, minLng], [maxLat, maxLng]],
+        { padding: [50, 50], maxZoom: 15, animate: true }
+      );
+    }
+  };
+
   const measureResult = measurePoints.length === 2
     ? computeMeasurement(measurePoints[0], measurePoints[1])
     : null;
@@ -158,15 +191,16 @@ export function MapView() {
     const selectedZoneId = filter.zone;
 
     for (const zone of LAHORE_ZONES) {
-      const isCurrent = selectedZoneId === zone.id;
-      const isAll = selectedZoneId === 'all';
+      const hasSearchMatch = isSearchActive && matchingZoneIds.has(zone.id);
+      const isCurrent = selectedZoneId === zone.id || (selectedZoneId === 'all' && hasSearchMatch);
+      const isAll = selectedZoneId === 'all' && !isSearchActive;
       const latLngs = zone.polygon.map(([lng, lat]) => [lat, lng] as [number, number]);
       const polygon = L.polygon(latLngs, {
         color: zone.color,
         weight: isCurrent ? 3.5 : isAll ? 1.8 : 1.0,
-        opacity: isCurrent ? 1.0 : isAll ? 0.6 : 0.25,
+        opacity: isCurrent ? 1.0 : isAll ? 0.6 : 0.18,
         fillColor: zone.color,
-        fillOpacity: isCurrent ? 0.16 : isAll ? 0.05 : 0.015,
+        fillOpacity: isCurrent ? 0.18 : isAll ? 0.05 : 0.01,
         dashArray: isCurrent ? undefined : '4, 4',
       });
       polygon.bindTooltip(
@@ -175,7 +209,7 @@ export function MapView() {
       );
       group.addLayer(polygon);
     }
-  }, [mapSettings.showZones, filter.zone]);
+  }, [mapSettings.showZones, filter.zone, isSearchActive, matchingZoneKey]);
 
   // Leaflet Circles
   useEffect(() => {
@@ -214,28 +248,32 @@ export function MapView() {
     group.clearLayers();
     if (!mapSettings.showMarkers) return;
 
+    const showPermanentSearchLabels = isSearchActive && filtered.length <= 45;
+
     for (const p of filtered) {
       const isSelected = p.id === selectedPharmacyId;
-      const color = MARKER_COLORS[p.hoursStatus];
+      const isMatchHighlighted = isSearchActive;
+      const color = isMatchHighlighted ? '#f59e0b' : MARKER_COLORS[p.hoursStatus];
       const glyph = p.hoursStatus === 'VERIFIED_24_7' ? '24' : p.hoursStatus === 'REPORTED_24_7' ? '★' : '＋';
+      const zName = LAHORE_ZONES.find((z) => z.id === p.zone)?.name || 'Lahore';
 
       const icon = L.divIcon({
         className: 'custom-pharmacy-pin',
         html: `
           <div style="
             display: flex; align-items: center; justify-content: center;
-            width: ${isSelected ? '32px' : '26px'}; height: ${isSelected ? '32px' : '26px'};
+            width: ${isSelected ? '32px' : isMatchHighlighted ? '29px' : '26px'}; height: ${isSelected ? '32px' : isMatchHighlighted ? '29px' : '26px'};
             border-radius: 50%; background: ${color};
-            border: ${isSelected ? '3px solid #fff' : '2px solid rgba(255,255,255,0.85)'};
-            box-shadow: 0 0 ${isSelected ? '14px' : '6px'} ${color};
+            border: ${isSelected ? '3px solid #fff' : isMatchHighlighted ? '2.5px solid #fde047' : '2px solid rgba(255,255,255,0.85)'};
+            box-shadow: 0 0 ${isSelected || isMatchHighlighted ? '14px' : '6px'} ${isMatchHighlighted ? '#facc15' : color};
             color: #fff; font-size: ${isSelected ? '12px' : '10px'};
             font-weight: bold; font-family: monospace; cursor: pointer;
           ">
             ${glyph}
           </div>
         `,
-        iconSize: [isSelected ? 32 : 26, isSelected ? 32 : 26],
-        iconAnchor: [isSelected ? 16 : 13, isSelected ? 16 : 13],
+        iconSize: [isSelected ? 32 : isMatchHighlighted ? 29 : 26, isSelected ? 32 : isMatchHighlighted ? 29 : 26],
+        iconAnchor: [isSelected ? 16 : isMatchHighlighted ? 14 : 13, isSelected ? 16 : isMatchHighlighted ? 14 : 13],
       });
 
       const marker = L.marker([p.lat, p.lng], { icon });
@@ -257,12 +295,18 @@ export function MapView() {
       marker.on('mouseout', () => hoverPharmacy(null));
       marker.bindTooltip(
         `<div class="font-bold text-xs">${p.name}</div>
+         <div class="text-[10px] text-amber-300 font-medium">${zName}</div>
          <div class="text-[10px] text-gray-400">${MARKER_LABELS[p.hoursStatus]} • ${p.address || 'Lahore'}</div>`,
-        { direction: 'top', offset: [0, -14], className: 'gis-marker-tooltip' }
+        {
+          direction: 'top',
+          offset: [0, -14],
+          permanent: showPermanentSearchLabels,
+          className: 'gis-marker-tooltip',
+        }
       );
       group.addLayer(marker);
     }
-  }, [filtered, selectedPharmacyId, mapSettings.showMarkers, selectPharmacy]);
+  }, [filtered, selectedPharmacyId, mapSettings.showMarkers, selectPharmacy, isSearchActive]);
 
   // Pan Leaflet on select
   useEffect(() => {
@@ -381,16 +425,17 @@ export function MapView() {
 
     for (const zone of LAHORE_ZONES) {
       try {
-        const isCurrent = selectedZoneId === zone.id;
-        const isAll = selectedZoneId === 'all';
+        const hasSearchMatch = isSearchActive && matchingZoneIds.has(zone.id);
+        const isCurrent = selectedZoneId === zone.id || (selectedZoneId === 'all' && hasSearchMatch);
+        const isAll = selectedZoneId === 'all' && !isSearchActive;
         const coords = zone.polygon.map(([lng, lat]) => new window.mapkit.Coordinate(lat, lng));
         const polygon = new window.mapkit.PolygonOverlay([coords]);
         polygon.style = new window.mapkit.Style({
           strokeColor: zone.color,
-          strokeOpacity: isCurrent ? 1.0 : isAll ? 0.65 : 0.2,
+          strokeOpacity: isCurrent ? 1.0 : isAll ? 0.65 : 0.15,
           lineWidth: isCurrent ? 3.5 : isAll ? 1.8 : 1.0,
           fillColor: zone.color,
-          fillOpacity: isCurrent ? 0.16 : isAll ? 0.05 : 0.015,
+          fillOpacity: isCurrent ? 0.18 : isAll ? 0.05 : 0.01,
         });
         map.addOverlay(polygon);
         applePolygonsRef.current.set(zone.id, polygon);
@@ -398,7 +443,7 @@ export function MapView() {
         console.warn('Zone polygon notice:', e);
       }
     }
-  }, [mapSettings.showZones, filter.zone, mapkitStatus.mode]);
+  }, [mapSettings.showZones, filter.zone, mapkitStatus.mode, isSearchActive, matchingZoneKey]);
 
   // Apple MapKit Markers & Circles Sync
   useEffect(() => {
@@ -443,16 +488,18 @@ export function MapView() {
     }
 
     // Add markers
+    const showSearchTitles = isSearchActive && filtered.length <= 60;
     if (mapSettings.showMarkers) {
       for (const p of filtered) {
         const coord = new window.mapkit.Coordinate(p.lat, p.lng);
         const glyph = p.hoursStatus === 'VERIFIED_24_7' ? '24' : p.hoursStatus === 'REPORTED_24_7' ? '★' : '＋';
+        const zName = LAHORE_ZONES.find((z) => z.id === p.zone)?.name || 'Lahore';
         const annot = new window.mapkit.MarkerAnnotation(coord, {
           title: p.name,
-          subtitle: p.address,
-          color: MARKER_COLORS[p.hoursStatus],
+          subtitle: isSearchActive ? `${zName} • ${p.address}` : p.address,
+          color: isSearchActive ? '#f59e0b' : MARKER_COLORS[p.hoursStatus],
           glyphText: glyph,
-          titleVisibility: window.mapkit.FeatureVisibility.Hidden,
+          titleVisibility: showSearchTitles ? window.mapkit.FeatureVisibility.Visible : window.mapkit.FeatureVisibility.Hidden,
           subtitleVisibility: window.mapkit.FeatureVisibility.Hidden,
           calloutEnabled: true,
         });
@@ -494,7 +541,9 @@ export function MapView() {
             });
             annot.element.addEventListener('mouseleave', () => {
               try {
-                annot.titleVisibility = window.mapkit.FeatureVisibility.Hidden;
+                if (!showSearchTitles) {
+                  annot.titleVisibility = window.mapkit.FeatureVisibility.Hidden;
+                }
               } catch {}
               hoverPharmacy(null);
             });
@@ -502,7 +551,7 @@ export function MapView() {
         }
       }, 200);
     }
-  }, [filtered, mapSettings.showCoverageCircles, mapSettings.coverageCircleMode, mapSettings.coverageOpacity, mapSettings.showMarkers, selectPharmacy, hoverPharmacy]);
+  }, [filtered, mapSettings.showCoverageCircles, mapSettings.coverageCircleMode, mapSettings.coverageOpacity, mapSettings.showMarkers, selectPharmacy, hoverPharmacy, isSearchActive]);
 
   // Sync selected annotation state without re-creating all annotations
   useEffect(() => {
@@ -776,6 +825,43 @@ export function MapView() {
               )}
             </div>
           )}
+        </div>
+      )}
+
+      {/* ── Floating Multi-Branch Search HUD ── */}
+      {isSearchActive && (
+        <div
+          className={`absolute left-3 z-[1000] bg-gis-panel/95 backdrop-blur-md border border-amber-500/60 rounded-xl px-3.5 py-2.5 shadow-2xl text-gis-text max-w-[340px] flex items-center justify-between gap-3 ${
+            zoneSummary ? 'top-[295px]' : 'top-3'
+          }`}
+        >
+          <div className="min-w-0">
+            <div className="text-[11px] font-bold text-amber-400 truncate">
+              🔍 "{filter.searchQuery}"
+            </div>
+            <div className="text-[10px] text-gis-muted">
+              <span className="text-white font-semibold">{filtered.length}</span> branches highlighted in{' '}
+              <span className="text-white font-semibold">{matchingZoneIds.size}</span> zones
+            </div>
+          </div>
+          <div className="flex items-center gap-1.5 flex-shrink-0">
+            {filtered.length > 0 && (
+              <button
+                onClick={fitSearchResults}
+                className="px-2 py-1 rounded bg-amber-500/20 hover:bg-amber-500/40 border border-amber-400/50 text-[10px] font-semibold text-amber-300 transition-colors"
+                title="Zoom to fit all matching branches"
+              >
+                Fit All
+              </button>
+            )}
+            <button
+              onClick={() => setFilter({ searchQuery: '' })}
+              className="px-1.5 py-1 rounded bg-gis-bg hover:bg-gis-border border border-gis-border text-[10px] text-gis-muted hover:text-white transition-colors"
+              title="Clear search"
+            >
+              ✕
+            </button>
+          </div>
         </div>
       )}
 

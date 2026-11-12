@@ -30,6 +30,7 @@ export function Sidebar() {
     mapSettings, setMapSettings,
     mapkitStatus, isSearching,
     coverageMode, setCoverageMode,
+    selectPharmacy,
   } = usePharmacyStore();
   const { runCityWideSearch, runZoneSearch } = usePharmacySearch();
   const [mapControlsOpen, setMapControlsOpen] = useState(true);
@@ -37,6 +38,39 @@ export function Sidebar() {
   const selectedZoneSummary = filter.zone !== 'all'
     ? computeZoneCoverageSummary(filter.zone, pharmacies, coverageMode)
     : null;
+
+  const trimmedQuery = filter.searchQuery.trim().toLowerCase();
+  const allSearchMatches = trimmedQuery
+    ? pharmacies.filter(
+        (p) =>
+          p.name.toLowerCase().includes(trimmedQuery) ||
+          p.address.toLowerCase().includes(trimmedQuery) ||
+          getZoneName(p.zone).toLowerCase().includes(trimmedQuery)
+      )
+    : [];
+
+  const searchZoneBreakdown = (() => {
+    if (!trimmedQuery) return [];
+    const counts = new Map<LahoreZone, number>();
+    for (const p of allSearchMatches) {
+      counts.set(p.zone, (counts.get(p.zone) || 0) + 1);
+    }
+    return Array.from(counts.entries())
+      .map(([zoneId, count]) => {
+        const zDef = LAHORE_ZONES.find((z) => z.id === zoneId);
+        return {
+          zoneId,
+          name: zDef?.name || (zoneId === 'unknown' ? 'Other / Outer Lahore' : zoneId),
+          color: zDef?.color || '#94a3b8',
+          count,
+        };
+      })
+      .sort((a, b) => b.count - a.count);
+  })();
+
+  const displayedSearchMatches = filter.zone === 'all'
+    ? allSearchMatches
+    : allSearchMatches.filter((p) => p.zone === filter.zone);
 
   const tabs = [
     { id: 'filters' as const, icon: <Filter size={14} />, label: 'Filters' },
@@ -79,14 +113,102 @@ export function Sidebar() {
         {sidebarTab === 'filters' && (
           <div className="p-3 space-y-4">
             {/* Search */}
-            <div className="relative">
-              <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gis-muted" />
-              <input
-                className="w-full bg-gis-bg border border-gis-border rounded pl-8 pr-3 py-1.5 text-xs text-gis-text placeholder:text-gis-muted focus:border-gis-accent outline-none"
-                placeholder="Search pharmacy or area…"
-                value={filter.searchQuery}
-                onChange={(e) => setFilter({ searchQuery: e.target.value })}
-              />
+            <div className="space-y-2">
+              <div className="relative">
+                <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gis-muted" />
+                <input
+                  className="w-full bg-gis-bg border border-gis-border rounded pl-8 pr-7 py-1.5 text-xs text-gis-text placeholder:text-gis-muted focus:border-gis-accent outline-none"
+                  placeholder="Search pharmacy name, branch or area…"
+                  value={filter.searchQuery}
+                  onChange={(e) => setFilter({ searchQuery: e.target.value })}
+                />
+                {filter.searchQuery && (
+                  <button
+                    onClick={() => setFilter({ searchQuery: '' })}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-gis-muted hover:text-white text-xs"
+                    title="Clear search"
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
+
+              {/* Multi-Branch & Zone-Wise Search Breakdown */}
+              {trimmedQuery && (
+                <div className="p-2.5 rounded-lg bg-gis-bg border border-amber-500/40 space-y-2">
+                  <div className="flex items-center justify-between text-[11px]">
+                    <span className="font-semibold text-amber-400">
+                      {allSearchMatches.length} {allSearchMatches.length === 1 ? 'branch' : 'branches'} in {searchZoneBreakdown.length} zones
+                    </span>
+                    <button
+                      onClick={() => setFilter({ searchQuery: '', zone: 'all' })}
+                      className="text-[10px] text-gis-muted hover:text-white"
+                    >
+                      Clear
+                    </button>
+                  </div>
+
+                  {/* Zone pills: Overall vs Zone-wise */}
+                  {searchZoneBreakdown.length > 0 && (
+                    <div className="flex flex-wrap gap-1">
+                      <button
+                        onClick={() => setFilter({ zone: 'all' })}
+                        className={`px-1.5 py-0.5 rounded text-[10px] font-medium border transition-colors ${
+                          filter.zone === 'all'
+                            ? 'bg-amber-500/20 border-amber-400 text-amber-300'
+                            : 'bg-gis-panel border-gis-border text-gis-muted hover:text-white'
+                        }`}
+                      >
+                        Overall ({allSearchMatches.length})
+                      </button>
+                      {searchZoneBreakdown.map((zb) => (
+                        <button
+                          key={zb.zoneId}
+                          onClick={() => setFilter({ zone: zb.zoneId })}
+                          className={`flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium border transition-colors ${
+                            filter.zone === zb.zoneId
+                              ? 'bg-amber-500/20 border-amber-400 text-amber-300'
+                              : 'bg-gis-panel border-gis-border text-gis-muted hover:text-white'
+                          }`}
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: zb.color }} />
+                          <span className="truncate max-w-[115px]">{zb.name}</span>
+                          <span className="font-mono text-[9px] opacity-80">({zb.count})</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Matching branches list */}
+                  {displayedSearchMatches.length > 0 ? (
+                    <div className="max-h-40 overflow-y-auto space-y-1 pr-0.5">
+                      {displayedSearchMatches.slice(0, 40).map((p) => {
+                        const zColor = LAHORE_ZONES.find((z) => z.id === p.zone)?.color || '#94a3b8';
+                        return (
+                          <button
+                            key={p.id}
+                            onClick={() => selectPharmacy(p.id)}
+                            className="w-full text-left p-1.5 rounded bg-gis-panel/80 hover:bg-gis-panel border border-gis-border/50 hover:border-amber-400/60 transition-colors"
+                          >
+                            <div className="flex items-center justify-between gap-1">
+                              <span className="text-[11px] font-medium text-white truncate">{p.name}</span>
+                              <span
+                                className="text-[9px] px-1 py-0.2 rounded flex-shrink-0 font-medium"
+                                style={{ backgroundColor: `${zColor}22`, color: zColor, border: `1px solid ${zColor}55` }}
+                              >
+                                {getZoneName(p.zone)}
+                              </span>
+                            </div>
+                            <div className="text-[9px] text-gis-muted truncate mt-0.5">{p.address}</div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <p className="text-[10px] text-gis-muted">No matching branches in this zone.</p>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Hours status filters */}
