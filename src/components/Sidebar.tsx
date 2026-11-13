@@ -1,6 +1,6 @@
 // Left sidebar: filters, pharmacy list, settings
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Search, Filter, List, BarChart2, Upload, ChevronDown, ChevronUp,
   RefreshCw, Layers, Eye, EyeOff, Sliders
@@ -35,9 +35,13 @@ export function Sidebar() {
   const { runCityWideSearch, runZoneSearch } = usePharmacySearch();
   const [mapControlsOpen, setMapControlsOpen] = useState(true);
 
-  const selectedZoneSummary = filter.zone !== 'all'
-    ? computeZoneCoverageSummary(filter.zone, pharmacies, coverageMode)
-    : null;
+  const selectedZoneSummary = useMemo(
+    () =>
+      filter.zone !== 'all'
+        ? computeZoneCoverageSummary(filter.zone, pharmacies, coverageMode)
+        : null,
+    [filter.zone, pharmacies, coverageMode]
+  );
 
   const trimmedQuery = filter.searchQuery.trim().toLowerCase();
   const allSearchMatches = trimmedQuery

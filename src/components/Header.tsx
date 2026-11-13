@@ -1,12 +1,22 @@
 // Header component — stats bar at the top of the dashboard
 
+import { useMemo } from 'react';
 import { Activity, Clock, HelpCircle, CheckCircle, Map } from 'lucide-react';
 import { usePharmacyStore } from '../store/pharmacyStore';
 import { computeCoverageStats } from '../utils/geoUtils';
 
 export function Header() {
-  const { pharmacies, coverageMode, mapkitStatus, isSearching, searchProgress, setShowAppleKeyModal } = usePharmacyStore();
-  const stats = computeCoverageStats(pharmacies, coverageMode);
+  const pharmacies = usePharmacyStore((s) => s.pharmacies);
+  const coverageMode = usePharmacyStore((s) => s.coverageMode);
+  const mapkitStatus = usePharmacyStore((s) => s.mapkitStatus);
+  const isSearching = usePharmacyStore((s) => s.isSearching);
+  const searchProgress = usePharmacyStore((s) => s.searchProgress);
+  const setShowAppleKeyModal = usePharmacyStore((s) => s.setShowAppleKeyModal);
+
+  const stats = useMemo(
+    () => computeCoverageStats(pharmacies, coverageMode),
+    [pharmacies, coverageMode]
+  );
 
   return (
     <header className="bg-gis-panel border-b border-gis-border px-4 py-2 flex items-center justify-between flex-shrink-0 z-10">

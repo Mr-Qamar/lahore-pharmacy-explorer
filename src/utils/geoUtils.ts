@@ -106,22 +106,55 @@ export function estimateCoverageAreaKm2(pharmacies: Pharmacy[], radiusKm = 1.5):
   const cellSizeDeg = 0.002; // ~200m at Lahore's latitude
   const latMin = 31.30, latMax = 31.72;
   const lngMin = 74.08, lngMax = 74.55;
+  const radiusKmSq = radiusKm * radiusKm;
+  const kmPerDegLat = 110.87;
+  const kmPerDegLng = 94.86;
+
+  // Spatial bucket index (~2.2 km cells) so each grid point only checks nearby pharmacies
+  const bucketDeg = 0.02;
+  const buckets = new Map<number, Pharmacy[]>();
+  const bucketKey = (bLat: number, bLng: number) => bLat * 10000 + bLng;
+
+  for (const p of pharmacies) {
+    const bLat = Math.floor(p.lat / bucketDeg);
+    const bLng = Math.floor(p.lng / bucketDeg);
+    const key = bucketKey(bLat, bLng);
+    let arr = buckets.get(key);
+    if (!arr) {
+      arr = [];
+      buckets.set(key, arr);
+    }
+    arr.push(p);
+  }
 
   let coveredCells = 0;
-  let totalCells = 0;
 
   for (let lat = latMin; lat < latMax; lat += cellSizeDeg) {
+    const bLat = Math.floor(lat / bucketDeg);
     for (let lng = lngMin; lng < lngMax; lng += cellSizeDeg) {
-      totalCells++;
-      const covered = pharmacies.some(
-        (p) => haversineDistance(lat, lng, p.lat, p.lng) <= radiusKm
-      );
+      const bLng = Math.floor(lng / bucketDeg);
+      let covered = false;
+
+      for (let dLat = -1; dLat <= 1 && !covered; dLat++) {
+        for (let dLng = -1; dLng <= 1 && !covered; dLng++) {
+          const list = buckets.get(bucketKey(bLat + dLat, bLng + dLng));
+          if (!list) continue;
+          for (let i = 0; i < list.length; i++) {
+            const p = list[i];
+            const dy = (lat - p.lat) * kmPerDegLat;
+            const dx = (lng - p.lng) * kmPerDegLng;
+            if (dx * dx + dy * dy <= radiusKmSq) {
+              covered = true;
+              break;
+            }
+          }
+        }
+      }
+
       if (covered) coveredCells++;
     }
   }
 
-  // Each cell is approximately cellSizeDeg² degrees
-  // 1 degree lat ≈ 111km; 1 degree lng at 31.5°N ≈ 94.8km
   const cellAreaKm2 = cellSizeDeg * 111 * cellSizeDeg * 94.8;
   return coveredCells * cellAreaKm2;
 }

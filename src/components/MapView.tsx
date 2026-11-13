@@ -39,6 +39,7 @@ export function MapView() {
 
   const currentTileLayerRef = useRef<L.TileLayer | null>(null);
   const leafletMarkersGroupRef = useRef<L.LayerGroup | null>(null);
+  const leafletMarkersMapRef = useRef<Map<string, { marker: L.Marker; pharmacy: Pharmacy }>>(new Map());
   const leafletCirclesGroupRef = useRef<L.LayerGroup | null>(null);
   const leafletZonesGroupRef = useRef<L.LayerGroup | null>(null);
   const leafletMeasureGroupRef = useRef<L.LayerGroup | null>(null);
@@ -111,9 +112,13 @@ export function MapView() {
   };
   const isApple = mapSettings.mapProvider === 'apple';
 
-  const zoneSummary = filter.zone !== 'all'
-    ? computeZoneCoverageSummary(filter.zone, pharmacies, coverageMode)
-    : null;
+  const zoneSummary = useMemo(
+    () =>
+      filter.zone !== 'all'
+        ? computeZoneCoverageSummary(filter.zone, pharmacies, coverageMode)
+        : null,
+    [filter.zone, pharmacies, coverageMode]
+  );
 
   const isSearchActive = filter.searchQuery.trim().length > 0;
   const matchingZoneIds = new Set(isSearchActive ? filtered.map((p) => p.zone) : []);
@@ -276,40 +281,48 @@ export function MapView() {
     }
   }, [filtered, mapSettings.showCoverageCircles, mapSettings.coverageCircleMode, mapSettings.coverageOpacity, mapSettings.selectedPharmacyIds]);
 
+  const createLeafletMarkerIcon = (p: Pharmacy, isSelected: boolean, isMatchHighlighted: boolean) => {
+    const color = isMatchHighlighted ? '#f59e0b' : MARKER_COLORS[p.hoursStatus];
+    const glyph = p.hoursStatus === 'VERIFIED_24_7' ? '24' : p.hoursStatus === 'REPORTED_24_7' ? '★' : '＋';
+    const size = isSelected ? 32 : isMatchHighlighted ? 29 : 26;
+    const half = Math.floor(size / 2);
+    return L.divIcon({
+      className: 'custom-pharmacy-pin',
+      html: `
+        <div style="
+          display: flex; align-items: center; justify-content: center;
+          width: ${size}px; height: ${size}px;
+          border-radius: 50%; background: ${color};
+          border: ${isSelected ? '3px solid #fff' : isMatchHighlighted ? '2.5px solid #fde047' : '2px solid rgba(255,255,255,0.85)'};
+          box-shadow: 0 0 ${isSelected || isMatchHighlighted ? '14px' : '6px'} ${isMatchHighlighted ? '#facc15' : color};
+          color: #fff; font-size: ${isSelected ? '12px' : '10px'};
+          font-weight: bold; font-family: monospace; cursor: pointer;
+        ">
+          ${glyph}
+        </div>
+      `,
+      iconSize: [size, size],
+      iconAnchor: [half, half],
+    });
+  };
+
   // Leaflet Markers
   useEffect(() => {
     const group = leafletMarkersGroupRef.current;
     if (!group) return;
     group.clearLayers();
+    leafletMarkersMapRef.current.clear();
     if (!mapSettings.showMarkers) return;
 
     const showPermanentSearchLabels = isSearchActive && filtered.length <= 45;
+    const currentSelectedId = usePharmacyStore.getState().selectedPharmacyId;
 
     for (const p of filtered) {
-      const isSelected = p.id === selectedPharmacyId;
+      const isSelected = p.id === currentSelectedId;
       const isMatchHighlighted = isSearchActive;
-      const color = isMatchHighlighted ? '#f59e0b' : MARKER_COLORS[p.hoursStatus];
-      const glyph = p.hoursStatus === 'VERIFIED_24_7' ? '24' : p.hoursStatus === 'REPORTED_24_7' ? '★' : '＋';
       const zName = LAHORE_ZONES.find((z) => z.id === p.zone)?.name || 'Lahore';
 
-      const icon = L.divIcon({
-        className: 'custom-pharmacy-pin',
-        html: `
-          <div style="
-            display: flex; align-items: center; justify-content: center;
-            width: ${isSelected ? '32px' : isMatchHighlighted ? '29px' : '26px'}; height: ${isSelected ? '32px' : isMatchHighlighted ? '29px' : '26px'};
-            border-radius: 50%; background: ${color};
-            border: ${isSelected ? '3px solid #fff' : isMatchHighlighted ? '2.5px solid #fde047' : '2px solid rgba(255,255,255,0.85)'};
-            box-shadow: 0 0 ${isSelected || isMatchHighlighted ? '14px' : '6px'} ${isMatchHighlighted ? '#facc15' : color};
-            color: #fff; font-size: ${isSelected ? '12px' : '10px'};
-            font-weight: bold; font-family: monospace; cursor: pointer;
-          ">
-            ${glyph}
-          </div>
-        `,
-        iconSize: [isSelected ? 32 : isMatchHighlighted ? 29 : 26, isSelected ? 32 : isMatchHighlighted ? 29 : 26],
-        iconAnchor: [isSelected ? 16 : isMatchHighlighted ? 14 : 13, isSelected ? 16 : isMatchHighlighted ? 14 : 13],
-      });
+      const icon = createLeafletMarkerIcon(p, isSelected, isMatchHighlighted);
 
       const marker = L.marker([p.lat, p.lng], { icon });
       marker.on('click', (e) => {
@@ -340,8 +353,28 @@ export function MapView() {
         }
       );
       group.addLayer(marker);
+      leafletMarkersMapRef.current.set(p.id, { marker, pharmacy: p });
     }
-  }, [filtered, selectedPharmacyId, mapSettings.showMarkers, selectPharmacy, isSearchActive]);
+  }, [filtered, mapSettings.showMarkers, selectPharmacy, hoverPharmacy, isSearchActive]);
+
+  // Update only the selected Leaflet marker icon without rebuilding all 1,376 markers
+  const prevSelectedLeafletIdRef = useRef<string | null>(null);
+  useEffect(() => {
+    const prevId = prevSelectedLeafletIdRef.current;
+    if (prevId && prevId !== selectedPharmacyId) {
+      const prevEntry = leafletMarkersMapRef.current.get(prevId);
+      if (prevEntry) {
+        prevEntry.marker.setIcon(createLeafletMarkerIcon(prevEntry.pharmacy, false, isSearchActive));
+      }
+    }
+    if (selectedPharmacyId) {
+      const nextEntry = leafletMarkersMapRef.current.get(selectedPharmacyId);
+      if (nextEntry) {
+        nextEntry.marker.setIcon(createLeafletMarkerIcon(nextEntry.pharmacy, true, isSearchActive));
+      }
+    }
+    prevSelectedLeafletIdRef.current = selectedPharmacyId;
+  }, [selectedPharmacyId, isSearchActive]);
 
   // Pan Leaflet on select
   useEffect(() => {
