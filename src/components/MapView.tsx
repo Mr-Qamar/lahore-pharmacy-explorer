@@ -30,6 +30,31 @@ const TILE_PROVIDERS = {
   },
 };
 
+function createLeafletMarkerIcon(p: Pharmacy, isSelected: boolean, isMatchHighlighted: boolean): L.DivIcon {
+  const color = isMatchHighlighted ? '#f59e0b' : MARKER_COLORS[p.hoursStatus];
+  const glyph = p.hoursStatus === 'VERIFIED_24_7' ? '24' : p.hoursStatus === 'REPORTED_24_7' ? '★' : '＋';
+  const size = isSelected ? 32 : isMatchHighlighted ? 29 : 26;
+  const half = Math.floor(size / 2);
+  return L.divIcon({
+    className: 'custom-pharmacy-pin',
+    html: `
+      <div style="
+        display: flex; align-items: center; justify-content: center;
+        width: ${size}px; height: ${size}px;
+        border-radius: 50%; background: ${color};
+        border: ${isSelected ? '3px solid #fff' : isMatchHighlighted ? '2.5px solid #fde047' : '2px solid rgba(255,255,255,0.85)'};
+        box-shadow: 0 0 ${isSelected || isMatchHighlighted ? '14px' : '6px'} ${isMatchHighlighted ? '#facc15' : color};
+        color: #fff; font-size: ${isSelected ? '12px' : '10px'};
+        font-weight: bold; font-family: monospace; cursor: pointer;
+      ">
+        ${glyph}
+      </div>
+    `,
+    iconSize: [size, size],
+    iconAnchor: [half, half],
+  });
+}
+
 export function MapView() {
   const leafletContainerRef = useRef<HTMLDivElement>(null);
   const appleContainerRef = useRef<HTMLDivElement>(null);
@@ -280,31 +305,6 @@ export function MapView() {
       group.addLayer(circle);
     }
   }, [filtered, mapSettings.showCoverageCircles, mapSettings.coverageCircleMode, mapSettings.coverageOpacity, mapSettings.selectedPharmacyIds]);
-
-  const createLeafletMarkerIcon = (p: Pharmacy, isSelected: boolean, isMatchHighlighted: boolean) => {
-    const color = isMatchHighlighted ? '#f59e0b' : MARKER_COLORS[p.hoursStatus];
-    const glyph = p.hoursStatus === 'VERIFIED_24_7' ? '24' : p.hoursStatus === 'REPORTED_24_7' ? '★' : '＋';
-    const size = isSelected ? 32 : isMatchHighlighted ? 29 : 26;
-    const half = Math.floor(size / 2);
-    return L.divIcon({
-      className: 'custom-pharmacy-pin',
-      html: `
-        <div style="
-          display: flex; align-items: center; justify-content: center;
-          width: ${size}px; height: ${size}px;
-          border-radius: 50%; background: ${color};
-          border: ${isSelected ? '3px solid #fff' : isMatchHighlighted ? '2.5px solid #fde047' : '2px solid rgba(255,255,255,0.85)'};
-          box-shadow: 0 0 ${isSelected || isMatchHighlighted ? '14px' : '6px'} ${isMatchHighlighted ? '#facc15' : color};
-          color: #fff; font-size: ${isSelected ? '12px' : '10px'};
-          font-weight: bold; font-family: monospace; cursor: pointer;
-        ">
-          ${glyph}
-        </div>
-      `,
-      iconSize: [size, size],
-      iconAnchor: [half, half],
-    });
-  };
 
   // Leaflet Markers
   useEffect(() => {
