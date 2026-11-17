@@ -3,13 +3,23 @@
 import { useState } from 'react';
 import {
   X, MapPin, Phone, Clock, CheckCircle, AlertCircle, ExternalLink,
-  Edit3, Save, XCircle, Trash2
+  Edit3, Save, XCircle, Trash2, Award, Star, Check
 } from 'lucide-react';
 import { usePharmacyStore } from '../store/pharmacyStore';
-import { MARKER_COLORS, MARKER_LABELS, getZoneName, getOpenInAppleMapsUrl, formatDistance } from '../utils/geoUtils';
-import type { Pharmacy, HoursStatus, ContactStatus } from '../types';
+import {
+  MARKER_COLORS,
+  MARKER_LABELS,
+  VERIFICATION_COLORS,
+  VERIFICATION_LABELS,
+  getPharmacyMarkerColor,
+  getZoneName,
+  getOpenInAppleMapsUrl,
+  formatDistance,
+} from '../utils/geoUtils';
+import type { Pharmacy, HoursStatus, ContactStatus, VerificationStatus } from '../types';
 
 const HOURS_OPTIONS: HoursStatus[] = ['VERIFIED_24_7', 'REPORTED_24_7', 'REGULAR_HOURS', 'UNKNOWN', 'CLOSED'];
+const VERIFICATION_OPTIONS: VerificationStatus[] = ['VERIFIED', 'VERIFIED_PLUS', 'UNVERIFIED', 'NEEDS_REVIEW'];
 const CONTACT_OPTIONS: ContactStatus[] = ['NOT_CONTACTED', 'CONTACTED', 'INTERESTED', 'REGISTERED', 'NOT_INTERESTED'];
 
 const CONTACT_LABELS: Record<ContactStatus, string> = {
@@ -52,6 +62,7 @@ export function PharmacyDetail() {
       contactStatus: pharmacy.contactStatus,
       notes: pharmacy.notes,
       verificationStatus: pharmacy.verificationStatus,
+      isBestPharmacy: pharmacy.isBestPharmacy,
     });
     setEditing(true);
   };
@@ -95,9 +106,15 @@ export function PharmacyDetail() {
       <div className="px-4 pb-4 space-y-3 max-h-[65vh] overflow-y-auto">
         {/* Status badges */}
         <div className="flex flex-wrap gap-1.5 pt-1">
+          {pharmacy.isBestPharmacy && (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/50 shadow-sm animate-pulse">
+              <Star size={10} className="fill-amber-400 text-amber-400" />
+              Best 24/7 Pharmacy
+            </span>
+          )}
           <Badge color={markerColor}>{MARKER_LABELS[pharmacy.hoursStatus]}</Badge>
-          <Badge color={pharmacy.verificationStatus === 'VERIFIED' ? '#22c55e' : '#6b7280'}>
-            {pharmacy.verificationStatus === 'VERIFIED' ? '✓ Verified' : 'Unverified'}
+          <Badge color={VERIFICATION_COLORS[pharmacy.verificationStatus] || '#6b7280'}>
+            {VERIFICATION_LABELS[pharmacy.verificationStatus] || pharmacy.verificationStatus}
           </Badge>
           <Badge color={CONTACT_COLORS[pharmacy.contactStatus].replace('text-', '#').replace('gis-muted', '6b7280').replace('blue-400', '60a5fa').replace('yellow-400', 'facc15').replace('green-400', '4ade80').replace('red-400', 'f87171')}>
             {CONTACT_LABELS[pharmacy.contactStatus]}
@@ -206,17 +223,58 @@ export function PharmacyDetail() {
           </InfoRow>
         )}
 
-        {/* Verification */}
-        {editing && (
-          <label className="flex items-center gap-2 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={draft.verificationStatus === 'VERIFIED'}
-              onChange={(e) => setDraft((d) => ({ ...d, verificationStatus: e.target.checked ? 'VERIFIED' : 'UNVERIFIED' }))}
-              className="accent-gis-accent"
-            />
-            <span className="text-xs text-gis-text">Mark as manually verified</span>
-          </label>
+        {/* Verification Status & Stack Verified */}
+        {editing ? (
+          <div className="space-y-2 pt-1 border-t border-gis-border/50">
+            <label className="block">
+              <span className="text-xs text-gis-muted font-medium">Verification Tier</span>
+              <select
+                className="w-full bg-gis-bg border border-gis-border rounded px-2 py-1 text-xs text-gis-text mt-0.5 focus:border-gis-accent outline-none"
+                value={draft.verificationStatus || 'UNVERIFIED'}
+                onChange={(e) => setDraft((d) => ({ ...d, verificationStatus: e.target.value as VerificationStatus }))}
+              >
+                <option value="VERIFIED">✓ Verified (Green Pin)</option>
+                <option value="VERIFIED_PLUS">★ Verified+ (Yellow Pin)</option>
+                <option value="UNVERIFIED">Unverified (Standard Color)</option>
+                <option value="NEEDS_REVIEW">Needs Review</option>
+              </select>
+            </label>
+
+            {/* Best 24/7 Pharmacy Status */}
+            <label className="flex items-center gap-2 cursor-pointer bg-gis-bg/60 p-2 rounded border border-gis-border/50 hover:border-amber-500/50 transition-colors">
+              <input
+                type="checkbox"
+                checked={!!draft.isBestPharmacy}
+                onChange={(e) => setDraft((d) => ({
+                  ...d,
+                  isBestPharmacy: e.target.checked,
+                  // If marked as best 24/7, auto-suggest 24/7 hours
+                  ...(e.target.checked ? { hoursStatus: 'VERIFIED_24_7' } : {}),
+                }))}
+                className="accent-amber-400"
+              />
+              <div className="text-xs">
+                <span className="font-semibold text-amber-300 flex items-center gap-1">
+                  <Star size={11} className="fill-amber-400 text-amber-400" />
+                  Best Pharmacy (Top 24/7 Open)
+                </span>
+                <span className="text-[10px] text-gis-muted block">Mark this pharmacy as a prime 24/7 healthcare hub</span>
+              </div>
+            </label>
+          </div>
+        ) : (
+          <div className="space-y-1">
+            <InfoRow icon={<CheckCircle size={12} />} label="Verification">
+              <span className="text-xs font-semibold flex items-center gap-1" style={{ color: VERIFICATION_COLORS[pharmacy.verificationStatus] || '#94a3b8' }}>
+                {VERIFICATION_LABELS[pharmacy.verificationStatus] || pharmacy.verificationStatus}
+              </span>
+            </InfoRow>
+            {pharmacy.isBestPharmacy && (
+              <div className="text-[11px] text-amber-300 font-medium flex items-center gap-1.5 pl-6">
+                <span>★ Flagged as Top 24/7 Best Pharmacy Hub</span>
+              </div>
+            )}
+          </div>
         )}
 
         {/* Contact status */}

@@ -9,7 +9,7 @@ export type HoursStatus =
   | 'UNKNOWN'
   | 'CLOSED';
 
-export type VerificationStatus = 'VERIFIED' | 'UNVERIFIED' | 'NEEDS_REVIEW';
+export type VerificationStatus = 'VERIFIED' | 'VERIFIED_PLUS' | 'UNVERIFIED' | 'NEEDS_REVIEW';
 
 export type DataSource =
   | 'APPLE_MAPS_SEARCH'
@@ -89,6 +89,7 @@ export interface Pharmacy {
 
   // Classification
   zone: LahoreZone;
+  isBestPharmacy?: boolean;            // Best Pharmacy status (e.g. top 24/7 landmark)
 
   // Computed at runtime
   distanceFromSelected?: number;       // km

@@ -1,7 +1,30 @@
 // Utility functions for geospatial calculations, formatting, and data processing
 
-import type { Pharmacy, LahoreZone, HoursStatus, CoverageStats, ZoneCoverageSummary, MeasurePoint, MeasureResult } from '../types';
+import type { Pharmacy, LahoreZone, HoursStatus, VerificationStatus, CoverageStats, ZoneCoverageSummary, MeasurePoint, MeasureResult } from '../types';
 import { LAHORE_ZONES, LAHORE_AREA_KM2 } from '../data/lahoreZones';
+
+// ── Marker Colors & Verification Styles ───────────────────────────────────
+
+export const VERIFICATION_COLORS: Record<VerificationStatus, string> = {
+  VERIFIED: '#22c55e',      // Green (Verified)
+  VERIFIED_PLUS: '#eab308', // Yellow (Verified+)
+  UNVERIFIED: '#6b7280',    // Gray
+  NEEDS_REVIEW: '#f97316',  // Orange
+};
+
+export const VERIFICATION_LABELS: Record<VerificationStatus, string> = {
+  VERIFIED: '✓ Verified',
+  VERIFIED_PLUS: '★ Verified+',
+  UNVERIFIED: 'Unverified',
+  NEEDS_REVIEW: 'Needs Review',
+};
+
+/** Resolves marker pin color based on verification status and hours status */
+export function getPharmacyMarkerColor(p: Pharmacy): string {
+  if (p.verificationStatus === 'VERIFIED') return '#22c55e'; // Green
+  if (p.verificationStatus === 'VERIFIED_PLUS') return '#eab308'; // Yellow
+  return MARKER_COLORS[p.hoursStatus] || '#6b7280';
+}
 
 // ── Marker Colors ──────────────────────────────────────────────────────────
 

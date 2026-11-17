@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import { usePharmacyStore } from '../store/pharmacyStore';
 import { LAHORE_CENTER, LAHORE_ZONES, LAHORE_SPAN, LAHORE_BOUNDARY } from '../data/lahoreZones';
-import { MARKER_COLORS, MARKER_LABELS, computeZoneCoverageSummary, computeMeasurement } from '../utils/geoUtils';
+import { MARKER_COLORS, MARKER_LABELS, getPharmacyMarkerColor, computeZoneCoverageSummary, computeMeasurement } from '../utils/geoUtils';
 import type { Pharmacy, LahoreZone, MeasurePoint } from '../types';
 import { Layers, MapPin, Plus, Sparkles, Ruler, X, Target, Shuffle } from 'lucide-react';
 
@@ -31,10 +31,29 @@ const TILE_PROVIDERS = {
 };
 
 function createLeafletMarkerIcon(p: Pharmacy, isSelected: boolean, isMatchHighlighted: boolean): L.DivIcon {
-  const color = isMatchHighlighted ? '#f59e0b' : MARKER_COLORS[p.hoursStatus];
-  const glyph = p.hoursStatus === 'VERIFIED_24_7' ? '24' : p.hoursStatus === 'REPORTED_24_7' ? '★' : '＋';
+  const color = isMatchHighlighted ? '#f59e0b' : getPharmacyMarkerColor(p);
+  const glyph = p.isBestPharmacy
+    ? '★'
+    : p.verificationStatus === 'VERIFIED_PLUS'
+    ? 'V+'
+    : p.verificationStatus === 'VERIFIED'
+    ? '✓'
+    : p.hoursStatus === 'VERIFIED_24_7'
+    ? '24'
+    : p.hoursStatus === 'REPORTED_24_7'
+    ? '★'
+    : '＋';
   const size = isSelected ? 32 : isMatchHighlighted ? 29 : 26;
   const half = Math.floor(size / 2);
+  const borderColor = p.verificationStatus === 'VERIFIED_PLUS'
+    ? '#fde047'
+    : p.verificationStatus === 'VERIFIED'
+    ? '#86efac'
+    : isMatchHighlighted
+    ? '#fde047'
+    : isSelected
+    ? '#fff'
+    : 'rgba(255,255,255,0.85)';
   return L.divIcon({
     className: 'custom-pharmacy-pin',
     html: `
@@ -42,8 +61,8 @@ function createLeafletMarkerIcon(p: Pharmacy, isSelected: boolean, isMatchHighli
         display: flex; align-items: center; justify-content: center;
         width: ${size}px; height: ${size}px;
         border-radius: 50%; background: ${color};
-        border: ${isSelected ? '3px solid #fff' : isMatchHighlighted ? '2.5px solid #fde047' : '2px solid rgba(255,255,255,0.85)'};
-        box-shadow: 0 0 ${isSelected || isMatchHighlighted ? '14px' : '6px'} ${isMatchHighlighted ? '#facc15' : color};
+        border: ${isSelected ? '3px solid #fff' : `2px solid ${borderColor}`};
+        box-shadow: 0 0 ${isSelected || isMatchHighlighted ? '14px' : '6px'} ${color};
         color: #fff; font-size: ${isSelected ? '12px' : '10px'};
         font-weight: bold; font-family: monospace; cursor: pointer;
       ">
@@ -595,12 +614,22 @@ export function MapView() {
     if (mapSettings.showMarkers) {
       for (const p of filtered) {
         const coord = new window.mapkit.Coordinate(p.lat, p.lng);
-        const glyph = p.hoursStatus === 'VERIFIED_24_7' ? '24' : p.hoursStatus === 'REPORTED_24_7' ? '★' : '＋';
+        const glyph = p.isBestPharmacy
+          ? '★'
+          : p.verificationStatus === 'VERIFIED_PLUS'
+          ? '★'
+          : p.verificationStatus === 'VERIFIED'
+          ? '✓'
+          : p.hoursStatus === 'VERIFIED_24_7'
+          ? '24'
+          : p.hoursStatus === 'REPORTED_24_7'
+          ? '★'
+          : '＋';
         const zName = LAHORE_ZONES.find((z) => z.id === p.zone)?.name || 'Lahore';
         const annot = new window.mapkit.MarkerAnnotation(coord, {
           title: p.name,
           subtitle: isSearchActive ? `${zName} • ${p.address}` : p.address,
-          color: isSearchActive ? '#f59e0b' : MARKER_COLORS[p.hoursStatus],
+          color: isSearchActive ? '#f59e0b' : getPharmacyMarkerColor(p),
           glyphText: glyph,
           titleVisibility: showSearchTitles ? window.mapkit.FeatureVisibility.Visible : window.mapkit.FeatureVisibility.Hidden,
           subtitleVisibility: window.mapkit.FeatureVisibility.Hidden,

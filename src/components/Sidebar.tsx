@@ -391,9 +391,9 @@ export function Sidebar() {
 
             {/* Verification filter */}
             <div>
-              <SectionLabel>Verification</SectionLabel>
-              <div className="flex gap-2 mt-1.5">
-                {(['VERIFIED', 'UNVERIFIED'] as const).map((v) => (
+              <SectionLabel>Verification Tier</SectionLabel>
+              <div className="grid grid-cols-3 gap-1.5 mt-1.5">
+                {(['VERIFIED', 'VERIFIED_PLUS', 'UNVERIFIED'] as const).map((v) => (
                   <button
                     key={v}
                     onClick={() => {
@@ -404,13 +404,17 @@ export function Sidebar() {
                           : [...cur, v],
                       });
                     }}
-                    className={`flex-1 py-1 rounded text-xs transition-colors border ${
+                    className={`py-1 px-1.5 rounded text-[11px] font-semibold transition-colors border text-center ${
                       filter.verificationStatus.includes(v)
-                        ? 'bg-gis-accent border-gis-accent text-white'
+                        ? v === 'VERIFIED'
+                          ? 'bg-emerald-600/30 border-emerald-500 text-emerald-300'
+                          : v === 'VERIFIED_PLUS'
+                          ? 'bg-amber-500/30 border-amber-400 text-amber-300'
+                          : 'bg-gis-accent border-gis-accent text-white'
                         : 'border-gis-border text-gis-muted hover:border-gis-muted'
                     }`}
                   >
-                    {v === 'VERIFIED' ? '✓ Verified' : 'Unverified'}
+                    {v === 'VERIFIED' ? '✓ Verified' : v === 'VERIFIED_PLUS' ? '★ Verified+' : 'Unverified'}
                   </button>
                 ))}
               </div>
