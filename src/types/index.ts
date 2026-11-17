@@ -102,6 +102,9 @@ export interface PharmacyFilter {
   searchQuery: string;
   showOnlyCurrentlyOpen: boolean;
   showOnlyCurrentlyClosed: boolean;
+  sparseCoverageFilter: boolean; // 1.5km radius / 3km diameter sparse coverage filter
+  sparseRadiusKm: number;        // Default 1.5 km
+  sparseSeed: number;            // Random seed for starting pharmacy
 }
 
 export interface MapSettings {

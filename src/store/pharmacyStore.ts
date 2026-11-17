@@ -11,6 +11,7 @@ import type {
   LahoreZone,
 } from '../types';
 import { SAMPLE_PHARMACIES } from '../data/sampleData';
+import { filterSparseCoveragePharmacies } from '../utils/geoUtils';
 
 interface PharmacyStore {
   // ── Data ─────────────────────────────────────────────────────
@@ -75,6 +76,9 @@ const DEFAULT_FILTER: PharmacyFilter = {
   searchQuery: '',
   showOnlyCurrentlyOpen: false,
   showOnlyCurrentlyClosed: false,
+  sparseCoverageFilter: false,
+  sparseRadiusKm: 1.5,
+  sparseSeed: 0,
 };
 
 const DEFAULT_MAP_SETTINGS: MapSettings = {
@@ -187,8 +191,20 @@ export const usePharmacyStore = create<PharmacyStore>()(
       setAddModalCoords: (coords) => set({ addModalCoords: coords }),
       setShowAppleKeyModal: (show) => set({ showAppleKeyModal: show }),
 
-      setFilter: (filter) =>
-        set((state) => ({ filter: { ...state.filter, ...filter } })),
+      setFilter: (newFilter) =>
+        set((state) => {
+          const nextFilter = { ...state.filter, ...newFilter };
+          // If enabling 1.5km radius sparse filter, turn on coverage circles so circles are visible
+          let nextMapSettings = state.mapSettings;
+          if (newFilter.sparseCoverageFilter === true && !state.mapSettings.showCoverageCircles) {
+            nextMapSettings = {
+              ...state.mapSettings,
+              showCoverageCircles: true,
+              coverageCircleMode: 'all',
+            };
+          }
+          return { filter: nextFilter, mapSettings: nextMapSettings };
+        }),
 
       resetFilter: () => set({ filter: DEFAULT_FILTER }),
 
@@ -198,7 +214,7 @@ export const usePharmacyStore = create<PharmacyStore>()(
 
       getFilteredPharmacies: () => {
         const { pharmacies, filter } = get();
-        return pharmacies.filter((p) => {
+        const base = pharmacies.filter((p) => {
           if (filter.hoursStatus.length > 0 && !filter.hoursStatus.includes(p.hoursStatus))
             return false;
           if (
@@ -222,6 +238,17 @@ export const usePharmacyStore = create<PharmacyStore>()(
           }
           return true;
         });
+
+        if (filter.sparseCoverageFilter) {
+          return filterSparseCoveragePharmacies(
+            base,
+            filter.sparseRadiusKm || 1.5,
+            filter.sparseSeed || 0,
+            true
+          );
+        }
+
+        return base;
       },
 
       getSelectedPharmacy: () => {

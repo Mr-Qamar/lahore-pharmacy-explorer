@@ -92,6 +92,76 @@ export function computeMeasurement(from: MeasurePoint, to: MeasurePoint): Measur
   };
 }
 
+// ── Sparse 1.5 km Coverage Filter (3 km Diameter Grid) ─────────────────────
+
+/**
+ * Filters pharmacies area-wise so that every selected pharmacy draws a 1.5 km
+ * radius circle (3 km diameter). Any other pharmacy inside that circle is removed.
+ * Uses real pharmacies from the dataset, optionally starting from a random seed.
+ */
+export function filterSparseCoveragePharmacies(
+  pharmacies: Pharmacy[],
+  radiusKm = 1.5,
+  seed = 0,
+  areaWise = true
+): Pharmacy[] {
+  if (pharmacies.length <= 1) return pharmacies;
+
+  const shuffle = <T>(array: T[], s: number): T[] => {
+    const copy = [...array];
+    let currentSeed = Math.abs((s + 1) * 9301 + 49297) % 233280;
+    for (let i = copy.length - 1; i > 0; i--) {
+      currentSeed = (currentSeed * 9301 + 49297) % 233280;
+      const rnd = currentSeed / 233280;
+      const j = Math.floor(rnd * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  };
+
+  if (areaWise) {
+    const byZone = new Map<string, Pharmacy[]>();
+    for (const p of pharmacies) {
+      const z = p.zone || 'unknown';
+      let arr = byZone.get(z);
+      if (!arr) {
+        arr = [];
+        byZone.set(z, arr);
+      }
+      arr.push(p);
+    }
+
+    const selected: Pharmacy[] = [];
+    for (const [, zoneList] of byZone.entries()) {
+      const candidates = shuffle(zoneList, seed);
+      const keptInZone: Pharmacy[] = [];
+
+      for (const candidate of candidates) {
+        const isCovered = keptInZone.some(
+          (k) => haversineDistance(k.lat, k.lng, candidate.lat, candidate.lng) < radiusKm
+        );
+        if (!isCovered) {
+          keptInZone.push(candidate);
+        }
+      }
+      selected.push(...keptInZone);
+    }
+    return selected;
+  }
+
+  const candidates = shuffle(pharmacies, seed);
+  const kept: Pharmacy[] = [];
+  for (const candidate of candidates) {
+    const isCovered = kept.some(
+      (k) => haversineDistance(k.lat, k.lng, candidate.lat, candidate.lng) < radiusKm
+    );
+    if (!isCovered) {
+      kept.push(candidate);
+    }
+  }
+  return kept;
+}
+
 // ── Coverage Calculation ───────────────────────────────────────────────────
 
 /**

@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import {
   Search, Filter, List, BarChart2, Upload, ChevronDown, ChevronUp,
-  RefreshCw, Layers, Eye, EyeOff, Sliders
+  RefreshCw, Layers, Eye, EyeOff, Sliders, Target, Shuffle
 } from 'lucide-react';
 import { usePharmacyStore } from '../store/pharmacyStore';
 import { usePharmacySearch } from '../hooks/usePharmacySearch';
@@ -31,6 +31,7 @@ export function Sidebar() {
     mapkitStatus, isSearching,
     coverageMode, setCoverageMode,
     selectPharmacy,
+    getFilteredPharmacies,
   } = usePharmacyStore();
   const { runCityWideSearch, runZoneSearch } = usePharmacySearch();
   const [mapControlsOpen, setMapControlsOpen] = useState(true);
@@ -42,6 +43,24 @@ export function Sidebar() {
         : null,
     [filter.zone, pharmacies, coverageMode]
   );
+
+  const filteredPharmacies = getFilteredPharmacies();
+
+  const totalInScope = useMemo(() => {
+    return pharmacies.filter((p) => {
+      if (filter.hoursStatus.length > 0 && !filter.hoursStatus.includes(p.hoursStatus)) return false;
+      if (filter.verificationStatus.length > 0 && !filter.verificationStatus.includes(p.verificationStatus)) return false;
+      if (filter.contactStatus.length > 0 && !filter.contactStatus.includes(p.contactStatus)) return false;
+      if (filter.zone !== 'all' && p.zone !== filter.zone) return false;
+      if (filter.searchQuery) {
+        const q = filter.searchQuery.toLowerCase();
+        if (!p.name.toLowerCase().includes(q) && !p.address.toLowerCase().includes(q)) return false;
+      }
+      return true;
+    }).length;
+  }, [pharmacies, filter.hoursStatus, filter.verificationStatus, filter.contactStatus, filter.zone, filter.searchQuery]);
+
+  const sparseHiddenCount = Math.max(0, totalInScope - filteredPharmacies.length);
 
   const trimmedQuery = filter.searchQuery.trim().toLowerCase();
   const allSearchMatches = trimmedQuery
@@ -330,6 +349,46 @@ export function Sidebar() {
               )}
             </div>
 
+            {/* ── 1.5 km Radius / 3 km Grid Sparse Coverage Filter ── */}
+            <div className="rounded-xl border border-cyan-500/40 bg-gradient-to-b from-cyan-950/25 to-gis-bg p-2.5 space-y-2">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-1.5">
+                  <Target size={13} className="text-cyan-400" />
+                  <span className="text-xs font-bold text-white tracking-tight">1.5 km Circle Filter</span>
+                </div>
+                <Toggle
+                  label=""
+                  checked={filter.sparseCoverageFilter}
+                  onChange={(v) => setFilter({ sparseCoverageFilter: v })}
+                />
+              </div>
+
+              <p className="text-[10px] text-gis-muted leading-tight">
+                Draws a <span className="text-cyan-300 font-semibold">1.5 km radius (3 km diameter)</span> circle per real pharmacy. All other pharmacies inside that circle are removed area-wise.
+              </p>
+
+              {filter.sparseCoverageFilter && (
+                <div className="pt-1.5 border-t border-cyan-500/20 space-y-1.5">
+                  <div className="flex items-center justify-between text-[10px]">
+                    <span className="text-gis-muted">Showing Hubs:</span>
+                    <span className="font-mono font-bold text-emerald-400">{filteredPharmacies.length} pharmacies</span>
+                  </div>
+                  <div className="flex items-center justify-between text-[10px]">
+                    <span className="text-gis-muted">Clustered Hidden:</span>
+                    <span className="font-mono font-bold text-cyan-300">{sparseHiddenCount} pharmacies</span>
+                  </div>
+                  <button
+                    onClick={() => setFilter({ sparseSeed: (filter.sparseSeed || 0) + 1 })}
+                    className="w-full mt-1 py-1 px-2 rounded bg-cyan-600/20 hover:bg-cyan-600/35 border border-cyan-500/50 text-[10px] font-semibold text-cyan-200 flex items-center justify-center gap-1.5 transition-colors"
+                    title="Pick different random starting pharmacies in each area"
+                  >
+                    <Shuffle size={11} />
+                    <span>Re-shuffle Random Hubs</span>
+                  </button>
+                </div>
+              )}
+            </div>
+
             {/* Verification filter */}
             <div>
               <SectionLabel>Verification</SectionLabel>
@@ -358,7 +417,7 @@ export function Sidebar() {
             </div>
 
             {/* Reset */}
-            {(filter.hoursStatus.length > 0 || filter.verificationStatus.length > 0 || filter.zone !== 'all' || filter.searchQuery) && (
+            {(filter.hoursStatus.length > 0 || filter.verificationStatus.length > 0 || filter.zone !== 'all' || filter.searchQuery || filter.sparseCoverageFilter) && (
               <button
                 onClick={resetFilter}
                 className="w-full py-1.5 rounded border border-gis-border text-gis-muted hover:border-gis-accent hover:text-gis-accent text-xs transition-colors"

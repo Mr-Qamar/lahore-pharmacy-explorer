@@ -7,7 +7,7 @@ import { usePharmacyStore } from '../store/pharmacyStore';
 import { LAHORE_CENTER, LAHORE_ZONES, LAHORE_SPAN, LAHORE_BOUNDARY } from '../data/lahoreZones';
 import { MARKER_COLORS, MARKER_LABELS, computeZoneCoverageSummary, computeMeasurement } from '../utils/geoUtils';
 import type { Pharmacy, LahoreZone, MeasurePoint } from '../types';
-import { Layers, MapPin, Plus, Sparkles, Ruler, X } from 'lucide-react';
+import { Layers, MapPin, Plus, Sparkles, Ruler, X, Target, Shuffle } from 'lucide-react';
 
 const COVERAGE_RADIUS_M = 1500; // 1.5 km geodesic radius
 
@@ -115,8 +115,24 @@ export function MapView() {
     [pharmacies, filter]
   );
 
+  const totalInScope = useMemo(() => {
+    return pharmacies.filter((p) => {
+      if (filter.hoursStatus.length > 0 && !filter.hoursStatus.includes(p.hoursStatus)) return false;
+      if (filter.verificationStatus.length > 0 && !filter.verificationStatus.includes(p.verificationStatus)) return false;
+      if (filter.contactStatus.length > 0 && !filter.contactStatus.includes(p.contactStatus)) return false;
+      if (filter.zone !== 'all' && p.zone !== filter.zone) return false;
+      if (filter.searchQuery) {
+        const q = filter.searchQuery.toLowerCase();
+        if (!p.name.toLowerCase().includes(q) && !p.address.toLowerCase().includes(q)) return false;
+      }
+      return true;
+    }).length;
+  }, [pharmacies, filter.hoursStatus, filter.verificationStatus, filter.contactStatus, filter.zone, filter.searchQuery]);
+
+  const sparseHiddenCount = Math.max(0, totalInScope - filtered.length);
+
   const getCircleTargets = () => {
-    if (mapSettings.showCoverageCircles) {
+    if (filter.sparseCoverageFilter || mapSettings.showCoverageCircles) {
       if (mapSettings.coverageCircleMode === 'verified_247') {
         return filtered.filter(
           (p) =>
@@ -304,7 +320,7 @@ export function MapView() {
       });
       group.addLayer(circle);
     }
-  }, [filtered, mapSettings.showCoverageCircles, mapSettings.coverageCircleMode, mapSettings.coverageOpacity, mapSettings.selectedPharmacyIds]);
+  }, [filtered, filter.sparseCoverageFilter, mapSettings.showCoverageCircles, mapSettings.coverageCircleMode, mapSettings.coverageOpacity, mapSettings.selectedPharmacyIds]);
 
   // Leaflet Markers
   useEffect(() => {
@@ -561,7 +577,7 @@ export function MapView() {
         appleCirclesRef.current.set(p.id, circle);
       }
     }
-  }, [filtered, mapSettings.showCoverageCircles, mapSettings.coverageCircleMode, mapSettings.coverageOpacity, mapSettings.selectedPharmacyIds, mapkitStatus.mode]);
+  }, [filtered, filter.sparseCoverageFilter, mapSettings.showCoverageCircles, mapSettings.coverageCircleMode, mapSettings.coverageOpacity, mapSettings.selectedPharmacyIds, mapkitStatus.mode]);
 
   // Apple MapKit Markers Sync
   useEffect(() => {
@@ -915,6 +931,48 @@ export function MapView() {
         </div>
       )}
 
+      {/* ── Floating Sparse 1.5 km Grid HUD ── */}
+      {filter.sparseCoverageFilter && (
+        <div
+          className={`absolute left-3 z-[1000] bg-gis-panel/95 backdrop-blur-md border border-cyan-500/60 rounded-xl px-3.5 py-2.5 shadow-2xl text-gis-text max-w-[340px] flex items-center justify-between gap-3 ${
+            zoneSummary && isSearchActive
+              ? 'top-[365px]'
+              : zoneSummary
+              ? 'top-[295px]'
+              : isSearchActive
+              ? 'top-[75px]'
+              : 'top-3'
+          }`}
+        >
+          <div className="min-w-0">
+            <div className="text-[11px] font-bold text-cyan-400 flex items-center gap-1.5 truncate">
+              <span>🎯 1.5 km Radius Filter (3 km Grid)</span>
+            </div>
+            <div className="text-[10px] text-gis-muted mt-0.5">
+              <span className="text-white font-semibold">{filtered.length}</span> Hubs shown •{' '}
+              <span className="text-cyan-300 font-semibold">{sparseHiddenCount}</span> clustered hidden
+            </div>
+          </div>
+          <div className="flex items-center gap-1.5 flex-shrink-0">
+            <button
+              onClick={() => setFilter({ sparseSeed: (filter.sparseSeed || 0) + 1 })}
+              className="px-2 py-1 rounded bg-cyan-500/20 hover:bg-cyan-500/40 border border-cyan-400/50 text-[10px] font-semibold text-cyan-300 transition-colors flex items-center gap-1"
+              title="Pick different random starting pharmacies in each area"
+            >
+              <Shuffle size={11} />
+              <span>Shuffle</span>
+            </button>
+            <button
+              onClick={() => setFilter({ sparseCoverageFilter: false })}
+              className="px-1.5 py-1 rounded bg-gis-bg hover:bg-gis-border border border-gis-border text-[10px] text-gis-muted hover:text-white transition-colors"
+              title="Turn off 1.5km radius filter"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* ── Floating Multi-Branch Search HUD ── */}
       {isSearchActive && (
         <div
@@ -1032,6 +1090,20 @@ export function MapView() {
             <span>Clear {mapSettings.selectedPharmacyIds.size} {mapSettings.selectedPharmacyIds.size === 1 ? 'Circle' : 'Circles'}</span>
           </button>
         )}
+
+        {/* 3 km Grid Sparse Coverage Filter Button */}
+        <button
+          onClick={() => setFilter({ sparseCoverageFilter: !filter.sparseCoverageFilter })}
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold shadow-lg transition-all ${
+            filter.sparseCoverageFilter
+              ? 'bg-cyan-600 border-cyan-400 text-white shadow-cyan-900/40'
+              : 'bg-gis-panel/90 backdrop-blur-md border-gis-border text-gis-text hover:border-cyan-400 hover:text-white'
+          }`}
+          title="Filter pharmacies area-wise so each real pharmacy covers a 1.5 km radius circle (3 km diameter) with clustered pharmacies removed"
+        >
+          <Target size={13} />
+          <span>{filter.sparseCoverageFilter ? '3 km Grid: ON' : '3 km Grid Filter'}</span>
+        </button>
 
         {/* Measure Distance Button */}
         <button
