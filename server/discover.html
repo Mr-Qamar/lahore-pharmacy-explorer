@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lahore Deep Pharmacy Discovery - Live Apple Maps Scanner</title>
+  <script src="https://cdn.apple-mapkit.com/mk/5.x.x/mapkit.js"></script>
+  <style>
+    body {
+      background: #0b0e14;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+      padding: 24px;
+      margin: 0;
+    }
+    h1 { color: #38bdf8; font-size: 20px; margin-bottom: 8px; }
+    p { color: #94a3b8; font-size: 13px; margin-top: 0; }
+    #stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .stat-card {
+      background: #161b26;
+      border: 1px solid #283145;
+      padding: 12px;
+      border-radius: 8px;
+    }
+    .stat-num { font-size: 24px; font-weight: bold; color: #10b981; }
+    .stat-label { font-size: 11px; color: #94a3b8; text-transform: uppercase; }
+    #log {
+      background: #0f141f;
+      border: 1px solid #232c3d;
+      border-radius: 8px;
+      padding: 14px;
+      height: 380px;
+      overflow-y: auto;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .log-info { color: #94a3b8; }
+    .log-success { color: #34d399; font-weight: bold; }
+    .log-warn { color: #fbbf24; }
+    .log-title { color: #38bdf8; font-weight: bold; }
+    #progressBar {
+      width: 100%;
+      height: 8px;
+      background: #1e2638;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    #progressFill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #10b981);
+      transition: width 0.3s ease;
+    }
+    .btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .btn:hover { background: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <h1>🗺️ Lahore All-Zone Live Apple Maps Pharmacy Scanner</h1>
+  <p>Dense street-level scan across all 27 Lahore zones using official MapKit JS POI & Search APIs.</p>
+
+  <div id="progressBar"><div id="progressFill"></div></div>
+
+  <div id="stats">
+    <div class="stat-card"><div class="stat-num" id="statScanned">0</div><div class="stat-label">Points Scanned</div></div>
+    <div class="stat-card"><div class="stat-num" id="statFound">0</div><div class="stat-label">Total Found</div></div>
+    <div class="stat-card"><div class="stat-num" id="statNew" style="color: #38bdf8;">0</div><div class="stat-label">New Unique Saved</div></div>
+    <div class="stat-card"><div class="stat-num" id="statStatus" style="font-size: 14px; color: #f59e0b;">Initializing…</div><div class="stat-label">Status</div></div>
+  </div>
+
+  <div id="log"></div>
+
+  <script>
+    const logBox = document.getElementById('log');
+    function log(msg, cls = 'log-info') {
+      const div = document.createElement('div');
+      div.className = cls;
+      div.innerHTML = `[${new Date().toLocaleTimeString()}] ${msg}`;
+      logBox.appendChild(div);
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    // High-density points covering every commercial corridor, chowk, and market across all 27 Lahore zones
+    const DENSE_LAHORE_POINTS = [
+      // Township & Ameer Chowk & College Road
+      { name: "Township Ameer Chowk / College Rd", lat: 31.4320, lng: 74.2886, zone: "township" },
+      { name: "Township Akbar Chowk", lat: 31.4580, lng: 74.3120, zone: "township" },
+      { name: "Township Sector A1 / Commercial", lat: 31.4480, lng: 74.3010, zone: "township" },
+      { name: "Township Quaid-e-Azam Industrial", lat: 31.4410, lng: 74.3210, zone: "township" },
+
+      // Bagrian & Green Town
+      { name: "Bagrian Chowk / Road", lat: 31.4240, lng: 74.3050, zone: "bagrian" },
+      { name: "Green Town Hamdard Chowk", lat: 31.4390, lng: 74.3120, zone: "green_town" },
+      { name: "Green Town Sector D-II", lat: 31.4430, lng: 74.3200, zone: "green_town" },
+
+      // Johar Town
+      { name: "Johar Town G1 Market", lat: 31.4680, lng: 74.2750, zone: "johar_town" },
+      { name: "Johar Town Shaukat Khanum", lat: 31.4820, lng: 74.2810, zone: "johar_town" },
+      { name: "Johar Town Doctors Hospital", lat: 31.4780, lng: 74.2680, zone: "johar_town" },
+      { name: "Johar Town Expo / R1", lat: 31.4620, lng: 74.2580, zone: "johar_town" },
+      { name: "Johar Town Allah Hoo Chowk", lat: 31.4690, lng: 74.2980, zone: "johar_town" },
+
+      // Faisal Town & Model Town
+      { name: "Faisal Town Kotha Pind / Moon", lat: 31.4920, lng: 74.3020, zone: "faisal_town" },
+      { name: "Faisal Town Peco Road", lat: 31.4840, lng: 74.3100, zone: "faisal_town" },
+      { name: "Model Town Link Road", lat: 31.4850, lng: 74.3250, zone: "model_town" },
+      { name: "Model Town Central Commercial", lat: 31.4920, lng: 74.3220, zone: "model_town" },
+      { name: "Model Town C Block Market", lat: 31.4790, lng: 74.3200, zone: "model_town" },
+
+      // Gulberg
+      { name: "Gulberg Main Market", lat: 31.5280, lng: 74.3480, zone: "gulberg" },
+      { name: "Gulberg Liberty Market", lat: 31.5120, lng: 74.3460, zone: "gulberg" },
+      { name: "Gulberg MM Alam Road", lat: 31.5160, lng: 74.3540, zone: "gulberg" },
+      { name: "Gulberg Ghalib Market", lat: 31.5190, lng: 74.3580, zone: "gulberg" },
+      { name: "Gulberg Gurumangat Road", lat: 31.5100, lng: 74.3620, zone: "gulberg" },
+
+      // Purana Lahore (Walled City)
+      { name: "Purana Lahore Data Darbar", lat: 31.5880, lng: 74.3080, zone: "purana_lahore" },
+      { name: "Purana Lahore Bhati Gate", lat: 31.5830, lng: 74.3120, zone: "purana_lahore" },
+      { name: "Purana Lahore Shah Alam Market", lat: 31.5790, lng: 74.3210, zone: "purana_lahore" },
+      { name: "Purana Lahore Delhi Gate", lat: 31.5820, lng: 74.3280, zone: "purana_lahore" },
+      { name: "Purana Lahore Mayo Hospital", lat: 31.5720, lng: 74.3170, zone: "purana_lahore" },
+
+      // Central Lahore
+      { name: "Central Lahore Mall Road", lat: 31.5580, lng: 74.3250, zone: "central_lahore" },
+      { name: "Central Lahore Ganga Ram / Mozang", lat: 31.5510, lng: 74.3200, zone: "central_lahore" },
+      { name: "Central Lahore Shimla Pahari", lat: 31.5620, lng: 74.3350, zone: "central_lahore" },
+      { name: "Central Lahore Garhi Shahu", lat: 31.5640, lng: 74.3480, zone: "central_lahore" },
+
+      // DHA Lahore
+      { name: "DHA Phase 1 H Block", lat: 31.4820, lng: 74.3920, zone: "dha" },
+      { name: "DHA Phase 3 Y Block Commercial", lat: 31.4720, lng: 74.3820, zone: "dha" },
+      { name: "DHA Phase 4 Civic Zone", lat: 31.4680, lng: 74.4020, zone: "dha" },
+      { name: "DHA Phase 5 Commercial Broadway", lat: 31.4550, lng: 74.4250, zone: "dha" },
+      { name: "DHA Phase 6 Main Boulevard", lat: 31.4450, lng: 74.4550, zone: "dha" },
+      { name: "DHA Phase 8 Broadway Commercial", lat: 31.4750, lng: 74.4650, zone: "dha" },
+      { name: "DHA Phase 9 Prism", lat: 31.4250, lng: 74.4250, zone: "dha_phase9_bedian" },
+
+      // Cantt & Saddar
+      { name: "Lahore Cantt Saddar Bazaar", lat: 31.5350, lng: 74.3900, zone: "cantt" },
+      { name: "Lahore Cantt RA Bazaar", lat: 31.5280, lng: 74.3820, zone: "cantt" },
+      { name: "Cavalry Ground Commercial", lat: 31.5120, lng: 74.3720, zone: "cantt" },
+
+      // Allama Iqbal Town & Samanabad
+      { name: "Iqbal Town Moon Market", lat: 31.5150, lng: 74.2780, zone: "iqbal_town" },
+      { name: "Iqbal Town Karim Block", lat: 31.5080, lng: 74.2850, zone: "iqbal_town" },
+      { name: "Iqbal Town Chenab Block", lat: 31.5220, lng: 74.2750, zone: "iqbal_town" },
+      { name: "Samanabad Roundabout", lat: 31.5380, lng: 74.2950, zone: "samanabad" },
+      { name: "Ichhra Bazaar / Ferozepur Rd", lat: 31.5320, lng: 74.3180, zone: "samanabad" },
+
+      // Wapda Town & Valencia & Bahria Town
+      { name: "Wapda Town Roundabout", lat: 31.4320, lng: 74.2720, zone: "wapda_town" },
+      { name: "Wapda Town PIA Road", lat: 31.4410, lng: 74.2780, zone: "wapda_town" },
+      { name: "Valencia Town Commercial", lat: 31.4120, lng: 74.2550, zone: "valencia" },
+      { name: "Bahria Town Talwar Chowk", lat: 31.3700, lng: 74.1800, zone: "bahria_town" },
+      { name: "Bahria Town Safari Mall", lat: 31.3620, lng: 74.1950, zone: "bahria_town" },
+
+      // Shalimar, Baghbanpura & Shahdara
+      { name: "Shalimar Baghbanpura", lat: 31.5850, lng: 74.3800, zone: "shalimar" },
+      { name: "Mughalpura Lal Pul", lat: 31.5720, lng: 74.3750, zone: "shalimar" },
+      { name: "Shahdara Chowk GT Road", lat: 31.6250, lng: 74.3150, zone: "shahdara" },
+      { name: "Harbanspura / Jallo Road", lat: 31.5350, lng: 74.4550, zone: "harbanspura_barki" },
+
+      // Chungi Amar Sidhu, Kahna, Raiwind
+      { name: "Chungi Amar Sidhu / Kot Lakhpat", lat: 31.4640, lng: 74.3520, zone: "chungi_amar_sidhu" },
+      { name: "Kahna / Youhanabad Ferozepur Rd", lat: 31.3900, lng: 74.3650, zone: "kahna_gajjumatta" },
+      { name: "Lake City / Raiwind Road", lat: 31.3750, lng: 74.2450, zone: "lake_city_raiwind" },
+      { name: "Thokar Niaz Baig Multan Rd", lat: 31.4450, lng: 74.2050, zone: "thokar_societies" },
+      { name: "Sabzazar Main Boulevard", lat: 31.5350, lng: 74.2550, zone: "sabzazar_band_road" },
+    ];
+
+    async function startDeepDiscovery() {
+      document.getElementById('statStatus').innerText = 'Authorizing…';
+      log('Fetching Apple MapKit JS JWT Token from local server…', 'log-title');
+
+      const tokenRes = await fetch('/api/map-token');
+      const tokenData = await tokenRes.json();
+      if (!tokenData.token) {
+        log('Failed to get token: ' + JSON.stringify(tokenData), 'log-warn');
+        document.getElementById('statStatus').innerText = 'No Token';
+        return;
+      }
+
+      log('MapKit token received. Initializing MapKit JS SDK…', 'log-info');
+      mapkit.init({
+        authorizationCallback: (done) => done(tokenData.token)
+      });
+
+      document.getElementById('statStatus').innerText = 'Scanning…';
+      log(`Starting dense scan over ${DENSE_LAHORE_POINTS.length} points across all 27 Lahore zones…`, 'log-title');
+
+      const collected = [];
+      const totalPoints = DENSE_LAHORE_POINTS.length;
+
+      for (let i = 0; i < totalPoints; i++) {
+        const pt = DENSE_LAHORE_POINTS[i];
+        document.getElementById('statScanned').innerText = `${i + 1} / ${totalPoints}`;
+        document.getElementById('progressFill').style.width = `${Math.round(((i + 1) / totalPoints) * 100)}%`;
+
+        log(`Scanning Point [${i + 1}/${totalPoints}]: ${pt.name} (${pt.zone})…`, 'log-info');
+
+        const radiusDeg = 1.6 / 111; // 1.6 km fine radius
+        const region = new mapkit.CoordinateRegion(
+          new mapkit.Coordinate(pt.lat, pt.lng),
+          new mapkit.CoordinateSpan(radiusDeg * 2, radiusDeg * 2)
+        );
+
+        // 1. POI Search
+        if (mapkit.PointsOfInterestSearch && mapkit.PointOfInterestFilter) {
+          try {
+            await new Promise((resolve) => {
+              const poi = new mapkit.PointsOfInterestSearch({
+                region,
+                pointOfInterestFilter: mapkit.PointOfInterestFilter.including([
+                  mapkit.PointOfInterestCategory.pharmacy
+                ])
+              });
+              poi.search((err, data) => {
+                if (!err && data?.places) {
+                  for (const p of data.places) {
+                    collected.push({
+                      id: 'amk-poi-' + Math.random().toString(36).substring(2, 9),
+                      appleMapPlaceId: p._originalResult?.id,
+                      name: p.name || 'Pharmacy',
+                      address: p.formattedAddress || (pt.name + ', Lahore'),
+                      lat: p.coordinate.latitude,
+                      lng: p.coordinate.longitude,
+                      phone: p.phoneNumber,
+                      hoursStatus: 'UNKNOWN',
+                      hoursConfidence: 'low',
+                      verificationStatus: 'UNVERIFIED',
+                      dataSource: 'APPLE_MAPS_POI',
+                      zone: pt.zone,
+                      discoveredAt: new Date().toISOString(),
+                      lastUpdated: new Date().toISOString(),
+                      contactStatus: 'NOT_CONTACTED'
+                    });
+                  }
+                }
+                resolve();
+              });
+            });
+          } catch (e) {
+            console.warn('POI search error at', pt.name, e);
+          }
+        }
+
+        // 2. Focused Keywords (pharmacy, chemist, medical store)
+        const terms = ['pharmacy', 'medical store', 'chemist'];
+        for (const term of terms) {
+          try {
+            await new Promise((resolve) => {
+              const s = new mapkit.Search({ region, includePointsOfInterest: true, includeAddresses: false });
+              s.search(term, (err, data) => {
+                if (!err && data?.places) {
+                  for (const p of data.places) {
+                    collected.push({
+                      id: 'amk-kw-' + Math.random().toString(36).substring(2, 9),
+                      appleMapPlaceId: p._originalResult?.id,
+                      name: p.name || 'Pharmacy',
+                      address: p.formattedAddress || (pt.name + ', Lahore'),
+                      lat: p.coordinate.latitude,
+                      lng: p.coordinate.longitude,
+                      phone: p.phoneNumber,
+                      hoursStatus: 'UNKNOWN',
+                      hoursConfidence: 'low',
+                      verificationStatus: 'UNVERIFIED',
+                      dataSource: 'APPLE_MAPS_SEARCH',
+                      zone: pt.zone,
+                      discoveredAt: new Date().toISOString(),
+                      lastUpdated: new Date().toISOString(),
+                      contactStatus: 'NOT_CONTACTED'
+                    });
+                  }
+                }
+                resolve();
+              });
+            });
+            await new Promise(r => setTimeout(r, 120)); // friendly pacing
+          } catch (e) {
+            console.warn('Search error at', pt.name, e);
+          }
+        }
+
+        document.getElementById('statFound').innerText = collected.length;
+      }
+
+      log(`Scan complete! Total records collected: ${collected.length}. Now saving new unique pharmacies to server…`, 'log-title');
+      document.getElementById('statStatus').innerText = 'Saving…';
+
+      // Send to server to deduplicate and save directly into sampleData.ts
+      try {
+        const saveRes = await fetch('/api/save-discovered-pharmacies', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pharmacies: collected })
+        });
+        const saveResult = await saveRes.json();
+
+        document.getElementById('statNew').innerText = saveResult.added || 0;
+        document.getElementById('statStatus').innerText = '✅ Complete';
+        log(`🎉 SUCCESS: Added ${saveResult.added} brand new pharmacies to sampleData.ts! Total Lahore dataset is now ${saveResult.total} pharmacies!`, 'log-success');
+        console.log('DISCOVERY_FINISHED_SUCCESS', saveResult);
+      } catch (e) {
+        log('Failed to save to server: ' + e.message, 'log-warn');
+        document.getElementById('statStatus').innerText = 'Save Error';
+      }
+    }
+
+    window.addEventListener('load', () => {
+      startDeepDiscovery();
+    });
+  </script>
+</body>
+</html>

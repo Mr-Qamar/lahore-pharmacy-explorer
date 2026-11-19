@@ -163,26 +163,34 @@ export function usePharmacySearch() {
     let completed = 0;
 
     for (const cell of LAHORE_SEARCH_GRID) {
-      // POI category search per cell
-      const poiResults = await searchPOICategory(cell.lat, cell.lng, 4);
+      // POI category search per cell with fine 1.8km radius for street-level discovery
+      const poiResults = await searchPOICategory(cell.lat, cell.lng, 1.8);
       allFound.push(...poiResults);
       completed++;
-      setIsSearching(true, `Searching ${cell.label}… (${completed}/${totalOps})`);
+      setIsSearching(true, `Scanning ${cell.label}… (${completed}/${totalOps})`);
 
-      // Text search per term per cell
-      for (const term of PHARMACY_SEARCH_TERMS) {
-        const textResults = await searchSingleRegion(cell.lat, cell.lng, `${term} Lahore`, 4);
+      // Focused search terms per commercial cell
+      const activeTerms = ['pharmacy', 'medical store', 'chemist'];
+      for (const term of activeTerms) {
+        const textResults = await searchSingleRegion(cell.lat, cell.lng, `${term} ${cell.label} Lahore`, 1.8);
         allFound.push(...textResults);
         completed++;
         setIsSearching(true, `"${term}" in ${cell.label}… (${completed}/${totalOps})`);
         // Throttle to avoid rate limiting
-        await new Promise((r) => setTimeout(r, 300));
+        await new Promise((r) => setTimeout(r, 120));
       }
     }
 
     const unique = deduplicate(allFound);
     addPharmacies(unique);
-    setIsSearching(false, `Found ${unique.length} unique pharmacies`);
+    try {
+      fetch('http://localhost:3001/api/save-discovered-pharmacies', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pharmacies: unique }),
+      }).catch(() => {});
+    } catch {}
+    setIsSearching(false, `Discovered ${unique.length} unique pharmacies across Lahore!`);
   }, [mapkitStatus.mode, searchPOICategory, searchSingleRegion, deduplicate, addPharmacies, setIsSearching]);
 
   /**
@@ -234,9 +242,146 @@ export function usePharmacySearch() {
 
     const unique = deduplicate(allFound);
     addPharmacies(unique);
+    try {
+      fetch('http://localhost:3001/api/save-discovered-pharmacies', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pharmacies: unique }),
+      }).catch(() => {});
+    } catch {}
     setIsSearching(false, `Added ${unique.length} live places near ${zone.name}`);
   }, [mapkitStatus.mode, searchPOICategory, searchSingleRegion, deduplicate, addPharmacies, setIsSearching]);
 
-  return { runCityWideSearch, runZoneSearch };
+  /**
+   * Search current visible viewport on Apple Maps and extract all registered pharmacies
+   */
+  const searchViewport = useCallback(
+    async (centerLat: number, centerLng: number, spanLat: number = 0.015, spanLng: number = 0.015): Promise<number> => {
+      if (mapkitStatus.mode !== 'live') {
+        alert('Apple MapKit JS is offline or in mock mode. Live token server is required to query Apple Maps.');
+        return 0;
+      }
+      if (!window.mapkit) return 0;
+
+      setIsSearching(true, 'Scanning Apple Maps in visible area...');
+
+      const effectiveSpanLat = Math.min(Math.max(spanLat, 0.002), 0.08);
+      const effectiveSpanLng = Math.min(Math.max(spanLng, 0.002), 0.08);
+
+      const region = new window.mapkit.CoordinateRegion(
+        new window.mapkit.Coordinate(centerLat, centerLng),
+        new window.mapkit.CoordinateSpan(effectiveSpanLat, effectiveSpanLng)
+      );
+
+      const allFound: Pharmacy[] = [];
+
+      // 1. POI Search in this viewport region
+      if (window.mapkit.PointsOfInterestSearch && window.mapkit.PointOfInterestFilter) {
+        try {
+          const poiSearch = new window.mapkit.PointsOfInterestSearch({
+            region,
+            pointOfInterestFilter: window.mapkit.PointOfInterestFilter.including([
+              window.mapkit.PointOfInterestCategory.pharmacy,
+            ]),
+          });
+
+          await new Promise<void>((resolve) => {
+            poiSearch.search((err: unknown, data: { places: mapkit.Place[] }) => {
+              if (!err && data?.places) {
+                for (const place of data.places) {
+                  const coord = place.coordinate;
+                  allFound.push({
+                    id: generateId('poi'),
+                    appleMapPlaceId: (place as unknown as { _originalResult?: { id?: string } })._originalResult?.id,
+                    name: place.name || 'Pharmacy',
+                    address: place.formattedAddress || 'Lahore',
+                    lat: coord.latitude,
+                    lng: coord.longitude,
+                    phone: (place as unknown as { phoneNumber?: string }).phoneNumber,
+                    hoursStatus: 'UNKNOWN',
+                    hoursConfidence: 'low',
+                    verificationStatus: 'UNVERIFIED',
+                    contactStatus: 'NOT_CONTACTED',
+                    dataSource: 'APPLE_MAPS_POI',
+                    zone: assignZone(coord.latitude, coord.longitude),
+                    discoveredAt: new Date().toISOString(),
+                    lastUpdated: new Date().toISOString(),
+                  });
+                }
+              }
+              resolve();
+            });
+          });
+        } catch (e) {
+          console.warn('Viewport POI notice:', e);
+        }
+      }
+
+      // 2. Focused text queries in this viewport
+      const terms = ['pharmacy', 'medical store', 'chemist'];
+      for (const term of terms) {
+        try {
+          const search = new window.mapkit.Search({
+            region,
+            includePointsOfInterest: true,
+            includeAddresses: false,
+          });
+
+          await new Promise<void>((resolve) => {
+            search.search(term, (err: unknown, data: { places: mapkit.Place[] }) => {
+              if (!err && data?.places) {
+                for (const place of data.places) {
+                  const coord = place.coordinate;
+                  allFound.push({
+                    id: generateId('amk'),
+                    appleMapPlaceId: (place as unknown as { _originalResult?: { id?: string } })._originalResult?.id,
+                    name: place.name || 'Pharmacy',
+                    address: place.formattedAddress || 'Lahore',
+                    lat: coord.latitude,
+                    lng: coord.longitude,
+                    phone: (place as unknown as { phoneNumber?: string }).phoneNumber,
+                    hoursStatus: 'UNKNOWN',
+                    hoursConfidence: 'low',
+                    verificationStatus: 'UNVERIFIED',
+                    contactStatus: 'NOT_CONTACTED',
+                    dataSource: 'APPLE_MAPS_SEARCH',
+                    zone: assignZone(coord.latitude, coord.longitude),
+                    discoveredAt: new Date().toISOString(),
+                    lastUpdated: new Date().toISOString(),
+                  });
+                }
+              }
+              resolve();
+            });
+          });
+          await new Promise((r) => setTimeout(r, 150));
+        } catch (e) {
+          console.warn('Viewport search notice:', e);
+        }
+      }
+
+      const unique = deduplicate(allFound);
+      const beforeCount = usePharmacyStore.getState().pharmacies.length;
+      addPharmacies(unique);
+      const afterCount = usePharmacyStore.getState().pharmacies.length;
+      const added = afterCount - beforeCount;
+
+      if (unique.length > 0) {
+        try {
+          fetch('http://localhost:3001/api/save-discovered-pharmacies', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pharmacies: unique }),
+          }).catch(() => {});
+        } catch {}
+      }
+
+      setIsSearching(false, `Found ${unique.length} Apple Maps places (${added} new saved)`);
+      return added;
+    },
+    [mapkitStatus.mode, setIsSearching, deduplicate, addPharmacies]
+  );
+
+  return { runCityWideSearch, runZoneSearch, searchViewport };
 }
 

@@ -14,10 +14,14 @@ declare namespace mapkit {
 
   class CoordinateSpan {
     constructor(latitudeDelta: number, longitudeDelta: number);
+    latitudeDelta: number;
+    longitudeDelta: number;
   }
 
   class CoordinateRegion {
     constructor(center: Coordinate, span: CoordinateSpan);
+    center: Coordinate;
+    span: CoordinateSpan;
   }
 
   class CameraZoomRange {

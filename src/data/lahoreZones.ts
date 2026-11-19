@@ -440,27 +440,70 @@ export const LAHORE_BOUNDARY: [number, number][] = [
 // Lahore approximate area in km²
 export const LAHORE_AREA_KM2 = 1772;
 
-// Search grid for multi-area discovery
-// Lahore bounding box divided into a 4×4 grid of search centers
-export const LAHORE_SEARCH_GRID = (() => {
-  const latMin = 31.30, latMax = 31.72;
-  const lngMin = 74.08, lngMax = 74.55;
-  const rows = 4, cols = 4;
-  const latStep = (latMax - latMin) / rows;
-  const lngStep = (lngMax - lngMin) / cols;
-  const centers: Array<{ lat: number; lng: number; label: string }> = [];
+// Search grid for multi-area deep pharmacy discovery
+// Real commercial hubs across all 27 Lahore zones to find street-level pharmacies
+export const LAHORE_SEARCH_GRID: Array<{ lat: number; lng: number; label: string }> = [
+  // Township, Bagrian, Green Town & College Road
+  { lat: 31.4320, lng: 74.2886, label: "Township Ameer Chowk & College Rd" },
+  { lat: 31.4580, lng: 74.3120, label: "Township Akbar Chowk" },
+  { lat: 31.4480, lng: 74.3010, label: "Township Sector A1 / Commercial" },
+  { lat: 31.4240, lng: 74.3050, label: "Bagrian Chowk & Road" },
+  { lat: 31.4390, lng: 74.3120, label: "Green Town Hamdard Chowk" },
 
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      centers.push({
-        lat: latMin + (r + 0.5) * latStep,
-        lng: lngMin + (c + 0.5) * lngStep,
-        label: `Grid-${r}-${c}`,
-      });
-    }
-  }
-  return centers;
-})();
+  // Johar Town & Faisal Town
+  { lat: 31.4680, lng: 74.2750, label: "Johar Town G1 Market" },
+  { lat: 31.4820, lng: 74.2810, label: "Johar Town Shaukat Khanum & R1" },
+  { lat: 31.4780, lng: 74.2680, label: "Johar Town Doctors Hospital" },
+  { lat: 31.4690, lng: 74.2980, label: "Johar Town Allah Hoo Chowk" },
+  { lat: 31.4920, lng: 74.3020, label: "Faisal Town Kotha Pind & Moon" },
+  { lat: 31.4840, lng: 74.3100, label: "Faisal Town Peco Road" },
+
+  // Gulberg & Model Town
+  { lat: 31.5280, lng: 74.3480, label: "Gulberg Main Market" },
+  { lat: 31.5120, lng: 74.3460, label: "Gulberg Liberty Market & MM Alam" },
+  { lat: 31.5190, lng: 74.3580, label: "Gulberg Ghalib Market & Gurumangat" },
+  { lat: 31.4850, lng: 74.3250, label: "Model Town Link Road" },
+  { lat: 31.4920, lng: 74.3220, label: "Model Town Central Commercial" },
+  { lat: 31.4790, lng: 74.3200, label: "Model Town C Block" },
+
+  // Purana Lahore (Walled City) & Central Lahore
+  { lat: 31.5880, lng: 74.3080, label: "Purana Lahore Data Darbar" },
+  { lat: 31.5830, lng: 74.3120, label: "Purana Lahore Bhati & Lohari Gate" },
+  { lat: 31.5790, lng: 74.3210, label: "Purana Lahore Shah Alam Market" },
+  { lat: 31.5820, lng: 74.3280, label: "Purana Lahore Delhi Gate" },
+  { lat: 31.5720, lng: 74.3170, label: "Purana Lahore Mayo Hospital" },
+  { lat: 31.5580, lng: 74.3250, label: "Central Lahore Mall Road" },
+  { lat: 31.5510, lng: 74.3200, label: "Central Lahore Ganga Ram & Mozang" },
+  { lat: 31.5640, lng: 74.3480, label: "Central Lahore Garhi Shahu" },
+
+  // DHA Lahore & Cantt
+  { lat: 31.4820, lng: 74.3920, label: "DHA Phase 1 H Block" },
+  { lat: 31.4720, lng: 74.3820, label: "DHA Phase 3 Y Block Commercial" },
+  { lat: 31.4680, lng: 74.4020, label: "DHA Phase 4 Civic Zone" },
+  { lat: 31.4550, lng: 74.4250, label: "DHA Phase 5 Broadway" },
+  { lat: 31.4450, lng: 74.4550, label: "DHA Phase 6 Main Boulevard" },
+  { lat: 31.5350, lng: 74.3900, label: "Lahore Cantt Saddar Bazaar" },
+  { lat: 31.5120, lng: 74.3720, label: "Cavalry Ground Commercial" },
+
+  // Iqbal Town, Samanabad, Wapda Town, Valencia, Bahria
+  { lat: 31.5150, lng: 74.2780, label: "Iqbal Town Moon Market" },
+  { lat: 31.5080, lng: 74.2850, label: "Iqbal Town Karim Block" },
+  { lat: 31.5380, lng: 74.2950, label: "Samanabad Roundabout" },
+  { lat: 31.5320, lng: 74.3180, label: "Ichhra Bazaar & Ferozepur Rd" },
+  { lat: 31.4320, lng: 74.2720, label: "Wapda Town Roundabout" },
+  { lat: 31.4410, lng: 74.2780, label: "Wapda Town PIA Road" },
+  { lat: 31.4120, lng: 74.2550, label: "Valencia Town Commercial" },
+  { lat: 31.3700, lng: 74.1800, label: "Bahria Town Talwar Chowk" },
+
+  // Shalimar, Shahdara, Kot Lakhpat, Raiwind
+  { lat: 31.5850, lng: 74.3800, label: "Shalimar Baghbanpura" },
+  { lat: 31.6250, lng: 74.3150, label: "Shahdara Chowk GT Road" },
+  { lat: 31.4640, lng: 74.3520, label: "Chungi Amar Sidhu & Kot Lakhpat" },
+  { lat: 31.3750, lng: 74.2450, label: "Lake City & Raiwind Road" },
+  { lat: 31.4450, lng: 74.2050, label: "Thokar Niaz Baig Multan Road" },
+  { lat: 31.5350, lng: 74.2550, label: "Sabzazar Main Boulevard" },
+  { lat: 31.5350, lng: 74.4550, label: "Harbanspura & Barki Road" },
+];
 
 // Search terms to use for each grid cell
 export const PHARMACY_SEARCH_TERMS = [

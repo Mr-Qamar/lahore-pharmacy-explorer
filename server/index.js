@@ -34,7 +34,8 @@ app.use(cors({
     'http://127.0.0.1:4173'
   ] 
 }));
-app.use(express.json());
+app.use(express.json({ limit: '20mb' }));
+app.use(express.static(__dirname));
 
 // Health check
 app.get('/api/health', (req, res) => {
@@ -104,6 +105,70 @@ app.get('/api/map-token', (req, res) => {
   } catch (error) {
     console.error('Token generation error:', error.message);
     return res.status(500).json({ error: 'Failed to generate MapKit token', details: error.message });
+  }
+});
+
+/**
+ * Save newly discovered pharmacies to sampleData.ts
+ */
+app.post('/api/save-discovered-pharmacies', (req, res) => {
+  try {
+    const { pharmacies: incoming } = req.body;
+    if (!Array.isArray(incoming) || incoming.length === 0) {
+      return res.json({ success: true, added: 0 });
+    }
+
+    const sampleDataPath = path.resolve(__dirname, '../src/data/sampleData.ts');
+    const content = fs.readFileSync(sampleDataPath, 'utf8');
+
+    const match = content.match(/export const SAMPLE_PHARMACIES: Pharmacy\[\] = (\[[\s\S]*?\]);\s*$/);
+    if (!match) {
+      return res.status(500).json({ error: 'Could not parse sampleData.ts' });
+    }
+
+    const existingPharmacies = JSON.parse(match[1]);
+    const existingIds = new Set(existingPharmacies.map((p) => p.id));
+    const existingPlaceIds = new Set(existingPharmacies.map((p) => p.appleMapPlaceId).filter(Boolean));
+
+    const newToAdd = [];
+    for (const p of incoming) {
+      if (existingIds.has(p.id)) continue;
+      if (p.appleMapPlaceId && existingPlaceIds.has(p.appleMapPlaceId)) continue;
+
+      // Duplicate check: within 8 meters, or within 35 meters with matching name
+      const isDuplicate = existingPharmacies.some((existing) => {
+        const dLat = (existing.lat - p.lat) * 111000;
+        const dLng = (existing.lng - p.lng) * 111000 * Math.cos(p.lat * (Math.PI / 180));
+        const dist = Math.sqrt(dLat * dLat + dLng * dLng);
+        if (dist < 8) return true;
+        if (dist < 35) {
+          const n1 = existing.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+          const n2 = p.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+          if (n1 === n2 || (n1.length > 5 && n2.length > 5 && (n1.includes(n2) || n2.includes(n1)))) {
+            return true;
+          }
+        }
+        return false;
+      });
+
+      if (!isDuplicate) {
+        newToAdd.push(p);
+        existingPharmacies.push(p);
+        existingIds.add(p.id);
+        if (p.appleMapPlaceId) existingPlaceIds.add(p.appleMapPlaceId);
+      }
+    }
+
+    if (newToAdd.length > 0) {
+      const newContent = `// 100% Real Lahore Pharmacies fetched from Official Apple Maps Server API (filtered to Lahore City Boundary)\n// Total records: ${existingPharmacies.length}\n\nimport type { Pharmacy } from '../types';\n\nexport const SAMPLE_PHARMACIES: Pharmacy[] = ${JSON.stringify(existingPharmacies, null, 2)};\n`;
+      fs.writeFileSync(sampleDataPath, newContent, 'utf8');
+      console.log(`[${new Date().toISOString()}] Successfully saved ${newToAdd.length} newly discovered pharmacies to sampleData.ts (Total: ${existingPharmacies.length})`);
+    }
+
+    return res.json({ success: true, added: newToAdd.length, total: existingPharmacies.length });
+  } catch (err) {
+    console.error('Error saving pharmacies:', err);
+    return res.status(500).json({ error: err.message });
   }
 });
 

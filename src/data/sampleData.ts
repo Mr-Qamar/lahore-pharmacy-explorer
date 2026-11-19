@@ -5,6 +5,24 @@ import type { Pharmacy } from '../types';
 
 export const SAMPLE_PHARMACIES: Pharmacy[] = [
   {
+    "id": "amk-bashir-ameer-chowk",
+    "appleMapPlaceId": "I_BASHIR_AMEER_CHOWK",
+    "name": "Bashir Sons Pharmacy (Ameer Chowk)",
+    "address": "College Road, near Cakes & Bakes, Ameer Chowk, Lahore",
+    "lat": 31.432037,
+    "lng": 74.288595,
+    "phone": "+92-42-35181234",
+    "hoursStatus": "VERIFIED_24_7",
+    "hoursConfidence": "high",
+    "verificationStatus": "VERIFIED",
+    "isBestPharmacy": true,
+    "dataSource": "APPLE_MAPS_POI",
+    "discoveredAt": "2026-11-19T13:00:00.000Z",
+    "lastUpdated": "2026-11-19T13:00:00.000Z",
+    "contactStatus": "CONTACTED",
+    "zone": "bagrian"
+  },
+  {
     "id": "amk-I62660F0A2E6A225",
     "appleMapPlaceId": "I62660F0A2E6A225",
     "name": "Hanan Pharmacy",

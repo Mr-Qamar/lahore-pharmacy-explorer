@@ -6,8 +6,9 @@ import L from 'leaflet';
 import { usePharmacyStore } from '../store/pharmacyStore';
 import { LAHORE_CENTER, LAHORE_ZONES, LAHORE_SPAN, LAHORE_BOUNDARY } from '../data/lahoreZones';
 import { MARKER_COLORS, MARKER_LABELS, getPharmacyMarkerColor, computeZoneCoverageSummary, computeMeasurement } from '../utils/geoUtils';
+import { usePharmacySearch } from '../hooks/usePharmacySearch';
 import type { Pharmacy, LahoreZone, MeasurePoint } from '../types';
-import { Layers, MapPin, Plus, Sparkles, Ruler, X, Target, Shuffle } from 'lucide-react';
+import { Layers, MapPin, Plus, Sparkles, Ruler, X, Target, Shuffle, Search, Radar, Loader2 } from 'lucide-react';
 
 const COVERAGE_RADIUS_M = 1500; // 1.5 km geodesic radius
 
@@ -16,17 +17,20 @@ const TILE_PROVIDERS = {
     url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
     attribution: '&copy; OpenStreetMap contributors',
     className: 'dark-gis-tiles',
-    maxZoom: 19,
+    maxZoom: 22,
+    maxNativeZoom: 19,
   },
   streets: {
     url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
     attribution: '&copy; OpenStreetMap contributors',
-    maxZoom: 19,
+    maxZoom: 22,
+    maxNativeZoom: 19,
   },
   satellite: {
     url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
     attribution: 'Tiles &copy; Esri',
-    maxZoom: 18,
+    maxZoom: 22,
+    maxNativeZoom: 18,
   },
 };
 
@@ -35,25 +39,25 @@ function createLeafletMarkerIcon(p: Pharmacy, isSelected: boolean, isMatchHighli
   const glyph = p.isBestPharmacy
     ? '★'
     : p.verificationStatus === 'VERIFIED_PLUS'
-    ? 'V+'
-    : p.verificationStatus === 'VERIFIED'
-    ? '✓'
-    : p.hoursStatus === 'VERIFIED_24_7'
-    ? '24'
-    : p.hoursStatus === 'REPORTED_24_7'
-    ? '★'
-    : '＋';
+      ? 'V+'
+      : p.verificationStatus === 'VERIFIED'
+        ? '✓'
+        : p.hoursStatus === 'VERIFIED_24_7'
+          ? '24'
+          : p.hoursStatus === 'REPORTED_24_7'
+            ? '★'
+            : '＋';
   const size = isSelected ? 32 : isMatchHighlighted ? 29 : 26;
   const half = Math.floor(size / 2);
   const borderColor = p.verificationStatus === 'VERIFIED_PLUS'
     ? '#fde047'
     : p.verificationStatus === 'VERIFIED'
-    ? '#86efac'
-    : isMatchHighlighted
-    ? '#fde047'
-    : isSelected
-    ? '#fff'
-    : 'rgba(255,255,255,0.85)';
+      ? '#86efac'
+      : isMatchHighlighted
+        ? '#fde047'
+        : isSelected
+          ? '#fff'
+          : 'rgba(255,255,255,0.85)';
   return L.divIcon({
     className: 'custom-pharmacy-pin',
     html: `
@@ -102,7 +106,51 @@ export function MapView() {
   const isMeasuringRef = useRef(isMeasuring);
   isMeasuringRef.current = isMeasuring;
 
-  const handleMeasureClickRef = useRef<(pt: MeasurePoint) => void>(() => {});
+  const { searchViewport } = usePharmacySearch();
+  const [isScanningApple, setIsScanningApple] = useState(false);
+  const [scanResultToast, setScanResultToast] = useState<string | null>(null);
+
+  const handleScanAppleViewport = async () => {
+    if (isScanningApple) return;
+    setIsScanningApple(true);
+    setScanResultToast('Scanning Apple Maps for pharmacies in this visible area...');
+    try {
+      let cLat = LAHORE_CENTER.lat;
+      let cLng = LAHORE_CENTER.lng;
+      let sLat = 0.012;
+      let sLng = 0.012;
+
+      if (isApple && appleMapRef.current?.region) {
+        cLat = appleMapRef.current.region.center.latitude;
+        cLng = appleMapRef.current.region.center.longitude;
+        sLat = appleMapRef.current.region.span.latitudeDelta;
+        sLng = appleMapRef.current.region.span.longitudeDelta;
+      } else if (leafletMapRef.current) {
+        const center = leafletMapRef.current.getCenter();
+        const bounds = leafletMapRef.current.getBounds();
+        cLat = center.lat;
+        cLng = center.lng;
+        sLat = bounds.getNorth() - bounds.getSouth();
+        sLng = bounds.getEast() - bounds.getWest();
+      }
+
+      const added = await searchViewport(cLat, cLng, sLat, sLng);
+      setScanResultToast(
+        added > 0
+          ? `✅ Found & added ${added} registered pharmacies from Apple Maps in this area!`
+          : `Apple Maps checked: all registered pharmacies in this area are already loaded.`
+      );
+      setTimeout(() => setScanResultToast(null), 5000);
+    } catch (e) {
+      console.error(e);
+      setScanResultToast('Could not complete Apple Maps scan.');
+      setTimeout(() => setScanResultToast(null), 3500);
+    } finally {
+      setIsScanningApple(false);
+    }
+  };
+
+  const handleMeasureClickRef = useRef<(pt: MeasurePoint) => void>(() => { });
   handleMeasureClickRef.current = (pt: MeasurePoint) => {
     setMeasurePoints((prev) => {
       if (prev.length >= 2) {
@@ -222,9 +270,19 @@ export function MapView() {
     if (!leafletContainerRef.current) return;
     if (leafletMapRef.current) return;
 
+    // Restrict map to Lahore bounds only — prevents loading tiles outside Lahore
+    const lahoreBounds = L.latLngBounds(
+      [31.30, 74.08],  // southwest corner
+      [31.72, 74.58],  // northeast corner
+    );
+
     const map = L.map(leafletContainerRef.current, {
       center: [LAHORE_CENTER.lat, LAHORE_CENTER.lng],
       zoom: 12,
+      minZoom: 11,
+      maxZoom: 22,
+      maxBounds: lahoreBounds,
+      maxBoundsViscosity: 1.0,
       zoomControl: true,
       attributionControl: false,
     });
@@ -358,7 +416,6 @@ export function MapView() {
       const zName = LAHORE_ZONES.find((z) => z.id === p.zone)?.name || 'Lahore';
 
       const icon = createLeafletMarkerIcon(p, isSelected, isMatchHighlighted);
-
       const marker = L.marker([p.lat, p.lng], { icon });
       marker.on('click', (e) => {
         L.DomEvent.stopPropagation(e);
@@ -425,7 +482,7 @@ export function MapView() {
       const timer = setTimeout(() => {
         try {
           leafletMapRef.current?.invalidateSize();
-        } catch {}
+        } catch { }
       }, 150);
       return () => clearTimeout(timer);
     }
@@ -450,6 +507,7 @@ export function MapView() {
           showsCompass: window.mapkit.FeatureVisibility.Adaptive,
           showsZoomControl: true,
           showsMapTypeControl: true,
+          showsPointsOfInterest: true,
           isScrollEnabled: true,
           isZoomEnabled: true,
           mapType: window.mapkit.Map.MapTypes.Standard,
@@ -460,7 +518,8 @@ export function MapView() {
           typeof appleMap.setCameraZoomRangeAnimated === 'function'
         ) {
           try {
-            const zoomRange = new window.mapkit.CameraZoomRange(650, 150000);
+            // minCameraDistance: 15 meters allows extreme street and building zoom just like maps.apple.com!
+            const zoomRange = new window.mapkit.CameraZoomRange(15, 150000);
             appleMap.setCameraZoomRangeAnimated(zoomRange, false);
           } catch (e) {
             console.warn('Camera zoom range notice:', e);
@@ -468,6 +527,25 @@ export function MapView() {
         }
 
         appleMapRef.current = appleMap;
+
+        // Enable right-click anywhere on Apple Maps to add a pharmacy
+        const container = appleContainerRef.current;
+        const handleAppleContextMenu = (e: MouseEvent) => {
+          e.preventDefault();
+          if (appleMap && typeof appleMap.convertPointOnPageToCoordinate === 'function') {
+            try {
+              const domPoint = new DOMPoint(e.pageX, e.pageY);
+              const coord = appleMap.convertPointOnPageToCoordinate(domPoint);
+              if (coord) {
+                setAddModalCoords({ lat: coord.latitude, lng: coord.longitude });
+              }
+            } catch (err) {
+              console.warn('Apple context menu error:', err);
+            }
+          }
+        };
+        container?.addEventListener('contextmenu', handleAppleContextMenu);
+
         appleMap.addEventListener('single-tap', (e: unknown) => {
           if (isMeasuringRef.current) {
             const evt = e as { pointOnPage?: DOMPoint };
@@ -479,7 +557,7 @@ export function MapView() {
                   lng: coord.longitude,
                   name: `Map Point (${coord.latitude.toFixed(4)}, ${coord.longitude.toFixed(4)})`,
                 });
-              } catch {}
+              } catch { }
             }
             return;
           }
@@ -518,7 +596,7 @@ export function MapView() {
     for (const [, poly] of applePolygonsRef.current) {
       try {
         map.removeOverlay(poly);
-      } catch {}
+      } catch { }
     }
     applePolygonsRef.current.clear();
 
@@ -617,14 +695,14 @@ export function MapView() {
         const glyph = p.isBestPharmacy
           ? '★'
           : p.verificationStatus === 'VERIFIED_PLUS'
-          ? '★'
-          : p.verificationStatus === 'VERIFIED'
-          ? '✓'
-          : p.hoursStatus === 'VERIFIED_24_7'
-          ? '24'
-          : p.hoursStatus === 'REPORTED_24_7'
-          ? '★'
-          : '＋';
+            ? '★'
+            : p.verificationStatus === 'VERIFIED'
+              ? '✓'
+              : p.hoursStatus === 'VERIFIED_24_7'
+                ? '24'
+                : p.hoursStatus === 'REPORTED_24_7'
+                  ? '★'
+                  : '＋';
         const zName = LAHORE_ZONES.find((z) => z.id === p.zone)?.name || 'Lahore';
         const annot = new window.mapkit.MarkerAnnotation(coord, {
           title: p.name,
@@ -646,7 +724,7 @@ export function MapView() {
               pharmacyId: p.id,
             });
             setTimeout(() => {
-              try { annot.selected = false; } catch {}
+              try { annot.selected = false; } catch { }
             }, 50);
             return;
           }
@@ -668,7 +746,7 @@ export function MapView() {
             annot.element.addEventListener('mouseenter', () => {
               try {
                 annot.titleVisibility = window.mapkit.FeatureVisibility.Visible;
-              } catch {}
+              } catch { }
               hoverPharmacy(p.id);
             });
             annot.element.addEventListener('mouseleave', () => {
@@ -676,7 +754,7 @@ export function MapView() {
                 if (!showSearchTitles) {
                   annot.titleVisibility = window.mapkit.FeatureVisibility.Hidden;
                 }
-              } catch {}
+              } catch { }
               hoverPharmacy(null);
             });
           }
@@ -795,10 +873,10 @@ export function MapView() {
     const appleMap = appleMapRef.current;
     if (appleMap && window.mapkit) {
       for (const ov of appleMeasureOverlaysRef.current.overlays) {
-        try { appleMap.removeOverlay(ov); } catch {}
+        try { appleMap.removeOverlay(ov); } catch { }
       }
       for (const ann of appleMeasureOverlaysRef.current.annotations) {
-        try { appleMap.removeAnnotation(ann); } catch {}
+        try { appleMap.removeAnnotation(ann); } catch { }
       }
       appleMeasureOverlaysRef.current = { overlays: [], annotations: [] };
 
@@ -814,7 +892,7 @@ export function MapView() {
           });
           appleMap.addAnnotation(ann);
           appleMeasureOverlaysRef.current.annotations.push(ann);
-        } catch {}
+        } catch { }
       });
 
       if (measurePoints.length === 2 && typeof window.mapkit.PolylineOverlay === 'function') {
@@ -832,7 +910,7 @@ export function MapView() {
           });
           appleMap.addOverlay(polyline);
           appleMeasureOverlaysRef.current.overlays.push(polyline);
-        } catch {}
+        } catch { }
       }
     }
   }, [measurePoints, measureResult]);
@@ -899,9 +977,8 @@ export function MapView() {
             <div className="bg-gis-bg/80 border border-gis-border/50 rounded-lg p-2">
               <span className="text-[10px] text-gis-muted block font-medium">Coverage Level</span>
               <div className="flex items-baseline gap-1">
-                <span className={`text-sm font-bold font-mono ${
-                  zoneSummary.coveragePercentage >= 80 ? 'text-emerald-400' : zoneSummary.coveragePercentage >= 50 ? 'text-amber-400' : 'text-red-400'
-                }`}>
+                <span className={`text-sm font-bold font-mono ${zoneSummary.coveragePercentage >= 80 ? 'text-emerald-400' : zoneSummary.coveragePercentage >= 50 ? 'text-amber-400' : 'text-red-400'
+                  }`}>
                   {zoneSummary.coveragePercentage}%
                 </span>
                 <span className="text-[9px] text-gis-muted uppercase">
@@ -963,15 +1040,14 @@ export function MapView() {
       {/* ── Floating Sparse 1.5 km Grid HUD ── */}
       {filter.sparseCoverageFilter && (
         <div
-          className={`absolute left-3 z-[1000] bg-gis-panel/95 backdrop-blur-md border border-cyan-500/60 rounded-xl px-3.5 py-2.5 shadow-2xl text-gis-text max-w-[340px] flex items-center justify-between gap-3 ${
-            zoneSummary && isSearchActive
+          className={`absolute left-3 z-[1000] bg-gis-panel/95 backdrop-blur-md border border-cyan-500/60 rounded-xl px-3.5 py-2.5 shadow-2xl text-gis-text max-w-[340px] flex items-center justify-between gap-3 ${zoneSummary && isSearchActive
               ? 'top-[365px]'
               : zoneSummary
-              ? 'top-[295px]'
-              : isSearchActive
-              ? 'top-[75px]'
-              : 'top-3'
-          }`}
+                ? 'top-[295px]'
+                : isSearchActive
+                  ? 'top-[75px]'
+                  : 'top-3'
+            }`}
         >
           <div className="min-w-0">
             <div className="text-[11px] font-bold text-cyan-400 flex items-center gap-1.5 truncate">
@@ -1005,9 +1081,8 @@ export function MapView() {
       {/* ── Floating Multi-Branch Search HUD ── */}
       {isSearchActive && (
         <div
-          className={`absolute left-3 z-[1000] bg-gis-panel/95 backdrop-blur-md border border-amber-500/60 rounded-xl px-3.5 py-2.5 shadow-2xl text-gis-text max-w-[340px] flex items-center justify-between gap-3 ${
-            zoneSummary ? 'top-[295px]' : 'top-3'
-          }`}
+          className={`absolute left-3 z-[1000] bg-gis-panel/95 backdrop-blur-md border border-amber-500/60 rounded-xl px-3.5 py-2.5 shadow-2xl text-gis-text max-w-[340px] flex items-center justify-between gap-3 ${zoneSummary ? 'top-[295px]' : 'top-3'
+            }`}
         >
           <div className="min-w-0">
             <div className="text-[11px] font-bold text-amber-400 truncate">
@@ -1039,17 +1114,24 @@ export function MapView() {
         </div>
       )}
 
+      {/* ── Live Apple Maps Scan Toast ── */}
+      {scanResultToast && (
+        <div className="absolute top-14 left-1/2 -translate-x-1/2 z-[1050] bg-gis-panel/95 backdrop-blur-md border border-emerald-500/80 rounded-xl px-4 py-2.5 shadow-2xl text-gis-text text-xs flex items-center gap-2.5">
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
+          <span className="font-semibold text-white">{scanResultToast}</span>
+        </div>
+      )}
+
       {/* ── Top Map Action Toolbar ── */}
       <div className="absolute top-3 right-3 z-[1000] flex flex-wrap justify-end items-center gap-2 max-w-[calc(100%-24px)]">
         {/* Map Engine Toggle */}
         <div className="bg-gis-panel/90 backdrop-blur-md border border-gis-border rounded-lg shadow-lg flex items-center p-0.5">
           <button
             onClick={() => setMapSettings({ mapProvider: 'apple' })}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded text-xs font-semibold transition-all ${
-              isApple
+            className={`flex items-center gap-1.5 px-3 py-1 rounded text-xs font-semibold transition-all ${isApple
                 ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow'
                 : 'text-gis-muted hover:text-gis-text'
-            }`}
+              }`}
             title="Official Apple Maps Engine"
           >
             <span> Apple Maps</span>
@@ -1059,11 +1141,10 @@ export function MapView() {
           </button>
           <button
             onClick={() => setMapSettings({ mapProvider: 'leaflet' })}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded text-xs font-semibold transition-all ${
-              !isApple
+            className={`flex items-center gap-1.5 px-3 py-1 rounded text-xs font-semibold transition-all ${!isApple
                 ? 'bg-gis-accent text-white shadow'
                 : 'text-gis-muted hover:text-gis-text'
-            }`}
+              }`}
             title="Dark GIS Tile Engine"
           >
             <Sparkles size={11} />
@@ -1097,11 +1178,10 @@ export function MapView() {
               <button
                 key={layer}
                 onClick={() => setMapSettings({ tileLayer: layer })}
-                className={`px-2.5 py-1 rounded text-[11px] font-medium capitalize transition-colors ${
-                  mapSettings.tileLayer === layer
+                className={`px-2.5 py-1 rounded text-[11px] font-medium capitalize transition-colors ${mapSettings.tileLayer === layer
                     ? 'bg-gis-accent text-white shadow-sm'
                     : 'text-gis-muted hover:text-gis-text'
-                }`}
+                  }`}
               >
                 {layer}
               </button>
@@ -1123,15 +1203,33 @@ export function MapView() {
         {/* 3 km Grid Sparse Coverage Filter Button */}
         <button
           onClick={() => setFilter({ sparseCoverageFilter: !filter.sparseCoverageFilter })}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold shadow-lg transition-all ${
-            filter.sparseCoverageFilter
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold shadow-lg transition-all ${filter.sparseCoverageFilter
               ? 'bg-cyan-600 border-cyan-400 text-white shadow-cyan-900/40'
               : 'bg-gis-panel/90 backdrop-blur-md border-gis-border text-gis-text hover:border-cyan-400 hover:text-white'
-          }`}
+            }`}
           title="Filter pharmacies area-wise so each real pharmacy covers a 1.5 km radius circle (3 km diameter) with clustered pharmacies removed"
         >
           <Target size={13} />
           <span>{filter.sparseCoverageFilter ? '3 km Grid: ON' : '3 km Grid Filter'}</span>
+        </button>
+
+        {/* Scan & Extract Apple Maps in View */}
+        <button
+          onClick={handleScanAppleViewport}
+          disabled={isScanningApple}
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold shadow-lg transition-all ${
+            isScanningApple
+              ? 'bg-amber-600/30 border-amber-400 text-amber-300 animate-pulse'
+              : 'bg-emerald-600/25 hover:bg-emerald-600/40 border-emerald-500/70 text-emerald-300 hover:text-white shadow-emerald-950/40'
+          }`}
+          title="Extract all registered pharmacies and medical stores directly from Apple Maps API in this view"
+        >
+          {isScanningApple ? (
+            <Loader2 size={13} className="animate-spin text-amber-300" />
+          ) : (
+            <Radar size={13} className="text-emerald-400 animate-pulse" />
+          )}
+          <span>{isScanningApple ? 'Scanning Apple Maps…' : 'Scan Apple Maps in View'}</span>
         </button>
 
         {/* Measure Distance Button */}
@@ -1141,11 +1239,10 @@ export function MapView() {
             setIsMeasuring(next);
             if (!next) setMeasurePoints([]);
           }}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold shadow-lg transition-all ${
-            isMeasuring
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold shadow-lg transition-all ${isMeasuring
               ? 'bg-cyan-600 border-cyan-400 text-white animate-pulse'
               : 'bg-gis-panel/90 backdrop-blur-md border-gis-border text-gis-text hover:border-cyan-400 hover:text-white'
-          }`}
+            }`}
           title="Measure Distance between 2 Pharmacies or Map Points"
         >
           <Ruler size={13} />
