@@ -121,7 +121,7 @@ app.post('/api/save-discovered-pharmacies', (req, res) => {
     const sampleDataPath = path.resolve(__dirname, '../src/data/sampleData.ts');
     const content = fs.readFileSync(sampleDataPath, 'utf8');
 
-    const match = content.match(/export const SAMPLE_PHARMACIES: Pharmacy\[\] = (\[[\s\S]*?\]);\s*$/);
+    const match = content.match(/(?:export const SAMPLE_PHARMACIES: Pharmacy\[\] = |const RAW_PHARMACIES = )(\[[\s\S]*?\]);/);
     if (!match) {
       return res.status(500).json({ error: 'Could not parse sampleData.ts' });
     }
@@ -160,7 +160,7 @@ app.post('/api/save-discovered-pharmacies', (req, res) => {
     }
 
     if (newToAdd.length > 0) {
-      const newContent = `// 100% Real Lahore Pharmacies fetched from Official Apple Maps Server API (filtered to Lahore City Boundary)\n// Total records: ${existingPharmacies.length}\n\nimport type { Pharmacy } from '../types';\n\nexport const SAMPLE_PHARMACIES: Pharmacy[] = ${JSON.stringify(existingPharmacies, null, 2)};\n`;
+      const newContent = `// 100% Real Lahore Pharmacies fetched from Official Apple Maps Server API (filtered to Lahore City Boundary)\n// Total records: ${existingPharmacies.length}\n\nimport type { Pharmacy } from '../types';\n\nconst RAW_PHARMACIES = ${JSON.stringify(existingPharmacies, null, 2)};\n\nexport const SAMPLE_PHARMACIES: Pharmacy[] = RAW_PHARMACIES as unknown as Pharmacy[];\n`;
       fs.writeFileSync(sampleDataPath, newContent, 'utf8');
       console.log(`[${new Date().toISOString()}] Successfully saved ${newToAdd.length} newly discovered pharmacies to sampleData.ts (Total: ${existingPharmacies.length})`);
     }
