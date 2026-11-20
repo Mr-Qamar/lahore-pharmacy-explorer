@@ -19,11 +19,16 @@ export const VERIFICATION_LABELS: Record<VerificationStatus, string> = {
   NEEDS_REVIEW: 'Needs Review',
 };
 
-/** Resolves marker pin color based on verification status and hours status */
-export function getPharmacyMarkerColor(p: Pharmacy): string {
+/** Resolves marker pin color based on verification status, hours status, and dark mode */
+export function getPharmacyMarkerColor(p: Pharmacy, isDarkMode = false): string {
   if (p.isRecentlyAdded) return '#06b6d4'; // Glowing Cyan for newly discovered pharmacies
   if (p.verificationStatus === 'VERIFIED') return '#22c55e'; // Green
   if (p.verificationStatus === 'VERIFIED_PLUS') return '#eab308'; // Yellow
+  if (p.hoursStatus === 'VERIFIED_24_7') return '#22c55e';
+  if (p.hoursStatus === 'REPORTED_24_7') return '#f97316';
+  if (p.hoursStatus === 'REGULAR_HOURS') return '#38bdf8';
+  if (p.hoursStatus === 'CLOSED') return '#ef4444';
+  if (isDarkMode) return '#ffffff'; // Crisp white in dark mode for prominent visibility
   return MARKER_COLORS[p.hoursStatus] || '#6b7280';
 }
 
