@@ -1,116 +1,27 @@
-// Interactive GIS Map View supporting official Apple MapKit JS
-// with fallback/toggle to Leaflet (Dark Matter, OpenStreetMap, Satellite).
+// Interactive Apple Maps View powered by official Apple MapKit JS.
+// Focused, ultra-high-performance implementation with 60fps progressive rendering.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import L from 'leaflet';
 import { usePharmacyStore } from '../store/pharmacyStore';
 import { LAHORE_CENTER, LAHORE_ZONES, LAHORE_SPAN, LAHORE_BOUNDARY } from '../data/lahoreZones';
 import { MARKER_COLORS, MARKER_LABELS, getPharmacyMarkerColor, computeZoneCoverageSummary, computeMeasurement } from '../utils/geoUtils';
 import { usePharmacySearch } from '../hooks/usePharmacySearch';
 import type { Pharmacy, LahoreZone, MeasurePoint } from '../types';
-import { Layers, MapPin, Plus, Sparkles, Ruler, X, Target, Shuffle, Search, Radar, Loader2 } from 'lucide-react';
+import { MapPin, Plus, Ruler, X, Target, Shuffle, Radar, Loader2 } from 'lucide-react';
 
 const COVERAGE_RADIUS_M = 1500; // 1.5 km geodesic radius
 
-const TILE_PROVIDERS = {
-  dark: {
-    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-    attribution: '&copy; OpenStreetMap contributors',
-    className: 'dark-gis-tiles',
-    maxZoom: 22,
-    maxNativeZoom: 19,
-  },
-  streets: {
-    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-    attribution: '&copy; OpenStreetMap contributors',
-    maxZoom: 22,
-    maxNativeZoom: 19,
-  },
-  satellite: {
-    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-    attribution: 'Tiles &copy; Esri',
-    maxZoom: 22,
-    maxNativeZoom: 18,
-  },
-};
-
-function createLeafletMarkerIcon(p: Pharmacy, isSelected: boolean, isMatchHighlighted: boolean, isDarkMode = true): L.DivIcon {
-  const isRecent = Boolean(p.isRecentlyAdded);
-  const color = isRecent ? '#06b6d4' : isMatchHighlighted ? '#f59e0b' : getPharmacyMarkerColor(p, isDarkMode);
-  const glyph = isRecent
-    ? '⚡'
-    : p.isBestPharmacy
-      ? '★'
-      : p.verificationStatus === 'VERIFIED_PLUS'
-        ? 'V+'
-        : p.verificationStatus === 'VERIFIED'
-          ? '✓'
-          : p.hoursStatus === 'VERIFIED_24_7'
-            ? '24'
-            : p.hoursStatus === 'REPORTED_24_7'
-              ? '★'
-              : '＋';
-  const size = isRecent ? 34 : isSelected ? 32 : isMatchHighlighted ? 29 : 26;
-  const half = Math.floor(size / 2);
-  const isWhitePin = color === '#ffffff' || color.toLowerCase() === '#fff';
-  const glyphTextColor = isWhitePin ? '#0f172a' : '#ffffff';
-  const borderColor = isRecent
-    ? '#22d3ee'
-    : isWhitePin
-      ? '#ffffff'
-      : p.verificationStatus === 'VERIFIED_PLUS'
-        ? '#fde047'
-        : p.verificationStatus === 'VERIFIED'
-          ? '#86efac'
-          : isMatchHighlighted
-            ? '#fde047'
-            : isSelected
-              ? '#fff'
-              : 'rgba(255,255,255,0.85)';
-  const shadow = isRecent
-    ? '0 0 16px #06b6d4, 0 0 26px rgba(6,182,212,0.6)'
-    : isWhitePin
-      ? '0 0 10px rgba(255,255,255,0.85), 0 0 18px rgba(255,255,255,0.45)'
-      : `0 0 ${isSelected || isMatchHighlighted ? '14px' : '6px'} ${color}`;
-  return L.divIcon({
-    className: 'custom-pharmacy-pin',
-    html: `
-      <div style="
-        display: flex; align-items: center; justify-content: center;
-        width: ${size}px; height: ${size}px;
-        border-radius: 50%; background: ${color};
-        border: ${isSelected ? '3px solid #38bdf8' : `2px solid ${borderColor}`};
-        box-shadow: ${shadow};
-        color: ${glyphTextColor}; font-size: ${isRecent ? '13px' : isSelected ? '12px' : '11px'};
-        font-weight: 900; font-family: monospace; cursor: pointer;
-      ">
-        ${glyph}
-      </div>
-    `,
-    iconSize: [size, size],
-    iconAnchor: [half, half],
-  });
-}
-
 export function MapView() {
-  const leafletContainerRef = useRef<HTMLDivElement>(null);
   const appleContainerRef = useRef<HTMLDivElement>(null);
-
-  const leafletMapRef = useRef<L.Map | null>(null);
   const appleMapRef = useRef<mapkit.Map | null>(null);
   const [isAppleMapReady, setIsAppleMapReady] = useState(false);
-
-  const currentTileLayerRef = useRef<L.TileLayer | null>(null);
-  const leafletMarkersGroupRef = useRef<L.LayerGroup | null>(null);
-  const leafletMarkersMapRef = useRef<Map<string, { marker: L.Marker; pharmacy: Pharmacy }>>(new Map());
-  const leafletCirclesGroupRef = useRef<L.LayerGroup | null>(null);
-  const leafletCirclesMapRef = useRef<Map<string, L.Circle>>(new Map());
-  const leafletZonesGroupRef = useRef<L.LayerGroup | null>(null);
-  const leafletMeasureGroupRef = useRef<L.LayerGroup | null>(null);
 
   const appleAnnotationsRef = useRef<Map<string, mapkit.MarkerAnnotation>>(new Map());
   const appleCirclesRef = useRef<Map<string, mapkit.CircleOverlay>>(new Map());
   const applePolygonsRef = useRef<Map<string, mapkit.PolygonOverlay>>(new Map());
+  const circleStyleCache = useRef<Map<string, mapkit.Style>>(new Map());
+  const prevSchemeRef = useRef<string | undefined>(undefined);
+
   const appleMeasureOverlaysRef = useRef<{ overlays: unknown[]; annotations: mapkit.MarkerAnnotation[] }>({
     overlays: [],
     annotations: [],
@@ -136,18 +47,11 @@ export function MapView() {
       let sLat = 0.012;
       let sLng = 0.012;
 
-      if (isApple && appleMapRef.current?.region) {
+      if (appleMapRef.current?.region) {
         cLat = appleMapRef.current.region.center.latitude;
         cLng = appleMapRef.current.region.center.longitude;
         sLat = appleMapRef.current.region.span.latitudeDelta;
         sLng = appleMapRef.current.region.span.longitudeDelta;
-      } else if (leafletMapRef.current) {
-        const center = leafletMapRef.current.getCenter();
-        const bounds = leafletMapRef.current.getBounds();
-        cLat = center.lat;
-        cLng = center.lng;
-        sLat = bounds.getNorth() - bounds.getSouth();
-        sLng = bounds.getEast() - bounds.getWest();
       }
 
       const added = await searchViewport(cLat, cLng, sLat, sLng);
@@ -203,8 +107,6 @@ export function MapView() {
   }, [pharmacies]);
 
   // ── Viewport-Based Virtualized Progressive Rendering ──
-  // Only render markers and circles within the visible screen (+ 35% margin).
-  // Eliminates white-screen buffer freeze and keeps tile rendering instant at 60fps!
   const [viewport, setViewport] = useState<{
     minLat: number;
     maxLat: number;
@@ -250,7 +152,6 @@ export function MapView() {
   const sparseHiddenCount = Math.max(0, totalInScope - filtered.length);
 
   const getCircleTargets = () => {
-    // Only render coverage circles for visible pharmacies + individually pinned circles
     const visibleIds = new Set(visiblePharmacies.map((p) => p.id));
     const base = filtered.filter((p) => visibleIds.has(p.id) || mapSettings.selectedPharmacyIds.has(p.id));
 
@@ -273,7 +174,6 @@ export function MapView() {
     }
     return [];
   };
-  const isApple = mapSettings.mapProvider === 'apple';
 
   const zoneSummary = useMemo(
     () =>
@@ -296,7 +196,7 @@ export function MapView() {
       if (p.lng < minLng) minLng = p.lng;
       if (p.lng > maxLng) maxLng = p.lng;
     }
-    if (isApple && appleMapRef.current && window.mapkit) {
+    if (appleMapRef.current && window.mapkit) {
       const cLat = (minLat + maxLat) / 2;
       const cLng = (minLng + maxLng) / 2;
       const dLat = Math.max((maxLat - minLat) * 1.4, 0.03);
@@ -308,11 +208,6 @@ export function MapView() {
         ),
         true
       );
-    } else if (leafletMapRef.current) {
-      leafletMapRef.current.fitBounds(
-        [[minLat, minLng], [maxLat, maxLng]],
-        { padding: [50, 50], maxZoom: 15, animate: true }
-      );
     }
   };
 
@@ -320,286 +215,22 @@ export function MapView() {
     ? computeMeasurement(measurePoints[0], measurePoints[1])
     : null;
 
-  // ── Leaflet Map Setup ──────────────────────────────────────────────────────
-  useEffect(() => {
-    if (!leafletContainerRef.current) return;
-    if (leafletMapRef.current) return;
-
-    // Restrict map to Lahore bounds only — prevents loading tiles outside Lahore
-    const lahoreBounds = L.latLngBounds(
-      [31.30, 74.08],  // southwest corner
-      [31.72, 74.58],  // northeast corner
-    );
-
-    const map = L.map(leafletContainerRef.current, {
-      center: [LAHORE_CENTER.lat, LAHORE_CENTER.lng],
-      zoom: 12,
-      minZoom: 11,
-      maxZoom: 22,
-      maxBounds: lahoreBounds,
-      maxBoundsViscosity: 1.0,
-      zoomControl: true,
-      attributionControl: false,
-    });
-
-    const initialConfig = TILE_PROVIDERS[mapSettings.tileLayer] || TILE_PROVIDERS.dark;
-    const tileLayer = L.tileLayer(initialConfig.url, initialConfig).addTo(map);
-    currentTileLayerRef.current = tileLayer;
-
-    leafletCirclesGroupRef.current = L.layerGroup().addTo(map);
-    leafletZonesGroupRef.current = L.layerGroup().addTo(map);
-    leafletMarkersGroupRef.current = L.layerGroup().addTo(map);
-    leafletMeasureGroupRef.current = L.layerGroup().addTo(map);
-
-    leafletMapRef.current = map;
-
-    map.on('click', (e: L.LeafletMouseEvent) => {
-      if (isMeasuringRef.current) {
-        handleMeasureClickRef.current({
-          lat: e.latlng.lat,
-          lng: e.latlng.lng,
-          name: `Map Point (${e.latlng.lat.toFixed(4)}, ${e.latlng.lng.toFixed(4)})`,
-        });
-        return;
-      }
-      selectPharmacy(null);
-    });
-    map.on('contextmenu', (e: L.LeafletMouseEvent) => {
-      setAddModalCoords({ lat: e.latlng.lat, lng: e.latlng.lng });
-    });
-
-    const updateLeafletViewport = () => {
-      try {
-        const b = map.getBounds().pad(0.35);
-        const zoom = map.getZoom();
-        const approxSpan = 0.5 / Math.pow(2, Math.max(0, zoom - 11));
-        setViewport({
-          minLat: b.getSouth(),
-          maxLat: b.getNorth(),
-          minLng: b.getWest(),
-          maxLng: b.getEast(),
-          zoomSpan: approxSpan,
-        });
-      } catch { }
-    };
-
-    map.on('moveend zoomend', updateLeafletViewport);
-    setTimeout(updateLeafletViewport, 150);
-
-    return () => {
-      map.remove();
-      leafletMapRef.current = null;
-    };
-  }, []);
-
-  // Update Leaflet tile layer
-  useEffect(() => {
-    const map = leafletMapRef.current;
-    if (!map) return;
-    if (currentTileLayerRef.current) map.removeLayer(currentTileLayerRef.current);
-    const config = TILE_PROVIDERS[mapSettings.tileLayer] || TILE_PROVIDERS.dark;
-    const newTile = L.tileLayer(config.url, config).addTo(map);
-    currentTileLayerRef.current = newTile;
-    newTile.bringToBack();
-  }, [mapSettings.tileLayer]);
-
-  // Leaflet Zones & Default Overall Lahore Boundary
-  useEffect(() => {
-    const group = leafletZonesGroupRef.current;
-    if (!group) return;
-    group.clearLayers();
-
-    // Always draw overall Lahore administrative city boundary (red dashed line like Google Maps)
-    const cityLatLngs = LAHORE_BOUNDARY.map(([lng, lat]) => [lat, lng] as [number, number]);
-    const cityBoundary = L.polygon(cityLatLngs, {
-      color: '#ef4444',
-      weight: 2,
-      opacity: 0.9,
-      fillColor: '#ef4444',
-      fillOpacity: 0.01,
-      dashArray: '5, 5',
-      interactive: false,
-    });
-    group.addLayer(cityBoundary);
-
-    if (!mapSettings.showZones) return;
-
-    const selectedZoneId = filter.zone;
-
-    for (const zone of LAHORE_ZONES) {
-      const hasSearchMatch = isSearchActive && matchingZoneIds.has(zone.id);
-      const isCurrent = selectedZoneId === zone.id || (selectedZoneId === 'all' && hasSearchMatch);
-      const isAll = selectedZoneId === 'all' && !isSearchActive;
-      const latLngs = zone.polygon.map(([lng, lat]) => [lat, lng] as [number, number]);
-      const polygon = L.polygon(latLngs, {
-        color: zone.color,
-        weight: isCurrent ? 2.5 : isAll ? 1.2 : 0.8,
-        opacity: isCurrent ? 0.95 : isAll ? 0.55 : 0.18,
-        fillColor: zone.color,
-        fillOpacity: isCurrent ? 0.14 : isAll ? 0.04 : 0.01,
-        dashArray: '4, 4',
+  // ── Helper to retrieve or create cached Circle Styles (eliminates GPU & JS churn) ──
+  const getCircleStyle = (isDark: boolean, color: string, opacity: number, is247: boolean) => {
+    const key = `${isDark ? 'd' : 'l'}_${color}_${opacity}_${is247}`;
+    let s = circleStyleCache.current.get(key);
+    if (!s && window.mapkit?.Style) {
+      s = new window.mapkit.Style({
+        strokeColor: isDark ? '#ffffff' : color,
+        strokeOpacity: isDark ? 0.95 : 0.65,
+        lineWidth: isDark ? 2.5 : (is247 ? 2 : 1.2),
+        fillColor: color,
+        fillOpacity: opacity,
       });
-      polygon.bindTooltip(
-        `<div class="text-[11px] font-bold text-white">${zone.name}</div><div class="text-[10px] text-gray-300">${zone.description}</div>`,
-        { sticky: true, className: 'gis-zone-tooltip' }
-      );
-      group.addLayer(polygon);
+      circleStyleCache.current.set(key, s);
     }
-  }, [mapSettings.showZones, filter.zone, isSearchActive, matchingZoneKey]);
-
-  // Leaflet Circles (Keyed Diffing)
-  useEffect(() => {
-    const group = leafletCirclesGroupRef.current;
-    if (!group) return;
-    const circlesMap = leafletCirclesMapRef.current;
-    const targets = getCircleTargets();
-    const targetIds = new Set(targets.map((p) => p.id));
-    const isDarkMode = mapSettings.tileLayer === 'dark';
-
-    // Remove old circles
-    for (const [id, circle] of circlesMap.entries()) {
-      if (!targetIds.has(id)) {
-        group.removeLayer(circle);
-        circlesMap.delete(id);
-      }
-    }
-
-    // Add or update circles with prominent white edges in dark mode
-    for (const p of targets) {
-      const color = MARKER_COLORS[p.hoursStatus];
-      const is247 = p.hoursStatus === 'VERIFIED_24_7';
-      const strokeColor = isDarkMode ? '#ffffff' : color;
-      const strokeOpacity = isDarkMode ? 0.95 : 0.65;
-      const weight = isDarkMode ? 2.5 : (is247 ? 1.8 : 1.2);
-
-      if (circlesMap.has(p.id)) {
-        const circle = circlesMap.get(p.id)!;
-        circle.setStyle({
-          color: strokeColor,
-          weight,
-          opacity: strokeOpacity,
-          fillColor: color,
-          fillOpacity: mapSettings.coverageOpacity,
-        });
-      } else {
-        const circle = L.circle([p.lat, p.lng], {
-          radius: COVERAGE_RADIUS_M,
-          color: strokeColor,
-          weight,
-          opacity: strokeOpacity,
-          fillColor: color,
-          fillOpacity: mapSettings.coverageOpacity,
-          interactive: false,
-        });
-        group.addLayer(circle);
-        circlesMap.set(p.id, circle);
-      }
-    }
-  }, [visiblePharmacies, filter.sparseCoverageFilter, mapSettings.showCoverageCircles, mapSettings.coverageCircleMode, mapSettings.coverageOpacity, mapSettings.selectedPharmacyIds, mapSettings.tileLayer]);
-
-  // Leaflet Markers (All pharmacies loaded upfront with keyed diffing)
-  useEffect(() => {
-    const group = leafletMarkersGroupRef.current;
-    if (!group) return;
-    const markersMap = leafletMarkersMapRef.current;
-    const targetPharmacies = mapSettings.showMarkers ? filtered : [];
-    const targetIds = new Set(targetPharmacies.map((p) => p.id));
-    const showPermanentSearchLabels = isSearchActive && filtered.length <= 45;
-    const currentSelectedId = usePharmacyStore.getState().selectedPharmacyId;
-    const isDarkMode = mapSettings.tileLayer === 'dark';
-
-    // 1. Remove markers that are filtered out
-    for (const [id, entry] of markersMap.entries()) {
-      if (!targetIds.has(id)) {
-        group.removeLayer(entry.marker);
-        markersMap.delete(id);
-      }
-    }
-
-    // 2. Add or update all pharmacy markers
-    for (const p of targetPharmacies) {
-      const isSelected = p.id === currentSelectedId;
-      const isMatchHighlighted = isSearchActive;
-      const icon = createLeafletMarkerIcon(p, isSelected, isMatchHighlighted, isDarkMode);
-
-      if (markersMap.has(p.id)) {
-        const entry = markersMap.get(p.id)!;
-        entry.marker.setIcon(icon);
-      } else {
-        const zName = LAHORE_ZONES.find((z) => z.id === p.zone)?.name || 'Lahore';
-        const marker = L.marker([p.lat, p.lng], { icon });
-        marker.on('click', (e) => {
-          L.DomEvent.stopPropagation(e);
-          if (isMeasuringRef.current) {
-            handleMeasureClickRef.current({
-              lat: p.lat,
-              lng: p.lng,
-              name: p.name,
-              address: p.address,
-              pharmacyId: p.id,
-            });
-            return;
-          }
-          selectPharmacy(p.id);
-        });
-        marker.on('mouseover', () => hoverPharmacy(p.id));
-        marker.on('mouseout', () => hoverPharmacy(null));
-        marker.bindTooltip(
-          `<div class="font-bold text-xs">${p.name}</div>
-           <div class="text-[10px] text-amber-300 font-medium">${zName}</div>
-           <div class="text-[10px] text-gray-400">${MARKER_LABELS[p.hoursStatus]} • ${p.address || 'Lahore'}</div>`,
-          {
-            direction: 'top',
-            offset: [0, -14],
-            permanent: showPermanentSearchLabels,
-            className: 'gis-marker-tooltip',
-          }
-        );
-        group.addLayer(marker);
-        markersMap.set(p.id, { marker, pharmacy: p });
-      }
-    }
-  }, [filtered, mapSettings.showMarkers, selectPharmacy, hoverPharmacy, isSearchActive, mapSettings.tileLayer]);
-
-  // Update only the selected Leaflet marker icon without rebuilding all 1,376 markers
-  const prevSelectedLeafletIdRef = useRef<string | null>(null);
-  useEffect(() => {
-    const prevId = prevSelectedLeafletIdRef.current;
-    const isDarkMode = mapSettings.tileLayer === 'dark';
-    if (prevId && prevId !== selectedPharmacyId) {
-      const prevEntry = leafletMarkersMapRef.current.get(prevId);
-      if (prevEntry) {
-        prevEntry.marker.setIcon(createLeafletMarkerIcon(prevEntry.pharmacy, false, isSearchActive, isDarkMode));
-      }
-    }
-    if (selectedPharmacyId) {
-      const nextEntry = leafletMarkersMapRef.current.get(selectedPharmacyId);
-      if (nextEntry) {
-        nextEntry.marker.setIcon(createLeafletMarkerIcon(nextEntry.pharmacy, true, isSearchActive, isDarkMode));
-      }
-    }
-    prevSelectedLeafletIdRef.current = selectedPharmacyId;
-  }, [selectedPharmacyId, isSearchActive, mapSettings.tileLayer]);
-
-  // Pan Leaflet on select
-  useEffect(() => {
-    const map = leafletMapRef.current;
-    if (!map || !selectedPharmacyId || isApple) return;
-    const p = pharmacies.find((ph) => ph.id === selectedPharmacyId);
-    if (p) map.flyTo([p.lat, p.lng], 14.5, { duration: 1.2 });
-  }, [selectedPharmacyId, pharmacies, isApple]);
-
-  // ── Invalidate Leaflet size when switching to Leaflet ─────────────────────
-  useEffect(() => {
-    if (!isApple && leafletMapRef.current) {
-      const timer = setTimeout(() => {
-        try {
-          leafletMapRef.current?.invalidateSize();
-        } catch { }
-      }, 150);
-      return () => clearTimeout(timer);
-    }
-  }, [isApple]);
+    return s;
+  };
 
   // ── Apple MapKit JS Setup ──────────────────────────────────────────────────
   useEffect(() => {
@@ -717,8 +348,17 @@ export function MapView() {
           });
         };
 
+        let scrollThrottleTimer: NodeJS.Timeout | null = null;
+        const handleThrottledScroll = () => {
+          if (scrollThrottleTimer) return;
+          scrollThrottleTimer = setTimeout(() => {
+            scrollThrottleTimer = null;
+            updateAppleViewport();
+          }, 120);
+        };
+
         appleMap.addEventListener('region-change-end', updateAppleViewport);
-        appleMap.addEventListener('scroll', updateAppleViewport);
+        appleMap.addEventListener('scroll', handleThrottledScroll);
         setTimeout(updateAppleViewport, 200);
       } catch (err) {
         console.warn('Apple MapKit mount retry notice:', err);
@@ -745,7 +385,7 @@ export function MapView() {
       setIsAppleMapReady(false);
       appleMapRef.current = null;
     };
-  }, [mapkitStatus.mode, isApple]);
+  }, [mapkitStatus.mode]);
 
   // Apple MapKit Theme Sync (Dark / Light)
   useEffect(() => {
@@ -823,7 +463,7 @@ export function MapView() {
     }
   }, [mapSettings.showZones, filter.zone, mapkitStatus.mode, isSearchActive, matchingZoneKey, isAppleMapReady]);
 
-  // Apple MapKit Circles Sync (Keyed Diffing against visiblePharmacies)
+  // Apple MapKit Circles Sync (Keyed Diffing with Cached Styles)
   useEffect(() => {
     const map = appleMapRef.current;
     if (!map || !window.mapkit) return;
@@ -846,29 +486,18 @@ export function MapView() {
     // 2. Add or update in-scope circles with prominent white edges in dark mode
     for (const p of circleTargets) {
       const color = MARKER_COLORS[p.hoursStatus];
-      const strokeColor = isDarkMode ? '#ffffff' : color;
-      const strokeOpacity = isDarkMode ? 0.95 : 0.65;
-      const lineWidth = isDarkMode ? 2.5 : (p.hoursStatus === 'VERIFIED_24_7' ? 2 : 1.2);
+      const is247 = p.hoursStatus === 'VERIFIED_24_7';
+      const targetStyle = getCircleStyle(isDarkMode, color, mapSettings.coverageOpacity, is247);
 
       if (circlesMap.has(p.id)) {
         const circle = circlesMap.get(p.id)!;
-        circle.style = new window.mapkit.Style({
-          strokeColor,
-          strokeOpacity,
-          lineWidth,
-          fillColor: color,
-          fillOpacity: mapSettings.coverageOpacity,
-        });
+        if (targetStyle && circle.style !== targetStyle) {
+          circle.style = targetStyle;
+        }
       } else {
         const coord = new window.mapkit.Coordinate(p.lat, p.lng);
         const circle = new window.mapkit.CircleOverlay(coord, COVERAGE_RADIUS_M);
-        circle.style = new window.mapkit.Style({
-          strokeColor,
-          strokeOpacity,
-          lineWidth,
-          fillColor: color,
-          fillOpacity: mapSettings.coverageOpacity,
-        });
+        if (targetStyle) circle.style = targetStyle;
         map.addOverlay(circle);
         circlesMap.set(p.id, circle);
       }
@@ -885,6 +514,8 @@ export function MapView() {
     const targetIds = new Set(targetPharmacies.map((p) => p.id));
     const showSearchTitles = isSearchActive && filtered.length <= 60;
     const isDarkMode = mapSettings.appleColorScheme !== 'light';
+    const schemeChanged = prevSchemeRef.current !== mapSettings.appleColorScheme;
+    prevSchemeRef.current = mapSettings.appleColorScheme;
 
     // 1. Remove markers that are filtered out
     for (const [id, annot] of annotsMap.entries()) {
@@ -918,12 +549,10 @@ export function MapView() {
       const glyphColor = isWhitePin ? '#0f172a' : '#ffffff';
 
       if (annotsMap.has(p.id)) {
-        const annot = annotsMap.get(p.id)!;
-        if (annot.color !== pinColor) {
-          annot.color = pinColor;
-        }
-        if (annot.glyphColor !== glyphColor) {
-          annot.glyphColor = glyphColor;
+        if (schemeChanged) {
+          const annot = annotsMap.get(p.id)!;
+          if (annot.color !== pinColor) annot.color = pinColor;
+          if (annot.glyphColor !== glyphColor) annot.glyphColor = glyphColor;
         }
       } else {
         const coord = new window.mapkit.Coordinate(p.lat, p.lng);
@@ -959,28 +588,6 @@ export function MapView() {
 
         map.addAnnotation(annot);
         annotsMap.set(p.id, annot);
-
-        // Attach hover interactions safely
-        setTimeout(() => {
-          if (annot?.element) {
-            annot.element.style.cursor = 'pointer';
-            annot.element.title = `${p.name} • ${MARKER_LABELS[p.hoursStatus]}`;
-            annot.element.addEventListener('mouseenter', () => {
-              try {
-                annot.titleVisibility = window.mapkit.FeatureVisibility.Visible;
-              } catch { }
-              hoverPharmacy(p.id);
-            });
-            annot.element.addEventListener('mouseleave', () => {
-              try {
-                if (!showSearchTitles) {
-                  annot.titleVisibility = window.mapkit.FeatureVisibility.Hidden;
-                }
-              } catch { }
-              hoverPharmacy(null);
-            });
-          }
-        }, 80);
       }
     }
   }, [filtered, mapSettings.showMarkers, mapkitStatus.mode, selectPharmacy, hoverPharmacy, isSearchActive, isAppleMapReady, mapSettings.appleColorScheme]);
@@ -1000,12 +607,12 @@ export function MapView() {
   // Pan Apple Map on select
   useEffect(() => {
     const map = appleMapRef.current;
-    if (!map || !selectedPharmacyId || !window.mapkit || !isApple) return;
+    if (!map || !selectedPharmacyId || !window.mapkit) return;
     const p = pharmacies.find((ph) => ph.id === selectedPharmacyId);
     if (p) {
       map.setCenterAnimated(new window.mapkit.Coordinate(p.lat, p.lng), true);
     }
-  }, [selectedPharmacyId, pharmacies, isApple]);
+  }, [selectedPharmacyId, pharmacies]);
 
   // Auto-fit & Highlight Zone Boundary when zone is selected
   useEffect(() => {
@@ -1020,7 +627,7 @@ export function MapView() {
         zoomSpan: LAHORE_SPAN.latDelta,
       });
 
-      if (isApple && appleMapRef.current && window.mapkit) {
+      if (appleMapRef.current && window.mapkit) {
         appleMapRef.current.setRegionAnimated(
           new window.mapkit.CoordinateRegion(
             new window.mapkit.Coordinate(LAHORE_CENTER.lat, LAHORE_CENTER.lng),
@@ -1028,8 +635,6 @@ export function MapView() {
           ),
           true
         );
-      } else if (leafletMapRef.current) {
-        leafletMapRef.current.flyTo([LAHORE_CENTER.lat, LAHORE_CENTER.lng], 12, { duration: 1.2 });
       }
       return;
     }
@@ -1060,56 +665,15 @@ export function MapView() {
       zoomSpan: latDelta,
     });
 
-    if (isApple && appleMapRef.current && window.mapkit) {
+    if (appleMapRef.current && window.mapkit) {
       const center = new window.mapkit.Coordinate(centerLat, centerLng);
       const span = new window.mapkit.CoordinateSpan(latDelta, lngDelta);
       appleMapRef.current.setRegionAnimated(new window.mapkit.CoordinateRegion(center, span), true);
-    } else if (leafletMapRef.current) {
-      leafletMapRef.current.fitBounds(
-        [[minLat, minLng], [maxLat, maxLng]],
-        { padding: [50, 50], maxZoom: 14, animate: true }
-      );
     }
-  }, [filter.zone, isApple]);
+  }, [filter.zone]);
 
-  // ── Measurement Line & Points Sync (Leaflet + Apple Maps) ─────────────────
+  // ── Measurement Line & Points Sync (Apple Maps) ─────────────────
   useEffect(() => {
-    // 1. Update Leaflet Measurement Layer
-    const lGroup = leafletMeasureGroupRef.current;
-    if (lGroup) {
-      lGroup.clearLayers();
-      measurePoints.forEach((pt, idx) => {
-        const isFirst = idx === 0;
-        const pinIcon = L.divIcon({
-          className: 'custom-measure-pin',
-          html: `<div style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:${isFirst ? '#06b6d4' : '#f43f5e'};border:2px solid #fff;color:#fff;font-weight:bold;font-size:12px;box-shadow:0 0 12px rgba(0,0,0,0.6);">${isFirst ? 'A' : 'B'}</div>`,
-          iconSize: [28, 28],
-          iconAnchor: [14, 14],
-        });
-        const m = L.marker([pt.lat, pt.lng], { icon: pinIcon });
-        if (pt.name) {
-          m.bindTooltip(pt.name, { direction: 'top', offset: [0, -14] });
-        }
-        lGroup.addLayer(m);
-      });
-
-      if (measurePoints.length === 2 && measureResult) {
-        const line = L.polyline(
-          [
-            [measurePoints[0].lat, measurePoints[0].lng],
-            [measurePoints[1].lat, measurePoints[1].lng],
-          ],
-          { color: '#06b6d4', weight: 4, dashArray: '8, 6', opacity: 0.95 }
-        );
-        line.bindTooltip(
-          `<div class="font-bold text-xs text-cyan-300">${measureResult.displacementKm} km direct</div><div class="text-[10px] text-gray-300">~${measureResult.estimatedRoadKm} km road • ~${measureResult.estimatedBikeMinutes}m</div>`,
-          { permanent: true, direction: 'center', className: 'gis-marker-tooltip' }
-        );
-        lGroup.addLayer(line);
-      }
-    }
-
-    // 2. Update Apple MapKit Measurement Layer
     const appleMap = appleMapRef.current;
     if (appleMap && window.mapkit) {
       for (const ov of appleMeasureOverlaysRef.current.overlays) {
@@ -1165,17 +729,11 @@ export function MapView() {
 
   return (
     <div className="relative w-full h-full bg-gis-bg overflow-hidden">
-      {/* ── Leaflet Container ── */}
-      <div
-        ref={leafletContainerRef}
-        className={`w-full h-full transition-opacity duration-300 ${isApple ? 'hidden pointer-events-none' : 'block'}`}
-      />
-
       {/* ── Apple MapKit Container ── */}
       <div
         ref={appleContainerRef}
         id="pharmacy-map"
-        className={`w-full h-full transition-opacity duration-300 ${isApple ? 'block' : 'hidden pointer-events-none'}`}
+        className="w-full h-full"
       />
 
       {/* ── Floating Zone Coverage Details HUD ── */}
@@ -1365,63 +923,33 @@ export function MapView() {
         </div>
       )}
 
-      {/* ── Top Map Action Toolbar ── */}
+      {/* ── Top Map Action Toolbar (Symmetrical, High-Contrast & Elegant) ── */}
       <div className="absolute top-3 right-3 z-[1000] flex flex-wrap justify-end items-center gap-2 max-w-[calc(100%-24px)]">
-        {/* Map Engine Toggle */}
+        {/* Apple Maps Dark / Light Theme Toggle */}
         <div className="bg-gis-panel/90 backdrop-blur-md border border-gis-border rounded-lg shadow-lg flex items-center p-0.5">
           <button
-            onClick={() => setMapSettings({ mapProvider: 'apple' })}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded text-xs font-semibold transition-all ${isApple
-                ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow'
+            onClick={() => setMapSettings({ appleColorScheme: 'dark' })}
+            className={`flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold transition-all ${
+              mapSettings.appleColorScheme !== 'light'
+                ? 'bg-slate-800 text-cyan-300 border border-cyan-500/50 shadow'
                 : 'text-gis-muted hover:text-gis-text'
-              }`}
-            title="Official Apple Maps Engine"
+            }`}
+            title="Official Apple Maps Dark Mode (like maps.apple.com)"
           >
-            <span> Apple Maps</span>
-            {mapkitStatus.mode === 'live' && (
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            )}
+            <span>🌙 Dark</span>
           </button>
           <button
-            onClick={() => setMapSettings({ mapProvider: 'leaflet' })}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded text-xs font-semibold transition-all ${!isApple
-                ? 'bg-gis-accent text-white shadow'
+            onClick={() => setMapSettings({ appleColorScheme: 'light' })}
+            className={`flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold transition-all ${
+              mapSettings.appleColorScheme === 'light'
+                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50 shadow'
                 : 'text-gis-muted hover:text-gis-text'
-              }`}
-            title="Dark GIS Tile Engine"
+            }`}
+            title="Apple Maps Light Mode"
           >
-            <Sparkles size={11} />
-            <span>Dark GIS</span>
+            <span>☀️ Light</span>
           </button>
         </div>
-
-        {/* Apple Maps Dark / Light Theme Toggle */}
-        {isApple && (
-          <div className="bg-gis-panel/90 backdrop-blur-md border border-gis-border rounded-lg shadow-lg flex items-center p-0.5">
-            <button
-              onClick={() => setMapSettings({ appleColorScheme: 'dark' })}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold transition-all ${
-                mapSettings.appleColorScheme !== 'light'
-                  ? 'bg-slate-800 text-cyan-300 border border-cyan-500/50 shadow'
-                  : 'text-gis-muted hover:text-gis-text'
-              }`}
-              title="Official Apple Maps Dark Mode (like maps.apple.com)"
-            >
-              <span>🌙 Dark</span>
-            </button>
-            <button
-              onClick={() => setMapSettings({ appleColorScheme: 'light' })}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold transition-all ${
-                mapSettings.appleColorScheme === 'light'
-                  ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50 shadow'
-                  : 'text-gis-muted hover:text-gis-text'
-              }`}
-              title="Apple Maps Light Mode"
-            >
-              <span>☀️ Light</span>
-            </button>
-          </div>
-        )}
 
         {/* Highlight Recently Added Pharmacies Filter */}
         {recentPharmaciesCount > 0 && (
@@ -1457,24 +985,6 @@ export function MapView() {
           </select>
         </div>
 
-        {/* Basemap Switcher (when on Leaflet) */}
-        {!isApple && (
-          <div className="bg-gis-panel/90 backdrop-blur-md border border-gis-border rounded-lg shadow-lg flex items-center p-0.5">
-            {(['dark', 'streets', 'satellite'] as const).map((layer) => (
-              <button
-                key={layer}
-                onClick={() => setMapSettings({ tileLayer: layer })}
-                className={`px-2.5 py-1 rounded text-[11px] font-medium capitalize transition-colors ${mapSettings.tileLayer === layer
-                    ? 'bg-gis-accent text-white shadow-sm'
-                    : 'text-gis-muted hover:text-gis-text'
-                  }`}
-              >
-                {layer}
-              </button>
-            ))}
-          </div>
-        )}
-
         {/* Clear Individual Circles Button */}
         {!mapSettings.showCoverageCircles && mapSettings.selectedPharmacyIds.size > 0 && (
           <button
@@ -1489,31 +999,32 @@ export function MapView() {
         {/* 3 km Grid Sparse Coverage Filter Button */}
         <button
           onClick={() => setFilter({ sparseCoverageFilter: !filter.sparseCoverageFilter })}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold shadow-lg transition-all ${filter.sparseCoverageFilter
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold shadow-lg transition-all ${
+            filter.sparseCoverageFilter
               ? 'bg-cyan-600 border-cyan-400 text-white shadow-cyan-900/40'
               : 'bg-gis-panel/90 backdrop-blur-md border-gis-border text-gis-text hover:border-cyan-400 hover:text-white'
-            }`}
+          }`}
           title="Filter pharmacies area-wise so each real pharmacy covers a 1.5 km radius circle (3 km diameter) with clustered pharmacies removed"
         >
           <Target size={13} />
           <span>{filter.sparseCoverageFilter ? '3 km Grid: ON' : '3 km Grid Filter'}</span>
         </button>
 
-        {/* Scan & Extract Apple Maps in View */}
+        {/* Scan & Extract Apple Maps in View (Symmetrical & High Contrast) */}
         <button
           onClick={handleScanAppleViewport}
           disabled={isScanningApple}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold shadow-lg transition-all ${
             isScanningApple
-              ? 'bg-amber-600/30 border-amber-400 text-amber-300 animate-pulse'
-              : 'bg-emerald-600/25 hover:bg-emerald-600/40 border-emerald-500/70 text-emerald-300 hover:text-white shadow-emerald-950/40'
+              ? 'bg-amber-950/60 border-amber-500/70 text-amber-300 animate-pulse'
+              : 'bg-gis-panel/90 backdrop-blur-md border-gis-border text-gis-text hover:border-emerald-400 hover:text-white'
           }`}
-          title="Extract all registered pharmacies and medical stores directly from Apple Maps API in this view"
+          title="Extract all registered pharmacies directly from Apple Maps API in this view"
         >
           {isScanningApple ? (
             <Loader2 size={13} className="animate-spin text-amber-300" />
           ) : (
-            <Radar size={13} className="text-emerald-400 animate-pulse" />
+            <Radar size={13} className="text-emerald-400" />
           )}
           <span>{isScanningApple ? 'Scanning Apple Maps…' : 'Scan Apple Maps in View'}</span>
         </button>
@@ -1525,10 +1036,11 @@ export function MapView() {
             setIsMeasuring(next);
             if (!next) setMeasurePoints([]);
           }}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold shadow-lg transition-all ${isMeasuring
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold shadow-lg transition-all ${
+            isMeasuring
               ? 'bg-cyan-600 border-cyan-400 text-white animate-pulse'
               : 'bg-gis-panel/90 backdrop-blur-md border-gis-border text-gis-text hover:border-cyan-400 hover:text-white'
-            }`}
+          }`}
           title="Measure Distance between 2 Pharmacies or Map Points"
         >
           <Ruler size={13} />
@@ -1538,7 +1050,7 @@ export function MapView() {
         {/* Add Pharmacy Pin Button */}
         <button
           onClick={() => setAddModalCoords({ lat: LAHORE_CENTER.lat, lng: LAHORE_CENTER.lng })}
-          className="flex items-center gap-1 bg-gis-accent hover:bg-blue-600 text-white px-2.5 py-1.5 rounded-lg text-xs font-medium shadow-lg transition-colors"
+          className="flex items-center gap-1 bg-gis-accent hover:bg-blue-600 text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold shadow-lg transition-colors"
           title="Add a new pharmacy"
         >
           <Plus size={13} />
@@ -1548,17 +1060,17 @@ export function MapView() {
 
       {/* Floating Instructions Banner (bottom-right so top toolbar never overlaps) */}
       {!zoneSummary && !isMeasuring && (
-        <div className="absolute bottom-3 right-14 z-[1000] bg-gis-panel/80 backdrop-blur-md border border-gis-border rounded-md px-2.5 py-1 text-[11px] text-gis-muted hidden md:flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+        <div className="absolute bottom-3 right-3 z-[1000] bg-gis-panel/85 backdrop-blur-md border border-gis-border/70 rounded-lg px-2.5 py-1.5 text-[11px] text-gis-muted shadow-md flex items-center gap-2 pointer-events-none">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
           <span>Right-click anywhere to add pharmacy • Click pin to inspect</span>
         </div>
       )}
 
-      {/* ── Lahore Map & Pharmacies Status Badge ── */}
-      <div className="absolute bottom-3 left-3 z-[1000] bg-gis-panel/90 backdrop-blur-md border border-gis-border/80 rounded-lg px-3 py-1.5 shadow-lg text-[11px] flex items-center gap-2 pointer-events-none">
+      {/* Loaded Count Pill */}
+      <div className="absolute bottom-3 left-4 z-[990] bg-gis-panel/90 backdrop-blur-md border border-gis-border px-3 py-1.5 rounded-lg text-xs font-mono shadow-lg flex items-center gap-2">
         <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
         </span>
         <span className="text-gis-muted">
           Lahore Pharmacies:{' '}

@@ -11,9 +11,7 @@ const LEGEND_ITEMS: HoursStatus[] = ['VERIFIED_24_7', 'REPORTED_24_7', 'REGULAR_
 export function Legend() {
   const [open, setOpen] = useState(true);
   const { mapSettings } = usePharmacyStore();
-  const isDarkMode = mapSettings.mapProvider === 'apple'
-    ? mapSettings.appleColorScheme !== 'light'
-    : mapSettings.tileLayer === 'dark';
+  const isDarkMode = mapSettings.appleColorScheme !== 'light';
 
   return (
     <div className="absolute bottom-4 left-4 z-20 bg-gis-panel/95 backdrop-blur-sm border border-gis-border rounded-lg shadow-xl min-w-[160px]">

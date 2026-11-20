@@ -124,7 +124,7 @@ PORT=3001`;
               <ShieldCheck size={14} className={mapkitStatus.mode === 'live' ? 'text-green-400' : 'text-amber-400'} />
               <span className="text-[11px]">
                 Current status: <strong className={mapkitStatus.mode === 'live' ? 'text-green-400' : 'text-amber-400'}>
-                  {mapkitStatus.mode === 'live' ? 'Apple Maps Connected' : 'Running on High-Res Dark GIS Tile Engine'}
+                  {mapkitStatus.mode === 'live' ? 'Apple Maps Connected' : 'Connecting to Apple Maps…'}
                 </strong>
               </span>
             </div>

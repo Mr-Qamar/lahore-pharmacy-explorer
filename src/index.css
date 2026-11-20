@@ -22,11 +22,16 @@
   .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 }
 
-/* MapKit map container */
+/* MapKit map container & annotations */
 #pharmacy-map {
   width: 100%;
   height: 100%;
   position: relative;
+}
+
+.mk-marker-annotation,
+.mk-annotation {
+  cursor: pointer !important;
 }
 
 /* Form field utility */

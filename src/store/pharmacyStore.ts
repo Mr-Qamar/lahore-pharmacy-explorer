@@ -281,9 +281,7 @@ export const usePharmacyStore = create<PharmacyStore>()(
         if (state) {
           state.mapSettings.showMarkers = true;
           state.mapSettings.showZones = true;
-          if (typeof window === 'undefined' || !window.mapkit || typeof window.mapkit.Map !== 'function') {
-            state.mapSettings.mapProvider = 'leaflet';
-          }
+          state.mapSettings.mapProvider = 'apple';
           state.mapSettings.selectedPharmacyIds = new Set(
             (state.mapSettings.selectedPharmacyIds as unknown as string[]) || []
           );
