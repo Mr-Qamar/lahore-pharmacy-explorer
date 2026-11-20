@@ -35,29 +35,37 @@ const TILE_PROVIDERS = {
 };
 
 function createLeafletMarkerIcon(p: Pharmacy, isSelected: boolean, isMatchHighlighted: boolean): L.DivIcon {
-  const color = isMatchHighlighted ? '#f59e0b' : getPharmacyMarkerColor(p);
-  const glyph = p.isBestPharmacy
-    ? '★'
-    : p.verificationStatus === 'VERIFIED_PLUS'
-      ? 'V+'
-      : p.verificationStatus === 'VERIFIED'
-        ? '✓'
-        : p.hoursStatus === 'VERIFIED_24_7'
-          ? '24'
-          : p.hoursStatus === 'REPORTED_24_7'
-            ? '★'
-            : '＋';
-  const size = isSelected ? 32 : isMatchHighlighted ? 29 : 26;
+  const isRecent = Boolean(p.isRecentlyAdded);
+  const color = isRecent ? '#06b6d4' : isMatchHighlighted ? '#f59e0b' : getPharmacyMarkerColor(p);
+  const glyph = isRecent
+    ? '⚡'
+    : p.isBestPharmacy
+      ? '★'
+      : p.verificationStatus === 'VERIFIED_PLUS'
+        ? 'V+'
+        : p.verificationStatus === 'VERIFIED'
+          ? '✓'
+          : p.hoursStatus === 'VERIFIED_24_7'
+            ? '24'
+            : p.hoursStatus === 'REPORTED_24_7'
+              ? '★'
+              : '＋';
+  const size = isRecent ? 34 : isSelected ? 32 : isMatchHighlighted ? 29 : 26;
   const half = Math.floor(size / 2);
-  const borderColor = p.verificationStatus === 'VERIFIED_PLUS'
-    ? '#fde047'
-    : p.verificationStatus === 'VERIFIED'
-      ? '#86efac'
-      : isMatchHighlighted
-        ? '#fde047'
-        : isSelected
-          ? '#fff'
-          : 'rgba(255,255,255,0.85)';
+  const borderColor = isRecent
+    ? '#22d3ee'
+    : p.verificationStatus === 'VERIFIED_PLUS'
+      ? '#fde047'
+      : p.verificationStatus === 'VERIFIED'
+        ? '#86efac'
+        : isMatchHighlighted
+          ? '#fde047'
+          : isSelected
+            ? '#fff'
+            : 'rgba(255,255,255,0.85)';
+  const shadow = isRecent
+    ? '0 0 16px #06b6d4, 0 0 26px rgba(6,182,212,0.6)'
+    : `0 0 ${isSelected || isMatchHighlighted ? '14px' : '6px'} ${color}`;
   return L.divIcon({
     className: 'custom-pharmacy-pin',
     html: `
@@ -66,8 +74,8 @@ function createLeafletMarkerIcon(p: Pharmacy, isSelected: boolean, isMatchHighli
         width: ${size}px; height: ${size}px;
         border-radius: 50%; background: ${color};
         border: ${isSelected ? '3px solid #fff' : `2px solid ${borderColor}`};
-        box-shadow: 0 0 ${isSelected || isMatchHighlighted ? '14px' : '6px'} ${color};
-        color: #fff; font-size: ${isSelected ? '12px' : '10px'};
+        box-shadow: ${shadow};
+        color: #fff; font-size: ${isRecent ? '13px' : isSelected ? '12px' : '10px'};
         font-weight: bold; font-family: monospace; cursor: pointer;
       ">
         ${glyph}
@@ -182,6 +190,10 @@ export function MapView() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [pharmacies, filter]
   );
+
+  const recentPharmaciesCount = useMemo(() => {
+    return pharmacies.filter((p) => p.isRecentlyAdded).length;
+  }, [pharmacies]);
 
   // ── Viewport-Based Virtualized Progressive Rendering ──
   // Only render markers and circles within the visible screen (+ 35% margin).
@@ -573,16 +585,22 @@ export function MapView() {
       if (typeof window === 'undefined' || !window.mapkit || typeof window.mapkit.Map !== 'function') return;
 
       try {
+        const initialScheme = mapSettings.appleColorScheme === 'light'
+          ? (window.mapkit.Map.ColorSchemes?.Light || 'light')
+          : (window.mapkit.Map.ColorSchemes?.Dark || 'dark');
+
         const appleMap = new window.mapkit.Map(appleContainerRef.current, {
           center: new window.mapkit.Coordinate(LAHORE_CENTER.lat, LAHORE_CENTER.lng),
           region: new window.mapkit.CoordinateRegion(
             new window.mapkit.Coordinate(LAHORE_CENTER.lat, LAHORE_CENTER.lng),
             new window.mapkit.CoordinateSpan(LAHORE_SPAN.latDelta, LAHORE_SPAN.lngDelta)
           ),
+          colorScheme: initialScheme as any,
           showsCompass: window.mapkit.FeatureVisibility.Adaptive,
           showsZoomControl: true,
           showsMapTypeControl: true,
           showsPointsOfInterest: true,
+          pointOfInterestFilter: window.mapkit.PointOfInterestFilter?.filterIncludingAllCategories,
           isScrollEnabled: true,
           isZoomEnabled: true,
           mapType: window.mapkit.Map.MapTypes.Standard,
@@ -694,6 +712,20 @@ export function MapView() {
       if (timer) clearInterval(timer);
     };
   }, [mapkitStatus.mode, isApple]);
+
+  // Apple MapKit Theme Sync (Dark / Light)
+  useEffect(() => {
+    const map = appleMapRef.current;
+    if (!map || !window.mapkit) return;
+    try {
+      const scheme = mapSettings.appleColorScheme === 'light'
+        ? (window.mapkit.Map.ColorSchemes?.Light || 'light')
+        : (window.mapkit.Map.ColorSchemes?.Dark || 'dark');
+      (map as any).colorScheme = scheme;
+    } catch (e) {
+      console.warn('Apple colorScheme notice:', e);
+    }
+  }, [mapSettings.appleColorScheme]);
 
   // Apple MapKit Zones & Default Overall Lahore Boundary Sync
   useEffect(() => {
@@ -819,24 +851,27 @@ export function MapView() {
     for (const p of targetPharmacies) {
       if (!annotsMap.has(p.id)) {
         const coord = new window.mapkit.Coordinate(p.lat, p.lng);
-        const glyph = p.isBestPharmacy
-          ? '★'
-          : p.verificationStatus === 'VERIFIED_PLUS'
+        const isRecent = Boolean(p.isRecentlyAdded);
+        const glyph = isRecent
+          ? '⚡'
+          : p.isBestPharmacy
             ? '★'
-            : p.verificationStatus === 'VERIFIED'
-              ? '✓'
-              : p.hoursStatus === 'VERIFIED_24_7'
-                ? '24'
-                : p.hoursStatus === 'REPORTED_24_7'
-                  ? '★'
-                  : '＋';
+            : p.verificationStatus === 'VERIFIED_PLUS'
+              ? '★'
+              : p.verificationStatus === 'VERIFIED'
+                ? '✓'
+                : p.hoursStatus === 'VERIFIED_24_7'
+                  ? '24'
+                  : p.hoursStatus === 'REPORTED_24_7'
+                    ? '★'
+                    : '＋';
         const zName = LAHORE_ZONES.find((z) => z.id === p.zone)?.name || 'Lahore';
         const annot = new window.mapkit.MarkerAnnotation(coord, {
-          title: p.name,
+          title: isRecent ? `⚡ NEW: ${p.name}` : p.name,
           subtitle: isSearchActive ? `${zName} • ${p.address}` : p.address,
-          color: isSearchActive ? '#f59e0b' : getPharmacyMarkerColor(p),
+          color: isRecent ? '#06b6d4' : (isSearchActive ? '#f59e0b' : getPharmacyMarkerColor(p)),
           glyphText: glyph,
-          titleVisibility: showSearchTitles ? window.mapkit.FeatureVisibility.Visible : window.mapkit.FeatureVisibility.Hidden,
+          titleVisibility: (showSearchTitles || isRecent) ? window.mapkit.FeatureVisibility.Visible : window.mapkit.FeatureVisibility.Hidden,
           subtitleVisibility: window.mapkit.FeatureVisibility.Hidden,
           calloutEnabled: true,
         });
@@ -1297,6 +1332,49 @@ export function MapView() {
             <span>Dark GIS</span>
           </button>
         </div>
+
+        {/* Apple Maps Dark / Light Theme Toggle */}
+        {isApple && (
+          <div className="bg-gis-panel/90 backdrop-blur-md border border-gis-border rounded-lg shadow-lg flex items-center p-0.5">
+            <button
+              onClick={() => setMapSettings({ appleColorScheme: 'dark' })}
+              className={`flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold transition-all ${
+                mapSettings.appleColorScheme !== 'light'
+                  ? 'bg-slate-800 text-cyan-300 border border-cyan-500/50 shadow'
+                  : 'text-gis-muted hover:text-gis-text'
+              }`}
+              title="Official Apple Maps Dark Mode (like maps.apple.com)"
+            >
+              <span>🌙 Dark</span>
+            </button>
+            <button
+              onClick={() => setMapSettings({ appleColorScheme: 'light' })}
+              className={`flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold transition-all ${
+                mapSettings.appleColorScheme === 'light'
+                  ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50 shadow'
+                  : 'text-gis-muted hover:text-gis-text'
+              }`}
+              title="Apple Maps Light Mode"
+            >
+              <span>☀️ Light</span>
+            </button>
+          </div>
+        )}
+
+        {/* Highlight Recently Added Pharmacies Filter */}
+        {recentPharmaciesCount > 0 && (
+          <button
+            onClick={() => setFilter({ showRecentlyAddedOnly: !filter.showRecentlyAddedOnly })}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold shadow-lg transition-all ${
+              filter.showRecentlyAddedOnly
+                ? 'bg-cyan-500 text-black border-cyan-300 shadow-cyan-500/50 animate-pulse'
+                : 'bg-cyan-950/70 border-cyan-500/60 text-cyan-300 hover:text-white hover:bg-cyan-900/80 shadow-cyan-950/40'
+            }`}
+            title="Filter and show only newly discovered pharmacies from this session"
+          >
+            <span>⚡ New Discovered ({recentPharmaciesCount})</span>
+          </button>
+        )}
 
         {/* Quick Area Jump */}
         <div className="bg-gis-panel/90 backdrop-blur-md border border-gis-border rounded-lg shadow-lg flex items-center px-2 py-1">

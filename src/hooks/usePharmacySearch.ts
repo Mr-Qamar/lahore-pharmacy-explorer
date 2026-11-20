@@ -135,11 +135,14 @@ export function usePharmacySearch() {
     const result: Pharmacy[] = [];
     for (const p of incoming) {
       const isDup = result.some((existing) => {
-        if (p.appleMapPlaceId && existing.appleMapPlaceId === p.appleMapPlaceId) return true;
-        if (haversineDistance(existing.lat, existing.lng, p.lat, p.lng) < 0.05) return true;
-        const na = normalizePharmacyName(existing.name);
-        const nb = normalizePharmacyName(p.name);
-        if (na && na === nb && haversineDistance(existing.lat, existing.lng, p.lat, p.lng) < 0.3) return true;
+        if (p.appleMapPlaceId && existing.appleMapPlaceId && p.appleMapPlaceId === existing.appleMapPlaceId) return true;
+        const dist = haversineDistance(existing.lat, existing.lng, p.lat, p.lng);
+        // Only consider duplicate if practically on top of each other (< 4 meters) AND matching names
+        if (dist < 0.004) {
+          const na = normalizePharmacyName(existing.name);
+          const nb = normalizePharmacyName(p.name);
+          if (na && na === nb) return true;
+        }
         return false;
       });
       if (!isDup) result.push(p);
@@ -306,6 +309,7 @@ export function usePharmacySearch() {
                     zone: assignZone(coord.latitude, coord.longitude),
                     discoveredAt: new Date().toISOString(),
                     lastUpdated: new Date().toISOString(),
+                    isRecentlyAdded: true,
                   });
                 }
               }
@@ -348,6 +352,7 @@ export function usePharmacySearch() {
                     zone: assignZone(coord.latitude, coord.longitude),
                     discoveredAt: new Date().toISOString(),
                     lastUpdated: new Date().toISOString(),
+                    isRecentlyAdded: true,
                   });
                 }
               }

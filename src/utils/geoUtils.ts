@@ -21,6 +21,7 @@ export const VERIFICATION_LABELS: Record<VerificationStatus, string> = {
 
 /** Resolves marker pin color based on verification status and hours status */
 export function getPharmacyMarkerColor(p: Pharmacy): string {
+  if (p.isRecentlyAdded) return '#06b6d4'; // Glowing Cyan for newly discovered pharmacies
   if (p.verificationStatus === 'VERIFIED') return '#22c55e'; // Green
   if (p.verificationStatus === 'VERIFIED_PLUS') return '#eab308'; // Yellow
   return MARKER_COLORS[p.hoursStatus] || '#6b7280';

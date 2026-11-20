@@ -89,7 +89,8 @@ const DEFAULT_MAP_SETTINGS: MapSettings = {
   showMarkers: true,
   showUncoveredAreas: false,
   selectedPharmacyIds: new Set(),
-  mapProvider: 'leaflet',
+  mapProvider: 'apple',
+  appleColorScheme: 'dark',
   tileLayer: 'dark',
   showZones: true,
 };
@@ -120,17 +121,15 @@ export const usePharmacyStore = create<PharmacyStore>()(
           const deduped = incoming.filter((p) => {
             if (existingIds.has(p.id)) return false;
             if (p.appleMapPlaceId && existingPlaceIds.has(p.appleMapPlaceId)) return false;
-            // Proximity check: only skip if identical place ID, or within 8 meters,
-            // or within 30 meters with matching name
+            // Only skip duplicate if within 4 meters with the exact matching name
             const isDuplicate = state.pharmacies.some((existing) => {
               const dLat = (existing.lat - p.lat) * 111000;
               const dLng = (existing.lng - p.lng) * 111000 * Math.cos(p.lat * (Math.PI / 180));
               const dist = Math.sqrt(dLat * dLat + dLng * dLng);
-              if (dist < 8) return true;
-              if (dist < 35) {
+              if (dist < 4) {
                 const n1 = existing.name.toLowerCase().replace(/[^a-z0-9]/g, '');
                 const n2 = p.name.toLowerCase().replace(/[^a-z0-9]/g, '');
-                if (n1 === n2 || (n1.length > 5 && n2.length > 5 && (n1.includes(n2) || n2.includes(n1)))) {
+                if (n1 === n2) {
                   return true;
                 }
               }
@@ -238,6 +237,7 @@ export const usePharmacyStore = create<PharmacyStore>()(
           )
             return false;
           if (filter.zone !== 'all' && p.zone !== filter.zone) return false;
+          if (filter.showRecentlyAddedOnly && !p.isRecentlyAdded) return false;
           if (filter.searchQuery) {
             const q = filter.searchQuery.toLowerCase();
             if (

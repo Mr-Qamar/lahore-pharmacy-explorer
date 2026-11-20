@@ -42,6 +42,9 @@ declare namespace mapkit {
     cameraZoomRange?: CameraZoomRange;
     cameraBoundary?: CameraBoundary;
     mapType: string;
+    colorScheme?: string;
+    showsPointsOfInterest?: boolean;
+    pointOfInterestFilter?: PointOfInterestFilter;
     addAnnotation(annotation: MarkerAnnotation): void;
     removeAnnotation(annotation: MarkerAnnotation): void;
     addOverlay(overlay: CircleOverlay | PolygonOverlay | unknown): void;
@@ -52,6 +55,7 @@ declare namespace mapkit {
     addEventListener(event: string, handler: (e?: unknown) => void): void;
     convertPointOnPageToCoordinate?(point: DOMPoint): Coordinate;
     static MapTypes: { Standard: string; Satellite: string; Hybrid: string };
+    static ColorSchemes: { Light: string; Dark: string };
   }
 
   class MarkerAnnotation {
@@ -112,7 +116,10 @@ declare namespace mapkit {
   }
 
   class PointOfInterestFilter {
+    static filterIncludingAllCategories: PointOfInterestFilter;
+    static filterExcludingAllCategories: PointOfInterestFilter;
     static including(categories: string[]): PointOfInterestFilter;
+    static excluding(categories: string[]): PointOfInterestFilter;
   }
 
   namespace PointOfInterestCategory {

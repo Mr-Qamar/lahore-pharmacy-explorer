@@ -90,6 +90,7 @@ export interface Pharmacy {
   // Classification
   zone: LahoreZone;
   isBestPharmacy?: boolean;            // Best Pharmacy status (e.g. top 24/7 landmark)
+  isRecentlyAdded?: boolean;           // Highlighted for newly discovered pharmacies
 
   // Computed at runtime
   distanceFromSelected?: number;       // km
@@ -106,6 +107,7 @@ export interface PharmacyFilter {
   sparseCoverageFilter: boolean; // 1.5km radius / 3km diameter sparse coverage filter
   sparseRadiusKm: number;        // Default 1.5 km
   sparseSeed: number;            // Random seed for starting pharmacy
+  showRecentlyAddedOnly?: boolean; // Highlight newly discovered pharmacies
 }
 
 export interface MapSettings {
@@ -117,6 +119,7 @@ export interface MapSettings {
   showUncoveredAreas: boolean;
   selectedPharmacyIds: Set<string>;
   mapProvider: 'leaflet' | 'apple';
+  appleColorScheme?: 'dark' | 'light'; // Apple Maps dark mode styling (like maps.apple.com)
   tileLayer: 'dark' | 'streets' | 'satellite';
   showZones: boolean;
 }

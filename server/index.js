@@ -109,7 +109,24 @@ app.get('/api/map-token', (req, res) => {
 });
 
 /**
- * Save newly discovered pharmacies to sampleData.ts
+ * Get all dynamically discovered pharmacies (persisted without triggering Vite HMR reloads)
+ */
+app.get('/api/discovered-pharmacies', (req, res) => {
+  try {
+    const discoveredPath = path.resolve(__dirname, 'discovered_pharmacies.json');
+    if (!fs.existsSync(discoveredPath)) {
+      return res.json({ pharmacies: [] });
+    }
+    const data = JSON.parse(fs.readFileSync(discoveredPath, 'utf8'));
+    return res.json({ pharmacies: data });
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+/**
+ * Save newly discovered pharmacies safely to discovered_pharmacies.json
+ * (Writing outside src/ prevents Vite HMR from resetting the user's map zoom!)
  */
 app.post('/api/save-discovered-pharmacies', (req, res) => {
   try {
@@ -118,54 +135,50 @@ app.post('/api/save-discovered-pharmacies', (req, res) => {
       return res.json({ success: true, added: 0 });
     }
 
-    const sampleDataPath = path.resolve(__dirname, '../src/data/sampleData.ts');
-    const content = fs.readFileSync(sampleDataPath, 'utf8');
-
-    const match = content.match(/(?:export const SAMPLE_PHARMACIES: Pharmacy\[\] = |const RAW_PHARMACIES = )(\[[\s\S]*?\]);/);
-    if (!match) {
-      return res.status(500).json({ error: 'Could not parse sampleData.ts' });
+    const discoveredPath = path.resolve(__dirname, 'discovered_pharmacies.json');
+    let existingDiscovered = [];
+    if (fs.existsSync(discoveredPath)) {
+      try {
+        existingDiscovered = JSON.parse(fs.readFileSync(discoveredPath, 'utf8'));
+      } catch {}
     }
 
-    const existingPharmacies = JSON.parse(match[1]);
-    const existingIds = new Set(existingPharmacies.map((p) => p.id));
-    const existingPlaceIds = new Set(existingPharmacies.map((p) => p.appleMapPlaceId).filter(Boolean));
+    const existingIds = new Set(existingDiscovered.map((p) => p.id));
+    const existingPlaceIds = new Set(existingDiscovered.map((p) => p.appleMapPlaceId).filter(Boolean));
 
     const newToAdd = [];
     for (const p of incoming) {
       if (existingIds.has(p.id)) continue;
       if (p.appleMapPlaceId && existingPlaceIds.has(p.appleMapPlaceId)) continue;
 
-      // Duplicate check: within 8 meters, or within 35 meters with matching name
-      const isDuplicate = existingPharmacies.some((existing) => {
+      // Duplicate check: only skip if within 4 meters with matching name
+      const isDuplicate = existingDiscovered.some((existing) => {
+        if (p.appleMapPlaceId && existing.appleMapPlaceId && p.appleMapPlaceId === existing.appleMapPlaceId) return true;
         const dLat = (existing.lat - p.lat) * 111000;
         const dLng = (existing.lng - p.lng) * 111000 * Math.cos(p.lat * (Math.PI / 180));
         const dist = Math.sqrt(dLat * dLat + dLng * dLng);
-        if (dist < 8) return true;
-        if (dist < 35) {
+        if (dist < 4) {
           const n1 = existing.name.toLowerCase().replace(/[^a-z0-9]/g, '');
           const n2 = p.name.toLowerCase().replace(/[^a-z0-9]/g, '');
-          if (n1 === n2 || (n1.length > 5 && n2.length > 5 && (n1.includes(n2) || n2.includes(n1)))) {
-            return true;
-          }
+          if (n1 === n2) return true;
         }
         return false;
       });
 
       if (!isDuplicate) {
         newToAdd.push(p);
-        existingPharmacies.push(p);
+        existingDiscovered.push(p);
         existingIds.add(p.id);
         if (p.appleMapPlaceId) existingPlaceIds.add(p.appleMapPlaceId);
       }
     }
 
     if (newToAdd.length > 0) {
-      const newContent = `// 100% Real Lahore Pharmacies fetched from Official Apple Maps Server API (filtered to Lahore City Boundary)\n// Total records: ${existingPharmacies.length}\n\nimport type { Pharmacy } from '../types';\n\nconst RAW_PHARMACIES = ${JSON.stringify(existingPharmacies, null, 2)};\n\nexport const SAMPLE_PHARMACIES: Pharmacy[] = RAW_PHARMACIES as unknown as Pharmacy[];\n`;
-      fs.writeFileSync(sampleDataPath, newContent, 'utf8');
-      console.log(`[${new Date().toISOString()}] Successfully saved ${newToAdd.length} newly discovered pharmacies to sampleData.ts (Total: ${existingPharmacies.length})`);
+      fs.writeFileSync(discoveredPath, JSON.stringify(existingDiscovered, null, 2), 'utf8');
+      console.log(`[${new Date().toISOString()}] Successfully saved ${newToAdd.length} newly discovered pharmacies to server/discovered_pharmacies.json (Total saved: ${existingDiscovered.length})`);
     }
 
-    return res.json({ success: true, added: newToAdd.length, total: existingPharmacies.length });
+    return res.json({ success: true, added: newToAdd.length, total: existingDiscovered.length });
   } catch (err) {
     console.error('Error saving pharmacies:', err);
     return res.status(500).json({ error: err.message });

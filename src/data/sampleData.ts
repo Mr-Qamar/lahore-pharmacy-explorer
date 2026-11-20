@@ -1,5 +1,5 @@
 // 100% Real Lahore Pharmacies fetched from Official Apple Maps Server API (filtered to Lahore City Boundary)
-// Total records: 1440
+// Total records: 1449
 
 import type { Pharmacy } from '../types';
 
@@ -22975,6 +22975,141 @@ const RAW_PHARMACIES = [
     "zone": "wapda_town",
     "discoveredAt": "2026-11-19T14:40:57.513Z",
     "lastUpdated": "2026-11-19T14:40:57.513Z"
+  },
+  {
+    "id": "amk-1795175356135-d5i79w",
+    "name": "Shafi Medical Store",
+    "address": "Raiwind Road, Lahore, Pakistan",
+    "lat": 31.380445,
+    "lng": 74.229757,
+    "hoursStatus": "UNKNOWN",
+    "hoursConfidence": "low",
+    "verificationStatus": "UNVERIFIED",
+    "contactStatus": "NOT_CONTACTED",
+    "dataSource": "APPLE_MAPS_SEARCH",
+    "zone": "lake_city_raiwind",
+    "discoveredAt": "2026-11-20T11:49:16.135Z",
+    "lastUpdated": "2026-11-20T11:49:16.135Z"
+  },
+  {
+    "id": "amk-1795175356135-292vv9",
+    "name": "Jannat Medical Store",
+    "address": "Lahore, Pakistan",
+    "lat": 31.409389,
+    "lng": 74.222392,
+    "hoursStatus": "UNKNOWN",
+    "hoursConfidence": "low",
+    "verificationStatus": "UNVERIFIED",
+    "contactStatus": "NOT_CONTACTED",
+    "dataSource": "APPLE_MAPS_SEARCH",
+    "zone": "thokar_societies",
+    "discoveredAt": "2026-11-20T11:49:16.135Z",
+    "lastUpdated": "2026-11-20T11:49:16.135Z"
+  },
+  {
+    "id": "amk-1795175356135-r68odc",
+    "name": "Ibrahim Medical Store",
+    "address": "Lahore, Pakistan",
+    "lat": 31.44459,
+    "lng": 74.227642,
+    "hoursStatus": "UNKNOWN",
+    "hoursConfidence": "low",
+    "verificationStatus": "UNVERIFIED",
+    "contactStatus": "NOT_CONTACTED",
+    "dataSource": "APPLE_MAPS_SEARCH",
+    "zone": "thokar_societies",
+    "discoveredAt": "2026-11-20T11:49:16.135Z",
+    "lastUpdated": "2026-11-20T11:49:16.135Z"
+  },
+  {
+    "id": "amk-1795175356135-y6efdn",
+    "name": "Medical Store",
+    "address": "Defense Road, Lahore, Pakistan",
+    "lat": 31.396908,
+    "lng": 74.304493,
+    "hoursStatus": "UNKNOWN",
+    "hoursConfidence": "low",
+    "verificationStatus": "UNVERIFIED",
+    "contactStatus": "NOT_CONTACTED",
+    "dataSource": "APPLE_MAPS_SEARCH",
+    "zone": "defence_road_halloki",
+    "discoveredAt": "2026-11-20T11:49:16.135Z",
+    "lastUpdated": "2026-11-20T11:49:16.135Z"
+  },
+  {
+    "id": "amk-1795175356135-4i1iqo",
+    "name": "Asif Medical Store",
+    "address": "National Highway, Lahore, Pakistan",
+    "lat": 31.383207,
+    "lng": 74.149055,
+    "hoursStatus": "UNKNOWN",
+    "hoursConfidence": "low",
+    "verificationStatus": "UNVERIFIED",
+    "contactStatus": "NOT_CONTACTED",
+    "dataSource": "APPLE_MAPS_SEARCH",
+    "zone": "unknown",
+    "discoveredAt": "2026-11-20T11:49:16.135Z",
+    "lastUpdated": "2026-11-20T11:49:16.135Z"
+  },
+  {
+    "id": "amk-1795175356135-gdwq7j",
+    "name": "Punjab Veterinary Medical store",
+    "address": "Raiwind Road, Lahore, Pakistan",
+    "lat": 31.3689,
+    "lng": 74.232511,
+    "hoursStatus": "UNKNOWN",
+    "hoursConfidence": "low",
+    "verificationStatus": "UNVERIFIED",
+    "contactStatus": "NOT_CONTACTED",
+    "dataSource": "APPLE_MAPS_SEARCH",
+    "zone": "lake_city_raiwind",
+    "discoveredAt": "2026-11-20T11:49:16.135Z",
+    "lastUpdated": "2026-11-20T11:49:16.135Z"
+  },
+  {
+    "id": "amk-1795175356135-340yws",
+    "name": "Mian Medical and Cosmetic Store",
+    "address": "Lahore, Pakistan",
+    "lat": 31.422322,
+    "lng": 74.302114,
+    "hoursStatus": "UNKNOWN",
+    "hoursConfidence": "low",
+    "verificationStatus": "UNVERIFIED",
+    "contactStatus": "NOT_CONTACTED",
+    "dataSource": "APPLE_MAPS_SEARCH",
+    "zone": "bagrian",
+    "discoveredAt": "2026-11-20T11:49:16.135Z",
+    "lastUpdated": "2026-11-20T11:49:16.135Z"
+  },
+  {
+    "id": "amk-1795175357096-ho21v3",
+    "name": "Diet with Seemin",
+    "address": "Lahore, Pakistan",
+    "lat": 31.356557,
+    "lng": 74.222649,
+    "hoursStatus": "UNKNOWN",
+    "hoursConfidence": "low",
+    "verificationStatus": "UNVERIFIED",
+    "contactStatus": "NOT_CONTACTED",
+    "dataSource": "APPLE_MAPS_SEARCH",
+    "zone": "lake_city_raiwind",
+    "discoveredAt": "2026-11-20T11:49:17.096Z",
+    "lastUpdated": "2026-11-20T11:49:17.096Z"
+  },
+  {
+    "id": "amk-1795175357096-xvh661",
+    "name": "Aesthetic Gleam",
+    "address": "Lake City Main Boulevard, Lahore, Pakistan",
+    "lat": 31.35342,
+    "lng": 74.246964,
+    "hoursStatus": "UNKNOWN",
+    "hoursConfidence": "low",
+    "verificationStatus": "UNVERIFIED",
+    "contactStatus": "NOT_CONTACTED",
+    "dataSource": "APPLE_MAPS_SEARCH",
+    "zone": "lake_city_raiwind",
+    "discoveredAt": "2026-11-20T11:49:17.096Z",
+    "lastUpdated": "2026-11-20T11:49:17.096Z"
   }
 ];
 

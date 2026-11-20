@@ -39,6 +39,16 @@ export function useMapkitInit() {
       }
     };
 
+    // Load dynamically discovered pharmacies safely on startup
+    fetch('/api/discovered-pharmacies')
+      .then((r) => r.json())
+      .then((data) => {
+        if (Array.isArray(data?.pharmacies) && data.pharmacies.length > 0) {
+          usePharmacyStore.getState().addPharmacies(data.pharmacies);
+        }
+      })
+      .catch(() => {});
+
     // Only switch to Apple Maps automatically once BOTH token & Apple SDK are loaded
     fetch('/api/map-token')
       .then((r) => r.json())
