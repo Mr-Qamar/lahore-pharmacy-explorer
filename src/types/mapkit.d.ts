@@ -30,11 +30,17 @@ declare namespace mapkit {
     maxCameraDistance: number;
   }
 
+  class CameraBoundary {
+    constructor(coordinateRegion: CoordinateRegion);
+    coordinateRegion: CoordinateRegion;
+  }
+
   class Map {
     constructor(element: HTMLElement, options?: Record<string, unknown>);
     center: Coordinate;
     region: CoordinateRegion;
     cameraZoomRange?: CameraZoomRange;
+    cameraBoundary?: CameraBoundary;
     mapType: string;
     addAnnotation(annotation: MarkerAnnotation): void;
     removeAnnotation(annotation: MarkerAnnotation): void;

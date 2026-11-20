@@ -195,7 +195,7 @@ export function MapView() {
   } | null>(null);
 
   const visiblePharmacies = useMemo(() => {
-    if (!viewport) return filtered.slice(0, 250);
+    if (!viewport) return filtered;
 
     const inView = filtered.filter(
       (p) =>
@@ -205,21 +205,10 @@ export function MapView() {
         p.lng <= viewport.maxLng
     );
 
-    // Selected pharmacy is always kept mounted
+    // Selected pharmacy is always kept in view
     if (selectedPharmacyId && !inView.some((p) => p.id === selectedPharmacyId)) {
       const selected = pharmacies.find((p) => p.id === selectedPharmacyId);
       if (selected) inView.push(selected);
-    }
-
-    // When fully zoomed out across all of Lahore, cap at 250 priority hubs to prevent GPU lockup
-    const isVeryZoomedOut = viewport.zoomSpan > 0.16;
-    if (isVeryZoomedOut && inView.length > 250) {
-      const priority = inView.filter(
-        (p) => p.isBestPharmacy || p.verificationStatus === 'VERIFIED_PLUS' || p.hoursStatus === 'VERIFIED_24_7'
-      );
-      if (priority.length >= 250) return priority.slice(0, 250);
-      const others = inView.filter((p) => !priority.includes(p));
-      return [...priority, ...others.slice(0, 250 - priority.length)];
     }
 
     return inView;
@@ -475,17 +464,17 @@ export function MapView() {
     }
   }, [visiblePharmacies, filter.sparseCoverageFilter, mapSettings.showCoverageCircles, mapSettings.coverageCircleMode, mapSettings.coverageOpacity, mapSettings.selectedPharmacyIds]);
 
-  // Leaflet Markers (Keyed Diffing against visiblePharmacies)
+  // Leaflet Markers (All pharmacies loaded upfront with keyed diffing)
   useEffect(() => {
     const group = leafletMarkersGroupRef.current;
     if (!group) return;
     const markersMap = leafletMarkersMapRef.current;
-    const targetPharmacies = mapSettings.showMarkers ? visiblePharmacies : [];
+    const targetPharmacies = mapSettings.showMarkers ? filtered : [];
     const targetIds = new Set(targetPharmacies.map((p) => p.id));
     const showPermanentSearchLabels = isSearchActive && filtered.length <= 45;
     const currentSelectedId = usePharmacyStore.getState().selectedPharmacyId;
 
-    // 1. Remove markers that left the viewport
+    // 1. Remove markers that are filtered out
     for (const [id, entry] of markersMap.entries()) {
       if (!targetIds.has(id)) {
         group.removeLayer(entry.marker);
@@ -493,7 +482,7 @@ export function MapView() {
       }
     }
 
-    // 2. Add markers newly entered into viewport
+    // 2. Add all pharmacy markers
     for (const p of targetPharmacies) {
       if (!markersMap.has(p.id)) {
         const isSelected = p.id === currentSelectedId;
@@ -533,7 +522,7 @@ export function MapView() {
         markersMap.set(p.id, { marker, pharmacy: p });
       }
     }
-  }, [visiblePharmacies, mapSettings.showMarkers, selectPharmacy, hoverPharmacy, isSearchActive, filtered.length]);
+  }, [filtered, mapSettings.showMarkers, selectPharmacy, hoverPharmacy, isSearchActive]);
 
   // Update only the selected Leaflet marker icon without rebuilding all 1,376 markers
   const prevSelectedLeafletIdRef = useRef<string | null>(null);
@@ -605,10 +594,24 @@ export function MapView() {
         ) {
           try {
             // minCameraDistance: 15 meters allows extreme street and building zoom just like maps.apple.com!
-            const zoomRange = new window.mapkit.CameraZoomRange(15, 150000);
+            // maxCameraDistance: 48,000 meters keeps view focused strictly inside Lahore city
+            const zoomRange = new window.mapkit.CameraZoomRange(15, 48000);
             appleMap.setCameraZoomRangeAnimated(zoomRange, false);
           } catch (e) {
             console.warn('Camera zoom range notice:', e);
+          }
+        }
+
+        // Restrict camera boundary strictly to Lahore
+        if (typeof window.mapkit.CoordinateRegion === 'function' && typeof window.mapkit.CameraBoundary === 'function') {
+          try {
+            const lahoreBoundaryRegion = new window.mapkit.CoordinateRegion(
+              new window.mapkit.Coordinate(LAHORE_CENTER.lat, LAHORE_CENTER.lng),
+              new window.mapkit.CoordinateSpan(0.48, 0.52)
+            );
+            appleMap.cameraBoundary = new window.mapkit.CameraBoundary(lahoreBoundaryRegion);
+          } catch (e) {
+            console.warn('Camera boundary notice:', e);
           }
         }
 
@@ -792,17 +795,17 @@ export function MapView() {
     }
   }, [visiblePharmacies, filter.sparseCoverageFilter, mapSettings.showCoverageCircles, mapSettings.coverageCircleMode, mapSettings.coverageOpacity, mapSettings.selectedPharmacyIds, mapkitStatus.mode]);
 
-  // Apple MapKit Markers Sync (Keyed Diffing against visiblePharmacies)
+  // Apple MapKit Markers Sync (All pharmacies loaded upfront with keyed diffing)
   useEffect(() => {
     const map = appleMapRef.current;
     if (!map || !window.mapkit) return;
 
     const annotsMap = appleAnnotationsRef.current;
-    const targetPharmacies = mapSettings.showMarkers ? visiblePharmacies : [];
+    const targetPharmacies = mapSettings.showMarkers ? filtered : [];
     const targetIds = new Set(targetPharmacies.map((p) => p.id));
     const showSearchTitles = isSearchActive && filtered.length <= 60;
 
-    // 1. Remove markers that left the visible viewport
+    // 1. Remove markers that are filtered out
     for (const [id, annot] of annotsMap.entries()) {
       if (!targetIds.has(id)) {
         try {
@@ -812,7 +815,7 @@ export function MapView() {
       }
     }
 
-    // 2. Add markers newly entered into the visible viewport
+    // 2. Add all pharmacy markers
     for (const p of targetPharmacies) {
       if (!annotsMap.has(p.id)) {
         const coord = new window.mapkit.Coordinate(p.lat, p.lng);
@@ -883,7 +886,7 @@ export function MapView() {
         }, 80);
       }
     }
-  }, [visiblePharmacies, mapSettings.showMarkers, mapkitStatus.mode, selectPharmacy, hoverPharmacy, isSearchActive, filtered.length]);
+  }, [filtered, mapSettings.showMarkers, mapkitStatus.mode, selectPharmacy, hoverPharmacy, isSearchActive]);
 
   // Sync selected annotation state without re-creating all annotations
   useEffect(() => {
@@ -1411,20 +1414,25 @@ export function MapView() {
         </div>
       )}
 
-      {/* ── Viewport Progressive Rendering Badge ── */}
+      {/* ── Lahore Map & Pharmacies Status Badge ── */}
       <div className="absolute bottom-3 left-3 z-[1000] bg-gis-panel/90 backdrop-blur-md border border-gis-border/80 rounded-lg px-3 py-1.5 shadow-lg text-[11px] flex items-center gap-2 pointer-events-none">
         <span className="relative flex h-2 w-2">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
           <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
         </span>
         <span className="text-gis-muted">
-          Active Viewport:{' '}
-          <strong className="text-white font-semibold">{visiblePharmacies.length}</strong>
-          <span className="text-gis-muted text-[10px]"> / {filtered.length} pharmacies</span>
+          Lahore Pharmacies:{' '}
+          <strong className="text-emerald-400 font-semibold">{filtered.length}</strong>
+          <span className="text-gis-muted text-[10px]"> All Points Loaded</span>
+          {visiblePharmacies.length < filtered.length && (
+            <span className="text-cyan-300 text-[10px] ml-1.5 font-medium">
+              ({visiblePharmacies.length} in focus view)
+            </span>
+          )}
         </span>
         {!mapSettings.showMarkers && (
           <span className="text-amber-400 text-[10px] font-medium ml-1">
-            (Pins toggled off)
+            (Pins hidden)
           </span>
         )}
       </div>
