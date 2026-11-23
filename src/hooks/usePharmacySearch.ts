@@ -3,6 +3,8 @@
 import { useCallback } from 'react';
 import { usePharmacyStore } from '../store/pharmacyStore';
 import {
+  LAHORE_CENTER,
+  LAHORE_SPAN,
   LAHORE_SEARCH_GRID,
   LAHORE_ZONES,
   PHARMACY_SEARCH_TERMS,
@@ -438,6 +440,78 @@ export function usePharmacySearch() {
     [mapkitStatus.mode, setIsSearching, deduplicate, addPharmacies]
   );
 
-  return { runCityWideSearch, runZoneSearch, searchViewport };
+  /**
+   * Search Apple Maps for pharmacies by name or keywords across Lahore
+   */
+  const searchAppleMapsByName = useCallback(
+    async (query: string): Promise<Pharmacy[]> => {
+      const q = query.trim();
+      if (!q) return [];
+      if (!window.mapkit?.Search) return [];
+
+      const region = new window.mapkit.CoordinateRegion(
+        new window.mapkit.Coordinate(LAHORE_CENTER.lat, LAHORE_CENTER.lng),
+        new window.mapkit.CoordinateSpan(LAHORE_SPAN.latDelta, LAHORE_SPAN.lngDelta)
+      );
+
+      const search = new window.mapkit.Search({
+        region,
+        includePointsOfInterest: true,
+        includeAddresses: false,
+      });
+
+      // Construct targeted search query:
+      // If query already contains medical/pharmacy words, keep as is + Lahore; otherwise add pharmacy
+      const queryWithContext = /pharmacy|medical|chemist|store|pharma|dawa|medicos|dispensary/i.test(q)
+        ? (q.toLowerCase().includes('lahore') ? q : `${q}, Lahore`)
+        : (q.toLowerCase().includes('lahore') ? `${q} pharmacy` : `${q} pharmacy, Lahore`);
+
+      return new Promise<Pharmacy[]>((resolve) => {
+        search.search(queryWithContext, (err: unknown, data: { places: mapkit.Place[] }) => {
+          if (err || !data?.places) {
+            resolve([]);
+            return;
+          }
+
+          const results: Pharmacy[] = [];
+          for (const place of data.places) {
+            const coord = place.coordinate;
+            if (!coord) continue;
+
+            // Reject if outside Lahore metropolitan area (~35 km radius from center)
+            const dist = haversineDistance(LAHORE_CENTER.lat, LAHORE_CENTER.lng, coord.latitude, coord.longitude);
+            if (dist > 35) continue;
+
+            const cat = (place as unknown as { pointOfInterestCategory?: string }).pointOfInterestCategory;
+            if (!isValidPharmacyPlace(place.name || '', cat)) continue;
+
+            results.push({
+              id: generateId('amk'),
+              appleMapPlaceId: (place as unknown as { _originalResult?: { id?: string } })._originalResult?.id,
+              name: place.name || 'Pharmacy',
+              address: place.formattedAddress || 'Lahore',
+              lat: coord.latitude,
+              lng: coord.longitude,
+              phone: (place as unknown as { phoneNumber?: string }).phoneNumber || undefined,
+              hoursStatus: 'UNKNOWN',
+              hoursConfidence: 'low',
+              verificationStatus: 'UNVERIFIED',
+              contactStatus: 'NOT_CONTACTED',
+              dataSource: 'APPLE_MAPS_SEARCH',
+              zone: assignZone(coord.latitude, coord.longitude),
+              discoveredAt: new Date().toISOString(),
+              lastUpdated: new Date().toISOString(),
+              isRecentlyAdded: true,
+            });
+          }
+
+          resolve(deduplicate(results));
+        });
+      });
+    },
+    [deduplicate]
+  );
+
+  return { runCityWideSearch, runZoneSearch, searchViewport, searchAppleMapsByName };
 }
 

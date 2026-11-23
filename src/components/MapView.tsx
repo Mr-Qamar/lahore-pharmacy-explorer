@@ -1068,14 +1068,22 @@ export function MapView() {
           <span>{isMeasuring ? 'Measuring ON' : 'Measure Distance'}</span>
         </button>
 
-        {/* Add Pharmacy Pin Button */}
+        {/* Add / Search Pharmacy Button */}
         <button
-          onClick={() => setAddModalCoords({ lat: LAHORE_CENTER.lat, lng: LAHORE_CENTER.lng })}
-          className="flex items-center gap-1 bg-gis-accent hover:bg-blue-600 text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold shadow-lg transition-colors"
-          title="Add a new pharmacy"
+          onClick={() => {
+            let cLat = LAHORE_CENTER.lat;
+            let cLng = LAHORE_CENTER.lng;
+            if (appleMapRef.current?.region) {
+              cLat = appleMapRef.current.region.center.latitude;
+              cLng = appleMapRef.current.region.center.longitude;
+            }
+            setAddModalCoords({ lat: cLat, lng: cLng });
+          }}
+          className="flex items-center gap-1 bg-gis-accent hover:bg-blue-600 text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold shadow-lg transition-colors cursor-pointer"
+          title="Search & Add Pharmacy by Name from Apple Maps or Coordinates"
         >
           <Plus size={13} />
-          <span>Add</span>
+          <span>Add Pharmacy</span>
         </button>
       </div>
 
