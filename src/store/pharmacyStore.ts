@@ -44,6 +44,7 @@ interface PharmacyStore {
   setPharmacies: (pharmacies: Pharmacy[]) => void;
   selectPharmacy: (id: string | null) => void;
   hoverPharmacy: (id: string | null) => void;
+  convertAllNewToExisting: () => void;
 
   // ── Actions: Map ─────────────────────────────────────────────
   setMapSettings: (settings: Partial<MapSettings>) => void;
@@ -153,6 +154,30 @@ export const usePharmacyStore = create<PharmacyStore>()(
           pharmacies: state.pharmacies.filter((p) => p.id !== id),
           selectedPharmacyId: state.selectedPharmacyId === id ? null : state.selectedPharmacyId,
         })),
+
+      convertAllNewToExisting: () => {
+        set((state) => ({
+          pharmacies: state.pharmacies.map((p) =>
+            p.isRecentlyAdded ? { ...p, isRecentlyAdded: false } : p
+          ),
+          filter: {
+            ...state.filter,
+            showRecentlyAddedOnly: false,
+          },
+        }));
+
+        try {
+          fetch('/api/convert-new-to-existing', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+          }).catch(() => {
+            fetch('http://localhost:3001/api/convert-new-to-existing', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+            }).catch(() => {});
+          });
+        } catch {}
+      },
 
       setPharmacies: (pharmacies) => set({ pharmacies }),
 

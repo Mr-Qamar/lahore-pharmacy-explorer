@@ -73,6 +73,8 @@ declare namespace mapkit {
       data?: Record<string, unknown>;
     });
     addEventListener(event: string, handler: (e?: unknown) => void): void;
+    title?: string;
+    subtitle?: string;
     selected: boolean;
     color: string;
     glyphColor?: string;

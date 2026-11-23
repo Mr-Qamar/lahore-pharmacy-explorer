@@ -7,7 +7,7 @@ import { LAHORE_CENTER, LAHORE_ZONES, LAHORE_SPAN, LAHORE_BOUNDARY } from '../da
 import { MARKER_COLORS, MARKER_LABELS, getPharmacyMarkerColor, computeZoneCoverageSummary, computeMeasurement } from '../utils/geoUtils';
 import { usePharmacySearch } from '../hooks/usePharmacySearch';
 import type { Pharmacy, LahoreZone, MeasurePoint } from '../types';
-import { MapPin, Plus, Ruler, X, Target, Shuffle, Radar, Loader2 } from 'lucide-react';
+import { MapPin, Plus, Ruler, X, Target, Shuffle, Radar, Loader2, CheckCheck } from 'lucide-react';
 
 const COVERAGE_RADIUS_M = 1500; // 1.5 km geodesic radius
 
@@ -94,6 +94,7 @@ export function MapView() {
     clearSelectedCircles,
     setAddModalCoords,
     getFilteredPharmacies,
+    convertAllNewToExisting,
   } = usePharmacyStore();
 
   const filtered = useMemo(
@@ -549,11 +550,16 @@ export function MapView() {
       const glyphColor = isWhitePin ? '#0f172a' : '#ffffff';
 
       if (annotsMap.has(p.id)) {
-        if (schemeChanged) {
-          const annot = annotsMap.get(p.id)!;
-          if (annot.color !== pinColor) annot.color = pinColor;
-          if (annot.glyphColor !== glyphColor) annot.glyphColor = glyphColor;
-        }
+        const annot = annotsMap.get(p.id)!;
+        if (annot.color !== pinColor) annot.color = pinColor;
+        if (annot.glyphColor !== glyphColor) annot.glyphColor = glyphColor;
+        if (annot.glyphText !== glyph) annot.glyphText = glyph;
+        const expectedTitle = isRecent ? `⚡ NEW: ${p.name}` : p.name;
+        if (annot.title !== expectedTitle) annot.title = expectedTitle;
+        const expectedVisibility = (showSearchTitles || isRecent)
+          ? window.mapkit.FeatureVisibility.Visible
+          : window.mapkit.FeatureVisibility.Hidden;
+        if (annot.titleVisibility !== expectedVisibility) annot.titleVisibility = expectedVisibility;
       } else {
         const coord = new window.mapkit.Coordinate(p.lat, p.lng);
         const annot = new window.mapkit.MarkerAnnotation(coord, {
@@ -951,19 +957,34 @@ export function MapView() {
           </button>
         </div>
 
-        {/* Highlight Recently Added Pharmacies Filter */}
+        {/* Highlight & Convert Recently Added Pharmacies */}
         {recentPharmaciesCount > 0 && (
-          <button
-            onClick={() => setFilter({ showRecentlyAddedOnly: !filter.showRecentlyAddedOnly })}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold shadow-lg transition-all ${
-              filter.showRecentlyAddedOnly
-                ? 'bg-cyan-500 text-black border-cyan-300 shadow-cyan-500/50 animate-pulse'
-                : 'bg-cyan-950/70 border-cyan-500/60 text-cyan-300 hover:text-white hover:bg-cyan-900/80 shadow-cyan-950/40'
-            }`}
-            title="Filter and show only newly discovered pharmacies from this session"
-          >
-            <span>⚡ New Discovered ({recentPharmaciesCount})</span>
-          </button>
+          <div className="flex items-center gap-1 bg-gis-panel/90 backdrop-blur-md border border-cyan-500/40 rounded-lg p-0.5 shadow-lg">
+            <button
+              onClick={() => setFilter({ showRecentlyAddedOnly: !filter.showRecentlyAddedOnly })}
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all ${
+                filter.showRecentlyAddedOnly
+                  ? 'bg-cyan-500 text-black shadow-sm font-bold animate-pulse'
+                  : 'bg-cyan-950/60 text-cyan-300 hover:text-white hover:bg-cyan-900/80'
+              }`}
+              title="Filter and show only newly discovered pharmacies from this session"
+            >
+              <span>⚡ New Discovered ({recentPharmaciesCount})</span>
+            </button>
+            <button
+              onClick={() => {
+                const count = recentPharmaciesCount;
+                convertAllNewToExisting();
+                setScanResultToast(`✅ Converted ${count} newly discovered pharmacies into permanent existing records!`);
+                setTimeout(() => setScanResultToast(null), 4500);
+              }}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-emerald-600/85 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm transition-all border border-emerald-400/50 hover:shadow-emerald-600/30 active:scale-95 cursor-pointer"
+              title="Convert all newly discovered pharmacies into permanent existing records and clear new discovery history"
+            >
+              <CheckCheck size={14} className="text-emerald-200" />
+              <span>Convert All to Existing</span>
+            </button>
+          </div>
         )}
 
         {/* Quick Area Jump */}

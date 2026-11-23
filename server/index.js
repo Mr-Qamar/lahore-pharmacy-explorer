@@ -144,6 +144,36 @@ app.get('/api/discovered-pharmacies', (req, res) => {
 });
 
 /**
+ * Convert all newly discovered pharmacies to permanent existing pharmacies (isRecentlyAdded: false)
+ * and empty the new discovery history.
+ */
+app.post('/api/convert-new-to-existing', (req, res) => {
+  try {
+    const discoveredPath = path.resolve(__dirname, 'discovered_pharmacies.json');
+    if (!fs.existsSync(discoveredPath)) {
+      return res.json({ success: true, converted: 0 });
+    }
+
+    let data = JSON.parse(fs.readFileSync(discoveredPath, 'utf8'));
+    let converted = 0;
+    data = data.map((p) => {
+      if (p.isRecentlyAdded) {
+        converted++;
+        return { ...p, isRecentlyAdded: false };
+      }
+      return p;
+    });
+
+    fs.writeFileSync(discoveredPath, JSON.stringify(data, null, 2), 'utf8');
+    console.log(`[${new Date().toISOString()}] Successfully converted ${converted} newly discovered pharmacies into permanent existing ones.`);
+    return res.json({ success: true, converted, total: data.length });
+  } catch (err) {
+    console.error('Error converting pharmacies:', err);
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+/**
  * Save newly discovered pharmacies safely to discovered_pharmacies.json
  * (Writing outside src/ prevents Vite HMR from resetting the user's map zoom!)
  */

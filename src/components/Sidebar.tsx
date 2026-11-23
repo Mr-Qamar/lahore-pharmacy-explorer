@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import {
   Search, Filter, List, BarChart2, Upload, ChevronDown, ChevronUp,
-  RefreshCw, Layers, Eye, EyeOff, Sliders, Target, Shuffle
+  RefreshCw, Layers, Eye, EyeOff, Sliders, Target, Shuffle, CheckCheck
 } from 'lucide-react';
 import { usePharmacyStore } from '../store/pharmacyStore';
 import { usePharmacySearch } from '../hooks/usePharmacySearch';
@@ -32,6 +32,7 @@ export function Sidebar() {
     coverageMode, setCoverageMode,
     selectPharmacy,
     getFilteredPharmacies,
+    convertAllNewToExisting,
   } = usePharmacyStore();
   const { runCityWideSearch, runZoneSearch } = usePharmacySearch();
   const [mapControlsOpen, setMapControlsOpen] = useState(true);
@@ -42,6 +43,11 @@ export function Sidebar() {
         ? computeZoneCoverageSummary(filter.zone, pharmacies, coverageMode)
         : null,
     [filter.zone, pharmacies, coverageMode]
+  );
+
+  const recentCount = useMemo(
+    () => pharmacies.filter((p) => p.isRecentlyAdded).length,
+    [pharmacies]
   );
 
   const filteredPharmacies = getFilteredPharmacies();
@@ -135,6 +141,43 @@ export function Sidebar() {
       <div className="flex-1 overflow-y-auto">
         {sidebarTab === 'filters' && (
           <div className="p-3 space-y-4">
+            {/* Newly Discovered Pharmacies Action Card */}
+            {recentCount > 0 && (
+              <div className="rounded-xl border border-cyan-500/50 bg-gradient-to-b from-cyan-950/40 to-gis-bg p-2.5 space-y-2 shadow-lg">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-cyan-400 font-bold text-xs">⚡ Newly Discovered</span>
+                    <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
+                      {recentCount}
+                    </span>
+                  </div>
+                </div>
+                <p className="text-[10px] text-gis-muted leading-tight">
+                  {recentCount} newly scanned pharmacies are currently highlighted with cyan markers.
+                </p>
+                <div className="flex items-center gap-1.5 pt-0.5">
+                  <button
+                    onClick={() => setFilter({ showRecentlyAddedOnly: !filter.showRecentlyAddedOnly })}
+                    className={`flex-1 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
+                      filter.showRecentlyAddedOnly
+                        ? 'bg-cyan-500 text-black border-cyan-300 font-bold'
+                        : 'bg-cyan-950/60 border-cyan-500/40 text-cyan-300 hover:text-white hover:bg-cyan-900/60'
+                    }`}
+                  >
+                    {filter.showRecentlyAddedOnly ? 'Show All' : 'Filter New'}
+                  </button>
+                  <button
+                    onClick={() => convertAllNewToExisting()}
+                    className="flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600/90 hover:bg-emerald-500 text-white border border-emerald-400/50 transition-all cursor-pointer shadow-sm active:scale-95"
+                    title="Convert all newly discovered pharmacies into permanent existing ones and clear new discovery history"
+                  >
+                    <CheckCheck size={13} className="text-emerald-200" />
+                    <span>Convert to Old</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
             {/* Search */}
             <div className="space-y-2">
               <div className="relative">
