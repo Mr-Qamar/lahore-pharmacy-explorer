@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import {
   X, MapPin, Phone, Clock, CheckCircle, AlertCircle, ExternalLink,
-  Edit3, Save, XCircle, Trash2, Award, Star, Check
+  Edit3, Save, XCircle, Trash2, Award, Star, Check, Sparkles, Loader2
 } from 'lucide-react';
 import { usePharmacyStore } from '../store/pharmacyStore';
 import {
@@ -15,6 +15,7 @@ import {
   getZoneName,
   getOpenInAppleMapsUrl,
   formatDistance,
+  haversineDistance,
 } from '../utils/geoUtils';
 import type { Pharmacy, HoursStatus, ContactStatus, VerificationStatus } from '../types';
 
@@ -51,8 +52,89 @@ export function PharmacyDetail() {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<Partial<Pharmacy>>({});
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [isSyncingApple, setIsSyncingApple] = useState(false);
+  const [syncStatus, setSyncStatus] = useState<string | null>(null);
 
   if (!pharmacy) return null;
+
+  const handleSyncAppleMaps = async () => {
+    if (!window.mapkit?.Search) return;
+    setIsSyncingApple(true);
+    setSyncStatus('Querying Apple Maps for live details…');
+
+    try {
+      const region = new window.mapkit.CoordinateRegion(
+        new window.mapkit.Coordinate(pharmacy.lat, pharmacy.lng),
+        new window.mapkit.CoordinateSpan(0.008, 0.008)
+      );
+
+      const search = new window.mapkit.Search({
+        region,
+        includePointsOfInterest: true,
+        includeAddresses: false,
+      });
+
+      const q = `${pharmacy.name} Lahore`;
+      search.search(q, (err: unknown, data: { places: mapkit.Place[] }) => {
+        setIsSyncingApple(false);
+        if (err || !data?.places || data.places.length === 0) {
+          setSyncStatus('No exact match found on Apple Maps.');
+          setTimeout(() => setSyncStatus(null), 3500);
+          return;
+        }
+
+        const match = data.places.find((p) => {
+          const d = haversineDistance(pharmacy.lat, pharmacy.lng, p.coordinate.latitude, p.coordinate.longitude);
+          return d < 1.0;
+        }) || data.places[0];
+
+        const raw = match as unknown as {
+          phoneNumber?: string;
+          telephone?: string;
+          hours?: string | string[];
+          openingHours?: string | string[];
+          _originalResult?: { id?: string; phoneNumber?: string; telephone?: string; hours?: string | string[] };
+        };
+
+        const realPhone = raw.phoneNumber || raw.telephone || raw._originalResult?.phoneNumber || raw._originalResult?.telephone;
+        const rawHours = raw.hours || raw.openingHours || raw._originalResult?.hours;
+        const realHours = Array.isArray(rawHours) ? rawHours.join(', ') : rawHours ? String(rawHours) : undefined;
+        const placeId = raw._originalResult?.id;
+
+        const updates: Partial<Pharmacy> = {};
+        if (realPhone) updates.phone = realPhone;
+        if (realHours) {
+          updates.hoursRaw = realHours;
+          if (/24\s*hours|24\/7/i.test(realHours)) {
+            updates.hoursStatus = 'VERIFIED_24_7';
+          } else {
+            updates.hoursStatus = 'REGULAR_HOURS';
+          }
+        }
+        if (placeId) updates.appleMapPlaceId = placeId;
+
+        if (Object.keys(updates).length > 0) {
+          updatePharmacy(pharmacy.id, updates);
+          setSyncStatus('✅ Real Apple Maps details updated!');
+          try {
+            fetch('http://localhost:3001/api/save-discovered-pharmacies', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ pharmacies: [{ ...pharmacy, ...updates }] }),
+            }).catch(() => {});
+          } catch {}
+        } else {
+          setSyncStatus('Apple Maps details are already up to date.');
+        }
+
+        setTimeout(() => setSyncStatus(null), 4000);
+      });
+    } catch {
+      setIsSyncingApple(false);
+      setSyncStatus('Apple Maps query failed.');
+      setTimeout(() => setSyncStatus(null), 3000);
+    }
+  };
 
   const startEdit = () => {
     setDraft({
@@ -336,31 +418,55 @@ export function PharmacyDetail() {
             </button>
           </div>
         ) : (
-          <div className="flex gap-2 pt-1">
-            <a
-              href={getOpenInAppleMapsUrl(pharmacy.lat, pharmacy.lng, pharmacy.name)}
-              target="_blank" rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-1.5 bg-gis-bg border border-gis-border hover:border-gis-accent text-gis-muted hover:text-gis-accent rounded py-1.5 text-xs transition-colors"
+          <div className="space-y-2 pt-1">
+            {/* Sync Live Apple Maps Info Button */}
+            <button
+              type="button"
+              onClick={handleSyncAppleMaps}
+              disabled={isSyncingApple}
+              className="w-full py-1.5 px-3 rounded-lg bg-cyan-950/70 hover:bg-cyan-900 border border-cyan-500/50 text-cyan-300 hover:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-sm active:scale-95 disabled:opacity-50 cursor-pointer"
+              title="Query Apple Maps live API to pull exact phone number, hours, and place ID"
             >
-              <ExternalLink size={12} /> Open in Maps
-            </a>
-            {showDeleteConfirm ? (
-              <div className="flex gap-1">
-                <button onClick={handleDelete}
-                  className="px-2 py-1.5 bg-red-700 hover:bg-red-600 text-white rounded text-xs transition-colors">
-                  Confirm Delete
-                </button>
-                <button onClick={() => setShowDeleteConfirm(false)}
-                  className="px-2 py-1.5 bg-gis-bg border border-gis-border text-gis-muted rounded text-xs transition-colors">
-                  Cancel
-                </button>
-              </div>
-            ) : (
-              <button onClick={() => setShowDeleteConfirm(true)}
-                className="p-1.5 text-gis-muted hover:text-gis-red rounded border border-gis-border hover:border-gis-red transition-colors">
-                <Trash2 size={13} />
-              </button>
+              {isSyncingApple ? (
+                <Loader2 size={13} className="animate-spin text-cyan-400" />
+              ) : (
+                <Sparkles size={13} className="text-cyan-400" />
+              )}
+              <span>{isSyncingApple ? 'Fetching Apple Maps…' : 'Sync Live Apple Maps Info'}</span>
+            </button>
+            {syncStatus && (
+              <p className="text-[10px] text-center text-cyan-300 font-medium animate-pulse">
+                {syncStatus}
+              </p>
             )}
+
+            <div className="flex gap-2">
+              <a
+                href={getOpenInAppleMapsUrl(pharmacy.lat, pharmacy.lng, pharmacy.name, pharmacy.appleMapPlaceId, pharmacy.address)}
+                target="_blank" rel="noopener noreferrer"
+                className="flex-1 flex items-center justify-center gap-1.5 bg-gis-bg border border-gis-border hover:border-gis-accent text-gis-muted hover:text-gis-accent rounded py-1.5 text-xs transition-colors"
+                title="Open official Apple Maps place card in new tab"
+              >
+                <ExternalLink size={12} /> Open in Apple Maps
+              </a>
+              {showDeleteConfirm ? (
+                <div className="flex gap-1">
+                  <button onClick={handleDelete}
+                    className="px-2 py-1.5 bg-red-700 hover:bg-red-600 text-white rounded text-xs transition-colors">
+                    Confirm Delete
+                  </button>
+                  <button onClick={() => setShowDeleteConfirm(false)}
+                    className="px-2 py-1.5 bg-gis-bg border border-gis-border text-gis-muted rounded text-xs transition-colors">
+                    Cancel
+                  </button>
+                </div>
+              ) : (
+                <button onClick={() => setShowDeleteConfirm(true)}
+                  className="p-1.5 text-gis-muted hover:text-gis-red rounded border border-gis-border hover:border-gis-red transition-colors">
+                  <Trash2 size={13} />
+                </button>
+              )}
+            </div>
           </div>
         )}
       </div>

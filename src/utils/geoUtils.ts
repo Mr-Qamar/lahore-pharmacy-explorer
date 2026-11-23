@@ -502,7 +502,18 @@ export function getZoneName(zoneId: LahoreZone): string {
   return LAHORE_ZONES.find((z) => z.id === zoneId)?.name ?? zoneId;
 }
 
-export function getOpenInAppleMapsUrl(lat: number, lng: number, name: string): string {
+export function getOpenInAppleMapsUrl(
+  lat: number,
+  lng: number,
+  name: string,
+  appleMapPlaceId?: string,
+  address?: string
+): string {
+  if (appleMapPlaceId && appleMapPlaceId.length > 5) {
+    const addr = encodeURIComponent(address || 'Lahore, Pakistan');
+    const n = encodeURIComponent(name);
+    return `https://maps.apple.com/place?place-id=${appleMapPlaceId}&address=${addr}&coordinate=${lat}%2C${lng}&name=${n}`;
+  }
   const encoded = encodeURIComponent(name);
   return `https://maps.apple.com/?q=${encoded}&ll=${lat},${lng}&z=17`;
 }

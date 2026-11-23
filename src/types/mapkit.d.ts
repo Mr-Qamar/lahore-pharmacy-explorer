@@ -45,6 +45,7 @@ declare namespace mapkit {
     colorScheme?: string;
     showsPointsOfInterest?: boolean;
     pointOfInterestFilter?: PointOfInterestFilter;
+    selectedAnnotation?: MarkerAnnotation | null;
     addAnnotation(annotation: MarkerAnnotation): void;
     removeAnnotation(annotation: MarkerAnnotation): void;
     addOverlay(overlay: CircleOverlay | PolygonOverlay | unknown): void;

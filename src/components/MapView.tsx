@@ -530,8 +530,11 @@ export function MapView() {
 
     // 2. Add or update all pharmacy markers
     for (const p of targetPharmacies) {
+      const isSelected = p.id === selectedPharmacyId;
       const isRecent = Boolean(p.isRecentlyAdded);
-      const glyph = isRecent
+      const glyph = isSelected
+        ? '📍'
+        : isRecent
         ? '⚡'
         : p.isBestPharmacy
           ? '★'
@@ -545,7 +548,13 @@ export function MapView() {
                   ? '★'
                   : '＋';
       const zName = LAHORE_ZONES.find((z) => z.id === p.zone)?.name || 'Lahore';
-      const pinColor = isRecent ? '#06b6d4' : (isSearchActive ? '#f59e0b' : getPharmacyMarkerColor(p, isDarkMode));
+      const pinColor = isSelected
+        ? '#ec4899'
+        : isRecent
+        ? '#06b6d4'
+        : isSearchActive
+        ? '#f59e0b'
+        : getPharmacyMarkerColor(p, isDarkMode);
       const isWhitePin = pinColor === '#ffffff' || pinColor.toLowerCase() === '#fff';
       const glyphColor = isWhitePin ? '#0f172a' : '#ffffff';
 
@@ -556,10 +565,13 @@ export function MapView() {
         if (annot.glyphText !== glyph) annot.glyphText = glyph;
         const expectedTitle = isRecent ? `⚡ NEW: ${p.name}` : p.name;
         if (annot.title !== expectedTitle) annot.title = expectedTitle;
-        const expectedVisibility = (showSearchTitles || isRecent)
+        const expectedVisibility = (showSearchTitles || isRecent || isSelected)
           ? window.mapkit.FeatureVisibility.Visible
           : window.mapkit.FeatureVisibility.Hidden;
         if (annot.titleVisibility !== expectedVisibility) annot.titleVisibility = expectedVisibility;
+        if (isSelected) {
+          try { annot.selected = true; } catch {}
+        }
       } else {
         const coord = new window.mapkit.Coordinate(p.lat, p.lng);
         const annot = new window.mapkit.MarkerAnnotation(coord, {
@@ -568,9 +580,10 @@ export function MapView() {
           color: pinColor,
           glyphColor: glyphColor,
           glyphText: glyph,
-          titleVisibility: (showSearchTitles || isRecent) ? window.mapkit.FeatureVisibility.Visible : window.mapkit.FeatureVisibility.Hidden,
+          titleVisibility: (showSearchTitles || isRecent || isSelected) ? window.mapkit.FeatureVisibility.Visible : window.mapkit.FeatureVisibility.Hidden,
           subtitleVisibility: window.mapkit.FeatureVisibility.Hidden,
           calloutEnabled: true,
+          selected: isSelected,
         });
 
         annot.addEventListener('select', () => {
@@ -610,13 +623,27 @@ export function MapView() {
     }
   }, [selectedPharmacyId]);
 
-  // Pan Apple Map on select
+  // Pan & Zoom Apple Map directly onto selected pharmacy
   useEffect(() => {
     const map = appleMapRef.current;
     if (!map || !selectedPharmacyId || !window.mapkit) return;
     const p = pharmacies.find((ph) => ph.id === selectedPharmacyId);
     if (p) {
-      map.setCenterAnimated(new window.mapkit.Coordinate(p.lat, p.lng), true);
+      // Zoom into close street level view (span 0.006)
+      map.setRegionAnimated(
+        new window.mapkit.CoordinateRegion(
+          new window.mapkit.Coordinate(p.lat, p.lng),
+          new window.mapkit.CoordinateSpan(0.006, 0.006)
+        ),
+        true
+      );
+
+      const annot = appleAnnotationsRef.current.get(selectedPharmacyId);
+      if (annot) {
+        try {
+          map.selectedAnnotation = annot;
+        } catch {}
+      }
     }
   }, [selectedPharmacyId, pharmacies]);
 
@@ -744,7 +771,7 @@ export function MapView() {
 
       {/* ── Floating Zone Coverage Details HUD ── */}
       {zoneSummary && (
-        <div className="absolute top-3 left-3 z-[1000] bg-gis-panel/95 backdrop-blur-md border border-gis-border rounded-xl p-3.5 shadow-2xl text-gis-text max-w-[320px] transition-all">
+        <div className="absolute top-14 left-3 z-[1000] bg-gis-panel/95 backdrop-blur-md border border-gis-border rounded-xl p-3.5 shadow-2xl text-gis-text max-w-[320px] transition-all">
           {/* Zone Title & Close Button */}
           <div className="flex items-center justify-between pb-2 mb-2 border-b border-gis-border/60">
             <div className="flex items-center gap-2">

@@ -317,7 +317,18 @@ export const usePharmacyStore = create<PharmacyStore>()(
           const sampleMap = new Map(SAMPLE_PHARMACIES.map((p) => [p.id, p]));
           state.pharmacies = state.pharmacies.map((p) => {
             const updated = sampleMap.get(p.id);
-            if (updated) return { ...p, zone: updated.zone, hoursStatus: updated.hoursStatus };
+            if (updated) {
+              return {
+                ...p,
+                zone: updated.zone,
+                hoursStatus: updated.hoursStatus,
+                hoursRaw: updated.hoursRaw || p.hoursRaw,
+                phone: updated.phone || p.phone,
+                appleMapPlaceId: updated.appleMapPlaceId || p.appleMapPlaceId,
+                lat: updated.lat || p.lat,
+                lng: updated.lng || p.lng,
+              };
+            }
             if ((p.zone as string) === 'green_town_bagrian') {
               return { ...p, zone: p.lat >= 31.430 ? 'green_town' : 'bagrian' };
             }
