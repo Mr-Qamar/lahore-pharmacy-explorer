@@ -2,7 +2,13 @@
 
 import { MapPin, Clock, ChevronRight } from 'lucide-react';
 import { usePharmacyStore } from '../store/pharmacyStore';
-import { MARKER_COLORS, MARKER_LABELS, getZoneName } from '../utils/geoUtils';
+import {
+  MARKER_COLORS,
+  MARKER_LABELS,
+  getZoneName,
+  getPharmacyOperatingInfo,
+  OPERATING_CATEGORY_CONFIG,
+} from '../utils/geoUtils';
 
 export function PharmacyList() {
   const { getFilteredPharmacies, selectPharmacy, selectedPharmacyId } = usePharmacyStore();
@@ -20,12 +26,16 @@ export function PharmacyList() {
 
   return (
     <div className="py-2">
-      <div className="px-3 py-1.5 text-[10px] text-gis-muted border-b border-gis-border">
-        {pharmacies.length} pharmacies
+      <div className="px-3 py-1.5 text-[10px] text-gis-muted border-b border-gis-border flex items-center justify-between">
+        <span>{pharmacies.length} pharmacies in view</span>
+        <span className="font-mono text-[9px] text-emerald-400">Live PKT status</span>
       </div>
       {pharmacies.map((pharmacy) => {
         const color = MARKER_COLORS[pharmacy.hoursStatus];
         const isSelected = pharmacy.id === selectedPharmacyId;
+        const opInfo = getPharmacyOperatingInfo(pharmacy);
+        const catConfig = OPERATING_CATEGORY_CONFIG[opInfo.category];
+
         return (
           <button
             key={pharmacy.id}
@@ -37,22 +47,47 @@ export function PharmacyList() {
             {/* Color dot */}
             <span
               className="w-2.5 h-2.5 rounded-full flex-shrink-0 mt-1"
-              style={{ background: color }}
+              style={{ background: opInfo.isOpenNow === true ? '#22c55e' : opInfo.isOpenNow === false ? '#ef4444' : color }}
             />
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-medium text-gis-text truncate leading-tight">{pharmacy.name}</p>
+              <div className="flex items-center justify-between gap-1">
+                <p className="text-xs font-semibold text-gis-text truncate leading-tight">{pharmacy.name}</p>
+                {/* Live Open / Closed indicator */}
+                {opInfo.isOpenNow === true ? (
+                  <span className="text-[9px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-1 rounded flex-shrink-0">
+                    OPEN
+                  </span>
+                ) : opInfo.isOpenNow === false ? (
+                  <span className="text-[9px] font-bold text-rose-400 bg-rose-500/10 border border-rose-500/30 px-1 rounded flex-shrink-0">
+                    CLOSED
+                  </span>
+                ) : null}
+              </div>
+
               <p className="text-[10px] text-gis-muted truncate mt-0.5 leading-tight">{pharmacy.address || getZoneName(pharmacy.zone)}</p>
-              <div className="flex items-center gap-1.5 mt-1">
-                <span className="text-[9px] px-1.5 py-0.5 rounded-full border"
-                  style={{ color, borderColor: color + '55', background: color + '15' }}>
-                  {MARKER_LABELS[pharmacy.hoursStatus]}
+
+              {/* Operating tier & hours info */}
+              <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
+                {/* Duration category badge */}
+                <span
+                  className={`text-[9px] px-1.5 py-0.5 rounded-full font-medium border ${catConfig.bgClass} ${catConfig.textClass} ${catConfig.borderClass}`}
+                >
+                  {catConfig.badge}
                 </span>
+
+                {/* Timing cues */}
+                {pharmacy.hoursRaw && (
+                  <span className="text-[9px] text-gis-muted truncate max-w-[120px]">
+                    {pharmacy.hoursRaw}
+                  </span>
+                )}
+
                 {pharmacy.verificationStatus === 'VERIFIED' && (
-                  <span className="text-[9px] text-green-400">✓</span>
+                  <span className="text-[9px] text-emerald-400 font-semibold ml-auto">✓ Verified</span>
                 )}
               </div>
             </div>
-            <ChevronRight size={12} className="text-gis-border flex-shrink-0 mt-1" />
+            <ChevronRight size={12} className="text-gis-border flex-shrink-0 mt-1.5" />
           </button>
         );
       })}

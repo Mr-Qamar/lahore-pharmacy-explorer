@@ -1,6 +1,17 @@
 // Utility functions for geospatial calculations, formatting, and data processing
 
-import type { Pharmacy, LahoreZone, HoursStatus, VerificationStatus, CoverageStats, ZoneCoverageSummary, MeasurePoint, MeasureResult } from '../types';
+import type {
+  Pharmacy,
+  LahoreZone,
+  HoursStatus,
+  VerificationStatus,
+  CoverageStats,
+  ZoneCoverageSummary,
+  MeasurePoint,
+  MeasureResult,
+  OperatingCategory,
+  OperatingHoursInfo,
+} from '../types';
 import { LAHORE_ZONES, LAHORE_AREA_KM2 } from '../data/lahoreZones';
 
 // ── Marker Colors & Verification Styles ───────────────────────────────────
@@ -517,4 +528,359 @@ export function getOpenInAppleMapsUrl(
   const encoded = encodeURIComponent(name);
   return `https://maps.apple.com/?q=${encoded}&ll=${lat},${lng}&z=17`;
 }
+
+// ── Operating Hours Categories & Real-Time Open/Closed Engine ──────────────
+
+export const OPERATING_CATEGORIES: OperatingCategory[] = [
+  '24_hours',
+  '20_hours',
+  '15_hours',
+  '12_hours',
+  'unknown',
+];
+
+export const OPERATING_CATEGORY_CONFIG: Record<
+  OperatingCategory,
+  {
+    label: string;
+    shortLabel: string;
+    badge: string;
+    color: string;
+    bgClass: string;
+    textClass: string;
+    borderClass: string;
+    description: string;
+    minHours: number;
+    sortOrder: number;
+  }
+> = {
+  '24_hours': {
+    label: '24 Hours (Round-the-clock)',
+    shortLabel: '24 Hours',
+    badge: '24h Daily',
+    color: '#22c55e', // Green
+    bgClass: 'bg-emerald-500/15',
+    textClass: 'text-emerald-400',
+    borderClass: 'border-emerald-500/40',
+    description: 'Open 24/7 day and night continuously',
+    minHours: 24,
+    sortOrder: 1,
+  },
+  '20_hours': {
+    label: '20+ Hours (Late Night, e.g. ~2 AM)',
+    shortLabel: '20h+ Daily',
+    badge: '20h Daily',
+    color: '#06b6d4', // Cyan
+    bgClass: 'bg-cyan-500/15',
+    textClass: 'text-cyan-400',
+    borderClass: 'border-cyan-500/40',
+    description: 'Open 18–21 hours daily (e.g. 7:00 AM – 2:00 AM)',
+    minHours: 18,
+    sortOrder: 2,
+  },
+  '15_hours': {
+    label: '15+ Hours (Extended, e.g. ~11 PM)',
+    shortLabel: '15h+ Daily',
+    badge: '15h Daily',
+    color: '#3b82f6', // Blue
+    bgClass: 'bg-blue-500/15',
+    textClass: 'text-blue-400',
+    borderClass: 'border-blue-500/40',
+    description: 'Open 14–17 hours daily (e.g. 8:00 AM – 11:00 PM)',
+    minHours: 14,
+    sortOrder: 3,
+  },
+  '12_hours': {
+    label: '12+ Hours (Standard Retail, e.g. ~10 PM)',
+    shortLabel: '12h+ Daily',
+    badge: '12h Daily',
+    color: '#a855f7', // Purple
+    bgClass: 'bg-purple-500/15',
+    textClass: 'text-purple-400',
+    borderClass: 'border-purple-500/40',
+    description: 'Standard retail hours (e.g. 9:00 AM – 9:00 PM / 10:00 PM)',
+    minHours: 10,
+    sortOrder: 4,
+  },
+  'unknown': {
+    label: 'Hours Unspecified',
+    shortLabel: 'Unknown',
+    badge: 'Unknown',
+    color: '#6b7280', // Gray
+    bgClass: 'bg-gray-500/15',
+    textClass: 'text-gray-400',
+    borderClass: 'border-gray-500/40',
+    description: 'Hours not published on Apple Maps',
+    minHours: 0,
+    sortOrder: 5,
+  },
+};
+
+/** Format minutes from midnight to readable 12-hour AM/PM string */
+export function formatMinutesTo12h(minutes: number): string {
+  const norm = ((minutes % 1440) + 1440) % 1440;
+  const h24 = Math.floor(norm / 60);
+  const m = norm % 60;
+  const ampm = h24 >= 12 ? 'PM' : 'AM';
+  const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+  const mm = m > 0 ? `:${m.toString().padStart(2, '0')}` : ':00';
+  return `${h12}${mm} ${ampm}`;
+}
+
+/** Parses single time string like "7:00 AM", "7 AM", "02:00", "11:30 PM" into minutes from 00:00 */
+export function parseTimeToMinutes(timeStr: string, defaultAmPm?: 'AM' | 'PM'): number | null {
+  const clean = timeStr.trim().toUpperCase();
+  const match = clean.match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?$/);
+  if (!match) return null;
+
+  let hour = parseInt(match[1], 10);
+  const min = match[2] ? parseInt(match[2], 10) : 0;
+  const ampm = (match[3] as 'AM' | 'PM' | undefined) || defaultAmPm;
+
+  if (ampm === 'PM' && hour < 12) hour += 12;
+  if (ampm === 'AM' && hour === 12) hour = 0;
+
+  return hour * 60 + min;
+}
+
+/**
+ * Parses raw hours string or status from Apple Maps into structured category, duration, and minutes
+ */
+export function parseOperatingHours(
+  hoursRaw?: string,
+  hoursStatus?: HoursStatus
+): {
+  category: OperatingCategory;
+  dailyHoursDuration: number;
+  openTimeMinutes?: number;
+  closeTimeMinutes?: number;
+  hoursRawFormatted: string;
+  hoursStatus: HoursStatus;
+} {
+  const raw = (hoursRaw || '').trim();
+
+  // 1. Explicit 24/7 status or 24h pattern
+  if (
+    hoursStatus === 'VERIFIED_24_7' ||
+    hoursStatus === 'REPORTED_24_7' ||
+    /24\s*(hours?|hrs?|\/7)|round\s*the\s*clock|always\s*open/i.test(raw)
+  ) {
+    return {
+      category: '24_hours',
+      dailyHoursDuration: 24,
+      openTimeMinutes: 0,
+      closeTimeMinutes: 1440,
+      hoursRawFormatted: raw || 'Open 24 Hours',
+      hoursStatus: 'VERIFIED_24_7',
+    };
+  }
+
+  // 2. Explicit Closed
+  if (hoursStatus === 'CLOSED' || /permanently\s*closed|temporarily\s*closed/i.test(raw)) {
+    return {
+      category: 'unknown',
+      dailyHoursDuration: 0,
+      hoursRawFormatted: 'Closed',
+      hoursStatus: 'CLOSED',
+    };
+  }
+
+  // 3. Time range pattern (e.g., "7:00 AM – 2:00 AM", "8:00 AM - 11:00 PM")
+  const rangeMatch = raw.match(
+    /(?:(?:Every Day|Mon\s*[-–]\s*Sun|Daily|Mon\s*[-–]\s*Sat)\s*[:,]?\s*)?(\d{1,2}(?::\d{2})?\s*(?:AM|PM)?)\s*(?:–|-|to)\s*(\d{1,2}(?::\d{2})?\s*(?:AM|PM)?)/i
+  );
+
+  if (rangeMatch) {
+    const rawStart = rangeMatch[1].trim();
+    const rawEnd = rangeMatch[2].trim();
+
+    // Determine AM/PM if omitted on one of the parts
+    const endHasAmPm = /AM|PM/i.test(rawEnd);
+    const startHasAmPm = /AM|PM/i.test(rawStart);
+
+    let startM = parseTimeToMinutes(rawStart);
+    let endM = parseTimeToMinutes(rawEnd);
+
+    // If start didn't specify AM/PM, but end is PM/AM, infer reasonable morning start
+    if (startM !== null && !startHasAmPm) {
+      if (startM < 720) {
+        // already morning hours
+      }
+    }
+
+    if (startM !== null && endM !== null) {
+      let durationHours: number;
+      if (endM < startM) {
+        // Crosses midnight, e.g. 7:00 AM (420) to 2:00 AM (120)
+        durationHours = (1440 - startM + endM) / 60;
+      } else {
+        // Normal daytime, e.g. 8:00 AM (480) to 11:00 PM (1380)
+        durationHours = (endM - startM) / 60;
+      }
+
+      let category: OperatingCategory = 'unknown';
+      if (durationHours >= 22.5) {
+        category = '24_hours';
+      } else if (durationHours >= 17.5) {
+        category = '20_hours';
+      } else if (durationHours >= 13.5) {
+        category = '15_hours';
+      } else if (durationHours >= 8.0) {
+        category = '12_hours';
+      } else {
+        category = 'unknown';
+      }
+
+      return {
+        category,
+        dailyHoursDuration: Math.round(durationHours * 10) / 10,
+        openTimeMinutes: startM,
+        closeTimeMinutes: endM,
+        hoursRawFormatted: raw,
+        hoursStatus: 'REGULAR_HOURS',
+      };
+    }
+  }
+
+  // 4. Default Unknown
+  return {
+    category: 'unknown',
+    dailyHoursDuration: 0,
+    hoursRawFormatted: raw || 'Hours Unknown',
+    hoursStatus: hoursStatus || 'UNKNOWN',
+  };
+}
+
+/**
+ * Returns current minutes and formatted local time in Pakistan Standard Time (PKT, UTC+5)
+ */
+export function getPakistanCurrentMinutes(targetDate?: Date): { currentMinutes: number; timeString: string } {
+  const now = targetDate || new Date();
+  const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+  const pktDate = new Date(utc + 5 * 3600000);
+  const h = pktDate.getHours();
+  const m = pktDate.getMinutes();
+  const currentMinutes = h * 60 + m;
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  const mm = m < 10 ? `0${m}` : m;
+  const timeString = `${h12}:${mm} ${ampm} PKT`;
+  return { currentMinutes, timeString };
+}
+
+/**
+ * Real-time calculator for pharmacy open/closed status and tier
+ */
+export function getPharmacyOperatingInfo(p: Pharmacy, targetDate?: Date): OperatingHoursInfo {
+  // 1. 24/7 Pharmacy
+  if (
+    p.hoursStatus === 'VERIFIED_24_7' ||
+    p.hoursStatus === 'REPORTED_24_7' ||
+    p.operatingCategory === '24_hours' ||
+    /24\s*(hours?|hrs?|\/7)|round\s*the\s*clock|always\s*open/i.test(p.hoursRaw || '')
+  ) {
+    return {
+      category: '24_hours',
+      durationHours: 24,
+      isOpenNow: true,
+      statusLabel: '🟢 OPEN NOW',
+      detailText: 'Open 24/7 (Round-the-clock)',
+      badgeColor: '#22c55e',
+      openTimeStr: '12:00 AM',
+      closeTimeStr: '11:59 PM',
+    };
+  }
+
+  // 2. Closed
+  if (p.hoursStatus === 'CLOSED') {
+    return {
+      category: p.operatingCategory || 'unknown',
+      durationHours: 0,
+      isOpenNow: false,
+      statusLabel: '🔴 CLOSED',
+      detailText: 'Temporarily Closed',
+      badgeColor: '#ef4444',
+    };
+  }
+
+  // 3. Evaluate opening & closing minutes
+  let openM = p.openTimeMinutes;
+  let closeM = p.closeTimeMinutes;
+  let category: OperatingCategory = p.operatingCategory || 'unknown';
+  let duration = p.dailyHoursDuration || 0;
+
+  if (openM === undefined && p.hoursRaw) {
+    const parsed = parseOperatingHours(p.hoursRaw, p.hoursStatus);
+    openM = parsed.openTimeMinutes;
+    closeM = parsed.closeTimeMinutes;
+    if (!category || category === 'unknown') category = parsed.category;
+    if (!duration) duration = parsed.dailyHoursDuration;
+  }
+
+  if (openM !== undefined && closeM !== undefined) {
+    const { currentMinutes } = getPakistanCurrentMinutes(targetDate);
+    let isOpen: boolean;
+    if (closeM < openM) {
+      // Crosses midnight, e.g. 7:00 AM (420) to 2:00 AM (120)
+      isOpen = currentMinutes >= openM || currentMinutes < closeM;
+    } else {
+      // Normal day, e.g. 8:00 AM (480) to 11:00 PM (1380)
+      isOpen = currentMinutes >= openM && currentMinutes < closeM;
+    }
+
+    const openTimeStr = formatMinutesTo12h(openM);
+    const closeTimeStr = formatMinutesTo12h(closeM);
+
+    if (isOpen) {
+      return {
+        category: category || '15_hours',
+        durationHours: duration,
+        isOpenNow: true,
+        statusLabel: '🟢 OPEN NOW',
+        detailText: `Closes at ${closeTimeStr}`,
+        badgeColor: '#22c55e',
+        openTimeStr,
+        closeTimeStr,
+      };
+    } else {
+      return {
+        category: category || '15_hours',
+        durationHours: duration,
+        isOpenNow: false,
+        statusLabel: '🔴 CLOSED NOW',
+        detailText: `Opens at ${openTimeStr}`,
+        badgeColor: '#ef4444',
+        openTimeStr,
+        closeTimeStr,
+      };
+    }
+  }
+
+  // 4. Unknown
+  return {
+    category: category || 'unknown',
+    durationHours: duration || 0,
+    isOpenNow: null,
+    statusLabel: '⚪ HOURS UNKNOWN',
+    detailText: 'Hours not specified on Apple Maps',
+    badgeColor: '#6b7280',
+  };
+}
+
+/**
+ * Enriches a pharmacy object with parsed operating hours, duration category, and minutes
+ */
+export function enrichPharmacyWithOperatingHours(p: Pharmacy): Pharmacy {
+  const parsed = parseOperatingHours(p.hoursRaw, p.hoursStatus);
+  return {
+    ...p,
+    hoursStatus: parsed.hoursStatus,
+    hoursRaw: p.hoursRaw || parsed.hoursRawFormatted,
+    operatingCategory: parsed.category,
+    dailyHoursDuration: parsed.dailyHoursDuration,
+    openTimeMinutes: parsed.openTimeMinutes,
+    closeTimeMinutes: parsed.closeTimeMinutes,
+  };
+}
+
 

@@ -8,11 +8,19 @@ import {
 import { usePharmacyStore } from '../store/pharmacyStore';
 import { usePharmacySearch } from '../hooks/usePharmacySearch';
 import { LAHORE_ZONES } from '../data/lahoreZones';
-import { MARKER_COLORS, MARKER_LABELS, getZoneName, computeZoneCoverageSummary } from '../utils/geoUtils';
+import {
+  MARKER_COLORS,
+  MARKER_LABELS,
+  getZoneName,
+  computeZoneCoverageSummary,
+  OPERATING_CATEGORIES,
+  OPERATING_CATEGORY_CONFIG,
+  getPharmacyOperatingInfo,
+} from '../utils/geoUtils';
 import { PharmacyList } from './PharmacyList';
 import { CoverageAnalysis } from './CoverageAnalysis';
 import { ImportExport } from './ImportExport';
-import type { HoursStatus, LahoreZone } from '../types';
+import type { HoursStatus, LahoreZone, OperatingCategory, PharmacyFilter } from '../types';
 
 const HOURS_FILTERS: { status: HoursStatus; label: string }[] = [
   { status: 'VERIFIED_24_7', label: 'Verified 24/7' },
@@ -114,6 +122,41 @@ export function Sidebar() {
       setFilter({ hoursStatus: current.filter((s) => s !== status) });
     } else {
       setFilter({ hoursStatus: [...current, status] });
+    }
+  };
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<OperatingCategory, number> = {
+      '24_hours': 0,
+      '20_hours': 0,
+      '15_hours': 0,
+      '12_hours': 0,
+      unknown: 0,
+    };
+    for (const p of pharmacies) {
+      const cat = p.operatingCategory || 'unknown';
+      counts[cat] = (counts[cat] || 0) + 1;
+    }
+    return counts;
+  }, [pharmacies]);
+
+  const openClosedCounts = useMemo(() => {
+    let open = 0;
+    let closed = 0;
+    for (const p of pharmacies) {
+      const info = getPharmacyOperatingInfo(p);
+      if (info.isOpenNow === true) open++;
+      else if (info.isOpenNow === false) closed++;
+    }
+    return { open, closed };
+  }, [pharmacies]);
+
+  const toggleCategoryFilter = (cat: OperatingCategory) => {
+    const current = filter.operatingCategories || [];
+    if (current.includes(cat)) {
+      setFilter({ operatingCategories: current.filter((c) => c !== cat) });
+    } else {
+      setFilter({ operatingCategories: [...current, cat] });
     }
   };
 
@@ -277,9 +320,118 @@ export function Sidebar() {
               )}
             </div>
 
+            {/* Live Open / Closed Quick Filter */}
+            <div>
+              <div className="flex items-center justify-between">
+                <SectionLabel>Live Status (PKT Time)</SectionLabel>
+                <span className="text-[10px] text-emerald-400 font-mono font-medium">PKT (UTC+5)</span>
+              </div>
+              <div className="grid grid-cols-3 gap-1 mt-1.5">
+                <button
+                  onClick={() => setFilter({ openStatusFilter: 'all' })}
+                  className={`py-1.5 px-2 rounded-lg text-[11px] font-medium border text-center transition-all ${
+                    (!filter.openStatusFilter || filter.openStatusFilter === 'all')
+                      ? 'bg-gis-accent text-white border-gis-accent font-semibold shadow-sm'
+                      : 'bg-gis-bg border-gis-border text-gis-muted hover:text-white'
+                  }`}
+                >
+                  All ({pharmacies.length})
+                </button>
+                <button
+                  onClick={() => setFilter({ openStatusFilter: 'open_now' })}
+                  className={`py-1.5 px-2 rounded-lg text-[11px] font-medium border text-center transition-all flex items-center justify-center gap-1 ${
+                    filter.openStatusFilter === 'open_now'
+                      ? 'bg-emerald-600 text-white border-emerald-400 font-bold shadow-sm'
+                      : 'bg-emerald-950/30 border-emerald-500/30 text-emerald-300 hover:text-white'
+                  }`}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>Open ({openClosedCounts.open})</span>
+                </button>
+                <button
+                  onClick={() => setFilter({ openStatusFilter: 'closed_now' })}
+                  className={`py-1.5 px-2 rounded-lg text-[11px] font-medium border text-center transition-all flex items-center justify-center gap-1 ${
+                    filter.openStatusFilter === 'closed_now'
+                      ? 'bg-rose-600 text-white border-rose-400 font-bold shadow-sm'
+                      : 'bg-rose-950/30 border-rose-500/30 text-rose-300 hover:text-white'
+                  }`}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
+                  <span>Closed ({openClosedCounts.closed})</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Operating Duration Categories (24h, 20h+, 15h+, 12h+, Unknown) */}
+            <div>
+              <div className="flex items-center justify-between">
+                <SectionLabel>Operating Hours Tier</SectionLabel>
+                {filter.operatingCategories && filter.operatingCategories.length > 0 && (
+                  <button
+                    onClick={() => setFilter({ operatingCategories: [] })}
+                    className="text-[10px] text-gis-accent hover:underline"
+                  >
+                    Reset
+                  </button>
+                )}
+              </div>
+              <div className="space-y-1.5 mt-1.5">
+                {OPERATING_CATEGORIES.map((cat) => {
+                  const config = OPERATING_CATEGORY_CONFIG[cat];
+                  const count = categoryCounts[cat] || 0;
+                  const isSelected = filter.operatingCategories?.includes(cat);
+                  return (
+                    <label
+                      key={cat}
+                      className={`flex items-center justify-between p-2 rounded-lg border cursor-pointer transition-all ${
+                        isSelected
+                          ? `${config.bgClass} ${config.borderClass} border shadow-sm`
+                          : 'bg-gis-bg/70 border-gis-border/60 hover:border-gis-muted'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        <input
+                          type="checkbox"
+                          checked={isSelected}
+                          onChange={() => toggleCategoryFilter(cat)}
+                          className="accent-gis-accent rounded"
+                        />
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5">
+                            <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: config.color }} />
+                            <span className={`text-xs font-semibold truncate ${isSelected ? 'text-white' : 'text-gis-text'}`}>
+                              {config.shortLabel}
+                            </span>
+                          </div>
+                          <span className="text-[10px] text-gis-muted block truncate">{config.description}</span>
+                        </div>
+                      </div>
+                      <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-gis-panel border border-gis-border text-gis-muted font-bold ml-1.5">
+                        {count}
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Sort Pharmacies */}
+            <div>
+              <SectionLabel>Sort Pharmacies</SectionLabel>
+              <select
+                className="w-full bg-gis-bg border border-gis-border rounded px-2 py-1.5 text-xs text-gis-text mt-1.5 focus:border-gis-accent outline-none font-medium"
+                value={filter.sortBy || 'operating_hours'}
+                onChange={(e) => setFilter({ sortBy: e.target.value as PharmacyFilter['sortBy'] })}
+              >
+                <option value="operating_hours">⏱ Operating Duration (24h → 20h → 15h → 12h)</option>
+                <option value="name">🔤 Pharmacy Name (A to Z)</option>
+                <option value="zone">📍 Lahore Zone</option>
+              </select>
+            </div>
+
             {/* Hours status filters */}
             <div>
-              <SectionLabel>Hours Status</SectionLabel>
+              <SectionLabel>Status Tag</SectionLabel>
               <div className="space-y-1 mt-1.5">
                 {HOURS_FILTERS.map(({ status, label }) => (
                   <label key={status} className="flex items-center gap-2 cursor-pointer group">

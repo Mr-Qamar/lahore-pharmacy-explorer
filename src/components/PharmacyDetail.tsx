@@ -16,6 +16,9 @@ import {
   getOpenInAppleMapsUrl,
   formatDistance,
   haversineDistance,
+  getPharmacyOperatingInfo,
+  OPERATING_CATEGORY_CONFIG,
+  parseOperatingHours,
 } from '../utils/geoUtils';
 import type { Pharmacy, HoursStatus, ContactStatus, VerificationStatus } from '../types';
 
@@ -105,11 +108,12 @@ export function PharmacyDetail() {
         if (realPhone) updates.phone = realPhone;
         if (realHours) {
           updates.hoursRaw = realHours;
-          if (/24\s*hours|24\/7/i.test(realHours)) {
-            updates.hoursStatus = 'VERIFIED_24_7';
-          } else {
-            updates.hoursStatus = 'REGULAR_HOURS';
-          }
+          const parsed = parseOperatingHours(realHours);
+          updates.hoursStatus = parsed.hoursStatus;
+          updates.operatingCategory = parsed.category;
+          updates.dailyHoursDuration = parsed.dailyHoursDuration;
+          updates.openTimeMinutes = parsed.openTimeMinutes;
+          updates.closeTimeMinutes = parsed.closeTimeMinutes;
         }
         if (placeId) updates.appleMapPlaceId = placeId;
 
@@ -150,7 +154,19 @@ export function PharmacyDetail() {
   };
 
   const saveEdit = () => {
-    updatePharmacy(pharmacy.id, draft);
+    let updates = { ...draft };
+    if (draft.hoursRaw || draft.hoursStatus) {
+      const parsed = parseOperatingHours(draft.hoursRaw, draft.hoursStatus);
+      updates = {
+        ...updates,
+        hoursStatus: parsed.hoursStatus,
+        operatingCategory: parsed.category,
+        dailyHoursDuration: parsed.dailyHoursDuration,
+        openTimeMinutes: parsed.openTimeMinutes,
+        closeTimeMinutes: parsed.closeTimeMinutes,
+      };
+    }
+    updatePharmacy(pharmacy.id, updates);
     setEditing(false);
     setDraft({});
   };
@@ -202,6 +218,81 @@ export function PharmacyDetail() {
             {CONTACT_LABELS[pharmacy.contactStatus]}
           </Badge>
         </div>
+
+        {/* Live Operating Status Card */}
+        {(() => {
+          const opInfo = getPharmacyOperatingInfo(pharmacy);
+          const catConfig = OPERATING_CATEGORY_CONFIG[opInfo.category];
+          return (
+            <div className="rounded-xl border border-gis-border/80 bg-gis-bg/90 p-2.5 space-y-2">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-1.5">
+                  <Clock size={12} className="text-gis-muted" />
+                  <span className="text-[11px] font-bold text-white">Live Operating Status</span>
+                </div>
+                <span className="text-[9px] text-gis-muted font-mono">PKT Time (UTC+5)</span>
+              </div>
+
+              {/* Status pill */}
+              <div
+                className={`flex items-center gap-2 p-2 rounded-lg border ${
+                  opInfo.isOpenNow === true
+                    ? 'bg-emerald-500/10 border-emerald-500/30'
+                    : opInfo.isOpenNow === false
+                    ? 'bg-rose-500/10 border-rose-500/30'
+                    : 'bg-gray-500/10 border-gray-500/30'
+                }`}
+              >
+                <span
+                  className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${
+                    opInfo.isOpenNow === true
+                      ? 'bg-emerald-400 animate-pulse'
+                      : opInfo.isOpenNow === false
+                      ? 'bg-rose-400'
+                      : 'bg-gray-400'
+                  }`}
+                />
+                <div className="min-w-0 flex-1">
+                  <div
+                    className={`text-xs font-bold ${
+                      opInfo.isOpenNow === true
+                        ? 'text-emerald-400'
+                        : opInfo.isOpenNow === false
+                        ? 'text-rose-400'
+                        : 'text-gray-300'
+                    }`}
+                  >
+                    {opInfo.statusLabel}
+                  </div>
+                  <div className="text-[10px] text-gis-muted truncate">
+                    {opInfo.detailText}
+                  </div>
+                </div>
+              </div>
+
+              {/* Tier & Timing details */}
+              <div className="grid grid-cols-2 gap-1.5 text-[10px]">
+                <div className="bg-gis-panel p-1.5 rounded border border-gis-border/50">
+                  <span className="text-[9px] text-gis-muted block">Duration Tier</span>
+                  <span className={`font-semibold text-[11px] block ${catConfig.textClass}`}>
+                    {catConfig.shortLabel}
+                  </span>
+                  {opInfo.durationHours > 0 && (
+                    <span className="text-[9px] text-gis-muted font-mono block">
+                      ~{opInfo.durationHours} hrs daily
+                    </span>
+                  )}
+                </div>
+                <div className="bg-gis-panel p-1.5 rounded border border-gis-border/50">
+                  <span className="text-[9px] text-gis-muted block">Schedule</span>
+                  <span className="text-white font-medium text-[11px] block truncate" title={pharmacy.hoursRaw || 'Hours not listed'}>
+                    {pharmacy.hoursRaw || 'Not published'}
+                  </span>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
 
         {/* Individual 1.5 km Coverage Circle Control & Internal Details */}
         {(() => {

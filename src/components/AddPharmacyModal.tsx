@@ -20,6 +20,9 @@ import {
   haversineDistance,
   normalizePharmacyName,
   getZoneName,
+  enrichPharmacyWithOperatingHours,
+  getPharmacyOperatingInfo,
+  OPERATING_CATEGORY_CONFIG,
 } from '../utils/geoUtils';
 import { LAHORE_ZONES } from '../data/lahoreZones';
 import type { HoursStatus, ContactStatus, Pharmacy } from '../types';
@@ -127,7 +130,7 @@ export function AddPharmacyModal({ lat, lng, onClose }: AddPharmacyModalProps) {
     e.preventDefault();
     if (!form.name.trim()) return;
 
-    const newPharmacy: Pharmacy = {
+    const newPharmacy: Pharmacy = enrichPharmacyWithOperatingHours({
       id: generateId('manual'),
       name: form.name.trim(),
       address: form.address.trim() || 'Lahore',
@@ -136,7 +139,7 @@ export function AddPharmacyModal({ lat, lng, onClose }: AddPharmacyModalProps) {
       phone: form.phone.trim() || undefined,
       hoursStatus: form.hoursStatus,
       hoursRaw: form.hoursRaw.trim() || undefined,
-      hoursConfidence: 'low',
+      hoursConfidence: form.hoursRaw.trim() ? 'medium' : 'low',
       verificationStatus: 'UNVERIFIED',
       contactStatus: 'NOT_CONTACTED' as ContactStatus,
       dataSource: 'MANUAL_ENTRY',
@@ -145,7 +148,7 @@ export function AddPharmacyModal({ lat, lng, onClose }: AddPharmacyModalProps) {
       discoveredAt: new Date().toISOString(),
       lastUpdated: new Date().toISOString(),
       isRecentlyAdded: true,
-    };
+    });
 
     addPharmacies([newPharmacy]);
 
@@ -292,6 +295,8 @@ export function AddPharmacyModal({ lat, lng, onClose }: AddPharmacyModalProps) {
                         const existingId = existing ? existing.id : place.id;
                         const zoneObj = LAHORE_ZONES.find((z) => z.id === place.zone);
                         const zoneColor = zoneObj?.color || '#38bdf8';
+                        const opInfo = getPharmacyOperatingInfo(place);
+                        const catConfig = OPERATING_CATEGORY_CONFIG[opInfo.category];
 
                         return (
                           <div
@@ -303,7 +308,7 @@ export function AddPharmacyModal({ lat, lng, onClose }: AddPharmacyModalProps) {
                             }`}
                           >
                             <div className="space-y-1 flex-1 min-w-0">
-                              <div className="flex items-center gap-2 flex-wrap">
+                              <div className="flex items-center gap-1.5 flex-wrap">
                                 <span className="text-xs font-bold text-white tracking-tight leading-snug">
                                   {place.name}
                                 </span>
@@ -317,6 +322,22 @@ export function AddPharmacyModal({ lat, lng, onClose }: AddPharmacyModalProps) {
                                 >
                                   {getZoneName(place.zone)}
                                 </span>
+                                <span
+                                  className={`text-[9px] px-1.5 py-0.5 rounded-full font-medium border ${catConfig.bgClass} ${catConfig.textClass} ${catConfig.borderClass}`}
+                                >
+                                  {catConfig.badge}
+                                </span>
+                                {opInfo.isOpenNow === true ? (
+                                  <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold flex items-center gap-1">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                                    <span>Open</span>
+                                  </span>
+                                ) : opInfo.isOpenNow === false ? (
+                                  <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold flex items-center gap-1">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
+                                    <span>Closed</span>
+                                  </span>
+                                ) : null}
                                 {isOnMap && (
                                   <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold flex items-center gap-1">
                                     <Check size={9} />
@@ -334,6 +355,11 @@ export function AddPharmacyModal({ lat, lng, onClose }: AddPharmacyModalProps) {
                                 <div className="flex items-center gap-1 text-[10px] text-slate-400 font-mono">
                                   <Phone size={10} className="text-slate-400 flex-shrink-0" />
                                   <span>{place.phone}</span>
+                                </div>
+                              )}
+                              {place.hoursRaw && (
+                                <div className="text-[10px] text-gis-muted font-medium">
+                                  ⏱ {place.hoursRaw}
                                 </div>
                               )}
                             </div>

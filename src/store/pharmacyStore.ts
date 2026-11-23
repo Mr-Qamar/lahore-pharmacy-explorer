@@ -11,7 +11,12 @@ import type {
   LahoreZone,
 } from '../types';
 import { SAMPLE_PHARMACIES } from '../data/sampleData';
-import { filterSparseCoveragePharmacies, isValidPharmacyPlace } from '../utils/geoUtils';
+import {
+  filterSparseCoveragePharmacies,
+  isValidPharmacyPlace,
+  enrichPharmacyWithOperatingHours,
+  getPharmacyOperatingInfo,
+} from '../utils/geoUtils';
 
 interface PharmacyStore {
   // ── Data ─────────────────────────────────────────────────────
@@ -71,6 +76,9 @@ interface PharmacyStore {
 
 const DEFAULT_FILTER: PharmacyFilter = {
   hoursStatus: [],
+  operatingCategories: [],
+  openStatusFilter: 'all',
+  sortBy: 'operating_hours',
   verificationStatus: [],
   contactStatus: [],
   zone: 'all',
@@ -115,7 +123,9 @@ export const usePharmacyStore = create<PharmacyStore>()(
 
       addPharmacies: (incoming) =>
         set((state) => {
-          const validIncoming = incoming.filter((p) => isValidPharmacyPlace(p.name));
+          const validIncoming = incoming
+            .filter((p) => isValidPharmacyPlace(p.name))
+            .map(enrichPharmacyWithOperatingHours);
           const existingIds = new Set(state.pharmacies.map((p) => p.id));
           const existingPlaceIds = new Set(
             state.pharmacies.map((p) => p.appleMapPlaceId).filter(Boolean)
@@ -144,9 +154,11 @@ export const usePharmacyStore = create<PharmacyStore>()(
 
       updatePharmacy: (id, updates) =>
         set((state) => ({
-          pharmacies: state.pharmacies.map((p) =>
-            p.id === id ? { ...p, ...updates, lastUpdated: new Date().toISOString() } : p
-          ),
+          pharmacies: state.pharmacies.map((p) => {
+            if (p.id !== id) return p;
+            const updated = { ...p, ...updates, lastUpdated: new Date().toISOString() };
+            return enrichPharmacyWithOperatingHours(updated);
+          }),
         })),
 
       removePharmacy: (id) =>
@@ -253,6 +265,21 @@ export const usePharmacyStore = create<PharmacyStore>()(
           if (filter.hoursStatus.length > 0 && !filter.hoursStatus.includes(p.hoursStatus))
             return false;
           if (
+            filter.operatingCategories &&
+            filter.operatingCategories.length > 0 &&
+            !filter.operatingCategories.includes(p.operatingCategory || 'unknown')
+          )
+            return false;
+          if (filter.openStatusFilter && filter.openStatusFilter !== 'all') {
+            const opInfo = getPharmacyOperatingInfo(p);
+            if (filter.openStatusFilter === 'open_now' && opInfo.isOpenNow !== true) {
+              return false;
+            }
+            if (filter.openStatusFilter === 'closed_now' && opInfo.isOpenNow !== false) {
+              return false;
+            }
+          }
+          if (
             filter.verificationStatus.length > 0 &&
             !filter.verificationStatus.includes(p.verificationStatus)
           )
@@ -275,16 +302,38 @@ export const usePharmacyStore = create<PharmacyStore>()(
           return true;
         });
 
+        // Sort results
+        let sorted = base;
+        const sortMode = filter.sortBy || 'operating_hours';
+        if (sortMode === 'operating_hours') {
+          sorted = [...base].sort((a, b) => {
+            const durA = a.dailyHoursDuration ?? (a.operatingCategory === '24_hours' ? 24 : 0);
+            const durB = b.dailyHoursDuration ?? (b.operatingCategory === '24_hours' ? 24 : 0);
+            if (durB !== durA) return durB - durA; // highest hours first (24h -> 20h -> 15h -> 12h -> unknown)
+            const infoA = getPharmacyOperatingInfo(a);
+            const infoB = getPharmacyOperatingInfo(b);
+            if (infoA.isOpenNow !== infoB.isOpenNow) {
+              if (infoA.isOpenNow === true) return -1;
+              if (infoB.isOpenNow === true) return 1;
+            }
+            return a.name.localeCompare(b.name);
+          });
+        } else if (sortMode === 'name') {
+          sorted = [...base].sort((a, b) => a.name.localeCompare(b.name));
+        } else if (sortMode === 'zone') {
+          sorted = [...base].sort((a, b) => a.zone.localeCompare(b.zone));
+        }
+
         if (filter.sparseCoverageFilter) {
           return filterSparseCoveragePharmacies(
-            base,
+            sorted,
             filter.sparseRadiusKm || 1.5,
             filter.sparseSeed || 0,
             true
           );
         }
 
-        return base;
+        return sorted;
       },
 
       getSelectedPharmacy: () => {
@@ -293,7 +342,7 @@ export const usePharmacyStore = create<PharmacyStore>()(
       },
     }),
     {
-      name: 'lahore-pharmacy-store-v19',
+      name: 'lahore-pharmacy-store-v20',
       // Don't persist transient UI state or set objects
       partialize: (state) => ({
         pharmacies: state.pharmacies,
@@ -305,8 +354,10 @@ export const usePharmacyStore = create<PharmacyStore>()(
       }),
       onRehydrateStorage: () => (state) => {
         if (state) {
-          // Immediately purge any non-pharmacy places (spas, massage centers, salons, etc.)
-          state.pharmacies = state.pharmacies.filter((p) => isValidPharmacyPlace(p.name));
+          // Immediately purge any non-pharmacy places and enrich with operating hours
+          state.pharmacies = state.pharmacies
+            .filter((p) => isValidPharmacyPlace(p.name))
+            .map(enrichPharmacyWithOperatingHours);
           state.mapSettings.showMarkers = true;
           state.mapSettings.showZones = true;
           state.mapSettings.mapProvider = 'apple';
@@ -318,7 +369,7 @@ export const usePharmacyStore = create<PharmacyStore>()(
           state.pharmacies = state.pharmacies.map((p) => {
             const updated = sampleMap.get(p.id);
             if (updated) {
-              return {
+              return enrichPharmacyWithOperatingHours({
                 ...p,
                 zone: updated.zone,
                 hoursStatus: updated.hoursStatus,
@@ -327,15 +378,24 @@ export const usePharmacyStore = create<PharmacyStore>()(
                 appleMapPlaceId: updated.appleMapPlaceId || p.appleMapPlaceId,
                 lat: updated.lat || p.lat,
                 lng: updated.lng || p.lng,
-              };
+                operatingCategory: updated.operatingCategory || p.operatingCategory,
+                dailyHoursDuration: updated.dailyHoursDuration || p.dailyHoursDuration,
+                openTimeMinutes: updated.openTimeMinutes || p.openTimeMinutes,
+                closeTimeMinutes: updated.closeTimeMinutes || p.closeTimeMinutes,
+              });
             }
             if ((p.zone as string) === 'green_town_bagrian') {
-              return { ...p, zone: p.lat >= 31.430 ? 'green_town' : 'bagrian' };
+              return enrichPharmacyWithOperatingHours({
+                ...p,
+                zone: p.lat >= 31.430 ? 'green_town' : 'bagrian',
+              });
             }
-            return p;
+            return enrichPharmacyWithOperatingHours(p);
           });
           const existingIds = new Set(state.pharmacies.map((p) => p.id));
-          const missing = SAMPLE_PHARMACIES.filter((p) => !existingIds.has(p.id));
+          const missing = SAMPLE_PHARMACIES.filter((p) => !existingIds.has(p.id)).map(
+            enrichPharmacyWithOperatingHours
+          );
           if (missing.length > 0) {
             state.pharmacies = [...state.pharmacies, ...missing];
           }

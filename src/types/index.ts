@@ -9,6 +9,24 @@ export type HoursStatus =
   | 'UNKNOWN'
   | 'CLOSED';
 
+export type OperatingCategory =
+  | '24_hours'
+  | '20_hours'
+  | '15_hours'
+  | '12_hours'
+  | 'unknown';
+
+export interface OperatingHoursInfo {
+  category: OperatingCategory;
+  durationHours: number;
+  isOpenNow: boolean | null;
+  statusLabel: string;
+  detailText: string;
+  badgeColor: string;
+  openTimeStr?: string;
+  closeTimeStr?: string;
+}
+
 export type VerificationStatus = 'VERIFIED' | 'VERIFIED_PLUS' | 'UNVERIFIED' | 'NEEDS_REVIEW';
 
 export type DataSource =
@@ -71,6 +89,10 @@ export interface Pharmacy {
   hoursStatus: HoursStatus;
   hoursRaw?: string;                   // Raw string from source (e.g., "Mon-Sat 8am-10pm")
   hoursConfidence: 'high' | 'medium' | 'low';  // How reliable the hours data is
+  operatingCategory?: OperatingCategory; // '24_hours' | '20_hours' | '15_hours' | '12_hours' | 'unknown'
+  dailyHoursDuration?: number;         // Total daily operating hours (e.g. 24, 19, 15, 12)
+  openTimeMinutes?: number;            // Minutes from midnight (e.g. 7:00 AM = 420)
+  closeTimeMinutes?: number;           // Minutes from midnight (e.g. 2:00 AM = 120, 11:00 PM = 1380)
 
   // Verification
   verificationStatus: VerificationStatus;
@@ -98,6 +120,9 @@ export interface Pharmacy {
 
 export interface PharmacyFilter {
   hoursStatus: HoursStatus[];
+  operatingCategories: OperatingCategory[];
+  openStatusFilter: 'all' | 'open_now' | 'closed_now';
+  sortBy: 'name' | 'operating_hours' | 'zone';
   verificationStatus: VerificationStatus[];
   contactStatus: ContactStatus[];
   zone: LahoreZone | 'all';

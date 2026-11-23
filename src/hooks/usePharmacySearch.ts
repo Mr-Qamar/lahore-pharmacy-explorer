@@ -15,10 +15,23 @@ import {
   normalizePharmacyName,
   haversineDistance,
   isValidPharmacyPlace,
+  enrichPharmacyWithOperatingHours,
 } from '../utils/geoUtils';
 import type { Pharmacy, LahoreZone } from '../types';
 
 const COVERAGE_RADIUS_KM = 1.5;
+
+function extractPlaceHours(place: mapkit.Place): string | undefined {
+  const p = place as unknown as {
+    hours?: string | string[];
+    openingHours?: string | string[];
+    _originalResult?: { hours?: string | string[]; openingHours?: string | string[] };
+  };
+  const raw = p.hours || p.openingHours || p._originalResult?.hours || p._originalResult?.openingHours;
+  if (Array.isArray(raw)) return raw.join(', ');
+  if (raw) return String(raw);
+  return undefined;
+}
 
 export function usePharmacySearch() {
   const { addPharmacies, setIsSearching, mapkitStatus } = usePharmacyStore();
@@ -60,23 +73,27 @@ export function usePharmacySearch() {
             const cat = (place as unknown as { pointOfInterestCategory?: string }).pointOfInterestCategory;
             if (!isValidPharmacyPlace(place.name || '', cat)) continue;
 
-            pharmacies.push({
-              id: generateId('amk'),
-              appleMapPlaceId: (place as unknown as { _originalResult?: { id?: string } })._originalResult?.id,
-              name: place.name || 'Unknown Pharmacy',
-              address: place.formattedAddress || '',
-              lat: coord.latitude,
-              lng: coord.longitude,
-              phone: (place as unknown as { phoneNumber?: string }).phoneNumber || undefined,
-              hoursStatus: 'UNKNOWN' as const,
-              hoursConfidence: 'low' as const,
-              verificationStatus: 'UNVERIFIED' as const,
-              contactStatus: 'NOT_CONTACTED' as const,
-              dataSource: 'APPLE_MAPS_SEARCH' as const,
-              zone: assignZone(coord.latitude, coord.longitude),
-              discoveredAt: new Date().toISOString(),
-              lastUpdated: new Date().toISOString(),
-            });
+            const hoursText = extractPlaceHours(place);
+            pharmacies.push(
+              enrichPharmacyWithOperatingHours({
+                id: generateId('amk'),
+                appleMapPlaceId: (place as unknown as { _originalResult?: { id?: string } })._originalResult?.id,
+                name: place.name || 'Unknown Pharmacy',
+                address: place.formattedAddress || '',
+                lat: coord.latitude,
+                lng: coord.longitude,
+                phone: (place as unknown as { phoneNumber?: string }).phoneNumber || undefined,
+                hoursStatus: hoursText ? (/24\s*hour|24\/7/i.test(hoursText) ? 'VERIFIED_24_7' : 'REGULAR_HOURS') : 'UNKNOWN',
+                hoursRaw: hoursText,
+                hoursConfidence: hoursText ? 'medium' : 'low',
+                verificationStatus: 'UNVERIFIED' as const,
+                contactStatus: 'NOT_CONTACTED' as const,
+                dataSource: 'APPLE_MAPS_SEARCH' as const,
+                zone: assignZone(coord.latitude, coord.longitude),
+                discoveredAt: new Date().toISOString(),
+                lastUpdated: new Date().toISOString(),
+              })
+            );
           }
 
           resolve(pharmacies);
@@ -121,23 +138,27 @@ export function usePharmacySearch() {
               const cat = (place as unknown as { pointOfInterestCategory?: string }).pointOfInterestCategory;
               if (!isValidPharmacyPlace(place.name || '', cat)) continue;
 
-              pharmacies.push({
-                id: generateId('poi'),
-                appleMapPlaceId: (place as unknown as { _originalResult?: { id?: string } })._originalResult?.id,
-                name: place.name || 'Unknown Pharmacy',
-                address: place.formattedAddress || '',
-                lat: coord.latitude,
-                lng: coord.longitude,
-                phone: (place as unknown as { phoneNumber?: string }).phoneNumber || undefined,
-                hoursStatus: 'UNKNOWN' as const,
-                hoursConfidence: 'low' as const,
-                verificationStatus: 'UNVERIFIED' as const,
-                contactStatus: 'NOT_CONTACTED' as const,
-                dataSource: 'APPLE_MAPS_POI' as const,
-                zone: assignZone(coord.latitude, coord.longitude),
-                discoveredAt: new Date().toISOString(),
-                lastUpdated: new Date().toISOString(),
-              });
+              const hoursText = extractPlaceHours(place);
+              pharmacies.push(
+                enrichPharmacyWithOperatingHours({
+                  id: generateId('poi'),
+                  appleMapPlaceId: (place as unknown as { _originalResult?: { id?: string } })._originalResult?.id,
+                  name: place.name || 'Unknown Pharmacy',
+                  address: place.formattedAddress || '',
+                  lat: coord.latitude,
+                  lng: coord.longitude,
+                  phone: (place as unknown as { phoneNumber?: string }).phoneNumber || undefined,
+                  hoursStatus: hoursText ? (/24\s*hour|24\/7/i.test(hoursText) ? 'VERIFIED_24_7' : 'REGULAR_HOURS') : 'UNKNOWN',
+                  hoursRaw: hoursText,
+                  hoursConfidence: hoursText ? 'medium' : 'low',
+                  verificationStatus: 'UNVERIFIED' as const,
+                  contactStatus: 'NOT_CONTACTED' as const,
+                  dataSource: 'APPLE_MAPS_POI' as const,
+                  zone: assignZone(coord.latitude, coord.longitude),
+                  discoveredAt: new Date().toISOString(),
+                  lastUpdated: new Date().toISOString(),
+                })
+              );
             }
 
             resolve(pharmacies);
@@ -337,24 +358,28 @@ export function usePharmacySearch() {
                   const cat = (place as unknown as { pointOfInterestCategory?: string }).pointOfInterestCategory;
                   if (!isValidPharmacyPlace(place.name || '', cat)) continue;
 
-                  allFound.push({
-                    id: generateId('poi'),
-                    appleMapPlaceId: (place as unknown as { _originalResult?: { id?: string } })._originalResult?.id,
-                    name: place.name || 'Pharmacy',
-                    address: place.formattedAddress || 'Lahore',
-                    lat: coord.latitude,
-                    lng: coord.longitude,
-                    phone: (place as unknown as { phoneNumber?: string }).phoneNumber,
-                    hoursStatus: 'UNKNOWN',
-                    hoursConfidence: 'low',
-                    verificationStatus: 'UNVERIFIED',
-                    contactStatus: 'NOT_CONTACTED',
-                    dataSource: 'APPLE_MAPS_POI',
-                    zone: assignZone(coord.latitude, coord.longitude),
-                    discoveredAt: new Date().toISOString(),
-                    lastUpdated: new Date().toISOString(),
-                    isRecentlyAdded: true,
-                  });
+                  const hoursText = extractPlaceHours(place);
+                  allFound.push(
+                    enrichPharmacyWithOperatingHours({
+                      id: generateId('poi'),
+                      appleMapPlaceId: (place as unknown as { _originalResult?: { id?: string } })._originalResult?.id,
+                      name: place.name || 'Pharmacy',
+                      address: place.formattedAddress || 'Lahore',
+                      lat: coord.latitude,
+                      lng: coord.longitude,
+                      phone: (place as unknown as { phoneNumber?: string }).phoneNumber,
+                      hoursStatus: hoursText ? (/24\s*hour|24\/7/i.test(hoursText) ? 'VERIFIED_24_7' : 'REGULAR_HOURS') : 'UNKNOWN',
+                      hoursRaw: hoursText,
+                      hoursConfidence: hoursText ? 'medium' : 'low',
+                      verificationStatus: 'UNVERIFIED',
+                      contactStatus: 'NOT_CONTACTED',
+                      dataSource: 'APPLE_MAPS_POI',
+                      zone: assignZone(coord.latitude, coord.longitude),
+                      discoveredAt: new Date().toISOString(),
+                      lastUpdated: new Date().toISOString(),
+                      isRecentlyAdded: true,
+                    })
+                  );
                 }
               }
               resolve();
@@ -389,24 +414,28 @@ export function usePharmacySearch() {
                   const cat = (place as unknown as { pointOfInterestCategory?: string }).pointOfInterestCategory;
                   if (!isValidPharmacyPlace(place.name || '', cat)) continue;
 
-                  allFound.push({
-                    id: generateId('amk'),
-                    appleMapPlaceId: (place as unknown as { _originalResult?: { id?: string } })._originalResult?.id,
-                    name: place.name || 'Pharmacy',
-                    address: place.formattedAddress || 'Lahore',
-                    lat: coord.latitude,
-                    lng: coord.longitude,
-                    phone: (place as unknown as { phoneNumber?: string }).phoneNumber,
-                    hoursStatus: 'UNKNOWN',
-                    hoursConfidence: 'low',
-                    verificationStatus: 'UNVERIFIED',
-                    contactStatus: 'NOT_CONTACTED',
-                    dataSource: 'APPLE_MAPS_SEARCH',
-                    zone: assignZone(coord.latitude, coord.longitude),
-                    discoveredAt: new Date().toISOString(),
-                    lastUpdated: new Date().toISOString(),
-                    isRecentlyAdded: true,
-                  });
+                  const hoursText = extractPlaceHours(place);
+                  allFound.push(
+                    enrichPharmacyWithOperatingHours({
+                      id: generateId('amk'),
+                      appleMapPlaceId: (place as unknown as { _originalResult?: { id?: string } })._originalResult?.id,
+                      name: place.name || 'Pharmacy',
+                      address: place.formattedAddress || 'Lahore',
+                      lat: coord.latitude,
+                      lng: coord.longitude,
+                      phone: (place as unknown as { phoneNumber?: string }).phoneNumber,
+                      hoursStatus: hoursText ? (/24\s*hour|24\/7/i.test(hoursText) ? 'VERIFIED_24_7' : 'REGULAR_HOURS') : 'UNKNOWN',
+                      hoursRaw: hoursText,
+                      hoursConfidence: hoursText ? 'medium' : 'low',
+                      verificationStatus: 'UNVERIFIED',
+                      contactStatus: 'NOT_CONTACTED',
+                      dataSource: 'APPLE_MAPS_SEARCH',
+                      zone: assignZone(coord.latitude, coord.longitude),
+                      discoveredAt: new Date().toISOString(),
+                      lastUpdated: new Date().toISOString(),
+                      isRecentlyAdded: true,
+                    })
+                  );
                 }
               }
               resolve();
@@ -485,24 +514,28 @@ export function usePharmacySearch() {
             const cat = (place as unknown as { pointOfInterestCategory?: string }).pointOfInterestCategory;
             if (!isValidPharmacyPlace(place.name || '', cat)) continue;
 
-            results.push({
-              id: generateId('amk'),
-              appleMapPlaceId: (place as unknown as { _originalResult?: { id?: string } })._originalResult?.id,
-              name: place.name || 'Pharmacy',
-              address: place.formattedAddress || 'Lahore',
-              lat: coord.latitude,
-              lng: coord.longitude,
-              phone: (place as unknown as { phoneNumber?: string }).phoneNumber || undefined,
-              hoursStatus: 'UNKNOWN',
-              hoursConfidence: 'low',
-              verificationStatus: 'UNVERIFIED',
-              contactStatus: 'NOT_CONTACTED',
-              dataSource: 'APPLE_MAPS_SEARCH',
-              zone: assignZone(coord.latitude, coord.longitude),
-              discoveredAt: new Date().toISOString(),
-              lastUpdated: new Date().toISOString(),
-              isRecentlyAdded: true,
-            });
+            const hoursText = extractPlaceHours(place);
+            results.push(
+              enrichPharmacyWithOperatingHours({
+                id: generateId('amk'),
+                appleMapPlaceId: (place as unknown as { _originalResult?: { id?: string } })._originalResult?.id,
+                name: place.name || 'Pharmacy',
+                address: place.formattedAddress || 'Lahore',
+                lat: coord.latitude,
+                lng: coord.longitude,
+                phone: (place as unknown as { phoneNumber?: string }).phoneNumber || undefined,
+                hoursStatus: hoursText ? (/24\s*hour|24\/7/i.test(hoursText) ? 'VERIFIED_24_7' : 'REGULAR_HOURS') : 'UNKNOWN',
+                hoursRaw: hoursText,
+                hoursConfidence: hoursText ? 'medium' : 'low',
+                verificationStatus: 'UNVERIFIED',
+                contactStatus: 'NOT_CONTACTED',
+                dataSource: 'APPLE_MAPS_SEARCH',
+                zone: assignZone(coord.latitude, coord.longitude),
+                discoveredAt: new Date().toISOString(),
+                lastUpdated: new Date().toISOString(),
+                isRecentlyAdded: true,
+              })
+            );
           }
 
           resolve(deduplicate(results));
