@@ -12,6 +12,7 @@ import {
   assignZone,
   normalizePharmacyName,
   haversineDistance,
+  isValidPharmacyPlace,
 } from '../utils/geoUtils';
 import type { Pharmacy, LahoreZone } from '../types';
 
@@ -45,9 +46,19 @@ export function usePharmacySearch() {
         search.search(term, (err: unknown, data: { places: mapkit.Place[] }) => {
           if (err || !data?.places) { resolve([]); return; }
 
-          const pharmacies: Pharmacy[] = data.places.map((place) => {
+          const pharmacies: Pharmacy[] = [];
+          for (const place of data.places) {
             const coord = place.coordinate;
-            return {
+            if (!coord) continue;
+
+            // Reject results outside the search radius
+            const dist = haversineDistance(lat, lng, coord.latitude, coord.longitude);
+            if (dist > radiusKm * 1.3) continue;
+
+            const cat = (place as unknown as { pointOfInterestCategory?: string }).pointOfInterestCategory;
+            if (!isValidPharmacyPlace(place.name || '', cat)) continue;
+
+            pharmacies.push({
               id: generateId('amk'),
               appleMapPlaceId: (place as unknown as { _originalResult?: { id?: string } })._originalResult?.id,
               name: place.name || 'Unknown Pharmacy',
@@ -63,8 +74,8 @@ export function usePharmacySearch() {
               zone: assignZone(coord.latitude, coord.longitude),
               discoveredAt: new Date().toISOString(),
               lastUpdated: new Date().toISOString(),
-            };
-          });
+            });
+          }
 
           resolve(pharmacies);
         });
@@ -97,9 +108,18 @@ export function usePharmacySearch() {
           poiSearch.search((err: unknown, data: { places: mapkit.Place[] }) => {
             if (err || !data?.places) { resolve([]); return; }
 
-            const pharmacies: Pharmacy[] = data.places.map((place) => {
+            const pharmacies: Pharmacy[] = [];
+            for (const place of data.places) {
               const coord = place.coordinate;
-              return {
+              if (!coord) continue;
+
+              const dist = haversineDistance(lat, lng, coord.latitude, coord.longitude);
+              if (dist > radiusKm * 1.3) continue;
+
+              const cat = (place as unknown as { pointOfInterestCategory?: string }).pointOfInterestCategory;
+              if (!isValidPharmacyPlace(place.name || '', cat)) continue;
+
+              pharmacies.push({
                 id: generateId('poi'),
                 appleMapPlaceId: (place as unknown as { _originalResult?: { id?: string } })._originalResult?.id,
                 name: place.name || 'Unknown Pharmacy',
@@ -115,8 +135,8 @@ export function usePharmacySearch() {
                 zone: assignZone(coord.latitude, coord.longitude),
                 discoveredAt: new Date().toISOString(),
                 lastUpdated: new Date().toISOString(),
-              };
-            });
+              });
+            }
 
             resolve(pharmacies);
           });
@@ -276,6 +296,19 @@ export function usePharmacySearch() {
         new window.mapkit.CoordinateSpan(effectiveSpanLat, effectiveSpanLng)
       );
 
+      // Strict bounding box for the visible camera area with an 8% margin
+      const actualSpanLat = Math.max(spanLat, 0.002);
+      const actualSpanLng = Math.max(spanLng, 0.002);
+      const padLat = actualSpanLat * 0.08;
+      const padLng = actualSpanLng * 0.08;
+      const minLat = centerLat - actualSpanLat / 2 - padLat;
+      const maxLat = centerLat + actualSpanLat / 2 + padLat;
+      const minLng = centerLng - actualSpanLng / 2 - padLng;
+      const maxLng = centerLng + actualSpanLng / 2 + padLng;
+
+      const isInsideViewport = (lat: number, lng: number) =>
+        lat >= minLat && lat <= maxLat && lng >= minLng && lng <= maxLng;
+
       const allFound: Pharmacy[] = [];
 
       // 1. POI Search in this viewport region
@@ -293,6 +326,15 @@ export function usePharmacySearch() {
               if (!err && data?.places) {
                 for (const place of data.places) {
                   const coord = place.coordinate;
+                  if (!coord) continue;
+
+                  // Bounding check: must be strictly inside current visible viewport
+                  if (!isInsideViewport(coord.latitude, coord.longitude)) continue;
+
+                  // Business validation: reject massage centers, spas, salons, etc.
+                  const cat = (place as unknown as { pointOfInterestCategory?: string }).pointOfInterestCategory;
+                  if (!isValidPharmacyPlace(place.name || '', cat)) continue;
+
                   allFound.push({
                     id: generateId('poi'),
                     appleMapPlaceId: (place as unknown as { _originalResult?: { id?: string } })._originalResult?.id,
@@ -336,6 +378,15 @@ export function usePharmacySearch() {
               if (!err && data?.places) {
                 for (const place of data.places) {
                   const coord = place.coordinate;
+                  if (!coord) continue;
+
+                  // Bounding check: must be strictly inside current visible viewport
+                  if (!isInsideViewport(coord.latitude, coord.longitude)) continue;
+
+                  // Business validation: reject massage centers, spas, salons, etc.
+                  const cat = (place as unknown as { pointOfInterestCategory?: string }).pointOfInterestCategory;
+                  if (!isValidPharmacyPlace(place.name || '', cat)) continue;
+
                   allFound.push({
                     id: generateId('amk'),
                     appleMapPlaceId: (place as unknown as { _originalResult?: { id?: string } })._originalResult?.id,

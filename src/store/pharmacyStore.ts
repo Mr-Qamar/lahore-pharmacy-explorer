@@ -11,7 +11,7 @@ import type {
   LahoreZone,
 } from '../types';
 import { SAMPLE_PHARMACIES } from '../data/sampleData';
-import { filterSparseCoveragePharmacies } from '../utils/geoUtils';
+import { filterSparseCoveragePharmacies, isValidPharmacyPlace } from '../utils/geoUtils';
 
 interface PharmacyStore {
   // ── Data ─────────────────────────────────────────────────────
@@ -114,11 +114,12 @@ export const usePharmacyStore = create<PharmacyStore>()(
 
       addPharmacies: (incoming) =>
         set((state) => {
+          const validIncoming = incoming.filter((p) => isValidPharmacyPlace(p.name));
           const existingIds = new Set(state.pharmacies.map((p) => p.id));
           const existingPlaceIds = new Set(
             state.pharmacies.map((p) => p.appleMapPlaceId).filter(Boolean)
           );
-          const deduped = incoming.filter((p) => {
+          const deduped = validIncoming.filter((p) => {
             if (existingIds.has(p.id)) return false;
             if (p.appleMapPlaceId && existingPlaceIds.has(p.appleMapPlaceId)) return false;
             // Only skip duplicate if within 4 meters with the exact matching name
@@ -279,6 +280,8 @@ export const usePharmacyStore = create<PharmacyStore>()(
       }),
       onRehydrateStorage: () => (state) => {
         if (state) {
+          // Immediately purge any non-pharmacy places (spas, massage centers, salons, etc.)
+          state.pharmacies = state.pharmacies.filter((p) => isValidPharmacyPlace(p.name));
           state.mapSettings.showMarkers = true;
           state.mapSettings.showZones = true;
           state.mapSettings.mapProvider = 'apple';

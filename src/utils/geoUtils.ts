@@ -395,6 +395,43 @@ export function normalizePharmacyName(name: string): string {
     .trim();
 }
 
+// ── Pharmacy Place Validation & Blacklist ───────────────────────────────────
+
+export const NON_PHARMACY_EXCLUSION_REGEX =
+  /\b(spa|spas|massage|massages|masseur|salon|salons|beauty|parlour|parlor|gym|fitness|yoga|snooker|hotel|motel|resort|restaurant|cafe|coffee|bakery|bakers|bake|burger|pizza|shawarma|sweets|sweet|boutique|tailor|garments|cloth|textile|laundry|dry clean|dry cleaner|rent a car|car rental|real estate|property|properties|barber|hair cut|hair salon|auto|motors|workshop|hardware|sanitary)\b/i;
+
+export const PHARMACY_CONFIRMATION_REGEX =
+  /\b(pharmacy|pharmacies|pharma|pharmacie|pharmacia|farmacia|farmazia|phamacy|pharmaceuticals|chemist|chemists|medical store|medical|medicos|medicose|medica|medicine|medicines|drug store|drugstore|drug|drugs|dispensary|dispensery|dawakhana|dawa khana|apothecary|homeopathic|homeo|meds|servaid|dvago|clinix|fazal din|d-watson|chughtai)\b|فارمیسی|میڈیکل|دواخانہ/i;
+
+/**
+ * Checks whether a discovered place from Apple Maps is genuinely a pharmacy
+ * and not a massage center, spa, salon, restaurant, or unrelated business.
+ */
+export function isValidPharmacyPlace(name: string, category?: string): boolean {
+  if (!name || typeof name !== 'string') return false;
+
+  const trimmed = name.trim();
+  if (trimmed.length < 3) return false;
+
+  // 1. Strict blacklist rejection — NEVER allow massage centers, spas, salons, etc.
+  if (NON_PHARMACY_EXCLUSION_REGEX.test(trimmed)) {
+    // If it contains non-medical leisure/spa/massage terms, reject immediately
+    if (/\b(spa|spas|massage|massages|masseur|salon|salons|gym|fitness|snooker|hotel|motel|resort|restaurant|cafe|coffee|burger|pizza|shawarma|bakery|barber)\b/i.test(trimmed)) {
+      return false;
+    }
+  }
+
+  if (category && /\b(spa|spas|massage|massages|salon|salons|gym|hotel|restaurant)\b/i.test(category)) {
+    return false;
+  }
+
+  // 2. If Apple Maps explicitly categorized it as Pharmacy
+  if (category && /pharmacy/i.test(category)) return true;
+
+  // 3. Name must match authentic pharmacy / medical store indicators
+  return PHARMACY_CONFIRMATION_REGEX.test(trimmed);
+}
+
 export function areDuplicates(a: Pharmacy, b: Pharmacy): boolean {
   if (a.appleMapPlaceId && b.appleMapPlaceId && a.appleMapPlaceId === b.appleMapPlaceId) return true;
   if (haversineDistance(a.lat, a.lng, b.lat, b.lng) < 0.05) return true; // within 50m

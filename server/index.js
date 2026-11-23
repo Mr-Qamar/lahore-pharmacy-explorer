@@ -108,6 +108,24 @@ app.get('/api/map-token', (req, res) => {
   }
 });
 
+const NON_PHARMACY_EXCLUSION_REGEX =
+  /\b(spa|spas|massage|massages|masseur|salon|salons|beauty|parlour|parlor|gym|fitness|yoga|snooker|hotel|motel|resort|restaurant|cafe|coffee|bakery|bakers|bake|burger|pizza|shawarma|sweets|sweet|boutique|tailor|garments|cloth|textile|laundry|dry clean|dry cleaner|rent a car|car rental|real estate|property|properties|barber|hair cut|hair salon|auto|motors|workshop|hardware|sanitary)\b/i;
+
+const PHARMACY_CONFIRMATION_REGEX =
+  /\b(pharmacy|pharmacies|pharma|pharmacie|pharmacia|farmacia|farmazia|phamacy|pharmaceuticals|chemist|chemists|medical store|medical|medicos|medicose|medica|medicine|medicines|drug store|drugstore|drug|drugs|dispensary|dispensery|dawakhana|dawa khana|apothecary|homeopathic|homeo|meds|servaid|dvago|clinix|fazal din|d-watson|chughtai)\b|فارمیسی|میڈیکل|دواخانہ/i;
+
+function isValidPharmacy(name) {
+  if (!name || typeof name !== 'string') return false;
+  const trimmed = name.trim();
+  if (trimmed.length < 3) return false;
+  if (NON_PHARMACY_EXCLUSION_REGEX.test(trimmed)) {
+    if (/\b(spa|spas|massage|massages|masseur|salon|salons|gym|fitness|snooker|hotel|motel|resort|restaurant|cafe|coffee|burger|pizza|shawarma|bakery|barber)\b/i.test(trimmed)) {
+      return false;
+    }
+  }
+  return PHARMACY_CONFIRMATION_REGEX.test(trimmed);
+}
+
 /**
  * Get all dynamically discovered pharmacies (persisted without triggering Vite HMR reloads)
  */
@@ -118,7 +136,8 @@ app.get('/api/discovered-pharmacies', (req, res) => {
       return res.json({ pharmacies: [] });
     }
     const data = JSON.parse(fs.readFileSync(discoveredPath, 'utf8'));
-    return res.json({ pharmacies: data });
+    const valid = data.filter((p) => isValidPharmacy(p.name));
+    return res.json({ pharmacies: valid });
   } catch (err) {
     return res.status(500).json({ error: err.message });
   }
@@ -140,6 +159,7 @@ app.post('/api/save-discovered-pharmacies', (req, res) => {
     if (fs.existsSync(discoveredPath)) {
       try {
         existingDiscovered = JSON.parse(fs.readFileSync(discoveredPath, 'utf8'));
+        existingDiscovered = existingDiscovered.filter((p) => isValidPharmacy(p.name));
       } catch {}
     }
 
@@ -147,7 +167,8 @@ app.post('/api/save-discovered-pharmacies', (req, res) => {
     const existingPlaceIds = new Set(existingDiscovered.map((p) => p.appleMapPlaceId).filter(Boolean));
 
     const newToAdd = [];
-    for (const p of incoming) {
+    const validIncoming = incoming.filter((p) => isValidPharmacy(p.name));
+    for (const p of validIncoming) {
       if (existingIds.has(p.id)) continue;
       if (p.appleMapPlaceId && existingPlaceIds.has(p.appleMapPlaceId)) continue;
 
