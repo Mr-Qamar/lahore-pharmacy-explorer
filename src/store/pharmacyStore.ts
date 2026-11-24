@@ -342,7 +342,7 @@ export const usePharmacyStore = create<PharmacyStore>()(
       },
     }),
     {
-      name: 'lahore-pharmacy-store-v20',
+      name: 'lahore-pharmacy-store-v21',
       // Don't persist transient UI state or set objects
       partialize: (state) => ({
         pharmacies: state.pharmacies,
@@ -364,49 +364,100 @@ export const usePharmacyStore = create<PharmacyStore>()(
           state.mapSettings.selectedPharmacyIds = new Set(
             (state.mapSettings.selectedPharmacyIds as unknown as string[]) || []
           );
-          // Always ensure the latest sample pharmacies with the separated zones are loaded
+          
+          // Strict 1-to-1 Apple Maps Verified Directory keyed by unique Place ID
+          const VERIFIED_APPLE_PLACE_IDS: Record<string, Partial<Pharmacy>> = {
+            // Servaid Pharmacy Johar Town (Verified from Apple Maps URL)
+            'IF53D183C8F0EBCD3': {
+              name: 'Servaid Pharmacy',
+              address: 'Johar Town, Lahore, Pakistan',
+              lat: 31.461621,
+              lng: 74.269461,
+              hoursRaw: 'Every Day 9:00 AM – 2:00 AM',
+              hoursStatus: 'REGULAR_HOURS',
+              operatingCategory: '20_hours',
+              dailyHoursDuration: 17,
+              openTimeMinutes: 540,
+              closeTimeMinutes: 120,
+              phone: '+92 304 1409409',
+              rating: 100,
+              ratingCount: 1,
+              verificationStatus: 'VERIFIED',
+            },
+            // Mahmood Pharmacy Johar Avenue (Verified from Apple Maps URL)
+            'ID04ED90C94A9AF44': {
+              name: 'Mahmood Pharmacy',
+              address: 'Johar Avenue, Lahore, Pakistan',
+              lat: 31.375015,
+              lng: 74.174058,
+              hoursRaw: 'Every Day 7:00 AM – 2:00 AM',
+              hoursStatus: 'REGULAR_HOURS',
+              operatingCategory: '20_hours',
+              dailyHoursDuration: 19,
+              openTimeMinutes: 420,
+              closeTimeMinutes: 120,
+              phone: '+92 321 4264000',
+              rating: 100,
+              ratingCount: 1,
+              verificationStatus: 'VERIFIED',
+            },
+            // Bashir Sons Pharmacy Ameer Chowk (Verified from Apple Maps URL)
+            'IA2563F610CA26627': {
+              name: 'Bashir Sons Pharmacy (Ameer Chowk)',
+              address: 'College Road, near Cakes & Bakes, Ameer Chowk, Lahore',
+              lat: 31.432020,
+              lng: 74.288650,
+              hoursRaw: 'Every Day 7:00 AM – 2:00 AM',
+              hoursStatus: 'REGULAR_HOURS',
+              operatingCategory: '20_hours',
+              dailyHoursDuration: 19,
+              openTimeMinutes: 420,
+              closeTimeMinutes: 120,
+              phone: '+92 300 8370571',
+              rating: 100,
+              ratingCount: 1,
+              verificationStatus: 'VERIFIED',
+              isBestPharmacy: true,
+            },
+          };
+
           const sampleMap = new Map(SAMPLE_PHARMACIES.map((p) => [p.id, p]));
           state.pharmacies = state.pharmacies.map((p) => {
-            // Priority sync for known Apple Maps verified records
-            if (
-              p.id === 'amk-ID04ED90C94A9AF44' ||
-              p.appleMapPlaceId === 'ID04ED90C94A9AF44' ||
-              (p.name?.toLowerCase().includes('mahmood') && p.address?.toLowerCase().includes('johar'))
-            ) {
+            const pid = p.appleMapPlaceId || '';
+            const internalPid = p.id.replace('amk-', '');
+            
+            // 1. Strict Place ID match takes absolute precedence
+            const verified = VERIFIED_APPLE_PLACE_IDS[pid] || VERIFIED_APPLE_PLACE_IDS[internalPid];
+            if (verified) {
               return enrichPharmacyWithOperatingHours({
                 ...p,
-                appleMapPlaceId: 'ID04ED90C94A9AF44',
-                phone: '+92 321 4264000',
-                hoursRaw: 'Every Day 7:00 AM – 2:00 AM',
-                hoursStatus: 'REGULAR_HOURS',
-                operatingCategory: '20_hours',
-                dailyHoursDuration: 19,
-                openTimeMinutes: 420,
-                closeTimeMinutes: 120,
-                rating: 100,
-                ratingCount: 1,
+                ...verified,
+                appleMapPlaceId: pid || internalPid,
               });
             }
 
+            // 2. Sample map matching: if sampleData has no phone, purge old cached phone!
             const updated = sampleMap.get(p.id);
             if (updated) {
               return enrichPharmacyWithOperatingHours({
                 ...p,
                 zone: updated.zone,
                 hoursStatus: updated.hoursStatus,
-                hoursRaw: updated.hoursRaw || p.hoursRaw,
-                phone: updated.phone || p.phone,
+                hoursRaw: updated.hoursRaw,
+                phone: updated.phone, // Strictly respect updated.phone (purges reused hotlines)
                 appleMapPlaceId: updated.appleMapPlaceId || p.appleMapPlaceId,
                 lat: updated.lat || p.lat,
                 lng: updated.lng || p.lng,
-                operatingCategory: updated.operatingCategory || p.operatingCategory,
-                dailyHoursDuration: updated.dailyHoursDuration || p.dailyHoursDuration,
-                openTimeMinutes: updated.openTimeMinutes || p.openTimeMinutes,
-                closeTimeMinutes: updated.closeTimeMinutes || p.closeTimeMinutes,
+                operatingCategory: updated.operatingCategory,
+                dailyHoursDuration: updated.dailyHoursDuration,
+                openTimeMinutes: updated.openTimeMinutes,
+                closeTimeMinutes: updated.closeTimeMinutes,
                 rating: updated.rating ?? p.rating ?? 100,
                 ratingCount: updated.ratingCount ?? p.ratingCount ?? 1,
+                verificationStatus: updated.verificationStatus,
               });
             }
+
             if ((p.zone as string) === 'green_town_bagrian') {
               return enrichPharmacyWithOperatingHours({
                 ...p,

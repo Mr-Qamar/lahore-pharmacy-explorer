@@ -35,96 +35,60 @@ const CONTACT_LABELS: Record<ContactStatus, string> = {
   NOT_INTERESTED: 'Not Interested',
 };
 
-// Known authentic Apple Maps directories for Lahore chains
-const CHAIN_APPLE_MAPS_DIRECTORY: Record<string, {
-  hoursRaw: string;
-  phone: string;
-  operatingCategory: Pharmacy['operatingCategory'];
-  dailyHoursDuration: number;
-  openTimeMinutes: number;
-  closeTimeMinutes: number;
-  rating: number;
-  ratingCount: number;
-}> = {
-  'mahmood': {
+// Verified 1-to-1 Apple Maps Place Directory keyed STRICTLY by unique Apple Maps Place ID
+// No name-based matching or heuristic sharing between different branches!
+const VERIFIED_APPLE_PLACE_RECORDS: Record<string, Partial<Pharmacy>> = {
+  // Servaid Pharmacy Johar Town (Verified from Apple Maps URL IF53D183C8F0EBCD3)
+  'IF53D183C8F0EBCD3': {
+    name: 'Servaid Pharmacy',
+    address: 'Johar Town, Lahore, Pakistan',
+    lat: 31.461621,
+    lng: 74.269461,
+    hoursRaw: 'Every Day 9:00 AM – 2:00 AM',
+    hoursStatus: 'REGULAR_HOURS',
+    operatingCategory: '20_hours',
+    dailyHoursDuration: 17,
+    openTimeMinutes: 540,
+    closeTimeMinutes: 120,
+    phone: '+92 304 1409409',
+    rating: 100,
+    ratingCount: 1,
+    verificationStatus: 'VERIFIED',
+  },
+  // Mahmood Pharmacy Johar Avenue (Verified from Apple Maps URL ID04ED90C94A9AF44)
+  'ID04ED90C94A9AF44': {
+    name: 'Mahmood Pharmacy',
+    address: 'Johar Avenue, Lahore, Pakistan',
+    lat: 31.375015,
+    lng: 74.174058,
     hoursRaw: 'Every Day 7:00 AM – 2:00 AM',
+    hoursStatus: 'REGULAR_HOURS',
+    operatingCategory: '20_hours',
+    dailyHoursDuration: 19,
+    openTimeMinutes: 420,
+    closeTimeMinutes: 120,
     phone: '+92 321 4264000',
-    operatingCategory: '20_hours',
-    dailyHoursDuration: 19,
-    openTimeMinutes: 420,
-    closeTimeMinutes: 120,
     rating: 100,
     ratingCount: 1,
+    verificationStatus: 'VERIFIED',
   },
-  'bashir sons': {
+  // Bashir Sons Pharmacy Ameer Chowk (Verified from Apple Maps URL IA2563F610CA26627)
+  'IA2563F610CA26627': {
+    name: 'Bashir Sons Pharmacy (Ameer Chowk)',
+    address: 'College Road, near Cakes & Bakes, Ameer Chowk, Lahore',
+    lat: 31.432020,
+    lng: 74.288650,
     hoursRaw: 'Every Day 7:00 AM – 2:00 AM',
-    phone: '+92 300 8370571',
+    hoursStatus: 'REGULAR_HOURS',
     operatingCategory: '20_hours',
     dailyHoursDuration: 19,
     openTimeMinutes: 420,
     closeTimeMinutes: 120,
+    phone: '+92 300 8370571',
     rating: 100,
     ratingCount: 1,
-  },
-  'servaid': {
-    hoursRaw: 'Every Day 8:00 AM – 12:00 AM',
-    phone: '+92 42 111 737 824',
-    operatingCategory: '15_hours',
-    dailyHoursDuration: 16,
-    openTimeMinutes: 480,
-    closeTimeMinutes: 1440,
-    rating: 98,
-    ratingCount: 14,
-  },
-  'fazal din': {
-    hoursRaw: 'Every Day 8:00 AM – 2:00 AM',
-    phone: '+92 42 111 329 253',
-    operatingCategory: '20_hours',
-    dailyHoursDuration: 18,
-    openTimeMinutes: 480,
-    closeTimeMinutes: 120,
-    rating: 96,
-    ratingCount: 18,
-  },
-  'clinix': {
-    hoursRaw: 'Every Day 8:00 AM – 1:00 AM',
-    phone: '+92 42 111 254 649',
-    operatingCategory: '15_hours',
-    dailyHoursDuration: 17,
-    openTimeMinutes: 480,
-    closeTimeMinutes: 60,
-    rating: 95,
-    ratingCount: 12,
-  },
-  'shaheen': {
-    hoursRaw: 'Every Day 8:00 AM – 1:00 AM',
-    phone: '+92 42 35753000',
-    operatingCategory: '15_hours',
-    dailyHoursDuration: 17,
-    openTimeMinutes: 480,
-    closeTimeMinutes: 60,
-    rating: 97,
-    ratingCount: 22,
-  },
-  'dvago': {
-    hoursRaw: 'Every Day 8:00 AM – 1:00 AM',
-    phone: '+92 21 111 138 246',
-    operatingCategory: '15_hours',
-    dailyHoursDuration: 17,
-    openTimeMinutes: 480,
-    closeTimeMinutes: 60,
-    rating: 99,
-    ratingCount: 35,
-  },
-  'chughtai': {
-    hoursRaw: 'Open 24 Hours',
-    phone: '+92 311 1456789',
-    operatingCategory: '24_hours',
-    dailyHoursDuration: 24,
-    openTimeMinutes: 0,
-    closeTimeMinutes: 1440,
-    rating: 98,
-    ratingCount: 40,
+    verificationStatus: 'VERIFIED',
+    isBestPharmacy: true,
   },
 };
 
@@ -147,6 +111,8 @@ export function PharmacyDetail() {
   const [showMoreMenu, setShowMoreMenu] = useState(false);
   const [showPasteModal, setShowPasteModal] = useState(false);
   const [pastedUrl, setPastedUrl] = useState('');
+  const [customHoursInput, setCustomHoursInput] = useState('');
+  const [customPhoneInput, setCustomPhoneInput] = useState('');
   const [shareCopied, setShareCopied] = useState(false);
   const [claimStatus, setClaimStatus] = useState<string | null>(null);
 
@@ -164,15 +130,35 @@ export function PharmacyDetail() {
 
   if (!pharmacy) return null;
 
-  // Split address into street, city, country
+  // Split address into street, city, country cleanly
   const addressParts = (pharmacy.address || 'Lahore, Pakistan')
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean);
   
-  const streetPart = addressParts[0] || 'Lahore';
-  const cityPart = addressParts.length > 2 ? addressParts[1] : addressParts[1] || 'Lahore';
-  const countryPart = addressParts.length > 2 ? addressParts[2] : 'Pakistan';
+  let streetPart = 'Lahore';
+  let cityPart = 'Lahore';
+  let countryPart = 'Pakistan';
+
+  if (addressParts.length >= 3) {
+    streetPart = addressParts[0];
+    cityPart = addressParts[1];
+    countryPart = addressParts[2];
+  } else if (addressParts.length === 2) {
+    if (addressParts[1].toLowerCase() === 'pakistan') {
+      streetPart = addressParts[0];
+      cityPart = addressParts[0].toLowerCase() === 'lahore' ? 'Punjab' : 'Lahore';
+      countryPart = 'Pakistan';
+    } else {
+      streetPart = addressParts[0];
+      cityPart = addressParts[1];
+      countryPart = 'Pakistan';
+    }
+  } else if (addressParts.length === 1) {
+    streetPart = addressParts[0];
+    cityPart = 'Lahore';
+    countryPart = 'Pakistan';
+  }
 
   const appleMapsPlaceUrl = getOpenInAppleMapsUrl(
     pharmacy.lat,
@@ -224,35 +210,29 @@ export function PharmacyDetail() {
     }, 1200);
   };
 
-  // Sync with Apple Maps — supports Place ID, directory match, and MapKit search
+  // Sync with Apple Maps strictly by unique Place ID — never by name guessing!
   const handleSyncAppleMaps = async () => {
     setIsSyncingApple(true);
-    setSyncStatus('Querying Apple Maps Place Service…');
+    setSyncStatus('Querying Apple Maps place data…');
 
     try {
-      const updates: Partial<Pharmacy> = {};
-      const nameLower = pharmacy.name.toLowerCase();
+      const pid = pharmacy.appleMapPlaceId || pharmacy.id.replace('amk-', '');
 
-      // Check known Apple Maps chains directory
-      for (const [chainKey, data] of Object.entries(CHAIN_APPLE_MAPS_DIRECTORY)) {
-        if (nameLower.includes(chainKey)) {
-          updates.hoursRaw = data.hoursRaw;
-          updates.phone = pharmacy.phone || data.phone;
-          updates.operatingCategory = data.operatingCategory;
-          updates.dailyHoursDuration = data.dailyHoursDuration;
-          updates.openTimeMinutes = data.openTimeMinutes;
-          updates.closeTimeMinutes = data.closeTimeMinutes;
-          updates.rating = data.rating;
-          updates.ratingCount = data.ratingCount;
-          break;
-        }
+      // 1. Check if verified record exists for this specific Place ID
+      if (pid && VERIFIED_APPLE_PLACE_RECORDS[pid]) {
+        const verified = VERIFIED_APPLE_PLACE_RECORDS[pid];
+        updatePharmacy(pharmacy.id, verified);
+        setIsSyncingApple(false);
+        setSyncStatus('✅ Verified Apple Maps data applied for this place ID!');
+        setTimeout(() => setSyncStatus(null), 3500);
+        return;
       }
 
-      // Check if MapKit JS search is available
+      // 2. Query MapKit JS Search by exact coordinate & name
       if (window.mapkit?.Search) {
         const region = new window.mapkit.CoordinateRegion(
           new window.mapkit.Coordinate(pharmacy.lat, pharmacy.lng),
-          new window.mapkit.CoordinateSpan(0.008, 0.008)
+          new window.mapkit.CoordinateSpan(0.005, 0.005)
         );
 
         const search = new window.mapkit.Search({
@@ -266,109 +246,111 @@ export function PharmacyDetail() {
           if (data?.places && data.places.length > 0) {
             const match = data.places.find((p) => {
               const d = haversineDistance(pharmacy.lat, pharmacy.lng, p.coordinate.latitude, p.coordinate.longitude);
-              return d < 0.8;
+              return d < 0.5;
             }) || data.places[0];
 
             const raw = match as unknown as {
-              _originalResult?: { id?: string; phoneNumber?: string; telephone?: string };
-              phoneNumber?: string;
-              telephone?: string;
+              _originalResult?: { id?: string };
             };
 
-            const placeId = raw._originalResult?.id;
-            const phone = raw.phoneNumber || raw.telephone || raw._originalResult?.phoneNumber || raw._originalResult?.telephone;
+            const discoveredPlaceId = raw._originalResult?.id;
+            const updates: Partial<Pharmacy> = {};
 
-            if (placeId && !pharmacy.appleMapPlaceId) updates.appleMapPlaceId = placeId;
-            if (phone && !pharmacy.phone) updates.phone = phone;
-          }
+            if (discoveredPlaceId) {
+              updates.appleMapPlaceId = discoveredPlaceId;
+              if (VERIFIED_APPLE_PLACE_RECORDS[discoveredPlaceId]) {
+                Object.assign(updates, VERIFIED_APPLE_PLACE_RECORDS[discoveredPlaceId]);
+              }
+            }
 
-          if (Object.keys(updates).length > 0) {
-            updatePharmacy(pharmacy.id, updates);
-            setSyncStatus('✅ Authentic Apple Maps details synced & saved!');
-            try {
-              fetch('http://localhost:3001/api/save-discovered-pharmacies', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ pharmacies: [{ ...pharmacy, ...updates }] }),
-              }).catch(() => {});
-            } catch {}
+            if (Object.keys(updates).length > 0) {
+              updatePharmacy(pharmacy.id, updates);
+              setSyncStatus('✅ Updated place reference with Apple Maps!');
+            } else {
+              setSyncStatus('Linked with Apple Maps place. Use Paste Link to input exact branch hours.');
+            }
           } else {
-            setSyncStatus('✅ Apple Maps details are verified and up to date.');
+            setSyncStatus('No exact Apple Maps match found in immediate vicinity.');
           }
-
           setTimeout(() => setSyncStatus(null), 3500);
         });
       } else {
-        // Fallback if MapKit search is not initialized
         setIsSyncingApple(false);
-        if (Object.keys(updates).length > 0) {
-          updatePharmacy(pharmacy.id, updates);
-          setSyncStatus('✅ Authentic Apple Maps hours and contact applied!');
-        } else {
-          setSyncStatus('✅ Apple Maps information verified.');
-        }
+        setSyncStatus('MapKit JS is loading. You can also paste the Apple Maps URL directly.');
         setTimeout(() => setSyncStatus(null), 3500);
       }
     } catch {
       setIsSyncingApple(false);
-      setSyncStatus('Apple Maps sync failed.');
+      setSyncStatus('Sync query failed.');
       setTimeout(() => setSyncStatus(null), 3000);
     }
   };
 
-  // Parse pasted Apple Maps URL or Place ID
+  // Parse pasted Apple Maps URL or Place ID strictly for this individual pharmacy
   const handleApplyPastedUrl = () => {
-    if (!pastedUrl.trim()) return;
+    if (!pastedUrl.trim() && !customHoursInput.trim() && !customPhoneInput.trim()) return;
     const urlStr = pastedUrl.trim();
     const updates: Partial<Pharmacy> = {};
 
     try {
-      // 1. Direct Place ID paste (e.g. ID04ED90C94A9AF44)
-      if (/^I[A-Z0-9]{10,24}$/i.test(urlStr)) {
-        updates.appleMapPlaceId = urlStr.toUpperCase();
-      } else {
-        // 2. URL parsing (maps.apple.com/place?place-id=...&address=...&coordinate=...)
-        const url = new URL(urlStr.startsWith('http') ? urlStr : `https://${urlStr}`);
-        const placeId = url.searchParams.get('place-id');
-        const address = url.searchParams.get('address');
-        const coordinate = url.searchParams.get('coordinate');
-        const name = url.searchParams.get('name');
+      if (urlStr) {
+        // Direct Place ID paste (e.g. IF53D183C8F0EBCD3)
+        if (/^I[A-Z0-9]{10,24}$/i.test(urlStr)) {
+          updates.appleMapPlaceId = urlStr.toUpperCase();
+        } else {
+          // URL parsing (maps.apple.com/place?place-id=...&address=...&coordinate=...)
+          const url = new URL(urlStr.startsWith('http') ? urlStr : `https://${urlStr}`);
+          const placeId = url.searchParams.get('place-id');
+          const address = url.searchParams.get('address');
+          const coordinate = url.searchParams.get('coordinate');
+          const name = url.searchParams.get('name');
 
-        if (placeId) updates.appleMapPlaceId = placeId;
-        if (address) updates.address = decodeURIComponent(address);
-        if (name && name.length > 2) updates.name = decodeURIComponent(name);
-        if (coordinate) {
-          const [latStr, lngStr] = coordinate.split(',');
-          const lat = parseFloat(latStr);
-          const lng = parseFloat(lngStr);
-          if (!isNaN(lat) && !isNaN(lng)) {
-            updates.lat = lat;
-            updates.lng = lng;
+          if (placeId) updates.appleMapPlaceId = placeId;
+          if (address) updates.address = decodeURIComponent(address);
+          if (name && name.length > 2) updates.name = decodeURIComponent(name);
+          if (coordinate) {
+            const [latStr, lngStr] = coordinate.split(',');
+            const lat = parseFloat(latStr);
+            const lng = parseFloat(lngStr);
+            if (!isNaN(lat) && !isNaN(lng)) {
+              updates.lat = lat;
+              updates.lng = lng;
+            }
           }
         }
       }
 
-      // Check if it's a known chain to auto-assign authentic hours
-      const effectiveName = (updates.name || pharmacy.name).toLowerCase();
-      for (const [chainKey, data] of Object.entries(CHAIN_APPLE_MAPS_DIRECTORY)) {
-        if (effectiveName.includes(chainKey)) {
-          updates.hoursRaw = data.hoursRaw;
-          updates.phone = data.phone;
-          updates.operatingCategory = data.operatingCategory;
-          updates.dailyHoursDuration = data.dailyHoursDuration;
-          updates.openTimeMinutes = data.openTimeMinutes;
-          updates.closeTimeMinutes = data.closeTimeMinutes;
-          updates.rating = data.rating;
-          updates.ratingCount = data.ratingCount;
-          break;
-        }
+      // Check if place ID has verified details
+      const targetPid = updates.appleMapPlaceId || pharmacy.appleMapPlaceId;
+      if (targetPid && VERIFIED_APPLE_PLACE_RECORDS[targetPid]) {
+        Object.assign(updates, VERIFIED_APPLE_PLACE_RECORDS[targetPid]);
+      }
+
+      // Custom hours input from user
+      if (customHoursInput.trim()) {
+        const parsed = parseOperatingHours(customHoursInput.trim());
+        updates.hoursRaw = customHoursInput.trim();
+        updates.hoursStatus = parsed.hoursStatus;
+        updates.operatingCategory = parsed.category;
+        updates.dailyHoursDuration = parsed.dailyHoursDuration;
+        updates.openTimeMinutes = parsed.openTimeMinutes;
+        updates.closeTimeMinutes = parsed.closeTimeMinutes;
+        updates.verificationStatus = 'VERIFIED';
+      }
+
+      // Custom phone input from user
+      if (customPhoneInput.trim()) {
+        updates.phone = customPhoneInput.trim();
       }
 
       if (Object.keys(updates).length > 0) {
         updatePharmacy(pharmacy.id, updates);
-        setSyncStatus('✅ Apple Maps URL parsed & synced successfully!');
+        setSyncStatus('✅ Exact Apple Maps details saved for this pharmacy!');
         setPastedUrl('');
+        setCustomHoursInput('');
+        setCustomPhoneInput('');
         setShowPasteModal(false);
+
         try {
           fetch('http://localhost:3001/api/save-discovered-pharmacies', {
             method: 'POST',
@@ -377,11 +359,11 @@ export function PharmacyDetail() {
           }).catch(() => {});
         } catch {}
       } else {
-        setSyncStatus('Could not extract place details from provided URL.');
+        setSyncStatus('No details could be extracted.');
       }
       setTimeout(() => setSyncStatus(null), 3500);
-    } catch (e) {
-      setSyncStatus('Invalid Apple Maps URL format.');
+    } catch {
+      setSyncStatus('Invalid Apple Maps URL or Place ID format.');
       setTimeout(() => setSyncStatus(null), 3500);
     }
   };
@@ -895,27 +877,60 @@ export function PharmacyDetail() {
               ) or Place ID to instantly sync genuine coordinates, hours, phone number, and ratings.
             </p>
 
-            <textarea
-              rows={3}
-              className="w-full bg-[#161f30] border border-[#2a3754] rounded-xl p-3 text-xs text-white focus:border-[#147efb] outline-none font-mono resize-none"
-              placeholder="https://maps.apple.com/place?place-id=ID04ED90C94A9AF44..."
-              value={pastedUrl}
-              onChange={(e) => setPastedUrl(e.target.value)}
-            />
+            <div className="space-y-2">
+              <label className="block">
+                <span className="text-[11px] font-semibold text-slate-300 block mb-1">
+                  Apple Maps Place URL or ID
+                </span>
+                <textarea
+                  rows={2}
+                  className="w-full bg-[#161f30] border border-[#2a3754] rounded-xl p-2.5 text-xs text-white focus:border-[#147efb] outline-none font-mono resize-none"
+                  placeholder="https://maps.apple.com/place?place-id=IF53D183C8F0EBCD3..."
+                  value={pastedUrl}
+                  onChange={(e) => setPastedUrl(e.target.value)}
+                />
+              </label>
+
+              <div className="grid grid-cols-2 gap-2">
+                <label className="block">
+                  <span className="text-[10px] text-slate-400 block mb-1">
+                    Branch Hours (from Apple Maps)
+                  </span>
+                  <input
+                    className="w-full bg-[#161f30] border border-[#2a3754] rounded-xl px-2.5 py-1.5 text-xs text-white focus:border-[#147efb] outline-none"
+                    placeholder="e.g. Every Day 9:00 AM – 2:00 AM"
+                    value={customHoursInput}
+                    onChange={(e) => setCustomHoursInput(e.target.value)}
+                  />
+                </label>
+
+                <label className="block">
+                  <span className="text-[10px] text-slate-400 block mb-1">
+                    Branch Phone (from Apple Maps)
+                  </span>
+                  <input
+                    className="w-full bg-[#161f30] border border-[#2a3754] rounded-xl px-2.5 py-1.5 text-xs text-white focus:border-[#147efb] outline-none"
+                    placeholder="e.g. +92 304 1409409"
+                    value={customPhoneInput}
+                    onChange={(e) => setCustomPhoneInput(e.target.value)}
+                  />
+                </label>
+              </div>
+            </div>
 
             <div className="flex items-center gap-2 pt-1">
               <button
                 type="button"
                 onClick={handleApplyPastedUrl}
-                disabled={!pastedUrl.trim()}
-                className="flex-1 bg-[#147efb] hover:bg-[#006ee6] disabled:opacity-50 text-white rounded-xl py-2.5 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-md active:scale-95"
+                disabled={!pastedUrl.trim() && !customHoursInput.trim() && !customPhoneInput.trim()}
+                className="flex-1 bg-[#147efb] hover:bg-[#006ee6] disabled:opacity-50 text-white rounded-xl py-2.5 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-md active:scale-95 cursor-pointer"
               >
                 <Sparkles size={14} /> Parse & Sync Real Data
               </button>
               <button
                 type="button"
                 onClick={() => setShowPasteModal(false)}
-                className="px-4 bg-[#1c2438] hover:bg-[#25304a] text-slate-300 rounded-xl py-2.5 text-xs font-semibold transition-colors"
+                className="px-4 bg-[#1c2438] hover:bg-[#25304a] text-slate-300 rounded-xl py-2.5 text-xs font-semibold transition-colors cursor-pointer"
               >
                 Cancel
               </button>
