@@ -6,7 +6,7 @@ import {
   ChevronLeft, X, Phone, Navigation, MoreHorizontal, Clock, ThumbsUp,
   MapPin, CheckCircle, ShieldCheck, Share2, Sparkles, Loader2,
   Edit3, Save, XCircle, Trash2, Star, Check, ExternalLink, Link2,
-  Copy, AlertCircle, Layers
+  Copy, AlertCircle, Layers, Zap
 } from 'lucide-react';
 import { usePharmacyStore } from '../store/pharmacyStore';
 import {
@@ -100,6 +100,7 @@ export function PharmacyDetail() {
     removePharmacy,
     mapSettings,
     togglePharmacyCircle,
+    setShowPharmacyScraperModal,
   } = usePharmacyStore();
   const pharmacy = getSelectedPharmacy();
 
@@ -532,6 +533,16 @@ export function PharmacyDetail() {
               {showMoreMenu && (
                 <div className="absolute right-0 bottom-full mb-2 w-56 bg-[#161f30] border border-[#2a3754] rounded-2xl shadow-2xl py-2 z-50 text-xs font-medium text-slate-200 divide-y divide-[#2a3754]/60 animate-fadeIn">
                   <div className="py-1">
+                    <button
+                      onClick={() => {
+                        setShowMoreMenu(false);
+                        setShowPharmacyScraperModal(true);
+                      }}
+                      className="w-full px-3.5 py-2 text-left hover:bg-[#1f2b42] flex items-center gap-2.5 text-amber-300"
+                    >
+                      <Zap size={14} className="text-amber-400" />
+                      <span>Apple Maps Scraper Center</span>
+                    </button>
                     <button
                       onClick={() => {
                         setShowMoreMenu(false);

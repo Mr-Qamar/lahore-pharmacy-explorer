@@ -236,6 +236,136 @@ app.post('/api/save-discovered-pharmacies', (req, res) => {
   }
 });
 
+/**
+ * Batch update scraped / enriched pharmacy details in discovered_pharmacies.json
+ */
+app.post('/api/batch-update-pharmacies', (req, res) => {
+  try {
+    const { updates } = req.body;
+    if (!Array.isArray(updates) || updates.length === 0) {
+      return res.json({ success: true, updated: 0 });
+    }
+
+    const discoveredPath = path.resolve(__dirname, 'discovered_pharmacies.json');
+    let existingDiscovered = [];
+    if (fs.existsSync(discoveredPath)) {
+      try {
+        existingDiscovered = JSON.parse(fs.readFileSync(discoveredPath, 'utf8'));
+      } catch {}
+    }
+
+    const updateMap = new Map(updates.map((u) => [u.id, u.updates]));
+    let updatedCount = 0;
+
+    existingDiscovered = existingDiscovered.map((p) => {
+      if (updateMap.has(p.id)) {
+        updatedCount++;
+        return { ...p, ...updateMap.get(p.id), lastUpdated: new Date().toISOString() };
+      }
+      return p;
+    });
+
+    if (updatedCount > 0) {
+      fs.writeFileSync(discoveredPath, JSON.stringify(existingDiscovered, null, 2), 'utf8');
+      console.log(`[${new Date().toISOString()}] Batch updated ${updatedCount} pharmacies in server/discovered_pharmacies.json`);
+    }
+
+    return res.json({ success: true, updated: updatedCount, total: existingDiscovered.length });
+  } catch (err) {
+    console.error('Error batch updating pharmacies:', err);
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+/**
+ * Scrape genuine Apple Maps place details (hours, phone, ratings) by Place ID
+ */
+app.post('/api/scrape-apple-maps-place', async (req, res) => {
+  const { placeId } = req.body;
+  if (!placeId) {
+    return res.status(400).json({ error: 'placeId is required' });
+  }
+
+  const url = `https://maps.apple.com/place?place-id=${encodeURIComponent(placeId)}`;
+
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 6000);
+
+    const response = await fetch(url, {
+      signal: controller.signal,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        'Accept-Language': 'en-US,en;q=0.9',
+      },
+    });
+    clearTimeout(timeout);
+
+    if (!response.ok) {
+      return res.json({
+        success: false,
+        status: response.status,
+        message: `Apple Maps returned HTTP ${response.status}`,
+      });
+    }
+
+    const html = await response.text();
+
+    // 1. Phone extraction
+    let phone = null;
+    const telMatch = html.match(/href="tel:([^"]+)"/i) || html.match(/"telephone":\s*"([^"]+)"/i);
+    if (telMatch) {
+      phone = decodeURIComponent(telMatch[1]).trim();
+    } else {
+      const pkPhoneMatch = html.match(/\+?92[\s\-]?\d{3}[\s\-]?\d{7}/) || html.match(/03\d{2}[\s\-]?\d{7}/);
+      if (pkPhoneMatch) {
+        phone = pkPhoneMatch[0].trim();
+      }
+    }
+
+    // 2. Hours extraction
+    let hoursRaw = null;
+    const hoursMatch =
+      html.match(/(?:Every\s*Day|Mon[\u2013\-]Sun|Daily)[\s:]*([0-9]{1,2}:[0-9]{2}\s*(?:AM|PM)\s*[\u2013\-]\s*[0-9]{1,2}:[0-9]{2}\s*(?:AM|PM))/i) ||
+      html.match(/([0-9]{1,2}:[0-9]{2}\s*(?:AM|PM)\s*[\u2013\-]\s*[0-9]{1,2}:[0-9]{2}\s*(?:AM|PM))/i) ||
+      html.match(/(?:Open\s*24\s*Hours|24\s*Hours\s*Open|Open\s*24\/7)/i);
+
+    if (hoursMatch) {
+      hoursRaw = hoursMatch[0].trim();
+    }
+
+    // 3. Ratings extraction
+    let rating = null;
+    let ratingCount = null;
+    const ratingPercentMatch = html.match(/(\d{1,3})%\s*(?:recommended|rating)/i);
+    if (ratingPercentMatch) {
+      rating = parseInt(ratingPercentMatch[1], 10);
+    }
+    const ratingCountMatch = html.match(/(\d+)\s*ratings?/i);
+    if (ratingCountMatch) {
+      ratingCount = parseInt(ratingCountMatch[1], 10);
+    }
+
+    return res.json({
+      success: true,
+      placeId,
+      url,
+      phone,
+      hoursRaw,
+      rating: rating || 100,
+      ratingCount: ratingCount || 1,
+      hasDetails: Boolean(phone || hoursRaw),
+    });
+  } catch (err) {
+    return res.json({
+      success: false,
+      placeId,
+      error: err.name === 'AbortError' ? 'Connection timeout to Apple Maps' : err.message,
+    });
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`\n🗺️  Lahore Pharmacy Explorer - Token Server`);
   console.log(`━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`);

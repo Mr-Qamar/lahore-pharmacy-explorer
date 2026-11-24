@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import {
   Search, Filter, List, BarChart2, Upload, ChevronDown, ChevronUp,
-  RefreshCw, Layers, Eye, EyeOff, Sliders, Target, Shuffle, CheckCheck
+  RefreshCw, Layers, Eye, EyeOff, Sliders, Target, Shuffle, CheckCheck, Zap
 } from 'lucide-react';
 import { usePharmacyStore } from '../store/pharmacyStore';
 import { usePharmacySearch } from '../hooks/usePharmacySearch';
@@ -41,6 +41,7 @@ export function Sidebar() {
     selectPharmacy,
     getFilteredPharmacies,
     convertAllNewToExisting,
+    setShowPharmacyScraperModal,
   } = usePharmacyStore();
   const { runCityWideSearch, runZoneSearch } = usePharmacySearch();
   const [mapControlsOpen, setMapControlsOpen] = useState(true);
@@ -738,6 +739,13 @@ export function Sidebar() {
               >
                 <RefreshCw size={12} className={isSearching ? 'animate-spin' : ''} />
                 {isSearching ? 'Searching…' : 'Discover All Lahore'}
+              </button>
+              <button
+                onClick={() => setShowPharmacyScraperModal(true)}
+                className="w-full flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-bold bg-[#147efb]/15 hover:bg-[#147efb]/25 text-[#147efb] border border-[#147efb]/40 transition-colors shadow-sm cursor-pointer"
+              >
+                <Zap size={14} className="text-amber-400" />
+                <span>Apple Maps Details Scraper</span>
               </button>
               {mapkitStatus.mode !== 'live' && (
                 <p className="text-[10px] text-gis-muted text-center mt-1.5">

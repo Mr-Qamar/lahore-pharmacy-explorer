@@ -33,6 +33,7 @@ interface PharmacyStore {
   // ── Modals & Context ─────────────────────────────────────────
   addModalCoords: { lat: number; lng: number } | null;
   showAppleKeyModal: boolean;
+  showPharmacyScraperModal: boolean;
 
   // ── Filters ──────────────────────────────────────────────────
   filter: PharmacyFilter;
@@ -59,6 +60,7 @@ interface PharmacyStore {
   setIsSearching: (val: boolean, progress?: string) => void;
   setAddModalCoords: (coords: { lat: number; lng: number } | null) => void;
   setShowAppleKeyModal: (show: boolean) => void;
+  setShowPharmacyScraperModal: (show: boolean) => void;
 
   // ── Actions: Filters ─────────────────────────────────────────
   setFilter: (filter: Partial<PharmacyFilter>) => void;
@@ -116,6 +118,7 @@ export const usePharmacyStore = create<PharmacyStore>()(
       searchProgress: '',
       addModalCoords: null,
       showAppleKeyModal: false,
+      showPharmacyScraperModal: false,
       filter: DEFAULT_FILTER,
       sidebarTab: 'filters',
       showPharmacyDetail: false,
@@ -237,6 +240,7 @@ export const usePharmacyStore = create<PharmacyStore>()(
 
       setAddModalCoords: (coords) => set({ addModalCoords: coords }),
       setShowAppleKeyModal: (show) => set({ showAppleKeyModal: show }),
+      setShowPharmacyScraperModal: (show) => set({ showPharmacyScraperModal: show }),
 
       setFilter: (newFilter) =>
         set((state) => {

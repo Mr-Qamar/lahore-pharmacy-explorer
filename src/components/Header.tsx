@@ -1,7 +1,7 @@
 // Header component — stats bar at the top of the dashboard
 
 import { useMemo } from 'react';
-import { Activity, Clock, HelpCircle, CheckCircle, Map } from 'lucide-react';
+import { Activity, Clock, HelpCircle, CheckCircle, Map, Zap } from 'lucide-react';
 import { usePharmacyStore } from '../store/pharmacyStore';
 import { computeCoverageStats } from '../utils/geoUtils';
 
@@ -12,6 +12,7 @@ export function Header() {
   const isSearching = usePharmacyStore((s) => s.isSearching);
   const searchProgress = usePharmacyStore((s) => s.searchProgress);
   const setShowAppleKeyModal = usePharmacyStore((s) => s.setShowAppleKeyModal);
+  const setShowPharmacyScraperModal = usePharmacyStore((s) => s.setShowPharmacyScraperModal);
 
   const stats = useMemo(
     () => computeCoverageStats(pharmacies, coverageMode),
@@ -79,6 +80,15 @@ export function Header() {
             <span className="truncate">{searchProgress}</span>
           </div>
         )}
+
+        <button
+          onClick={() => setShowPharmacyScraperModal(true)}
+          className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-[#147efb]/15 hover:bg-[#147efb]/25 text-[#147efb] border border-[#147efb]/40 shadow-sm transition-all active:scale-95 cursor-pointer"
+          title="Open Apple Maps Pharmacy Details Scraper"
+        >
+          <Zap size={13} className="text-amber-400" />
+          <span>Apple Maps Scraper</span>
+        </button>
 
         <button
           onClick={() => setShowAppleKeyModal(true)}
