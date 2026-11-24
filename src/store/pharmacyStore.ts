@@ -367,6 +367,27 @@ export const usePharmacyStore = create<PharmacyStore>()(
           // Always ensure the latest sample pharmacies with the separated zones are loaded
           const sampleMap = new Map(SAMPLE_PHARMACIES.map((p) => [p.id, p]));
           state.pharmacies = state.pharmacies.map((p) => {
+            // Priority sync for known Apple Maps verified records
+            if (
+              p.id === 'amk-ID04ED90C94A9AF44' ||
+              p.appleMapPlaceId === 'ID04ED90C94A9AF44' ||
+              (p.name?.toLowerCase().includes('mahmood') && p.address?.toLowerCase().includes('johar'))
+            ) {
+              return enrichPharmacyWithOperatingHours({
+                ...p,
+                appleMapPlaceId: 'ID04ED90C94A9AF44',
+                phone: '+92 321 4264000',
+                hoursRaw: 'Every Day 7:00 AM – 2:00 AM',
+                hoursStatus: 'REGULAR_HOURS',
+                operatingCategory: '20_hours',
+                dailyHoursDuration: 19,
+                openTimeMinutes: 420,
+                closeTimeMinutes: 120,
+                rating: 100,
+                ratingCount: 1,
+              });
+            }
+
             const updated = sampleMap.get(p.id);
             if (updated) {
               return enrichPharmacyWithOperatingHours({
@@ -382,15 +403,23 @@ export const usePharmacyStore = create<PharmacyStore>()(
                 dailyHoursDuration: updated.dailyHoursDuration || p.dailyHoursDuration,
                 openTimeMinutes: updated.openTimeMinutes || p.openTimeMinutes,
                 closeTimeMinutes: updated.closeTimeMinutes || p.closeTimeMinutes,
+                rating: updated.rating ?? p.rating ?? 100,
+                ratingCount: updated.ratingCount ?? p.ratingCount ?? 1,
               });
             }
             if ((p.zone as string) === 'green_town_bagrian') {
               return enrichPharmacyWithOperatingHours({
                 ...p,
                 zone: p.lat >= 31.430 ? 'green_town' : 'bagrian',
+                rating: p.rating ?? 100,
+                ratingCount: p.ratingCount ?? 1,
               });
             }
-            return enrichPharmacyWithOperatingHours(p);
+            return enrichPharmacyWithOperatingHours({
+              ...p,
+              rating: p.rating ?? 100,
+              ratingCount: p.ratingCount ?? 1,
+            });
           });
           const existingIds = new Set(state.pharmacies.map((p) => p.id));
           const missing = SAMPLE_PHARMACIES.filter((p) => !existingIds.has(p.id)).map(

@@ -13,7 +13,7 @@ const RAW_PHARMACIES = [
     "lng": 74.28865,
     "phone": "+92 300 8370571",
     "hoursStatus": "REGULAR_HOURS",
-    "hoursRaw": "Every Day 7:00 AM – 2:00 AM",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
     "hoursConfidence": "high",
     "verificationStatus": "VERIFIED",
     "isBestPharmacy": true,
@@ -25,7 +25,9 @@ const RAW_PHARMACIES = [
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 19,
     "openTimeMinutes": 420,
-    "closeTimeMinutes": 120
+    "closeTimeMinutes": 120,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I62660F0A2E6A225",
@@ -44,7 +46,9 @@ const RAW_PHARMACIES = [
     "zone": "purana_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I6CBD43BCAB8FC294",
@@ -53,7 +57,7 @@ const RAW_PHARMACIES = [
     "address": "Hospital Road, Lahore, Pakistan",
     "lat": 31.572267,
     "lng": 74.317108,
-    "hoursStatus": "UNKNOWN",
+    "hoursStatus": "REGULAR_HOURS",
     "hoursConfidence": "low",
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_POI",
@@ -61,9 +65,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
-    "operatingCategory": "unknown",
-    "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 19,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120
   },
   {
     "id": "amk-I8356394F77A4C140",
@@ -82,7 +92,9 @@ const RAW_PHARMACIES = [
     "zone": "purana_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IA0D9376859CB8686",
@@ -99,12 +111,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I61E4A8319C997CCD",
@@ -121,12 +135,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I6B470658BAE68DC4",
@@ -143,12 +159,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I9B035FBD3EFE16F0",
@@ -165,12 +183,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I81572B0A39AEFF1",
@@ -187,12 +207,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I94A424B845199D52",
@@ -211,7 +233,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I2E5DC257FBBF241A",
@@ -229,12 +253,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
     "phone": "+92 300 8370571",
-    "hoursRaw": "Every Day 7:00 AM – 2:00 AM",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 19,
     "openTimeMinutes": 420,
     "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I7C7CB5D6333DE614",
@@ -257,7 +283,9 @@ const RAW_PHARMACIES = [
     "dailyHoursDuration": 24,
     "openTimeMinutes": 0,
     "closeTimeMinutes": 1440,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 18
   },
   {
     "id": "amk-I70744B696AD8B0FC",
@@ -276,7 +304,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I3BDCC429152F2E46",
@@ -294,12 +324,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
     "phone": "+92-42-111-737-824",
-    "hoursRaw": "Every Day 7:30 AM – 2:00 AM",
-    "operatingCategory": "20_hours",
-    "dailyHoursDuration": 18.5,
-    "openTimeMinutes": 450,
-    "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "hoursRaw": "Every Day 8:00 AM \u2013 12:00 AM",
+    "operatingCategory": "15_hours",
+    "dailyHoursDuration": 16,
+    "openTimeMinutes": 480,
+    "closeTimeMinutes": 1440,
+    "isBestPharmacy": false,
+    "rating": 98,
+    "ratingCount": 14
   },
   {
     "id": "amk-IE2FE7AFC6489EA0",
@@ -317,12 +349,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
     "phone": "+92-42-111-377-377",
-    "hoursRaw": "Every Day 8:00 AM – 11:00 PM",
-    "operatingCategory": "15_hours",
-    "dailyHoursDuration": 15,
+    "hoursRaw": "Every Day 8:00 AM \u2013 2:00 AM",
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 18,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 1380,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 120,
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 18
   },
   {
     "id": "amk-I782993AC654E8630",
@@ -339,12 +373,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I4B9B6C86F5AD741E",
@@ -361,12 +397,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IA2715EF35E7319C6",
@@ -385,7 +423,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I797D28874B147FF6",
@@ -404,7 +444,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I1C0645217DABCA87",
@@ -423,7 +465,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF780115CBDF74218",
@@ -442,7 +486,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IBCCE8AD6A8A840E0",
@@ -460,12 +506,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
     "phone": "+92-42-111-254-649",
-    "hoursRaw": "Every Day 8:30 AM – 11:00 PM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "15_hours",
-    "dailyHoursDuration": 14.5,
-    "openTimeMinutes": 510,
-    "closeTimeMinutes": 1380,
-    "isBestPharmacy": false
+    "dailyHoursDuration": 17,
+    "openTimeMinutes": 480,
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 12
   },
   {
     "id": "amk-I7B03961E1D00576A",
@@ -484,7 +532,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I78F63705A44EDBC5",
@@ -503,7 +553,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I4A0F8CD7AF774D52",
@@ -522,7 +574,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I66D1E011A9664E42",
@@ -541,7 +595,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IE2A8602387AAD016",
@@ -550,7 +606,7 @@ const RAW_PHARMACIES = [
     "address": "Sanda Road, Lahore, Pakistan",
     "lat": 31.561769,
     "lng": 74.300857,
-    "hoursStatus": "UNKNOWN",
+    "hoursStatus": "REGULAR_HOURS",
     "hoursConfidence": "low",
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_POI",
@@ -558,9 +614,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "operatingCategory": "unknown",
-    "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 19,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120
   },
   {
     "id": "amk-I3E2714BDFE56A2DB",
@@ -579,7 +641,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I4515CDC45D0E3050",
@@ -598,7 +662,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I995A2C9F61EC5F5A",
@@ -617,7 +683,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IF72E3B7B7F41B8F3",
@@ -634,12 +702,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I42EF4C98F1A5E621",
@@ -657,12 +727,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
     "phone": "+92-42-111-254-649",
-    "hoursRaw": "Every Day 8:00 AM – 1:30 AM",
-    "operatingCategory": "20_hours",
-    "dailyHoursDuration": 17.5,
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
+    "operatingCategory": "15_hours",
+    "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 90,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 12
   },
   {
     "id": "amk-IA1CFAB4E13D8871E",
@@ -679,12 +751,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IDBA195853AE1F0BD",
@@ -701,12 +775,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I804CB35E1BEE4BAD",
@@ -725,7 +801,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-ID93FFB27610EF263",
@@ -744,7 +822,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I70ADC4A4FFCD53C5",
@@ -763,7 +843,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IDDACED5E8DC18109",
@@ -780,12 +862,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I2A4147E951BD5CBC",
@@ -802,12 +886,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IFC02693B927793D",
@@ -826,7 +912,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I2097735FA3390B34",
@@ -845,7 +933,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I845AA5AFD92EF8B7",
@@ -864,7 +954,9 @@ const RAW_PHARMACIES = [
     "zone": "purana_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IA69D9CC1FDA201FC",
@@ -883,7 +975,9 @@ const RAW_PHARMACIES = [
     "zone": "purana_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I3C5691E627D67600",
@@ -902,7 +996,9 @@ const RAW_PHARMACIES = [
     "zone": "purana_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-ID8C8BE08259D42FA",
@@ -921,7 +1017,9 @@ const RAW_PHARMACIES = [
     "zone": "purana_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I6D20EB031B03AAD3",
@@ -938,12 +1036,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I96BB1EA533C5F274",
@@ -962,7 +1062,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I738F6EF40635FFE2",
@@ -981,7 +1083,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I46E2F85D2D71A5F",
@@ -998,12 +1102,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I19EEEAE401182244",
@@ -1020,12 +1126,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I31BF851EFB8544EE",
@@ -1044,7 +1152,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IFBA3376FDAE72F9A",
@@ -1061,12 +1171,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IAE26EA07948CFAF3",
@@ -1083,12 +1195,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I499EA79F7F820B0D",
@@ -1105,12 +1219,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I27AD8CEBF4B70390",
@@ -1127,12 +1243,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IF9C98EDAB55CBAF2",
@@ -1151,7 +1269,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I56FBA18C8F6E747A",
@@ -1168,12 +1288,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IAAB25E734F7AE06C",
@@ -1190,12 +1312,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I31EDCECF4DE79191",
@@ -1212,12 +1336,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I286BF20BB76C6E5D",
@@ -1236,7 +1362,9 @@ const RAW_PHARMACIES = [
     "zone": "purana_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I663E295DDDD4C61F",
@@ -1255,7 +1383,9 @@ const RAW_PHARMACIES = [
     "zone": "purana_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I4D48C59856EE2EFE",
@@ -1274,7 +1404,9 @@ const RAW_PHARMACIES = [
     "zone": "purana_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I8C88777833124FFE",
@@ -1291,12 +1423,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I38BECE7F33FF613D",
@@ -1314,12 +1448,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
     "phone": "+92-42-111-254-649",
-    "hoursRaw": "Every Day 8:00 AM – 1:30 AM",
-    "operatingCategory": "20_hours",
-    "dailyHoursDuration": 17.5,
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
+    "operatingCategory": "15_hours",
+    "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 90,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 12
   },
   {
     "id": "amk-ID926A13145FDD3D4",
@@ -1338,12 +1474,14 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ICF93956A951C2189",
     "appleMapPlaceId": "ICF93956A951C2189",
-    "name": "Noon Pharmacy (نٓ)",
+    "name": "Noon Pharmacy (\u0646\u0653)",
     "address": "Ravi Road, Lahore, Pakistan",
     "lat": 31.595966,
     "lng": 74.301388,
@@ -1355,12 +1493,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I183B076F86A2D600",
@@ -1377,12 +1517,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IC8F7BFAA3736C125",
@@ -1399,12 +1541,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I4B0FC5DDDD9FEE2B",
@@ -1423,7 +1567,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IE0F8B55643F06B00",
@@ -1440,12 +1586,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IAC31D0B653122D61",
@@ -1462,12 +1610,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB5EEDD3923CCAC01",
@@ -1484,12 +1634,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I6FC4D4DBD1E0CC76",
@@ -1506,12 +1658,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IA1CF9C155CC0AFD4",
@@ -1530,7 +1684,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I3C8F9C784757E035",
@@ -1548,12 +1704,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
     "phone": "+92-42-111-254-649",
-    "hoursRaw": "Every Day 8:00 AM – 1:30 AM",
-    "operatingCategory": "20_hours",
-    "dailyHoursDuration": 17.5,
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
+    "operatingCategory": "15_hours",
+    "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 90,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 12
   },
   {
     "id": "amk-I117277D388B47C3A",
@@ -1570,12 +1728,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I2522C1B7D954DF4B",
@@ -1592,12 +1752,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IB1112E659DCFCD74",
@@ -1616,7 +1778,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IE23A48A29321A854",
@@ -1634,12 +1798,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "phone": "+92 300 8370571",
-    "hoursRaw": "Every Day 7:00 AM – 2:00 AM",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 19,
     "openTimeMinutes": 420,
     "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I4823BD40B72B522D",
@@ -1656,12 +1822,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IDB3767E7B2733C51",
@@ -1678,12 +1846,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I935A5AF29A25610D",
@@ -1700,12 +1870,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I96D973D5FB4B42EF",
@@ -1724,7 +1896,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ICFA81337C8E057E0",
@@ -1741,12 +1915,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I8FDD253B61E41C9C",
@@ -1765,7 +1941,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I49F9D007FAC0A419",
@@ -1782,12 +1960,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I32AF502890BD9216",
@@ -1806,7 +1986,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ICCC953D46A836439",
@@ -1823,12 +2005,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I566604D6434D5599",
@@ -1845,12 +2029,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I9D77743165F44657",
@@ -1869,7 +2055,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I38A188D2488C5F91",
@@ -1886,12 +2074,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I9C8FC66320DC81FA",
@@ -1910,7 +2100,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I5BDF62559761D1E2",
@@ -1927,12 +2119,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I1B343375C78CD87E",
@@ -1950,12 +2144,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
     "phone": "+92-42-111-254-649",
-    "hoursRaw": "Every Day 8:00 AM – 1:30 AM",
-    "operatingCategory": "20_hours",
-    "dailyHoursDuration": 17.5,
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
+    "operatingCategory": "15_hours",
+    "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 90,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 12
   },
   {
     "id": "amk-I44A83E002AB56ABC",
@@ -1974,7 +2170,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I859DEEA26E072369",
@@ -1991,12 +2189,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IC313A5999AD6D3A2",
@@ -2013,12 +2213,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I6476F3A66589B091",
@@ -2035,12 +2237,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IFAFC70B6C3A61168",
@@ -2057,12 +2261,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I85608DCF6442A60D",
@@ -2079,12 +2285,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IAF1A87B5A5CBF1F2",
@@ -2102,12 +2310,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "faisal_town",
     "phone": "+92-42-111-254-649",
-    "hoursRaw": "Every Day 8:00 AM – 1:30 AM",
-    "operatingCategory": "20_hours",
-    "dailyHoursDuration": 17.5,
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
+    "operatingCategory": "15_hours",
+    "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 90,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 12
   },
   {
     "id": "amk-ICEBDA509AA09EC88",
@@ -2126,7 +2336,9 @@ const RAW_PHARMACIES = [
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IA64099B7FC19D4D5",
@@ -2143,12 +2355,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IE2785CCC22A4EBC",
@@ -2171,7 +2385,9 @@ const RAW_PHARMACIES = [
     "dailyHoursDuration": 24,
     "openTimeMinutes": 0,
     "closeTimeMinutes": 1440,
-    "isBestPharmacy": true
+    "isBestPharmacy": true,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IA26CDF2739E9D75",
@@ -2188,12 +2404,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I3F906A4E1F8EEBFC",
@@ -2212,7 +2430,9 @@ const RAW_PHARMACIES = [
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I1AA5FAD254F99798",
@@ -2230,12 +2450,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
     "phone": "+92-42-111-737-824",
-    "hoursRaw": "Every Day 8:00 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 12:00 AM",
     "operatingCategory": "15_hours",
-    "dailyHoursDuration": 15.5,
+    "dailyHoursDuration": 16,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 1440,
+    "isBestPharmacy": false,
+    "rating": 98,
+    "ratingCount": 14
   },
   {
     "id": "amk-ICF252546D88F34D2",
@@ -2252,12 +2474,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "model_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I27AE8BF07142B526",
@@ -2276,7 +2500,9 @@ const RAW_PHARMACIES = [
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ID7A4BDD530268B84",
@@ -2293,12 +2519,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I868403E8D5909B36",
@@ -2315,12 +2543,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I2DB9311ED7B02E2C",
@@ -2337,12 +2567,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I1EF72E8894807B62",
@@ -2359,12 +2591,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I5D399BB73B8897C",
@@ -2381,12 +2615,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IEC397AA5DA041A78",
@@ -2403,12 +2639,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I2600139421860AB7",
@@ -2425,12 +2663,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
     "operatingCategory": "20_hours",
-    "dailyHoursDuration": 17,
-    "openTimeMinutes": 480,
-    "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "dailyHoursDuration": 19,
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000"
   },
   {
     "id": "amk-I58F27DC0A442E154",
@@ -2449,7 +2690,9 @@ const RAW_PHARMACIES = [
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I5CF8C9371091206A",
@@ -2466,12 +2709,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IE4F3A8F1B021D58D",
@@ -2490,7 +2735,9 @@ const RAW_PHARMACIES = [
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IDE2FAE4695634ADF",
@@ -2509,7 +2756,9 @@ const RAW_PHARMACIES = [
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I4B2AE460058C334D",
@@ -2526,12 +2775,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I79E445DCCAFC9CB",
@@ -2548,12 +2799,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I4B8B9B0B98BBC72C",
@@ -2572,7 +2825,9 @@ const RAW_PHARMACIES = [
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IA37092878A218E22",
@@ -2591,7 +2846,9 @@ const RAW_PHARMACIES = [
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I5C81A5873C5BADD2",
@@ -2608,12 +2865,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IE1D4A70B7C06E3CA",
@@ -2631,12 +2890,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
     "phone": "+92-42-111-377-377",
-    "hoursRaw": "Every Day 8:00 AM – 2:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 2:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 18,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 18
   },
   {
     "id": "amk-I794E47C9BF4A6C46",
@@ -2655,7 +2916,9 @@ const RAW_PHARMACIES = [
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I21C6481A0757049A",
@@ -2674,7 +2937,9 @@ const RAW_PHARMACIES = [
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB4B6166751CB7CB8",
@@ -2691,12 +2956,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "model_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IF95D09A436A701AE",
@@ -2713,12 +2980,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I9195817FD6153E26",
@@ -2737,7 +3006,9 @@ const RAW_PHARMACIES = [
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I38EF2AEE732E57C6",
@@ -2754,12 +3025,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IAD2CF01B14E51065",
@@ -2778,7 +3051,9 @@ const RAW_PHARMACIES = [
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IE4707AB9F142C8F2",
@@ -2795,12 +3070,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I2285709F805BADA0",
@@ -2817,12 +3094,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I9F493FD27D0A0CFB",
@@ -2841,7 +3120,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IC2CB6559453B7A38",
@@ -2858,12 +3139,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IBAE600F636846BED",
@@ -2880,12 +3163,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ID2555CADB7E49886",
@@ -2902,12 +3187,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "model_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I8ED168A13F779FC0",
@@ -2924,12 +3211,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I22FE54D70002E894",
@@ -2946,12 +3235,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I724B911E7B1A3943",
@@ -2968,12 +3259,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.446Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I558FA51B640C222F",
@@ -2992,7 +3285,9 @@ const RAW_PHARMACIES = [
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I50C5717C5733B914",
@@ -3011,7 +3306,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I5626BDC2148C08DD",
@@ -3030,7 +3327,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I836F2A3C1A02680D",
@@ -3047,12 +3346,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
-    "operatingCategory": "15_hours",
-    "dailyHoursDuration": 15,
-    "openTimeMinutes": 510,
-    "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 19,
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000"
   },
   {
     "id": "amk-I378663FFCEFE9D5F",
@@ -3069,12 +3371,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I33BC7CD616BD3D71",
@@ -3091,12 +3395,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I8CF8E1B8953F9C09",
@@ -3113,12 +3419,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IFEC849CEC6372394",
@@ -3135,12 +3443,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IB0261EB254EB8115",
@@ -3157,12 +3467,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IF0D45488A9D6A65D",
@@ -3181,7 +3493,9 @@ const RAW_PHARMACIES = [
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IA80B5869BA05B99D",
@@ -3200,7 +3514,9 @@ const RAW_PHARMACIES = [
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ID496C15A4DD3DB43",
@@ -3217,12 +3533,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IC83FF0B175631C26",
@@ -3241,7 +3559,9 @@ const RAW_PHARMACIES = [
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I77568E700EC07AD4",
@@ -3260,7 +3580,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IC29C3C4DC691825D",
@@ -3279,7 +3601,9 @@ const RAW_PHARMACIES = [
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I7D06E265D9B8FDE2",
@@ -3297,12 +3621,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
     "phone": "+92-42-111-254-649",
-    "hoursRaw": "Every Day 8:30 AM – 11:00 PM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "15_hours",
-    "dailyHoursDuration": 14.5,
-    "openTimeMinutes": 510,
-    "closeTimeMinutes": 1380,
-    "isBestPharmacy": false
+    "dailyHoursDuration": 17,
+    "openTimeMinutes": 480,
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 12
   },
   {
     "id": "amk-I93305AD77FCD541D",
@@ -3321,7 +3647,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I8FA71CBDEEBA9763",
@@ -3339,12 +3667,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
     "phone": "+92-42-111-737-824",
-    "hoursRaw": "Every Day 7:30 AM – 2:00 AM",
-    "operatingCategory": "20_hours",
-    "dailyHoursDuration": 18.5,
-    "openTimeMinutes": 450,
-    "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "hoursRaw": "Every Day 8:00 AM \u2013 12:00 AM",
+    "operatingCategory": "15_hours",
+    "dailyHoursDuration": 16,
+    "openTimeMinutes": 480,
+    "closeTimeMinutes": 1440,
+    "isBestPharmacy": false,
+    "rating": 98,
+    "ratingCount": 14
   },
   {
     "id": "amk-IAE5EEB1A2833827A",
@@ -3361,12 +3691,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I28F058B9EB12A6BF",
@@ -3383,12 +3715,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I829A6FB13897532",
@@ -3407,7 +3741,9 @@ const RAW_PHARMACIES = [
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IBCD08091A46A53F",
@@ -3430,7 +3766,9 @@ const RAW_PHARMACIES = [
     "dailyHoursDuration": 24,
     "openTimeMinutes": 0,
     "closeTimeMinutes": 1440,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 12
   },
   {
     "id": "amk-I52466D46DB31B7B5",
@@ -3447,12 +3785,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I9E38B9870CDCE753",
@@ -3469,12 +3809,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I5C401FC2018B9684",
@@ -3491,12 +3833,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I7C351D88F575A273",
@@ -3513,12 +3857,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I457664C259977885",
@@ -3537,7 +3883,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I4A2BB48C2EF2EA71",
@@ -3554,12 +3902,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I6AE83CDD3EB103E",
@@ -3576,12 +3926,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IC2D67C3813171E48",
@@ -3598,12 +3950,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I1B4B2E23EB7E3AED",
@@ -3622,7 +3976,9 @@ const RAW_PHARMACIES = [
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IEEB740D03081341A",
@@ -3641,7 +3997,9 @@ const RAW_PHARMACIES = [
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I625A01EEB002B89A",
@@ -3650,7 +4008,7 @@ const RAW_PHARMACIES = [
     "address": "Jail Road, Lahore, Pakistan",
     "lat": 31.535023,
     "lng": 74.342466,
-    "hoursStatus": "REGULAR_HOURS",
+    "hoursStatus": "VERIFIED_24_7",
     "hoursConfidence": "high",
     "verificationStatus": "VERIFIED",
     "dataSource": "APPLE_MAPS_POI",
@@ -3659,12 +4017,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
     "phone": "+92-42-111-255-790",
-    "hoursRaw": "Every Day 8:00 AM – 12:00 AM",
-    "operatingCategory": "15_hours",
-    "dailyHoursDuration": 16,
-    "openTimeMinutes": 480,
-    "closeTimeMinutes": 0,
-    "isBestPharmacy": false
+    "hoursRaw": "Open 24 Hours",
+    "operatingCategory": "24_hours",
+    "dailyHoursDuration": 24,
+    "openTimeMinutes": 0,
+    "closeTimeMinutes": 1440,
+    "isBestPharmacy": false,
+    "rating": 98,
+    "ratingCount": 40
   },
   {
     "id": "amk-IC64EB3AEC6ABF3F8",
@@ -3681,12 +4041,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I5EBAC92D0CFA4BE1",
@@ -3703,12 +4065,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "model_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I464D84E7CDEA4A06",
@@ -3726,12 +4090,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "model_town",
     "phone": "+92-42-111-737-824",
-    "hoursRaw": "Every Day 7:30 AM – 2:00 AM",
-    "operatingCategory": "20_hours",
-    "dailyHoursDuration": 18.5,
-    "openTimeMinutes": 450,
-    "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "hoursRaw": "Every Day 8:00 AM \u2013 12:00 AM",
+    "operatingCategory": "15_hours",
+    "dailyHoursDuration": 16,
+    "openTimeMinutes": 480,
+    "closeTimeMinutes": 1440,
+    "isBestPharmacy": false,
+    "rating": 98,
+    "ratingCount": 14
   },
   {
     "id": "amk-I9EFBFF10317F680A",
@@ -3748,12 +4114,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "model_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IB6F02CE727522EF8",
@@ -3770,12 +4138,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "model_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I89755322607F243F",
@@ -3794,7 +4164,9 @@ const RAW_PHARMACIES = [
     "zone": "model_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I4A9F9567F9207B94",
@@ -3811,12 +4183,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I212B7F23333329F5",
@@ -3833,12 +4207,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I31B1E4CE2076F8E3",
@@ -3857,7 +4233,9 @@ const RAW_PHARMACIES = [
     "zone": "model_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IE6BFADCE5965F951",
@@ -3874,12 +4252,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "model_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I5C670250EAE290C8",
@@ -3898,7 +4278,9 @@ const RAW_PHARMACIES = [
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IBF09A2522E0AFCD9",
@@ -3916,12 +4298,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
     "phone": "+92-42-111-254-649",
-    "hoursRaw": "Every Day 8:30 AM – 11:00 PM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "15_hours",
-    "dailyHoursDuration": 14.5,
-    "openTimeMinutes": 510,
-    "closeTimeMinutes": 1380,
-    "isBestPharmacy": false
+    "dailyHoursDuration": 17,
+    "openTimeMinutes": 480,
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 12
   },
   {
     "id": "amk-I2F509EF8CDB83FFD",
@@ -3939,12 +4323,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
     "phone": "+92-42-111-254-649",
-    "hoursRaw": "Every Day 8:30 AM – 11:00 PM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "15_hours",
-    "dailyHoursDuration": 14.5,
-    "openTimeMinutes": 510,
-    "closeTimeMinutes": 1380,
-    "isBestPharmacy": false
+    "dailyHoursDuration": 17,
+    "openTimeMinutes": 480,
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 12
   },
   {
     "id": "amk-I75C87BE8639433FD",
@@ -3963,7 +4349,9 @@ const RAW_PHARMACIES = [
     "zone": "model_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ICE157B48633F9966",
@@ -3982,7 +4370,9 @@ const RAW_PHARMACIES = [
     "zone": "model_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IEDBAD9F4938938A0",
@@ -3999,12 +4389,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IFC50FE80C1A97326",
@@ -4021,12 +4413,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I147F2BDF9FADB57C",
@@ -4043,12 +4437,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IE5CDBB0B7DB497AD",
@@ -4067,7 +4463,9 @@ const RAW_PHARMACIES = [
     "zone": "model_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-ICBDC3E7D8177746C",
@@ -4086,7 +4484,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I9CA37BBABF2BB5D4",
@@ -4103,12 +4503,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "model_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I6908EB93561C2E95",
@@ -4125,12 +4527,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-ICC5DA879BDFDF3A9",
@@ -4149,7 +4553,9 @@ const RAW_PHARMACIES = [
     "zone": "model_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I154B068C1F9EE586",
@@ -4168,7 +4574,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I736C4C2F8602F3A6",
@@ -4187,7 +4595,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IAF88A80C4BA87109",
@@ -4204,12 +4614,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "model_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I7F3C8BD6C75D6A5C",
@@ -4226,12 +4638,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "model_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I76D2B568907DAF64",
@@ -4248,12 +4662,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IA643487BAEB351E8",
@@ -4272,7 +4688,9 @@ const RAW_PHARMACIES = [
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I8BD7B7BE6D01DCE5",
@@ -4291,7 +4709,9 @@ const RAW_PHARMACIES = [
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I6EC11B3A5AD4456A",
@@ -4308,12 +4728,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF81A155B6E11296C",
@@ -4330,12 +4752,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "model_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IFFD67C4892D82693",
@@ -4352,12 +4776,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "model_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I3814A3A2DBAB6594",
@@ -4376,7 +4802,9 @@ const RAW_PHARMACIES = [
     "zone": "model_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I9CF31CB7550BD80C",
@@ -4393,12 +4821,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I2480F52E0D69CDB0",
@@ -4415,12 +4845,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "model_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ID158ACBC73435C3A",
@@ -4437,12 +4869,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IA69DC8A556FC2C08",
@@ -4461,7 +4895,9 @@ const RAW_PHARMACIES = [
     "zone": "model_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I9A5867C8DE5F71C",
@@ -4480,7 +4916,9 @@ const RAW_PHARMACIES = [
     "zone": "model_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I1416704466719522",
@@ -4499,7 +4937,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I6AB0F605D5B1584A",
@@ -4516,12 +4956,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I5A9B9F107257C6D6",
@@ -4540,7 +4982,9 @@ const RAW_PHARMACIES = [
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I657C9D0BFC3495F1",
@@ -4557,12 +5001,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IC43054DB49A6A61D",
@@ -4579,12 +5025,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I9DA73B0CD58D81F2",
@@ -4601,12 +5049,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I431095A0CFAE0E1A",
@@ -4615,7 +5065,7 @@ const RAW_PHARMACIES = [
     "address": "Abdul Haq Road, Lahore, Pakistan",
     "lat": 31.479269,
     "lng": 74.281788,
-    "hoursStatus": "UNKNOWN",
+    "hoursStatus": "REGULAR_HOURS",
     "hoursConfidence": "low",
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_POI",
@@ -4623,9 +5073,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
-    "operatingCategory": "unknown",
-    "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 19,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120
   },
   {
     "id": "amk-I690112633345ECF",
@@ -4642,12 +5098,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I705D8FF3E1C8E79C",
@@ -4664,12 +5122,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I12B54CD9EC01FFF2",
@@ -4686,12 +5146,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I31B5B62C818AA048",
@@ -4708,12 +5170,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I10215931BF7C82F0",
@@ -4732,7 +5196,9 @@ const RAW_PHARMACIES = [
     "zone": "johar_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-ID1FF3E58F4EAE426",
@@ -4751,7 +5217,9 @@ const RAW_PHARMACIES = [
     "zone": "johar_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I50BAD934B62E3F5C",
@@ -4770,7 +5238,9 @@ const RAW_PHARMACIES = [
     "zone": "johar_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I967EF815349BFE0F",
@@ -4779,7 +5249,7 @@ const RAW_PHARMACIES = [
     "address": "Lahore, Pakistan",
     "lat": 31.466291,
     "lng": 74.234205,
-    "hoursStatus": "UNKNOWN",
+    "hoursStatus": "REGULAR_HOURS",
     "hoursConfidence": "low",
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_POI",
@@ -4787,9 +5257,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "operatingCategory": "unknown",
-    "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 19,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120
   },
   {
     "id": "amk-I429430697B98FD5C",
@@ -4806,12 +5282,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF53D183C8F0EBCD3",
@@ -4834,7 +5312,9 @@ const RAW_PHARMACIES = [
     "dailyHoursDuration": 24,
     "openTimeMinutes": 0,
     "closeTimeMinutes": 1440,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 98,
+    "ratingCount": 14
   },
   {
     "id": "amk-I2A49A8A0724DA02A",
@@ -4851,12 +5331,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I5C31AE924CAAD626",
@@ -4875,7 +5357,9 @@ const RAW_PHARMACIES = [
     "zone": "johar_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I77D44F9E0EC068A5",
@@ -4894,7 +5378,9 @@ const RAW_PHARMACIES = [
     "zone": "johar_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I1F345540113AB1D3",
@@ -4903,7 +5389,7 @@ const RAW_PHARMACIES = [
     "address": "Yusuf Kamal Road, Lahore, Pakistan",
     "lat": 31.462659,
     "lng": 74.244393,
-    "hoursStatus": "UNKNOWN",
+    "hoursStatus": "REGULAR_HOURS",
     "hoursConfidence": "low",
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_POI",
@@ -4911,9 +5397,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "operatingCategory": "unknown",
-    "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 19,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120
   },
   {
     "id": "amk-IE15657E24ED72FBB",
@@ -4932,7 +5424,9 @@ const RAW_PHARMACIES = [
     "zone": "johar_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IE6753617E4181FF0",
@@ -4949,12 +5443,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ID5CFC906C162FC29",
@@ -4971,12 +5467,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IC1C6ADCD18144203",
@@ -4995,7 +5493,9 @@ const RAW_PHARMACIES = [
     "zone": "johar_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I945E545FFD0895AD",
@@ -5013,12 +5513,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
     "phone": "+92-42-111-254-649",
-    "hoursRaw": "Every Day 8:00 AM – 1:30 AM",
-    "operatingCategory": "20_hours",
-    "dailyHoursDuration": 17.5,
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
+    "operatingCategory": "15_hours",
+    "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 90,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 12
   },
   {
     "id": "amk-I9C2BE6297C26C9E8",
@@ -5037,7 +5539,9 @@ const RAW_PHARMACIES = [
     "zone": "johar_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I67C3720982F72D9A",
@@ -5054,12 +5558,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-ICBEE3CAD0E0DA8F9",
@@ -5078,7 +5584,9 @@ const RAW_PHARMACIES = [
     "zone": "johar_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IE2B8C77C1FC40D71",
@@ -5095,12 +5603,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I8D5432636C52511F",
@@ -5119,7 +5629,9 @@ const RAW_PHARMACIES = [
     "zone": "johar_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I96A96B1D36A81C6F",
@@ -5136,12 +5648,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I102A965A8AA5A545",
@@ -5158,12 +5672,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I331248BC39BF4FD2",
@@ -5180,12 +5696,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I8A1C7554127E35A8",
@@ -5202,12 +5720,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IDDBF9818ED075F30",
@@ -5226,7 +5746,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IFE783D9688FF13FB",
@@ -5243,12 +5765,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IBCE5AE89595CB3F1",
@@ -5265,12 +5789,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ID7DD3073BC9765D",
@@ -5287,12 +5813,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I43BE64FEBAF0CC05",
@@ -5309,12 +5837,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I9625887B7472C373",
@@ -5333,7 +5863,9 @@ const RAW_PHARMACIES = [
     "zone": "johar_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IBE48A71353FFA62E",
@@ -5350,12 +5882,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IAD4721F2A4784B8A",
@@ -5372,12 +5906,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I84E3308CCDA9FBE3",
@@ -5386,7 +5922,7 @@ const RAW_PHARMACIES = [
     "address": "PIA Main Boulevard, Lahore, Pakistan",
     "lat": 31.447424,
     "lng": 74.281401,
-    "hoursStatus": "UNKNOWN",
+    "hoursStatus": "REGULAR_HOURS",
     "hoursConfidence": "low",
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_POI",
@@ -5394,9 +5930,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "operatingCategory": "unknown",
-    "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 19,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120
   },
   {
     "id": "amk-I246E5E47E449318D",
@@ -5413,12 +5955,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IE1CAC1FEC86A8457",
@@ -5435,12 +5979,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
-    "operatingCategory": "12_hours",
-    "dailyHoursDuration": 13,
-    "openTimeMinutes": 540,
-    "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 19,
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000"
   },
   {
     "id": "amk-IBB5033CFCBD81482",
@@ -5459,13 +6006,15 @@ const RAW_PHARMACIES = [
     "zone": "johar_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I862C37110B9EA4CA",
     "appleMapPlaceId": "I862C37110B9EA4CA",
     "name": "Servaid Pharmacy",
-    "address": "کینیل ویو مین روڈ, Lahore, Pakistan",
+    "address": "\u06a9\u06cc\u0646\u06cc\u0644 \u0648\u06cc\u0648 \u0645\u06cc\u0646 \u0631\u0648\u0688, Lahore, Pakistan",
     "lat": 31.479364,
     "lng": 74.254646,
     "hoursStatus": "REGULAR_HOURS",
@@ -5477,18 +6026,20 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
     "phone": "+92-42-111-737-824",
-    "hoursRaw": "Every Day 7:30 AM – 2:00 AM",
-    "operatingCategory": "20_hours",
-    "dailyHoursDuration": 18.5,
-    "openTimeMinutes": 450,
-    "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "hoursRaw": "Every Day 8:00 AM \u2013 12:00 AM",
+    "operatingCategory": "15_hours",
+    "dailyHoursDuration": 16,
+    "openTimeMinutes": 480,
+    "closeTimeMinutes": 1440,
+    "isBestPharmacy": false,
+    "rating": 98,
+    "ratingCount": 14
   },
   {
     "id": "amk-I428BB1AF29E769AC",
     "appleMapPlaceId": "I428BB1AF29E769AC",
     "name": "Pharmex Pharmacy",
-    "address": "کینیل ویو مین روڈ, Lahore, Pakistan",
+    "address": "\u06a9\u06cc\u0646\u06cc\u0644 \u0648\u06cc\u0648 \u0645\u06cc\u0646 \u0631\u0648\u0688, Lahore, Pakistan",
     "lat": 31.47969,
     "lng": 74.254881,
     "hoursStatus": "REGULAR_HOURS",
@@ -5499,12 +6050,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IBDDFC2F04CB0715B",
@@ -5523,7 +6076,9 @@ const RAW_PHARMACIES = [
     "zone": "johar_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IB0322207981B1E64",
@@ -5540,12 +6095,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IEA99C3CFAF925DCE",
@@ -5563,12 +6120,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
     "phone": "+92-42-111-254-649",
-    "hoursRaw": "Every Day 8:30 AM – 11:00 PM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "15_hours",
-    "dailyHoursDuration": 14.5,
-    "openTimeMinutes": 510,
-    "closeTimeMinutes": 1380,
-    "isBestPharmacy": false
+    "dailyHoursDuration": 17,
+    "openTimeMinutes": 480,
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 12
   },
   {
     "id": "amk-I9A898683E650B452",
@@ -5587,7 +6146,9 @@ const RAW_PHARMACIES = [
     "zone": "johar_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I90E5224B8F633026",
@@ -5606,7 +6167,9 @@ const RAW_PHARMACIES = [
     "zone": "johar_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IAA7C2BD49E7B81FC",
@@ -5623,12 +6186,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IFD34BD24D7DA7090",
@@ -5645,12 +6210,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IB41885758CA84B9C",
@@ -5667,12 +6234,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB80EBD7E58966DFC",
@@ -5689,12 +6258,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I66125149539282AD",
@@ -5711,12 +6282,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I7B9D770139D0C574",
@@ -5733,12 +6306,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IA962B51F95AC7DA1",
@@ -5755,12 +6330,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB08BECE1BD7207F8",
@@ -5779,7 +6356,9 @@ const RAW_PHARMACIES = [
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I442B3315EA0D113F",
@@ -5797,12 +6376,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
     "phone": "+92 300 8370571",
-    "hoursRaw": "Every Day 7:00 AM – 2:00 AM",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 19,
     "openTimeMinutes": 420,
     "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IFF42747313671F20",
@@ -5819,12 +6400,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "faisal_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IF535EE776E0770B4",
@@ -5843,7 +6426,9 @@ const RAW_PHARMACIES = [
     "zone": "faisal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB99E0DDE078CB9BB",
@@ -5860,12 +6445,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IF3DBC80749C5754D",
@@ -5882,12 +6469,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I50A85B47C92B4FC0",
@@ -5904,12 +6493,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I97B9098583EFA06B",
@@ -5926,12 +6517,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "faisal_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF2EC200CD0686AB2",
@@ -5948,12 +6541,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "faisal_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IE1BDC3816627D6F2",
@@ -5970,12 +6565,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I6F834A016C5C9044",
@@ -5992,12 +6589,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IF1A4950923B171CF",
@@ -6014,12 +6613,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IE36EE95A37732B4F",
@@ -6036,12 +6637,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I7B61AF7EAA48F0FE",
@@ -6059,12 +6662,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
     "phone": "+92 300 8370571",
-    "hoursRaw": "Every Day 7:00 AM – 2:00 AM",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 19,
     "openTimeMinutes": 420,
     "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IFCC9BE8E8040CBE3",
@@ -6081,12 +6686,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I529D67801C243AEF",
@@ -6103,12 +6710,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IDF965E1C6028E87F",
@@ -6127,7 +6736,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IB561E2BE4A1F7201",
@@ -6144,12 +6755,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I1156E34240F95347",
@@ -6166,12 +6779,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I20644FC20D3BC41A",
@@ -6194,7 +6809,9 @@ const RAW_PHARMACIES = [
     "dailyHoursDuration": 24,
     "openTimeMinutes": 0,
     "closeTimeMinutes": 1440,
-    "isBestPharmacy": true
+    "isBestPharmacy": true,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I9A39CA42D7AB5117",
@@ -6213,7 +6830,9 @@ const RAW_PHARMACIES = [
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I32EEC390A9F09BAB",
@@ -6230,12 +6849,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I92F974E8B451E314",
@@ -6252,12 +6873,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I215B765EC8E5D599",
@@ -6276,7 +6899,9 @@ const RAW_PHARMACIES = [
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I5FDB758CEA1CAD2A",
@@ -6293,12 +6918,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
-    "operatingCategory": "12_hours",
-    "dailyHoursDuration": 13,
-    "openTimeMinutes": 540,
-    "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 19,
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000"
   },
   {
     "id": "amk-I43E451180AA1DD08",
@@ -6315,12 +6943,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IC034D0107165E950",
@@ -6337,12 +6967,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I76E2BDDC45C1AA63",
@@ -6361,7 +6993,9 @@ const RAW_PHARMACIES = [
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I2EFAFF9D0338F595",
@@ -6380,7 +7014,9 @@ const RAW_PHARMACIES = [
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I345C7274DD7219E2",
@@ -6397,12 +7033,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I7CC5C7012EA0CAB3",
@@ -6421,7 +7059,9 @@ const RAW_PHARMACIES = [
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IFD80C01D7835522B",
@@ -6438,12 +7078,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I94926D8DC179852A",
@@ -6462,7 +7104,9 @@ const RAW_PHARMACIES = [
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IAA4B253DF71E5E68",
@@ -6479,12 +7123,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF725A111F94F2F05",
@@ -6503,7 +7149,9 @@ const RAW_PHARMACIES = [
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IBF7C412FF8AA13C0",
@@ -6520,12 +7168,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IFC0E58413B9496E2",
@@ -6542,12 +7192,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I8993E23BE02A1742",
@@ -6566,7 +7218,9 @@ const RAW_PHARMACIES = [
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF1EFC13BAACCFDEA",
@@ -6584,12 +7238,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
     "phone": "+92-42-111-254-649",
-    "hoursRaw": "Every Day 8:00 AM – 1:30 AM",
-    "operatingCategory": "20_hours",
-    "dailyHoursDuration": 17.5,
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
+    "operatingCategory": "15_hours",
+    "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 90,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 12
   },
   {
     "id": "amk-I18920804841B5977",
@@ -6606,12 +7262,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I4B0995CC890DC2E5",
@@ -6628,12 +7286,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I89E82C161C47B96B",
@@ -6650,12 +7310,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IC7809C4640B3725A",
@@ -6672,12 +7334,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I8F5F3865DBC0A4F9",
@@ -6694,12 +7358,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-ID0B83FB82D6A8046",
@@ -6718,7 +7384,9 @@ const RAW_PHARMACIES = [
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I3AF2564672AFDE2C",
@@ -6735,12 +7403,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I1C8A40E0F47081B1",
@@ -6759,7 +7429,9 @@ const RAW_PHARMACIES = [
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IC9B806888927D3DE",
@@ -6778,7 +7450,9 @@ const RAW_PHARMACIES = [
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I6A6252AED502DE2D",
@@ -6795,12 +7469,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I60D338AE6D49F255",
@@ -6817,12 +7493,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I15A93AB5B04C76AE",
@@ -6841,7 +7519,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IE22375B74C3E4EFE",
@@ -6858,12 +7538,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IF9AF40F85B7BF71F",
@@ -6880,12 +7562,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I186DF803436C7E9D",
@@ -6904,7 +7588,9 @@ const RAW_PHARMACIES = [
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I2936CF3D406EFAE4",
@@ -6923,7 +7609,9 @@ const RAW_PHARMACIES = [
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I149CBC4BA76A67CC",
@@ -6940,12 +7628,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I5D5F8F7B92BB6074",
@@ -6964,7 +7654,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IBDDC6A4E34B3D91A",
@@ -6981,12 +7673,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I8D771EE052CBBE49",
@@ -7003,12 +7697,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IB003BD73BE55137C",
@@ -7026,12 +7722,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
     "phone": "+92-21-111-138-246",
-    "hoursRaw": "Every Day 8:00 AM – 12:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "15_hours",
-    "dailyHoursDuration": 16,
+    "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 0,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 99,
+    "ratingCount": 35
   },
   {
     "id": "amk-IA380362A0ACA0F4E",
@@ -7048,12 +7746,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IB58E5DDD783D13E5",
@@ -7070,12 +7770,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IE84E64B67FA147FC",
@@ -7094,7 +7796,9 @@ const RAW_PHARMACIES = [
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF0F1148BD1E0D281",
@@ -7111,12 +7815,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IC621A4DAB8766BE8",
@@ -7135,7 +7841,9 @@ const RAW_PHARMACIES = [
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IC1C2CDED766DEA80",
@@ -7152,12 +7860,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-ICC373FDDB6E2D189",
@@ -7180,7 +7890,9 @@ const RAW_PHARMACIES = [
     "dailyHoursDuration": 24,
     "openTimeMinutes": 0,
     "closeTimeMinutes": 1440,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IC52ED8B7AFC83D40",
@@ -7199,7 +7911,9 @@ const RAW_PHARMACIES = [
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IC78891A305105C40",
@@ -7216,12 +7930,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I70181E43F83EF0CD",
@@ -7238,12 +7954,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I1801A77C65C5D492",
@@ -7260,12 +7978,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "green_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I8F2AD110CCCF9064",
@@ -7284,7 +8004,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-ID42D00938DC7D5DD",
@@ -7301,12 +8023,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-ID0E41E0A5C8768C9",
@@ -7323,12 +8047,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-ID3097ED9F4A221FC",
@@ -7345,12 +8071,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IDD44F75C45CF2AA5",
@@ -7367,12 +8095,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I23F397444E2DDFA8",
@@ -7389,12 +8119,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
-    "operatingCategory": "12_hours",
-    "dailyHoursDuration": 13,
-    "openTimeMinutes": 540,
-    "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 19,
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000"
   },
   {
     "id": "amk-IFB68CAADE4D0080D",
@@ -7411,12 +8144,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IE0F674B62527738A",
@@ -7433,12 +8168,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
-    "operatingCategory": "12_hours",
-    "dailyHoursDuration": 13,
-    "openTimeMinutes": 540,
-    "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 19,
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000"
   },
   {
     "id": "amk-I252077354AE134B",
@@ -7455,12 +8193,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I200966BA89C3E517",
@@ -7477,12 +8217,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF10E67C291175624",
@@ -7501,7 +8243,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I5F043B308C40016F",
@@ -7510,7 +8254,7 @@ const RAW_PHARMACIES = [
     "address": "Street 1, Lahore, Pakistan",
     "lat": 31.452522,
     "lng": 74.433141,
-    "hoursStatus": "UNKNOWN",
+    "hoursStatus": "REGULAR_HOURS",
     "hoursConfidence": "low",
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_POI",
@@ -7518,9 +8262,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "operatingCategory": "unknown",
-    "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 19,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120
   },
   {
     "id": "amk-IF77EB0F14BA2E818",
@@ -7539,7 +8289,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IFE1ACE8F62B86E5E",
@@ -7556,12 +8308,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I4FEC5F775B634C1A",
@@ -7580,7 +8334,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I2064EF43503A4C75",
@@ -7599,7 +8355,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I57506542ED9E07F5",
@@ -7616,12 +8374,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I37ECA0B02BDC3F3",
@@ -7638,12 +8398,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I817EDE64C2A4EA2F",
@@ -7660,12 +8422,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I6EE06F21AAD6DFF8",
@@ -7684,7 +8448,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I2C355C2EE4042003",
@@ -7703,7 +8469,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I46B8B2C6F44830A4",
@@ -7722,13 +8490,15 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I8A42A598EF3F31A7",
     "appleMapPlaceId": "I8A42A598EF3F31A7",
     "name": "We Care Pharmacy",
-    "address": "Paragon City \nLahore\nپاکستان",
+    "address": "Paragon City \nLahore\n\u067e\u0627\u06a9\u0633\u062a\u0627\u0646",
     "lat": 31.5254526,
     "lng": 74.4468355,
     "hoursStatus": "UNKNOWN",
@@ -7741,7 +8511,9 @@ const RAW_PHARMACIES = [
     "zone": "harbanspura_barki",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ICC744240E7DDDC85",
@@ -7750,7 +8522,7 @@ const RAW_PHARMACIES = [
     "address": "Airport Road, Lahore, Pakistan",
     "lat": 31.498658,
     "lng": 74.421683,
-    "hoursStatus": "UNKNOWN",
+    "hoursStatus": "REGULAR_HOURS",
     "hoursConfidence": "low",
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_POI",
@@ -7758,9 +8530,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "operatingCategory": "unknown",
-    "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 19,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120
   },
   {
     "id": "amk-I795FB31C77A4F5D3",
@@ -7779,7 +8557,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I4AC09FC2D00C4DBC",
@@ -7798,7 +8578,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ID64729F90BDD5DBB",
@@ -7815,12 +8597,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I26E483CF4B858BC2",
@@ -7839,7 +8623,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I6F051AD9EEE0B782",
@@ -7857,12 +8643,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "phone": "+92 300 8370571",
-    "hoursRaw": "Every Day 7:00 AM – 2:00 AM",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 19,
     "openTimeMinutes": 420,
     "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I2948C0A9F2188BBB",
@@ -7881,7 +8669,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I8697023346F9AB5",
@@ -7898,12 +8688,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I62E52FECDA8B4C82",
@@ -7920,12 +8712,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I3B1E98C486F0674F",
@@ -7942,12 +8736,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IB61308057740D011",
@@ -7966,7 +8762,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ID5ACABD21957E762",
@@ -7985,7 +8783,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IB6E9F3A09CD56EDE",
@@ -8004,7 +8804,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I739BBD402E8714CD",
@@ -8021,12 +8823,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I73548B190338E3A0",
@@ -8043,12 +8847,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ID2BE049873FFCBDF",
@@ -8065,12 +8871,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-385",
@@ -8086,12 +8894,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I7F1819B78F4EE585",
@@ -8110,7 +8920,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I3F277FF8C7F39A16",
@@ -8129,7 +8941,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I9F4E5EAD23D41100",
@@ -8138,7 +8952,7 @@ const RAW_PHARMACIES = [
     "address": "Street 15 Sec GG FF Rd Ph 4, Lahore, Pakistan",
     "lat": 31.462076,
     "lng": 74.384984,
-    "hoursStatus": "REGULAR_HOURS",
+    "hoursStatus": "VERIFIED_24_7",
     "hoursConfidence": "high",
     "verificationStatus": "VERIFIED",
     "dataSource": "APPLE_MAPS_POI",
@@ -8147,12 +8961,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "phone": "+92-42-111-255-790",
-    "hoursRaw": "Every Day 8:00 AM – 12:00 AM",
-    "operatingCategory": "15_hours",
-    "dailyHoursDuration": 16,
-    "openTimeMinutes": 480,
-    "closeTimeMinutes": 0,
-    "isBestPharmacy": false
+    "hoursRaw": "Open 24 Hours",
+    "operatingCategory": "24_hours",
+    "dailyHoursDuration": 24,
+    "openTimeMinutes": 0,
+    "closeTimeMinutes": 1440,
+    "isBestPharmacy": false,
+    "rating": 98,
+    "ratingCount": 40
   },
   {
     "id": "amk-IE8A10EF3D79E490C",
@@ -8171,7 +8987,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ICE14C241B7E376BA",
@@ -8188,12 +9006,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I5ACFDD5D02A4AD65",
@@ -8216,7 +9036,9 @@ const RAW_PHARMACIES = [
     "dailyHoursDuration": 24,
     "openTimeMinutes": 0,
     "closeTimeMinutes": 1440,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 18
   },
   {
     "id": "amk-IBB9E38C3CCBB58EE",
@@ -8233,12 +9055,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IA8194E06A3ADB8E7",
@@ -8257,7 +9081,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I24CE8CB2235D0901",
@@ -8276,7 +9102,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I9C7DFCE0C3E15222",
@@ -8295,7 +9123,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-ICDA8A6D603598A15",
@@ -8314,7 +9144,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I99C5DCD575439BEE",
@@ -8331,12 +9163,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
-    "operatingCategory": "15_hours",
-    "dailyHoursDuration": 15,
-    "openTimeMinutes": 510,
-    "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 19,
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000"
   },
   {
     "id": "amk-I83767A9C305EB62D",
@@ -8353,12 +9188,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IF16F0DF8AE24BA49",
@@ -8377,7 +9214,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IFDF94129C7616E30",
@@ -8396,7 +9235,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I5C58F850D5B4CBAB",
@@ -8413,12 +9254,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I7214AA703A6E73F",
@@ -8436,12 +9279,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "phone": "+92 300 8370571",
-    "hoursRaw": "Every Day 7:00 AM – 2:00 AM",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 19,
     "openTimeMinutes": 420,
     "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IC9CDDB7274513A08",
@@ -8458,12 +9303,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I2E81610883F277D1",
@@ -8482,7 +9329,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I597BF48B48592D87",
@@ -8499,12 +9348,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
-    "operatingCategory": "12_hours",
-    "dailyHoursDuration": 13,
-    "openTimeMinutes": 540,
-    "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 19,
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000"
   },
   {
     "id": "amk-I66754347E59AF97E",
@@ -8521,12 +9373,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ID67EE1108878A253",
@@ -8545,7 +9399,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I1D9D32F3DA3CAC1",
@@ -8562,12 +9418,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IB6AA9651F69BE996",
@@ -8586,7 +9444,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I83328E34DDF71730",
@@ -8595,7 +9455,7 @@ const RAW_PHARMACIES = [
     "address": "Lahore, Pakistan",
     "lat": 31.495424,
     "lng": 74.387212,
-    "hoursStatus": "UNKNOWN",
+    "hoursStatus": "REGULAR_HOURS",
     "hoursConfidence": "low",
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_POI",
@@ -8603,9 +9463,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "operatingCategory": "unknown",
-    "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 19,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120
   },
   {
     "id": "amk-IB9B98A2EF1B139CF",
@@ -8622,12 +9488,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
-    "operatingCategory": "12_hours",
-    "dailyHoursDuration": 13,
-    "openTimeMinutes": 540,
-    "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 19,
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000"
   },
   {
     "id": "amk-I6030CE2FA99D76BB",
@@ -8644,12 +9513,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IFA64434554521D47",
@@ -8666,12 +9537,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I77DE7FAE8CBC9EE2",
@@ -8688,12 +9561,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I3CC61E49849D2C49",
@@ -8710,12 +9585,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IE9E62B73B79FC6C4",
@@ -8734,7 +9611,9 @@ const RAW_PHARMACIES = [
     "zone": "harbanspura_barki",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I99A61B1D42867FD3",
@@ -8751,12 +9630,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I72314F9ABA37B359",
@@ -8775,7 +9656,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I6986801E6DF13EDC",
@@ -8794,12 +9677,14 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I5DBE634215AD2D5D",
     "appleMapPlaceId": "I5DBE634215AD2D5D",
-    "name": "MAJEED PHARMACY Branch No. 3 مجید فارمیسی",
+    "name": "MAJEED PHARMACY Branch No. 3 \u0645\u062c\u06cc\u062f \u0641\u0627\u0631\u0645\u06cc\u0633\u06cc",
     "address": "Lahore, Pakistan",
     "lat": 31.451969,
     "lng": 74.452072,
@@ -8813,7 +9698,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IE6585FC2961696E",
@@ -8832,7 +9719,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I3373EBE7BF1985D5",
@@ -8849,12 +9738,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I480D27B3647839B4",
@@ -8873,7 +9764,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I7B15E49FEBB61FE2",
@@ -8890,12 +9783,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I3690EB25245DDA6B",
@@ -8912,12 +9807,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I429971D0F9AA9F11",
@@ -8934,12 +9831,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IB6FFEE74812A5EF0",
@@ -8958,7 +9857,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I7B6519248E378F83",
@@ -8975,12 +9876,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IA116CA33BFF1D8B7",
@@ -8999,7 +9902,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I2019F7BC3793ECE6",
@@ -9016,12 +9921,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IA56AF6E3C61BA4CD",
@@ -9039,12 +9946,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "phone": "+92-42-111-254-649",
-    "hoursRaw": "Every Day 8:30 AM – 11:00 PM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "15_hours",
-    "dailyHoursDuration": 14.5,
-    "openTimeMinutes": 510,
-    "closeTimeMinutes": 1380,
-    "isBestPharmacy": false
+    "dailyHoursDuration": 17,
+    "openTimeMinutes": 480,
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 12
   },
   {
     "id": "amk-I4D4C4C1799ED23F3",
@@ -9061,12 +9970,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I79E60C39CAE8145D",
@@ -9083,12 +9994,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I40000B1EC5B47A33",
@@ -9107,7 +10020,9 @@ const RAW_PHARMACIES = [
     "zone": "dha_phase9_bedian",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I31C95988CED8A9EF",
@@ -9124,12 +10039,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha_phase9_bedian",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IE0BEED61EA2ACAA5",
@@ -9146,12 +10063,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I952329149B85115A",
@@ -9168,12 +10087,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I79CDAD7EA286CFAB",
@@ -9190,12 +10111,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF709193FFC508DB",
@@ -9214,7 +10137,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IDF4A134D0F699139",
@@ -9231,12 +10156,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I8EC63FF321EB56CD",
@@ -9253,12 +10180,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IAE2AD0B8B4FABB40",
@@ -9275,12 +10204,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I1D0116370A09EDC3",
@@ -9297,12 +10228,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I59A583F5707E9DAE",
@@ -9321,7 +10254,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IBFF1D3601500C2D6",
@@ -9340,7 +10275,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IAF84DFAF37FC7298",
@@ -9357,12 +10294,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IC9893AF1D8715A71",
@@ -9381,7 +10320,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I303BBA5A2048606C",
@@ -9400,7 +10341,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IDB2BDA454B580D73",
@@ -9417,12 +10360,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I2C7A7AB24BA27F25",
@@ -9431,7 +10376,7 @@ const RAW_PHARMACIES = [
     "address": "Abid Majeed Road (Featherston Road), Lahore, Pakistan",
     "lat": 31.521795,
     "lng": 74.37935,
-    "hoursStatus": "UNKNOWN",
+    "hoursStatus": "REGULAR_HOURS",
     "hoursConfidence": "low",
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_POI",
@@ -9439,9 +10384,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "operatingCategory": "unknown",
-    "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 19,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120
   },
   {
     "id": "amk-I360F8B8060D82790",
@@ -9459,12 +10410,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
     "phone": "+92-42-35756789",
-    "hoursRaw": "Every Day 8:00 AM – 12:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "15_hours",
-    "dailyHoursDuration": 16,
+    "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 0,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 97,
+    "ratingCount": 22
   },
   {
     "id": "amk-IEC00E529447FA5CB",
@@ -9481,12 +10434,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IFCD134E2219B9110",
@@ -9503,12 +10458,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I4B0235E369273E69",
@@ -9525,12 +10482,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I82B9DA52BB7E8400",
@@ -9547,12 +10506,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-ID9C549E848D50E28",
@@ -9569,12 +10530,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IB16691923265CFFE",
@@ -9593,7 +10556,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I7C99FCD30E79A7BE",
@@ -9610,12 +10575,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I70138860F28244",
@@ -9632,12 +10599,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I2DB23739F5C1AA2",
@@ -9656,7 +10625,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I855A6C60A88F5AE5",
@@ -9675,7 +10646,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I372FB10FE48912FD",
@@ -9694,7 +10667,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I27AE110432410EC6",
@@ -9713,7 +10688,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I48D3C5CDE9E109E3",
@@ -9732,7 +10709,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IABA66A8BF24CD17E",
@@ -9751,7 +10730,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I67794D39E47F543",
@@ -9768,12 +10749,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "harbanspura_barki",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I76E85A35C7D247E5",
@@ -9792,7 +10775,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IC72EEF587D48A426",
@@ -9809,12 +10794,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I9BAEEFA50D87339C",
@@ -9833,7 +10820,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I6F185FABD429E499",
@@ -9852,7 +10841,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I137989A54E1AD3CD",
@@ -9871,12 +10862,14 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IA3CC8F85446498FF",
     "appleMapPlaceId": "IA3CC8F85446498FF",
-    "name": "Medshop میڈشاپ",
+    "name": "Medshop \u0645\u06cc\u0688\u0634\u0627\u067e",
     "address": "Saddar Roundabout, Lahore, Pakistan",
     "lat": 31.550149,
     "lng": 74.379885,
@@ -9890,7 +10883,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I11E4FC828067CF33",
@@ -9907,12 +10902,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I9F10AD87592364CD",
@@ -9929,12 +10926,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IB0317FBBDF1729FF",
@@ -9951,12 +10950,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I94C758C620B34824",
@@ -9973,12 +10974,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ID598A748F6BEFA1F",
@@ -9995,12 +10998,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IE226BD5088322FCB",
@@ -10017,12 +11022,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IDA1C984C2AAB8308",
@@ -10039,12 +11046,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I9C394CF352C92432",
@@ -10063,7 +11072,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I8E3D1B8C9DE3715",
@@ -10085,7 +11096,9 @@ const RAW_PHARMACIES = [
     "dailyHoursDuration": 24,
     "openTimeMinutes": 0,
     "closeTimeMinutes": 1440,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-ID0782A7EEED1C639",
@@ -10102,12 +11115,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "harbanspura_barki",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I1DA18F00E58EF7E2",
@@ -10124,12 +11139,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IB73E5E7AA551A659",
@@ -10148,7 +11165,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I4C5709127349F1FC",
@@ -10165,12 +11184,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IE6DAC561D4DC7E67",
@@ -10187,12 +11208,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I737B32A3A9604440",
@@ -10209,12 +11232,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I8591A2A1376102F",
@@ -10233,7 +11258,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB01C3AF773C7F7D9",
@@ -10252,7 +11279,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I60773B35C2D7962A",
@@ -10269,12 +11298,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ID20A886D68E5FCEB",
@@ -10291,12 +11322,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I9EFC7F2F27CC0DDB",
@@ -10315,7 +11348,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IE45B9D125E5F9762",
@@ -10334,7 +11369,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I7A819B6678360638",
@@ -10351,12 +11388,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ID43E4F3DB2E08A7C",
@@ -10373,12 +11412,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I670E59E9DF2E2E82",
@@ -10395,12 +11436,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I538CB61A3E6E04A6",
@@ -10417,12 +11460,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I9508690F1EDBD353",
@@ -10439,12 +11484,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I437EFA858F0B63B9",
@@ -10463,7 +11510,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I857B7D29EE854A81",
@@ -10480,12 +11529,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IFF41237D38792413",
@@ -10504,7 +11555,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I38545C507083E198",
@@ -10523,7 +11576,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I5CA8C77D574AAA39",
@@ -10540,12 +11595,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
     "operatingCategory": "20_hours",
-    "dailyHoursDuration": 17,
-    "openTimeMinutes": 480,
-    "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "dailyHoursDuration": 19,
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000"
   },
   {
     "id": "amk-IDEEE58DB9F80FABE",
@@ -10564,7 +11622,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF2F52E53C01D5F62",
@@ -10581,12 +11641,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IF00215D8DE7AA145",
@@ -10603,12 +11665,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IE9B11062E235F866",
@@ -10627,7 +11691,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I685C48F610ADA7CF",
@@ -10645,12 +11711,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
     "phone": "+92-42-111-377-377",
-    "hoursRaw": "Every Day 8:00 AM – 2:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 2:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 18,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 18
   },
   {
     "id": "amk-I17CAD3E0199A91B2",
@@ -10667,12 +11735,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IA82780CE96E48506",
@@ -10691,7 +11761,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I823ACC5742FA1AE1",
@@ -10710,7 +11782,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB7459B53502C9B81",
@@ -10727,12 +11801,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IED11AE36C1E16F9B",
@@ -10751,7 +11827,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I60CE95B151658220",
@@ -10768,12 +11846,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I4F0EE50CD89EFBEE",
@@ -10790,12 +11870,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IBF4BD4B4BC6C515B",
@@ -10814,7 +11896,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I7A6628BE04325CEC",
@@ -10831,12 +11915,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I827555E0D27EF909",
@@ -10855,7 +11941,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I1B3F8CF872B335BA",
@@ -10874,7 +11962,9 @@ const RAW_PHARMACIES = [
     "zone": "sabzazar_band_road",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I8B266F9A090780E7",
@@ -10891,12 +11981,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I41F58ED781731379",
@@ -10913,12 +12005,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I61D4F9D70407FA8",
@@ -10935,12 +12029,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I95C39C9600BBB1E9",
@@ -10959,7 +12055,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I263724454B56A751",
@@ -10978,7 +12076,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I4CA95E9B9C6476D5",
@@ -10997,7 +12097,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IE1E9EBC813E76BD1",
@@ -11014,12 +12116,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IE5A50903DCBA10C4",
@@ -11038,7 +12142,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I7CD594C17A678CE8",
@@ -11055,12 +12161,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ICDA430E0BF04AAD0",
@@ -11077,12 +12185,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I71D7A7EB7EEA6721",
@@ -11101,7 +12211,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I286AEA84F2009402",
@@ -11120,7 +12232,9 @@ const RAW_PHARMACIES = [
     "zone": "samanabad",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IE7EC96149812E973",
@@ -11139,7 +12253,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IDB0AEBA5634C0E3E",
@@ -11158,7 +12274,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-ICFBE332D1847021D",
@@ -11175,12 +12293,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB74E27BEB2D0B755",
@@ -11199,7 +12319,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IAF8211FD009F1554",
@@ -11218,7 +12340,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I80775D245A9640",
@@ -11237,7 +12361,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-ID758A6B736AEEF21",
@@ -11254,12 +12380,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IA802271F56FB96E0",
@@ -11278,7 +12406,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IAC7884B8B32B8F8D",
@@ -11295,12 +12425,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I1B9FA85537FA3469",
@@ -11317,12 +12449,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I6617F96AF33483BC",
@@ -11339,12 +12473,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IFEDB24CE9BD64236",
@@ -11361,12 +12497,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I170BBC57C7A227AC",
@@ -11385,7 +12523,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I64F24721A1C399CB",
@@ -11402,12 +12542,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I4F4AA0EA7A6D65AB",
@@ -11426,7 +12568,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I82C78AA1333A3BBE",
@@ -11443,12 +12587,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I5B275BBCC1B53F17",
@@ -11466,12 +12612,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
     "phone": "+92 300 8370571",
-    "hoursRaw": "Every Day 7:00 AM – 2:00 AM",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 19,
     "openTimeMinutes": 420,
     "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB7C235D246B8D6F",
@@ -11490,7 +12638,9 @@ const RAW_PHARMACIES = [
     "zone": "samanabad",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IA92FAB12E35B9260",
@@ -11509,7 +12659,9 @@ const RAW_PHARMACIES = [
     "zone": "samanabad",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I55B8A78059B793D5",
@@ -11526,12 +12678,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I581691A45952CA66",
@@ -11548,12 +12702,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I528FD05AAD69734",
@@ -11570,12 +12726,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
-    "operatingCategory": "12_hours",
-    "dailyHoursDuration": 13,
-    "openTimeMinutes": 540,
-    "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 19,
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000"
   },
   {
     "id": "amk-I18315CE73F54BD84",
@@ -11594,7 +12753,9 @@ const RAW_PHARMACIES = [
     "zone": "samanabad",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IE0653508F8A2D52A",
@@ -11611,12 +12772,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I1F318F64001FF3D7",
@@ -11633,12 +12796,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IE02D2252B5872B29",
@@ -11657,7 +12822,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I221B4484D227658",
@@ -11676,7 +12843,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I402A500F5FB30FEF",
@@ -11695,7 +12864,9 @@ const RAW_PHARMACIES = [
     "zone": "samanabad",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IB503165488373D0C",
@@ -11713,12 +12884,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
     "phone": "+92-42-111-377-377",
-    "hoursRaw": "Every Day 8:00 AM – 2:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 2:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 18,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 18
   },
   {
     "id": "amk-ICDEB198E88FC8DE",
@@ -11736,12 +12909,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
     "phone": "+92-42-111-254-649",
-    "hoursRaw": "Every Day 8:30 AM – 11:00 PM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "15_hours",
-    "dailyHoursDuration": 14.5,
-    "openTimeMinutes": 510,
-    "closeTimeMinutes": 1380,
-    "isBestPharmacy": false
+    "dailyHoursDuration": 17,
+    "openTimeMinutes": 480,
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 12
   },
   {
     "id": "amk-IF0CF390E69B13280",
@@ -11758,12 +12933,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I9D92ACD2B0FD30CB",
@@ -11780,12 +12957,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I83D6E1DE82F9A907",
@@ -11803,12 +12982,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
     "phone": "+92-42-111-737-824",
-    "hoursRaw": "Every Day 8:00 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 12:00 AM",
     "operatingCategory": "15_hours",
-    "dailyHoursDuration": 15.5,
+    "dailyHoursDuration": 16,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 1440,
+    "isBestPharmacy": false,
+    "rating": 98,
+    "ratingCount": 14
   },
   {
     "id": "amk-I80AA499C0118E9C9",
@@ -11825,12 +13006,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I68AED4435C768B84",
@@ -11847,12 +13030,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I4C99DCC7C4E6B10B",
@@ -11869,12 +13054,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IFB21D667825F783B",
@@ -11893,7 +13080,9 @@ const RAW_PHARMACIES = [
     "zone": "samanabad",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I7BF1BBEFDFF534F9",
@@ -11910,12 +13099,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I271856AAED9BCB45",
@@ -11932,12 +13123,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I6EDFAA630556D91F",
@@ -11956,7 +13149,9 @@ const RAW_PHARMACIES = [
     "zone": "samanabad",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IBF97ACD2FAD9A3BB",
@@ -11973,12 +13168,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I7922028BC903C0D2",
@@ -11995,12 +13192,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I5B84DD3A4B824902",
@@ -12017,12 +13216,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I9BA98518513C8EB4",
@@ -12039,12 +13240,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I75EB52A26576A4EE",
@@ -12063,7 +13266,9 @@ const RAW_PHARMACIES = [
     "zone": "samanabad",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I6551D643260BF5CF",
@@ -12080,12 +13285,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF5E4E7D8594035C1",
@@ -12104,7 +13311,9 @@ const RAW_PHARMACIES = [
     "zone": "samanabad",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I95633F0E1C7D1427",
@@ -12121,12 +13330,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IE9423E7923AB7EA4",
@@ -12143,12 +13354,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I5E663D801C3356C",
@@ -12165,12 +13378,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I8DBFD6D2AF5B38BB",
@@ -12189,7 +13404,9 @@ const RAW_PHARMACIES = [
     "zone": "samanabad",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IDA194767D9788B58",
@@ -12208,7 +13425,9 @@ const RAW_PHARMACIES = [
     "zone": "samanabad",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I2D03A335033A9026",
@@ -12225,12 +13444,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I8AC9CFD4AE10100A",
@@ -12247,12 +13468,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I3DE136FC6C129EFB",
@@ -12269,12 +13492,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I3A10048FF29DE4C3",
@@ -12291,12 +13516,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I92E463D635FEBDE8",
@@ -12313,12 +13540,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-ID305C04A66DF38E4",
@@ -12335,12 +13564,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IEA265F90CE27262E",
@@ -12359,7 +13590,9 @@ const RAW_PHARMACIES = [
     "zone": "sabzazar_band_road",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I682B0E1394BF181A",
@@ -12376,12 +13609,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I9C58E7D663C6264",
@@ -12400,7 +13635,9 @@ const RAW_PHARMACIES = [
     "zone": "samanabad",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I6A461D64D989869D",
@@ -12419,7 +13656,9 @@ const RAW_PHARMACIES = [
     "zone": "samanabad",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I4E12C18082AA6992",
@@ -12438,7 +13677,9 @@ const RAW_PHARMACIES = [
     "zone": "samanabad",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IA91EE952A0EF052E",
@@ -12455,12 +13696,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IBA7544A09C22A5C6",
@@ -12477,12 +13720,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IC1307F8F73A5F902",
@@ -12499,12 +13744,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I30A4CB70405334AF",
@@ -12523,7 +13770,9 @@ const RAW_PHARMACIES = [
     "zone": "samanabad",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I3FC730CDE8B94ADF",
@@ -12540,12 +13789,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I54D8348536F20023",
@@ -12564,7 +13815,9 @@ const RAW_PHARMACIES = [
     "zone": "wapda_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IA8BF5C1CDB59C06B",
@@ -12581,17 +13834,19 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF3710849823A6BF5",
     "appleMapPlaceId": "IF3710849823A6BF5",
-    "name": "Fazal Din’s Pharma Plus",
+    "name": "Fazal Din\u2019s Pharma Plus",
     "address": "Valencia Town Main Boulevard, 28-A, Lahore, Punjab, Pakistan",
     "lat": 31.414457,
     "lng": 74.2546827,
@@ -12604,12 +13859,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "valencia",
     "phone": "+92-42-111-377-377",
-    "hoursRaw": "Every Day 8:00 AM – 11:00 PM",
-    "operatingCategory": "15_hours",
-    "dailyHoursDuration": 15,
+    "hoursRaw": "Every Day 8:00 AM \u2013 2:00 AM",
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 18,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 1380,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 120,
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 18
   },
   {
     "id": "amk-IE3E1EAC1B79E41B",
@@ -12626,12 +13883,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "valencia",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I35D44C27AAE371B7",
@@ -12648,12 +13907,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
     "operatingCategory": "20_hours",
-    "dailyHoursDuration": 17,
-    "openTimeMinutes": 480,
-    "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "dailyHoursDuration": 19,
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000"
   },
   {
     "id": "amk-I68B590761A4215CF",
@@ -12670,12 +13932,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I9E21B911A32C57E4",
@@ -12692,12 +13956,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I262419E8BE4A177F",
@@ -12716,7 +13982,9 @@ const RAW_PHARMACIES = [
     "zone": "wapda_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IBF0EC1B952473AD",
@@ -12733,12 +14001,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IC63BEB1564C58001",
@@ -12755,12 +14025,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I9D4E9C7B1CE9F7C6",
@@ -12777,12 +14049,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IE4ED696092FE0385",
@@ -12799,12 +14073,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I5A2AA2BCBB01A4E1",
@@ -12821,12 +14097,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I84F8ED6D3200273A",
@@ -12845,7 +14123,9 @@ const RAW_PHARMACIES = [
     "zone": "defence_road_halloki",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I3DB275CECA18F510",
@@ -12862,12 +14142,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bagrian",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I268E8C0291D49C63",
@@ -12884,12 +14166,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I9C8DF8C60A59BB21",
@@ -12908,7 +14192,9 @@ const RAW_PHARMACIES = [
     "zone": "wapda_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IDAA068086107D9AE",
@@ -12926,12 +14212,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
     "phone": "+92 300 8370571",
-    "hoursRaw": "Every Day 7:00 AM – 2:00 AM",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 19,
     "openTimeMinutes": 420,
     "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I6199BD7646E4DE72",
@@ -12948,12 +14236,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I485874689E4A2542",
@@ -12972,7 +14262,9 @@ const RAW_PHARMACIES = [
     "zone": "wapda_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I7A96B5E2EFDD7DEB",
@@ -12990,12 +14282,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
     "phone": "+92-42-111-254-649",
-    "hoursRaw": "Every Day 8:00 AM – 1:30 AM",
-    "operatingCategory": "20_hours",
-    "dailyHoursDuration": 17.5,
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
+    "operatingCategory": "15_hours",
+    "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 90,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 12
   },
   {
     "id": "amk-IE88EDAA81337F30C",
@@ -13012,12 +14306,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
-    "operatingCategory": "12_hours",
-    "dailyHoursDuration": 13,
-    "openTimeMinutes": 540,
-    "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 19,
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000"
   },
   {
     "id": "amk-I94EF6105ED9EFBF0",
@@ -13034,12 +14331,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I55F824F9493D1386",
@@ -13058,7 +14357,9 @@ const RAW_PHARMACIES = [
     "zone": "wapda_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB4073E067CE5C893",
@@ -13077,7 +14378,9 @@ const RAW_PHARMACIES = [
     "zone": "wapda_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB3169AAA8D2D124D",
@@ -13095,12 +14398,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
     "phone": "+92-42-111-737-824",
-    "hoursRaw": "Every Day 7:30 AM – 2:00 AM",
-    "operatingCategory": "20_hours",
-    "dailyHoursDuration": 18.5,
-    "openTimeMinutes": 450,
-    "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "hoursRaw": "Every Day 8:00 AM \u2013 12:00 AM",
+    "operatingCategory": "15_hours",
+    "dailyHoursDuration": 16,
+    "openTimeMinutes": 480,
+    "closeTimeMinutes": 1440,
+    "isBestPharmacy": false,
+    "rating": 98,
+    "ratingCount": 14
   },
   {
     "id": "amk-I6BA9F3FAC1AFB1F0",
@@ -13117,12 +14422,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I2EA56C1BF9A49CAB",
@@ -13139,12 +14446,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I4BDAB07E73D9DFDE",
@@ -13163,7 +14472,9 @@ const RAW_PHARMACIES = [
     "zone": "wapda_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IFF0DC01FD916D3CB",
@@ -13182,7 +14493,9 @@ const RAW_PHARMACIES = [
     "zone": "bagrian",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IDFBC826B0BC0431D",
@@ -13201,7 +14514,9 @@ const RAW_PHARMACIES = [
     "zone": "wapda_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I38E2D86917E64295",
@@ -13220,7 +14535,9 @@ const RAW_PHARMACIES = [
     "zone": "wapda_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I79E2A1A24438D869",
@@ -13239,7 +14556,9 @@ const RAW_PHARMACIES = [
     "zone": "valencia",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I861259E459BEBF2C",
@@ -13256,12 +14575,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IE0334E8753FB16A7",
@@ -13278,12 +14599,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I748BE64D646FE150",
@@ -13300,12 +14623,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IA200F542F2D9B53F",
@@ -13322,12 +14647,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IB9DF3605E88066EB",
@@ -13344,12 +14671,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IBF336A190843E99A",
@@ -13366,12 +14695,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I7AA05ED05A480F93",
@@ -13388,12 +14719,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I64C4D74426C34533",
@@ -13410,12 +14743,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I6B05A7F69A750C1C",
@@ -13433,12 +14768,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
     "phone": "+92-42-111-377-377",
-    "hoursRaw": "Every Day 8:00 AM – 2:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 2:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 18,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 18
   },
   {
     "id": "amk-IE602D122603EF141",
@@ -13457,7 +14794,9 @@ const RAW_PHARMACIES = [
     "zone": "wapda_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB91E24768A40C1CF",
@@ -13476,7 +14815,9 @@ const RAW_PHARMACIES = [
     "zone": "wapda_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ID1ADF183075D8593",
@@ -13493,12 +14834,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "defence_road_halloki",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IEA559925DAEF2795",
@@ -13515,12 +14858,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "defence_road_halloki",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I40E0AE232467C873",
@@ -13539,7 +14884,9 @@ const RAW_PHARMACIES = [
     "zone": "wapda_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IAF6DA44CFDD5BBBA",
@@ -13558,7 +14905,9 @@ const RAW_PHARMACIES = [
     "zone": "valencia",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I426B946C51C53020",
@@ -13577,7 +14926,9 @@ const RAW_PHARMACIES = [
     "zone": "lake_city_raiwind",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I1377F6776AF6F504",
@@ -13596,7 +14947,9 @@ const RAW_PHARMACIES = [
     "zone": "lake_city_raiwind",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-ID961E97E28437303",
@@ -13615,7 +14968,9 @@ const RAW_PHARMACIES = [
     "zone": "lake_city_raiwind",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I13C6F2E7E04E5BC0",
@@ -13634,7 +14989,9 @@ const RAW_PHARMACIES = [
     "zone": "valencia",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I6173CE5F00B14D8D",
@@ -13653,7 +15010,9 @@ const RAW_PHARMACIES = [
     "zone": "lake_city_raiwind",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I3DE6D8587CF86C2A",
@@ -13670,12 +15029,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "valencia",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I9D3FEBDFC2983EE4",
@@ -13694,7 +15055,9 @@ const RAW_PHARMACIES = [
     "zone": "valencia",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IA3E634E7B1619E37",
@@ -13712,12 +15075,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "valencia",
     "phone": "+92-42-111-737-824",
-    "hoursRaw": "Every Day 8:00 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 12:00 AM",
     "operatingCategory": "15_hours",
-    "dailyHoursDuration": 15.5,
+    "dailyHoursDuration": 16,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 1440,
+    "isBestPharmacy": false,
+    "rating": 98,
+    "ratingCount": 14
   },
   {
     "id": "amk-I7B3170D263248A8",
@@ -13736,7 +15101,9 @@ const RAW_PHARMACIES = [
     "zone": "valencia",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ICAE27578E19BB49A",
@@ -13753,12 +15120,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB4BBF643EC2504DF",
@@ -13775,12 +15144,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I21B40D88441FC508",
@@ -13797,12 +15168,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IDCCB3909D0DB24A7",
@@ -13821,7 +15194,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IA388B0EBA698621B",
@@ -13840,7 +15215,9 @@ const RAW_PHARMACIES = [
     "zone": "lake_city_raiwind",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IE3809F98F788DE1C",
@@ -13859,7 +15236,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I744EB8EF37DA3E8D",
@@ -13878,7 +15257,9 @@ const RAW_PHARMACIES = [
     "zone": "valencia",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I56F96D6A4BAB04E1",
@@ -13897,7 +15278,9 @@ const RAW_PHARMACIES = [
     "zone": "valencia",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I59E527DD3E5D77EA",
@@ -13914,12 +15297,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "valencia",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I2ED33E57ACC94356",
@@ -13936,12 +15321,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I7A01D4B84739464E",
@@ -13960,7 +15347,9 @@ const RAW_PHARMACIES = [
     "zone": "lake_city_raiwind",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I7AFD66B297743F9",
@@ -13979,7 +15368,9 @@ const RAW_PHARMACIES = [
     "zone": "valencia",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I7F36D58406383F9A",
@@ -13998,7 +15389,9 @@ const RAW_PHARMACIES = [
     "zone": "valencia",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IF973807A6DE74C75",
@@ -14015,12 +15408,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I49D8A21D608A68D8",
@@ -14037,12 +15432,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "valencia",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I7A724B375B545CFA",
@@ -14059,12 +15456,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "valencia",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IC31A250A2CE28CDF",
@@ -14081,12 +15480,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "lake_city_raiwind",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I5958CAAA6C62F2F2",
@@ -14105,7 +15506,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IDB79EAA1B2239A5F",
@@ -14122,12 +15525,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "lake_city_raiwind",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I4552BAA7C276F781",
@@ -14146,7 +15551,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I55880DA94E5DA18D",
@@ -14163,12 +15570,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ICB52A30E6C834D98",
@@ -14185,12 +15594,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IB22B78A16C67310A",
@@ -14208,12 +15619,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
     "phone": "+92-42-111-377-377",
-    "hoursRaw": "Every Day 8:00 AM – 11:00 PM",
-    "operatingCategory": "15_hours",
-    "dailyHoursDuration": 15,
+    "hoursRaw": "Every Day 8:00 AM \u2013 2:00 AM",
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 18,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 1380,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 120,
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 18
   },
   {
     "id": "amk-IC81AC9E1DED2D522",
@@ -14222,7 +15635,7 @@ const RAW_PHARMACIES = [
     "address": "Service Road, Lahore, Pakistan",
     "lat": 31.371492,
     "lng": 74.186924,
-    "hoursStatus": "UNKNOWN",
+    "hoursStatus": "REGULAR_HOURS",
     "hoursConfidence": "low",
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_POI",
@@ -14230,9 +15643,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
-    "operatingCategory": "unknown",
-    "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 19,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120
   },
   {
     "id": "amk-ID04ED90C94A9AF44",
@@ -14249,12 +15668,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
-    "operatingCategory": "12_hours",
-    "dailyHoursDuration": 13,
-    "openTimeMinutes": 540,
-    "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 19,
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000"
   },
   {
     "id": "amk-I6CF45E68ADD1F63",
@@ -14273,7 +15695,9 @@ const RAW_PHARMACIES = [
     "zone": "bahria_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IE83B3ED6622CE0E4",
@@ -14292,7 +15716,9 @@ const RAW_PHARMACIES = [
     "zone": "bahria_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I6698530C65B16808",
@@ -14311,7 +15737,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I97E87EA56C2CE1D1",
@@ -14328,12 +15756,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I29863AE04177CAAF",
@@ -14351,12 +15781,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
     "phone": "+92-42-111-737-824",
-    "hoursRaw": "Every Day 8:00 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 12:00 AM",
     "operatingCategory": "15_hours",
-    "dailyHoursDuration": 15.5,
+    "dailyHoursDuration": 16,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 1440,
+    "isBestPharmacy": false,
+    "rating": 98,
+    "ratingCount": 14
   },
   {
     "id": "amk-IB7AC073A755320E1",
@@ -14375,7 +15807,9 @@ const RAW_PHARMACIES = [
     "zone": "bahria_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF9BB080277A1802",
@@ -14393,12 +15827,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
     "phone": "+92-42-111-737-824",
-    "hoursRaw": "Every Day 8:00 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 12:00 AM",
     "operatingCategory": "15_hours",
-    "dailyHoursDuration": 15.5,
+    "dailyHoursDuration": 16,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 1440,
+    "isBestPharmacy": false,
+    "rating": 98,
+    "ratingCount": 14
   },
   {
     "id": "amk-ICD0C320A25444D18",
@@ -14417,7 +15853,9 @@ const RAW_PHARMACIES = [
     "zone": "bahria_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I7277DF15DDB68B2B",
@@ -14436,7 +15874,9 @@ const RAW_PHARMACIES = [
     "zone": "bahria_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I9ADA7941B2CDD4AE",
@@ -14453,12 +15893,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IA469A6327AB531E4",
@@ -14476,12 +15918,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
     "phone": "+92-42-35756789",
-    "hoursRaw": "Every Day 8:00 AM – 12:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "15_hours",
-    "dailyHoursDuration": 16,
+    "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 0,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 97,
+    "ratingCount": 22
   },
   {
     "id": "amk-IE3EAD220D004863E",
@@ -14500,7 +15944,9 @@ const RAW_PHARMACIES = [
     "zone": "bahria_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IFA15D34A3D666F6D",
@@ -14517,12 +15963,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ICE3F7A4981AA7D70",
@@ -14539,12 +15987,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I9FE92E61726E94AF",
@@ -14563,7 +16013,9 @@ const RAW_PHARMACIES = [
     "zone": "bahria_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I91E9DAAEC5E9D637",
@@ -14582,7 +16034,9 @@ const RAW_PHARMACIES = [
     "zone": "bahria_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I5043E5B164EDD4F0",
@@ -14599,12 +16053,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I9685FDAD997953BF",
@@ -14621,12 +16077,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I153368760BFAFFAF",
@@ -14643,12 +16101,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IAB1A11A65EBEEE0A",
@@ -14665,12 +16125,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IA7F604875CFEC3F4",
@@ -14687,12 +16149,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.447Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I8B843F92BEDE1699",
@@ -14709,12 +16173,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ID0ED6504A809FDF4",
@@ -14731,12 +16197,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I9E129F11C01C9C55",
@@ -14755,7 +16223,9 @@ const RAW_PHARMACIES = [
     "zone": "lake_city_raiwind",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I306A23F975481BBD",
@@ -14774,7 +16244,9 @@ const RAW_PHARMACIES = [
     "zone": "bahria_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-ID5170DB4D0606C87",
@@ -14793,7 +16265,9 @@ const RAW_PHARMACIES = [
     "zone": "bahria_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I63E67A01259D657",
@@ -14812,7 +16286,9 @@ const RAW_PHARMACIES = [
     "zone": "bahria_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF1609F287B9AEDC1",
@@ -14829,12 +16305,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I4615CC8D5A204E37",
@@ -14852,12 +16330,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
     "phone": "+92-42-111-737-824",
-    "hoursRaw": "Every Day 7:30 AM – 2:00 AM",
-    "operatingCategory": "20_hours",
-    "dailyHoursDuration": 18.5,
-    "openTimeMinutes": 450,
-    "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "hoursRaw": "Every Day 8:00 AM \u2013 12:00 AM",
+    "operatingCategory": "15_hours",
+    "dailyHoursDuration": 16,
+    "openTimeMinutes": 480,
+    "closeTimeMinutes": 1440,
+    "isBestPharmacy": false,
+    "rating": 98,
+    "ratingCount": 14
   },
   {
     "id": "amk-I30D68B14324D28D6",
@@ -14876,7 +16356,9 @@ const RAW_PHARMACIES = [
     "zone": "bahria_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I3E9102080ADB2C2D",
@@ -14893,12 +16375,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "lake_city_raiwind",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB4FCD19BB5C1373D",
@@ -14917,7 +16401,9 @@ const RAW_PHARMACIES = [
     "zone": "bahria_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IAF4D2E71763D462B",
@@ -14934,12 +16420,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I1B10489BE39BA381",
@@ -14958,7 +16446,9 @@ const RAW_PHARMACIES = [
     "zone": "bahria_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I827DC26279A81D55",
@@ -14976,12 +16466,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
     "phone": "+92-42-111-737-824",
-    "hoursRaw": "Every Day 7:30 AM – 2:00 AM",
-    "operatingCategory": "20_hours",
-    "dailyHoursDuration": 18.5,
-    "openTimeMinutes": 450,
-    "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "hoursRaw": "Every Day 8:00 AM \u2013 12:00 AM",
+    "operatingCategory": "15_hours",
+    "dailyHoursDuration": 16,
+    "openTimeMinutes": 480,
+    "closeTimeMinutes": 1440,
+    "isBestPharmacy": false,
+    "rating": 98,
+    "ratingCount": 14
   },
   {
     "id": "amk-I544D67214396190A",
@@ -14998,12 +16490,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "lake_city_raiwind",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I9F748696846B2DB7",
@@ -15020,12 +16514,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "lake_city_raiwind",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
     "operatingCategory": "20_hours",
-    "dailyHoursDuration": 17,
-    "openTimeMinutes": 480,
-    "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "dailyHoursDuration": 19,
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000"
   },
   {
     "id": "amk-I68F94A188F33C435",
@@ -15042,12 +16539,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "lake_city_raiwind",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I7739A7D4534D09EA",
@@ -15065,12 +16564,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
     "phone": "+92-42-111-254-649",
-    "hoursRaw": "Every Day 8:00 AM – 1:30 AM",
-    "operatingCategory": "20_hours",
-    "dailyHoursDuration": 17.5,
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
+    "operatingCategory": "15_hours",
+    "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 90,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 12
   },
   {
     "id": "amk-IC6E6624BDA4A804A",
@@ -15089,7 +16590,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I3F20E3409BE5811A",
@@ -15108,7 +16611,9 @@ const RAW_PHARMACIES = [
     "zone": "lake_city_raiwind",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-ID51AC5D8C553B8D",
@@ -15125,12 +16630,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "lake_city_raiwind",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I9FFDEA68F1A6278D",
@@ -15147,12 +16654,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I2CBC6EFC2EAE690A",
@@ -15169,12 +16678,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I75C84AB91625575C",
@@ -15191,12 +16702,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I42664370F0503F45",
@@ -15213,12 +16726,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IEE7D4A1FC2FAE995",
@@ -15235,12 +16750,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I50959CA18F443D01",
@@ -15257,12 +16774,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I9B3FA7AE05E80FDD",
@@ -15279,12 +16798,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I66E0DEDDDEC7956A",
@@ -15301,12 +16822,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IEF7F29C66993F9A0",
@@ -15323,12 +16846,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I939FCF3E1AD7A135",
@@ -15345,12 +16870,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I47971F9039627AD8",
@@ -15368,12 +16895,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
     "phone": "+92-42-111-254-649",
-    "hoursRaw": "Every Day 8:30 AM – 11:00 PM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "15_hours",
-    "dailyHoursDuration": 14.5,
-    "openTimeMinutes": 510,
-    "closeTimeMinutes": 1380,
-    "isBestPharmacy": false
+    "dailyHoursDuration": 17,
+    "openTimeMinutes": 480,
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 12
   },
   {
     "id": "amk-I48A92E73E9782A5F",
@@ -15390,12 +16919,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I613F72C0F8533226",
@@ -15418,7 +16949,9 @@ const RAW_PHARMACIES = [
     "dailyHoursDuration": 24,
     "openTimeMinutes": 0,
     "closeTimeMinutes": 1440,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 18
   },
   {
     "id": "amk-I6A276D5C41A6CB43",
@@ -15435,12 +16968,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IF8E08875DC75E56C",
@@ -15459,7 +16994,9 @@ const RAW_PHARMACIES = [
     "zone": "shahdara",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I3CBB3327092E5258",
@@ -15476,12 +17013,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I4BC214E0437B2C9C",
@@ -15498,12 +17037,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I9E493E24EAE5A359",
@@ -15520,12 +17061,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IFD4BBB000B295DEB",
@@ -15544,7 +17087,9 @@ const RAW_PHARMACIES = [
     "zone": "shahdara",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I1D25822C98B5C53F",
@@ -15561,12 +17106,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I7F519C8165CC7CA9",
@@ -15585,7 +17132,9 @@ const RAW_PHARMACIES = [
     "zone": "shahdara",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I1CDD99CB98B9DC10",
@@ -15604,7 +17153,9 @@ const RAW_PHARMACIES = [
     "zone": "shahdara",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I4C9A3C5F4AE6EA29",
@@ -15623,7 +17174,9 @@ const RAW_PHARMACIES = [
     "zone": "shahdara",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I786E2759644468AE",
@@ -15640,12 +17193,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF040A418270B5F82",
@@ -15664,7 +17219,9 @@ const RAW_PHARMACIES = [
     "zone": "shahdara",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I37826BF959C2D5BC",
@@ -15683,7 +17240,9 @@ const RAW_PHARMACIES = [
     "zone": "shahdara",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I2E1F1B394E635FCB",
@@ -15700,12 +17259,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I446980700F5EF201",
@@ -15722,12 +17283,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IC00BACD0A0F72EF",
@@ -15744,12 +17307,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IFBE9B47E2F3F5CE2",
@@ -15766,12 +17331,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IDCD834077C5706A9",
@@ -15788,12 +17355,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IED8FE2C754DC7256",
@@ -15810,12 +17379,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I87D67032525689EA",
@@ -15834,7 +17405,9 @@ const RAW_PHARMACIES = [
     "zone": "shahdara",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF837E1FB5432DC1D",
@@ -15851,12 +17424,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IB2F4DC6FD5BED029",
@@ -15873,12 +17448,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I953D91EC2A73B447",
@@ -15895,12 +17472,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I2BC6A5F7E0D013B",
@@ -15917,12 +17496,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IC9512E460525D4E9",
@@ -15939,12 +17520,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I143C7518C42AF358",
@@ -15963,7 +17546,9 @@ const RAW_PHARMACIES = [
     "zone": "shahdara",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I27E5596D9E7362CF",
@@ -15982,7 +17567,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IE049515968CF5DF6",
@@ -16001,7 +17588,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IDC6A76F1C6EAB3B0",
@@ -16018,12 +17607,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I133499CA1A0A1053",
@@ -16040,12 +17631,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I27E251F6E31937FD",
@@ -16062,12 +17655,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IEDC44A29B784ED3D",
@@ -16084,12 +17679,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I54977C86CE204A7E",
@@ -16108,7 +17705,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I6CA1C756788E5629",
@@ -16127,7 +17726,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IE5B84FF0D1ED2B53",
@@ -16144,12 +17745,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I89DC9384BB49253E",
@@ -16168,7 +17771,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IF46C581F17F6A0B0",
@@ -16185,12 +17790,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I662EE80EDFBDAA9C",
@@ -16209,7 +17816,9 @@ const RAW_PHARMACIES = [
     "zone": "shahdara",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I6DB63BA71E35EAC9",
@@ -16226,12 +17835,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I45A5C8966778E0D9",
@@ -16250,7 +17861,9 @@ const RAW_PHARMACIES = [
     "zone": "shahdara",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IB7732BD364E2954",
@@ -16269,7 +17882,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IE90D2C6F016EA98",
@@ -16286,12 +17901,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I978F0876818610A8",
@@ -16308,12 +17925,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I462345D33EC97242",
@@ -16330,12 +17949,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IA3DBA8A0E826A29",
@@ -16352,12 +17973,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I901EFA15E4E86F50",
@@ -16374,12 +17997,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I30F96721C22DEC3A",
@@ -16396,12 +18021,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I416963BDDA410DFE",
@@ -16418,12 +18045,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IAD78A3DC7DEC1BB2",
@@ -16440,12 +18069,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I58A1EE6F2BD873D2",
@@ -16462,12 +18093,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I7AA198950B099B6",
@@ -16484,12 +18117,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I27036793222F47A5",
@@ -16506,12 +18141,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IA34D5FF85797B41C",
@@ -16528,12 +18165,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IA2CE61741317B985",
@@ -16550,12 +18189,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I3E7EC518449D8B1D",
@@ -16573,12 +18214,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
     "phone": "+92 300 8370571",
-    "hoursRaw": "Every Day 7:00 AM – 2:00 AM",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 19,
     "openTimeMinutes": 420,
     "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I34A10A63228D7CF3",
@@ -16595,12 +18238,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I7C84C299A8FA9B07",
@@ -16619,7 +18264,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IB2AE5EBD8E1AA841",
@@ -16636,12 +18283,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I586433BAFDA5E681",
@@ -16658,12 +18307,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I6D76C05A01C55BD3",
@@ -16680,12 +18331,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF510A87648B32052",
@@ -16702,12 +18355,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I71342FC9DC74347A",
@@ -16726,7 +18381,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I8049FDE1B60B9603",
@@ -16743,12 +18400,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I5BEE847EB9FCCB5A",
@@ -16765,12 +18424,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I9461FB326FE67508",
@@ -16787,12 +18448,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I6DC6973B6F679592",
@@ -16811,7 +18474,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IAD441BA676AD29C",
@@ -16828,12 +18493,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I5F6230DAA4C1D276",
@@ -16850,12 +18517,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I6B9F5FC5B0EC1C2C",
@@ -16874,7 +18543,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IFEEF12CDAF4C8AC8",
@@ -16893,7 +18564,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I72A1F171B8C18240",
@@ -16912,7 +18585,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I7F97DD44CA61941",
@@ -16931,7 +18606,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IC0A569C5770251FC",
@@ -16948,12 +18625,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I50A6088416E31982",
@@ -16970,12 +18649,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-ID7861902EC1D09F0",
@@ -16992,12 +18673,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I5AEADB11C2DC75A0",
@@ -17016,7 +18699,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IC233BA3F1B1A63F0",
@@ -17033,12 +18718,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-ICC9D255AD907297C",
@@ -17057,7 +18744,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I72FCC6CCA9D2DFA1",
@@ -17074,12 +18763,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I66D55602F520BEA",
@@ -17098,7 +18789,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IC093034030E9C03F",
@@ -17117,7 +18810,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I183CC0BE761CB6FB",
@@ -17134,12 +18829,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-ID967463175945D5F",
@@ -17156,12 +18853,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IFC80CB5CD856B377",
@@ -17178,12 +18877,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I319EC7555415076",
@@ -17202,7 +18903,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I369B673530B4494E",
@@ -17219,12 +18922,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IDDE9311F54D55F02",
@@ -17242,12 +18947,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
     "phone": "+92-42-111-377-377",
-    "hoursRaw": "Every Day 8:00 AM – 11:00 PM",
-    "operatingCategory": "15_hours",
-    "dailyHoursDuration": 15,
+    "hoursRaw": "Every Day 8:00 AM \u2013 2:00 AM",
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 18,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 1380,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 120,
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 18
   },
   {
     "id": "amk-IFBF7F05C28F0A869",
@@ -17264,12 +18971,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IC549DF7EC9F803F7",
@@ -17288,7 +18997,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB972E965F6167046",
@@ -17305,12 +19016,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I23FD5C2A85696D75",
@@ -17329,7 +19042,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I8427F4B9769FBAC2",
@@ -17346,12 +19061,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IFFD4457A4F9C12B",
@@ -17370,7 +19087,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I5356F02AC0BFA07F",
@@ -17389,7 +19108,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I235A4AC244613EC",
@@ -17406,12 +19127,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IF2F4CAB4B15E75B",
@@ -17430,7 +19153,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IEF2163237E13E8BF",
@@ -17447,12 +19172,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IA1FBA155B5AA73EC",
@@ -17469,12 +19196,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IE190BC8C8C1806E1",
@@ -17491,12 +19220,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I58EFF5C25374A65C",
@@ -17513,12 +19244,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IA9B8971F91065B1A",
@@ -17535,12 +19268,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I8D7F95ABAC34D9C",
@@ -17557,12 +19292,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I85A7E712BD896950",
@@ -17579,12 +19316,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IC1B1171660A57F8F",
@@ -17601,12 +19340,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I63026B690969A440",
@@ -17625,7 +19366,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I3DE198B905054118",
@@ -17644,7 +19387,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I55EDEDF272D0F5A8",
@@ -17663,7 +19408,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I13F082163E493377",
@@ -17680,12 +19427,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I3780091D36A0D7A5",
@@ -17702,12 +19451,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IECE2467DFE34637A",
@@ -17724,12 +19475,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF2AA2CB84649821C",
@@ -17746,12 +19499,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IE99EF8C8CBE99F69",
@@ -17768,12 +19523,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I1340219AAE4A8206",
@@ -17790,12 +19547,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I13E4ADD40D009421",
@@ -17814,7 +19573,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I488BEEBCF5B048B6",
@@ -17832,12 +19593,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
     "phone": "+92-42-111-254-649",
-    "hoursRaw": "Every Day 8:30 AM – 11:00 PM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "15_hours",
-    "dailyHoursDuration": 14.5,
-    "openTimeMinutes": 510,
-    "closeTimeMinutes": 1380,
-    "isBestPharmacy": false
+    "dailyHoursDuration": 17,
+    "openTimeMinutes": 480,
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 12
   },
   {
     "id": "amk-I68298041B51F12DF",
@@ -17856,7 +19619,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IDE50C665802F9E1C",
@@ -17873,12 +19638,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ID2FC5D7595030A9B",
@@ -17895,12 +19662,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IBEF4897ECB89FC46",
@@ -17919,7 +19688,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-ICADA82CCCDDD3AA8",
@@ -17936,12 +19707,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I40560ABFD21A23CE",
@@ -17959,12 +19732,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
     "phone": "+92-42-111-254-649",
-    "hoursRaw": "Every Day 8:30 AM – 11:00 PM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "15_hours",
-    "dailyHoursDuration": 14.5,
-    "openTimeMinutes": 510,
-    "closeTimeMinutes": 1380,
-    "isBestPharmacy": false
+    "dailyHoursDuration": 17,
+    "openTimeMinutes": 480,
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 12
   },
   {
     "id": "amk-I98B32B4011EC4A19",
@@ -17981,12 +19756,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I1E3E4EBC453CC35D",
@@ -18004,12 +19781,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
     "phone": "+92-42-111-377-377",
-    "hoursRaw": "Every Day 8:00 AM – 2:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 2:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 18,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 18
   },
   {
     "id": "amk-I5537EE11EA964BDD",
@@ -18028,7 +19807,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I10EA7B1A9D6C626",
@@ -18045,12 +19826,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I771DDF8ECFF17E71",
@@ -18067,12 +19850,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I2361D5E1C663CF46",
@@ -18091,7 +19876,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I85947119270CE8A4",
@@ -18108,12 +19895,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-ID2444476A7E9551B",
@@ -18132,7 +19921,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I18C06CE0BB361847",
@@ -18149,12 +19940,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I93A9084DF636BAC5",
@@ -18173,7 +19966,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I21D5C5ED4F3985B4",
@@ -18190,12 +19985,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "green_town",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I4E757973D57A388D",
@@ -18214,7 +20011,9 @@ const RAW_PHARMACIES = [
     "zone": "green_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I79EC9C61AF558817",
@@ -18231,12 +20030,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IB26A38924E6E2AF",
@@ -18253,12 +20054,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I6429FCEF7D6199C9",
@@ -18275,12 +20078,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I1EC491AA6A8AB4CC",
@@ -18297,12 +20102,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "green_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I5EBFDBC5AAE7B4F3",
@@ -18319,12 +20126,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I80C14B56CA94867A",
@@ -18343,7 +20152,9 @@ const RAW_PHARMACIES = [
     "zone": "bagrian",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I991F83423F55C087",
@@ -18360,12 +20171,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bagrian",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IDBAA8BCA50D37020",
@@ -18382,12 +20195,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bagrian",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I7C8ED24F5D05DB2A",
@@ -18406,7 +20221,9 @@ const RAW_PHARMACIES = [
     "zone": "green_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB202E2BE0FAF9B01",
@@ -18423,12 +20240,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bagrian",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IE4CD8C94604F16A0",
@@ -18447,7 +20266,9 @@ const RAW_PHARMACIES = [
     "zone": "bagrian",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ID7CDC9101CCEB961",
@@ -18464,12 +20285,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I4932E2F5245B2F45",
@@ -18488,7 +20311,9 @@ const RAW_PHARMACIES = [
     "zone": "green_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I377634BDC05866A5",
@@ -18505,12 +20330,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IA41E5DDDF2602BF1",
@@ -18527,12 +20354,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "green_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IAF53C4B5D5A81FF5",
@@ -18551,7 +20380,9 @@ const RAW_PHARMACIES = [
     "zone": "green_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I2293830530326059",
@@ -18568,12 +20399,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IDB8834849ACB9C4F",
@@ -18590,12 +20423,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "green_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IA01C31D738C14B1",
@@ -18614,7 +20449,9 @@ const RAW_PHARMACIES = [
     "zone": "bagrian",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-ID48F6757DCC6F34F",
@@ -18631,12 +20468,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "green_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I9555364FEB9666F2",
@@ -18655,7 +20494,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I205B20C07E6EA094",
@@ -18674,7 +20515,9 @@ const RAW_PHARMACIES = [
     "zone": "green_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IFAE50EF766DAEB72",
@@ -18683,7 +20526,7 @@ const RAW_PHARMACIES = [
     "address": "Lahore, Pakistan",
     "lat": 31.417927,
     "lng": 74.332115,
-    "hoursStatus": "UNKNOWN",
+    "hoursStatus": "REGULAR_HOURS",
     "hoursConfidence": "low",
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_POI",
@@ -18691,9 +20534,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "defence_road_halloki",
-    "operatingCategory": "unknown",
-    "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 19,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120
   },
   {
     "id": "amk-I190BB9E0012619E",
@@ -18710,12 +20559,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I6CC1C32C145A8A65",
@@ -18732,12 +20583,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "defence_road_halloki",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I1B796F1E88A57AB8",
@@ -18754,12 +20607,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "defence_road_halloki",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-896",
@@ -18777,7 +20632,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-ID18E3E3B8081F7A9",
@@ -18796,7 +20653,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IA72E3AE0311C0A4D",
@@ -18813,12 +20672,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I47AA8F62CC1D60C5",
@@ -18837,7 +20698,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IDF93A8E88176B084",
@@ -18854,12 +20717,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF8F9A194B8248D15",
@@ -18878,7 +20743,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I1732616ABF80C8AF",
@@ -18897,7 +20764,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I5F486C1D7E647215",
@@ -18914,12 +20783,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IA71C0444CBC26CFD",
@@ -18936,12 +20807,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I71ED5551E85E7138",
@@ -18958,12 +20831,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB2F694825BEBD0A",
@@ -18981,12 +20856,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
     "phone": "+92-42-111-737-824",
-    "hoursRaw": "Every Day 7:30 AM – 2:00 AM",
-    "operatingCategory": "20_hours",
-    "dailyHoursDuration": 18.5,
-    "openTimeMinutes": 450,
-    "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "hoursRaw": "Every Day 8:00 AM \u2013 12:00 AM",
+    "operatingCategory": "15_hours",
+    "dailyHoursDuration": 16,
+    "openTimeMinutes": 480,
+    "closeTimeMinutes": 1440,
+    "isBestPharmacy": false,
+    "rating": 98,
+    "ratingCount": 14
   },
   {
     "id": "amk-IEF8F80E14366DFA3",
@@ -19003,12 +20880,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IE0C37AD90CA08AD2",
@@ -19025,12 +20904,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I2C352A71DAA6DA4F",
@@ -19047,12 +20928,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I3150B00C4545D0E8",
@@ -19069,12 +20952,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I16CBB9FFFBD3E5FC",
@@ -19093,7 +20978,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I43FE356218D53C09",
@@ -19110,12 +20997,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IBE664611E61BEE9",
@@ -19134,7 +21023,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I9F32673BB2F3E318",
@@ -19153,7 +21044,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I16E9B4DB569747E2",
@@ -19172,7 +21065,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I6FDB68FE3E120BA0",
@@ -19189,12 +21084,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IE9DB27AA6386FF57",
@@ -19213,7 +21110,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I7F510AADB5A1FB41",
@@ -19230,12 +21129,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF0EDDA263F9FBAD2",
@@ -19254,7 +21155,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I26FBD088EDCC4F61",
@@ -19271,12 +21174,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IFFEFF974A575824D",
@@ -19295,7 +21200,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I9B82AAEBEA209E17",
@@ -19312,12 +21219,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I728C0CA8005B09A5",
@@ -19334,12 +21243,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I10EB8158755E5814",
@@ -19356,12 +21267,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ID31A81E44F6AFA95",
@@ -19378,12 +21291,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IE69EC1C51651FCFB",
@@ -19402,7 +21317,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IC06E0454C4B531AF",
@@ -19419,12 +21336,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB8BFC75E57AB7739",
@@ -19441,12 +21360,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ICC9A7E6E235C58A7",
@@ -19465,7 +21386,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I932D1D1E8216DAD8",
@@ -19482,12 +21405,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ID1B8A6DC2EAAF533",
@@ -19506,7 +21431,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I1D61ED3E5961D238",
@@ -19525,7 +21452,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IBD6143E91A5BD66A",
@@ -19544,7 +21473,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I85A6F9D5A9684556",
@@ -19563,7 +21494,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I552669625938FA05",
@@ -19580,12 +21513,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I8B7F954266635C59",
@@ -19602,12 +21537,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IBC69DF37B56AD065",
@@ -19624,12 +21561,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I49A6B445A37DE787",
@@ -19646,12 +21585,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I39726AF848D76E97",
@@ -19668,12 +21609,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-ID02F042569644B3A",
@@ -19690,12 +21633,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IC6859B2863F3DF0B",
@@ -19712,12 +21657,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I5D94C898515D8DE2",
@@ -19734,12 +21681,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I41D5F7409636B061",
@@ -19758,7 +21707,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I3C0085802407211D",
@@ -19775,12 +21726,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IEBF93D896DE8C87",
@@ -19799,7 +21752,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IEB0D7DE2C10CFCA4",
@@ -19816,12 +21771,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I2DD65B7F5E3D53C0",
@@ -19840,7 +21797,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I4184660DE09C5410",
@@ -19857,12 +21816,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ICA9AC4B2BCF97FCA",
@@ -19879,12 +21840,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I955D579F77147248",
@@ -19903,7 +21866,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IA09BF5C615AF9F49",
@@ -19922,7 +21887,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I7B8C628D80FD2DF5",
@@ -19941,7 +21908,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IE234A03497CEE73F",
@@ -19958,12 +21927,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I4B0893214DA028E7",
@@ -19980,12 +21951,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I560E81B86257AEEB",
@@ -20003,12 +21976,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
     "phone": "+92-42-111-377-377",
-    "hoursRaw": "Every Day 8:00 AM – 11:00 PM",
-    "operatingCategory": "15_hours",
-    "dailyHoursDuration": 15,
+    "hoursRaw": "Every Day 8:00 AM \u2013 2:00 AM",
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 18,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 1380,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 120,
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 18
   },
   {
     "id": "amk-I3B2543773C6018BD",
@@ -20025,12 +22000,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IF0F2FCA8F65A1BCC",
@@ -20047,12 +22024,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I83C2BF8F0BC16040",
@@ -20069,12 +22048,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I2C5BD950BF772BAC",
@@ -20091,12 +22072,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I2FF14DEADBF40988",
@@ -20113,12 +22096,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IFA70039FC56EB90A",
@@ -20135,12 +22120,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IF21CA6332C4162FA",
@@ -20157,12 +22144,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IB00FCEFA0B3122BC",
@@ -20181,7 +22170,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB67EFABDAB871082",
@@ -20200,7 +22191,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IAAA533D5E4E1AA4F",
@@ -20219,7 +22212,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I1280C1B0397507C6",
@@ -20236,12 +22231,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I6A3060A6C3891706",
@@ -20258,12 +22255,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I36B48F941168A92D",
@@ -20282,7 +22281,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I346E01A07F0C470B",
@@ -20299,12 +22300,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I4BFEB2CAD909895E",
@@ -20323,7 +22326,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-ID8FD50DCFF7F8BBF",
@@ -20340,12 +22345,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I766A8552DE090754",
@@ -20362,12 +22369,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IDB5D3FD86E88B231",
@@ -20384,12 +22393,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I5782E8CA510CC682",
@@ -20406,12 +22417,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I67BCDC0EA1A41999",
@@ -20428,12 +22441,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IC7DC06125DEACA2B",
@@ -20450,12 +22465,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I5C0EDE6ABF7990F6",
@@ -20474,7 +22491,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-ID4FC85508DD0B910",
@@ -20491,12 +22510,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IDCE03E2B215D9B24",
@@ -20513,12 +22534,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IFB28FDE0B8D86D91",
@@ -20537,7 +22560,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IA6E8A7EEB86630C8",
@@ -20556,7 +22581,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I51E30D488C7AE751",
@@ -20575,7 +22602,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IEE94E11A84431604",
@@ -20594,7 +22623,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I784FD961896F9774",
@@ -20611,12 +22642,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IA21F5BFED859105",
@@ -20635,7 +22668,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IABD3F74DD4E31CD3",
@@ -20652,12 +22687,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I1A75ECC48A05A5AB",
@@ -20676,7 +22713,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I6F5F7CD2CD0FAFBE",
@@ -20695,7 +22734,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I77F44341A7C812EF",
@@ -20712,12 +22753,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I54ED766A0D7AFA2D",
@@ -20734,17 +22777,19 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I35DFDA089413CC25",
     "appleMapPlaceId": "I35DFDA089413CC25",
-    "name": "Sadiq & Son’s Pharmacy",
+    "name": "Sadiq & Son\u2019s Pharmacy",
     "address": "Lahore, Pakistan",
     "lat": 31.421894,
     "lng": 74.368131,
@@ -20756,12 +22801,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB77760C050A75ADE",
@@ -20778,12 +22825,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I6EF6E78FD4EA2497",
@@ -20802,7 +22851,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I4DB38300FBDE89F2",
@@ -20819,12 +22870,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha_phase9_bedian",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IAD04F5BA8CC9B05F",
@@ -20841,12 +22894,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IAB8B35B3730B267C",
@@ -20865,7 +22920,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IAB7E08D7FA07E9BF",
@@ -20884,7 +22941,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IAD4E18A49C905E77",
@@ -20901,12 +22960,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IE89DF6FB601B1DDB",
@@ -20925,7 +22986,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF628073D451FB2A7",
@@ -20944,7 +23007,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IDDBFE15C61CC08E",
@@ -20961,12 +23026,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I2E32B7240F2874C2",
@@ -20983,12 +23050,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-ICAC385D8D10EA6A9",
@@ -21007,7 +23076,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I7BE1A21D5A0BFC9D",
@@ -21024,12 +23095,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IFBB4749B26CCCDCC",
@@ -21048,7 +23121,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I9CE537876F8DACC",
@@ -21067,7 +23142,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I34031FE1D5CEE42B",
@@ -21086,7 +23163,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-ID42E671325062DCE",
@@ -21105,7 +23184,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I62D0F221A96F571B",
@@ -21124,7 +23205,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB9D995F86563CE30",
@@ -21141,12 +23224,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I43BE85F311C9828A",
@@ -21165,7 +23250,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IAC6018DD309A8375",
@@ -21182,12 +23269,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IA1FE4E2E48CDD0A7",
@@ -21206,7 +23295,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I4C2987F3D42DEA41",
@@ -21225,7 +23316,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IEF828AA9E1241CD4",
@@ -21242,12 +23335,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I5361D5E86F2201CA",
@@ -21264,12 +23359,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I2E7ECF9D64810F51",
@@ -21286,12 +23383,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I94AA6919F8D774EE",
@@ -21310,7 +23409,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IBEA0DA86DCE8A039",
@@ -21329,7 +23430,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IE9A0AACC9E2B1669",
@@ -21346,12 +23449,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I5500E4AD8A50542B",
@@ -21368,12 +23473,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I1521BEC0DD126C47",
@@ -21390,12 +23497,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I5FE5ADE0EE8856FE",
@@ -21414,7 +23523,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IBF1F99B396549CE0",
@@ -21431,12 +23542,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I1374FF972F6433E0",
@@ -21454,12 +23567,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
     "phone": "+92 300 8370571",
-    "hoursRaw": "Every Day 7:00 AM – 2:00 AM",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 19,
     "openTimeMinutes": 420,
     "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I8927D05236E29EA8",
@@ -21478,7 +23593,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I8A60FB1294606857",
@@ -21497,7 +23614,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I292CDA4903970340",
@@ -21514,12 +23633,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I4BD264300A6554EF",
@@ -21538,7 +23659,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I58F012B2227134EF",
@@ -21557,7 +23680,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IC8F90F58DE213C34",
@@ -21574,12 +23699,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I3FA55A07829F4F53",
@@ -21596,12 +23723,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IF629A1EFC2AA9768",
@@ -21620,7 +23749,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-ID5F9A50B62EC15CF",
@@ -21637,12 +23768,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IF9118FC75B5386AE",
@@ -21659,12 +23792,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IBEFFB4ED044A699A",
@@ -21681,12 +23816,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I99E6A7A2C997802A",
@@ -21703,12 +23840,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I8EBCB612D4109AB2",
@@ -21727,7 +23866,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I173C8391260523BC",
@@ -21744,12 +23885,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I6C5BD1E2656C157C",
@@ -21768,7 +23911,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I729026C530106779",
@@ -21785,12 +23930,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I55E8A936ACDF92A5",
@@ -21809,7 +23956,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I3897445D33B5157F",
@@ -21828,7 +23977,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IEC429ECD5C24E530",
@@ -21845,12 +23996,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I71BBAF2299A6A046",
@@ -21867,12 +24020,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IC050EAC03C97A75",
@@ -21891,7 +24046,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I1B1745BB17B6DF5B",
@@ -21910,7 +24067,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I683E9B6757722A25",
@@ -21929,7 +24088,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I71E3427C30016AC3",
@@ -21948,7 +24109,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I4E29E7B126087ED",
@@ -21965,12 +24128,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I3D1AE725CBB02D4B",
@@ -21989,7 +24154,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I9720E2F8EE331DE2",
@@ -22008,7 +24175,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I85226C255F7358E4",
@@ -22025,12 +24194,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I7D56AA722C97DB70",
@@ -22049,7 +24220,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I380FC8FB64CA29A",
@@ -22068,7 +24241,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I51DA991376FB04",
@@ -22087,7 +24262,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I6A81BBDB055CCC72",
@@ -22106,7 +24283,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I1F24E4DF543123B3",
@@ -22125,7 +24304,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I8E3714C6E06E904E",
@@ -22142,12 +24323,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-ID4B8CA592300FC37",
@@ -22164,12 +24347,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IE08D07C180D6F6BD",
@@ -22186,12 +24371,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I6278DAE44EC45EB3",
@@ -22210,7 +24397,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I6652E4CD6F81135E",
@@ -22229,7 +24418,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I97806DBABBBC03E1",
@@ -22246,12 +24437,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I8E25CF20794D00B9",
@@ -22268,12 +24461,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IF19E7E9D40F03308",
@@ -22290,12 +24485,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I5CB1FC64656402F8",
@@ -22314,7 +24511,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ICC5370ED9A33F81C",
@@ -22333,7 +24532,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I42BA031BFFFAF6EC",
@@ -22352,7 +24553,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IC91D500DAC3691AF",
@@ -22371,7 +24574,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I9AD44B6F60597A18",
@@ -22390,7 +24595,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I2BC2C5F52E8A89A3",
@@ -22409,7 +24616,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I123F37D142151DAD",
@@ -22426,12 +24635,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "lake_city_raiwind",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IE43FFFDD14581F6E",
@@ -22450,7 +24661,9 @@ const RAW_PHARMACIES = [
     "zone": "lake_city_raiwind",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IE7563BD1773FB3BC",
@@ -22469,7 +24682,9 @@ const RAW_PHARMACIES = [
     "zone": "lake_city_raiwind",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IF2FEE7C79EE0DD9",
@@ -22487,12 +24702,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "lake_city_raiwind",
     "phone": "+92-42-111-737-824",
-    "hoursRaw": "Every Day 7:30 AM – 2:00 AM",
-    "operatingCategory": "20_hours",
-    "dailyHoursDuration": 18.5,
-    "openTimeMinutes": 450,
-    "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "hoursRaw": "Every Day 8:00 AM \u2013 12:00 AM",
+    "operatingCategory": "15_hours",
+    "dailyHoursDuration": 16,
+    "openTimeMinutes": 480,
+    "closeTimeMinutes": 1440,
+    "isBestPharmacy": false,
+    "rating": 98,
+    "ratingCount": 14
   },
   {
     "id": "amk-I1DBD5A4049A03FDA",
@@ -22509,12 +24726,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "lake_city_raiwind",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I585BAE654CBF3A34",
@@ -22531,12 +24750,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "lake_city_raiwind",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I24AA9C928F5F982E",
@@ -22554,12 +24775,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "lake_city_raiwind",
     "phone": "+92 300 8370571",
-    "hoursRaw": "Every Day 7:00 AM – 2:00 AM",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 19,
     "openTimeMinutes": 420,
     "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IA0398067B6AC032E",
@@ -22577,12 +24800,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "lake_city_raiwind",
     "phone": "+92-42-111-254-649",
-    "hoursRaw": "Every Day 8:00 AM – 1:30 AM",
-    "operatingCategory": "20_hours",
-    "dailyHoursDuration": 17.5,
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
+    "operatingCategory": "15_hours",
+    "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 90,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 12
   },
   {
     "id": "amk-ICAE16FC0D8759D24",
@@ -22599,12 +24824,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "lake_city_raiwind",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I95215723117C4DFE",
@@ -22623,7 +24850,9 @@ const RAW_PHARMACIES = [
     "zone": "lake_city_raiwind",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IDE08FA0EEF416D7C",
@@ -22641,12 +24870,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "lake_city_raiwind",
     "phone": "+92-42-111-737-824",
-    "hoursRaw": "Every Day 8:00 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 12:00 AM",
     "operatingCategory": "15_hours",
-    "dailyHoursDuration": 15.5,
+    "dailyHoursDuration": 16,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 1440,
+    "isBestPharmacy": false,
+    "rating": 98,
+    "ratingCount": 14
   },
   {
     "id": "amk-I2CEC58D5DE36F2A9",
@@ -22665,7 +24896,9 @@ const RAW_PHARMACIES = [
     "zone": "lake_city_raiwind",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I8B402D819941E15F",
@@ -22682,12 +24915,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB1CF380199BEF4CA",
@@ -22704,12 +24939,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I8B0171427DD114CB",
@@ -22728,7 +24965,9 @@ const RAW_PHARMACIES = [
     "zone": "lake_city_raiwind",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I4FC748D8BB281FEF",
@@ -22745,12 +24984,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "lake_city_raiwind",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I7DBF8C954257E728",
@@ -22767,12 +25008,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "lake_city_raiwind",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I5D0B279002318417",
@@ -22789,12 +25032,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "lake_city_raiwind",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IF6B1622945E18ED9",
@@ -22811,12 +25056,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IE25877497D5355CE",
@@ -22835,7 +25082,9 @@ const RAW_PHARMACIES = [
     "zone": "defence_road_halloki",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I30B7108D09F649F3",
@@ -22854,7 +25103,9 @@ const RAW_PHARMACIES = [
     "zone": "sabzazar_band_road",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I35FF5C6C0D1B38B7",
@@ -22871,18 +25122,20 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I7DCAEAFC6814979",
     "appleMapPlaceId": "I7DCAEAFC6814979",
     "name": "Smart Care Pharmacy",
-    "address": "افضل روڈ, Lahore, Pakistan",
+    "address": "\u0627\u0641\u0636\u0644 \u0631\u0648\u0688, Lahore, Pakistan",
     "lat": 31.560995,
     "lng": 74.281612,
     "hoursStatus": "REGULAR_HOURS",
@@ -22893,12 +25146,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IA1CD94102B6078F3",
@@ -22915,12 +25170,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IDC8D2BBF90E63135",
@@ -22939,7 +25196,9 @@ const RAW_PHARMACIES = [
     "zone": "sabzazar_band_road",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IBC3E43449B6C8BB5",
@@ -22956,12 +25215,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-ID331CCC9EFF551DE",
@@ -22980,7 +25241,9 @@ const RAW_PHARMACIES = [
     "zone": "sabzazar_band_road",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I4FFE0F3FECB7B746",
@@ -22997,12 +25260,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IF4D19FC73160BA7B",
@@ -23021,7 +25286,9 @@ const RAW_PHARMACIES = [
     "zone": "sabzazar_band_road",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I25E060409D3B2DA5",
@@ -23038,12 +25305,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I3DEC53B78FF75A24",
@@ -23060,12 +25329,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IA0E1989F8E4E5ED8",
@@ -23082,12 +25353,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I8E8F15D96C441BAD",
@@ -23104,12 +25377,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I5DC1777BFC672D1B",
@@ -23128,7 +25403,9 @@ const RAW_PHARMACIES = [
     "zone": "sabzazar_band_road",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IEE57027CADD9B3DF",
@@ -23145,12 +25422,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I5F8AB54BDA5E4D7B",
@@ -23167,12 +25446,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I90B643EA66E89A79",
@@ -23189,12 +25470,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I928AAFF19EC067C",
@@ -23211,12 +25494,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IF6DCC4EC16BC44EE",
@@ -23233,12 +25518,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IDABCE9F32153F132",
@@ -23255,12 +25542,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF80996D2FA972086",
@@ -23278,12 +25567,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
     "phone": "+92-42-111-737-824",
-    "hoursRaw": "Every Day 7:30 AM – 2:00 AM",
-    "operatingCategory": "20_hours",
-    "dailyHoursDuration": 18.5,
-    "openTimeMinutes": 450,
-    "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "hoursRaw": "Every Day 8:00 AM \u2013 12:00 AM",
+    "operatingCategory": "15_hours",
+    "dailyHoursDuration": 16,
+    "openTimeMinutes": 480,
+    "closeTimeMinutes": 1440,
+    "isBestPharmacy": false,
+    "rating": 98,
+    "ratingCount": 14
   },
   {
     "id": "amk-ID9C1C1570E64F636",
@@ -23300,12 +25591,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I8AB818C677E51FDD",
@@ -23324,7 +25617,9 @@ const RAW_PHARMACIES = [
     "zone": "sabzazar_band_road",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IC849B4EB81447854",
@@ -23343,7 +25638,9 @@ const RAW_PHARMACIES = [
     "zone": "sabzazar_band_road",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I6C1BBEE2C898C750",
@@ -23360,12 +25657,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I3F5DEDAAE1DA5008",
@@ -23384,7 +25683,9 @@ const RAW_PHARMACIES = [
     "zone": "sabzazar_band_road",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IB10923AE8D60D3D3",
@@ -23401,12 +25702,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB46DDC022EC96F83",
@@ -23423,12 +25726,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I33A9E34EAA2240B1",
@@ -23447,7 +25752,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I4505AAD811816E1A",
@@ -23466,7 +25773,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I2976BAE1193296EC",
@@ -23485,7 +25794,9 @@ const RAW_PHARMACIES = [
     "zone": "sabzazar_band_road",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF12ABE1B3ABB1BB7",
@@ -23502,12 +25813,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IAD9DE4E5CC28EF37",
@@ -23524,12 +25837,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I78724F03F67BDD6",
@@ -23546,12 +25861,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I7B3E0AC711977C9",
@@ -23570,7 +25887,9 @@ const RAW_PHARMACIES = [
     "zone": "harbanspura_barki",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I22CB3FD16B8AC628",
@@ -23587,12 +25906,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "harbanspura_barki",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I156B3327D5323FFF",
@@ -23611,7 +25932,9 @@ const RAW_PHARMACIES = [
     "zone": "harbanspura_barki",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IA75F02AD8ED9BBB5",
@@ -23630,7 +25953,9 @@ const RAW_PHARMACIES = [
     "zone": "harbanspura_barki",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IAC6271A61E906398",
@@ -23647,12 +25972,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "harbanspura_barki",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I909FDAE0D00201B9",
@@ -23669,12 +25996,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IBD2B2220A4BC5C41",
@@ -23691,12 +26020,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "karol_mehmood_booti",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I8748BAC727BF5910",
@@ -23713,12 +26044,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "harbanspura_barki",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IFDBA20D709C463EF",
@@ -23735,12 +26068,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ID963D5D2AAB8DA8F",
@@ -23757,12 +26092,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IC9252AFA0C709EE6",
@@ -23779,12 +26116,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "harbanspura_barki",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IACF8D40E001CD44C",
@@ -23803,7 +26142,9 @@ const RAW_PHARMACIES = [
     "zone": "harbanspura_barki",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IBBB37A8D995FD8F4",
@@ -23820,12 +26161,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IC0F0AE14B88C5D92",
@@ -23842,12 +26185,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IA05516E422C09579",
@@ -23864,12 +26209,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "karol_mehmood_booti",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I4A484C7EEE87BF10",
@@ -23888,7 +26235,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I988B91E6882426A4",
@@ -23905,12 +26254,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "harbanspura_barki",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1144",
@@ -23926,12 +26277,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-1145",
@@ -23947,12 +26300,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "harbanspura_barki",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-1146",
@@ -23968,12 +26323,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-1147",
@@ -23991,7 +26348,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I5691911CB0AE97F4",
@@ -24008,12 +26367,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I69CBF83BD3D66C45",
@@ -24030,12 +26391,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I47745AD96F8E4746",
@@ -24052,12 +26415,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "harbanspura_barki",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I4A2B3589B7385A89",
@@ -24076,7 +26441,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IDAC0D97AA5B26F76",
@@ -24093,12 +26460,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "harbanspura_barki",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I836BBC1CA3EBC97B",
@@ -24115,12 +26484,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ICD747DA619E0B6B",
@@ -24137,12 +26508,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "harbanspura_barki",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IB42DF2904CEDBC6A",
@@ -24161,7 +26534,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I9BB772E164980C10",
@@ -24178,12 +26553,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I486FB807E26C8AF0",
@@ -24200,12 +26577,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "harbanspura_barki",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I18FDF472CADBC3D0",
@@ -24223,12 +26602,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "harbanspura_barki",
     "phone": "+92-42-111-737-824",
-    "hoursRaw": "Every Day 7:30 AM – 2:00 AM",
-    "operatingCategory": "20_hours",
-    "dailyHoursDuration": 18.5,
-    "openTimeMinutes": 450,
-    "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "hoursRaw": "Every Day 8:00 AM \u2013 12:00 AM",
+    "operatingCategory": "15_hours",
+    "dailyHoursDuration": 16,
+    "openTimeMinutes": 480,
+    "closeTimeMinutes": 1440,
+    "isBestPharmacy": false,
+    "rating": 98,
+    "ratingCount": 14
   },
   {
     "id": "amk-IE3F846838C3ED549",
@@ -24247,7 +26628,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IFD3094711943F269",
@@ -24264,12 +26647,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "karol_mehmood_booti",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IDDC2551579F2B7E2",
@@ -24288,7 +26673,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-ID1452BBD9E00BAFA",
@@ -24305,12 +26692,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IB8E22C22DC3A9169",
@@ -24333,7 +26722,9 @@ const RAW_PHARMACIES = [
     "dailyHoursDuration": 24,
     "openTimeMinutes": 0,
     "closeTimeMinutes": 1440,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 98,
+    "ratingCount": 14
   },
   {
     "id": "amk-I782D9510B50AD29F",
@@ -24350,12 +26741,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha_phase9_bedian",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I85F0845BF6D6501D",
@@ -24374,7 +26767,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IF6EDA28371F89263",
@@ -24391,17 +26786,19 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IE09BFF3EE9B3A2CA",
     "appleMapPlaceId": "IE09BFF3EE9B3A2CA",
-    "name": "Fazal Din’s Pharma Plus (FDPP)",
+    "name": "Fazal Din\u2019s Pharma Plus (FDPP)",
     "address": "Lahore, Pakistan",
     "lat": 31.441685,
     "lng": 74.441385,
@@ -24419,7 +26816,9 @@ const RAW_PHARMACIES = [
     "dailyHoursDuration": 24,
     "openTimeMinutes": 0,
     "closeTimeMinutes": 1440,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 18
   },
   {
     "id": "amk-I9AF4E0A3C657A58C",
@@ -24436,12 +26835,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha_phase9_bedian",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I8680BFBDF282E5C2",
@@ -24458,12 +26859,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IA853343A712CBB78",
@@ -24480,12 +26883,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IA9ADB7A2D8B70DF3",
@@ -24504,7 +26909,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I8750DACA13A494DB",
@@ -24521,12 +26928,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha_phase9_bedian",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I383C1A725733AE4",
@@ -24545,7 +26954,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I51F1F8DB2B2C45B5",
@@ -24564,7 +26975,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IC4D19947F6BC47D6",
@@ -24581,12 +26994,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I82E23C9747FA9006",
@@ -24603,12 +27018,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ID8CA29DB5726A7CA",
@@ -24625,12 +27042,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I4416DFF8B104AC88",
@@ -24647,12 +27066,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "karol_mehmood_booti",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I2C94EF770DDF0B4C",
@@ -24669,12 +27090,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I28B5E5BB5823B2BD",
@@ -24691,12 +27114,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I88BDBF1EB1ED2636",
@@ -24713,12 +27138,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "karol_mehmood_booti",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF838E0643F34C7E8",
@@ -24735,18 +27162,20 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "karol_mehmood_booti",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I35DE810ED279FC3C",
     "appleMapPlaceId": "I35DE810ED279FC3C",
     "name": "Z Pharmacy",
-    "address": "فرم محمود بوٹی ک, Lahore, Pakistan",
+    "address": "\u0641\u0631\u0645 \u0645\u062d\u0645\u0648\u062f \u0628\u0648\u0679\u06cc \u06a9, Lahore, Pakistan",
     "lat": 31.592104,
     "lng": 74.398581,
     "hoursStatus": "REGULAR_HOURS",
@@ -24757,18 +27186,20 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IAB18E9D04C2F6075",
     "appleMapPlaceId": "IAB18E9D04C2F6075",
     "name": "Al Rehman Pharmacy",
-    "address": "فرم محمود بوٹی ک, Lahore, Pakistan",
+    "address": "\u0641\u0631\u0645 \u0645\u062d\u0645\u0648\u062f \u0628\u0648\u0679\u06cc \u06a9, Lahore, Pakistan",
     "lat": 31.592608,
     "lng": 74.398507,
     "hoursStatus": "UNKNOWN",
@@ -24781,7 +27212,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IC801C181F905356A",
@@ -24798,18 +27231,20 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I4FDDCB41570FB53D",
     "appleMapPlaceId": "I4FDDCB41570FB53D",
     "name": "Mumtaz Medical and General Store",
-    "address": "فرم محمود بوٹی ک, Lahore, Pakistan",
+    "address": "\u0641\u0631\u0645 \u0645\u062d\u0645\u0648\u062f \u0628\u0648\u0679\u06cc \u06a9, Lahore, Pakistan",
     "lat": 31.589519,
     "lng": 74.398157,
     "hoursStatus": "UNKNOWN",
@@ -24822,7 +27257,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I80A34E102CF18090",
@@ -24841,7 +27278,9 @@ const RAW_PHARMACIES = [
     "zone": "karol_mehmood_booti",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I6E1D664FDD71E04B",
@@ -24860,7 +27299,9 @@ const RAW_PHARMACIES = [
     "zone": "karol_mehmood_booti",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IBAA39349503ABF6B",
@@ -24879,7 +27320,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-ID8C4BABD77A77F33",
@@ -24898,7 +27341,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I3EDD364606CE434D",
@@ -24915,12 +27360,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "karol_mehmood_booti",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I4A310E8FBF1517B0",
@@ -24939,7 +27386,9 @@ const RAW_PHARMACIES = [
     "zone": "karol_mehmood_booti",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I4958F64A026A3295",
@@ -24956,12 +27405,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I562564BD3F461787",
@@ -24980,7 +27431,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I294A68A52EE357F2",
@@ -24999,7 +27452,9 @@ const RAW_PHARMACIES = [
     "zone": "karol_mehmood_booti",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I2FC11371CDA6E6C0",
@@ -25017,12 +27472,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "phone": "+92-42-111-254-649",
-    "hoursRaw": "Every Day 8:00 AM – 1:30 AM",
-    "operatingCategory": "20_hours",
-    "dailyHoursDuration": 17.5,
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
+    "operatingCategory": "15_hours",
+    "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 90,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 12
   },
   {
     "id": "amk-I8A65D5DCD4E8AC40",
@@ -25039,12 +27496,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IE0BC6D788CBA8BC4",
@@ -25063,7 +27522,9 @@ const RAW_PHARMACIES = [
     "zone": "lake_city_raiwind",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I7A89413F7FF433B2",
@@ -25080,12 +27541,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "lake_city_raiwind",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I14099F803011CDD",
@@ -25102,12 +27565,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I3A85D464C94907A2",
@@ -25124,12 +27589,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I1FC8FFE6AF22AF8D",
@@ -25146,12 +27613,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I21FBEC982F0F3235",
@@ -25168,12 +27637,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "lake_city_raiwind",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
-    "operatingCategory": "12_hours",
-    "dailyHoursDuration": 13,
-    "openTimeMinutes": 540,
-    "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 19,
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000"
   },
   {
     "id": "amk-I840B3712BB473C5E",
@@ -25190,12 +27662,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IF30348D8D877D6DC",
@@ -25214,7 +27688,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IDFFC2E91CF361E55",
@@ -25231,12 +27707,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I2AF7EDF57479B041",
@@ -25253,12 +27731,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I39F90A65ECA0919B",
@@ -25277,7 +27757,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I695DEA509CC05F7",
@@ -25294,12 +27776,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IFCEC7BABBE409F0C",
@@ -25316,12 +27800,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IB1DE559BCDC1254B",
@@ -25340,7 +27826,9 @@ const RAW_PHARMACIES = [
     "zone": "lake_city_raiwind",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I2AC34DD2BACCD11B",
@@ -25357,12 +27845,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I73DB1D41A78BB26C",
@@ -25381,7 +27871,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I2320E36E5EE5CB9D",
@@ -25398,12 +27890,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "defence_road_halloki",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IA86DF6C94BB48CA0",
@@ -25420,12 +27914,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "defence_road_halloki",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I279CDDB2701CCEDF",
@@ -25442,12 +27938,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "defence_road_halloki",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IA635BD59B4477376",
@@ -25466,7 +27964,9 @@ const RAW_PHARMACIES = [
     "zone": "defence_road_halloki",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IBD307C6F1BCA4679",
@@ -25483,12 +27983,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "defence_road_halloki",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I538E1DE63FB48077",
@@ -25506,12 +28008,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "defence_road_halloki",
     "phone": "+92-42-111-737-824",
-    "hoursRaw": "Every Day 8:00 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 12:00 AM",
     "operatingCategory": "15_hours",
-    "dailyHoursDuration": 15.5,
+    "dailyHoursDuration": 16,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 1440,
+    "isBestPharmacy": false,
+    "rating": 98,
+    "ratingCount": 14
   },
   {
     "id": "amk-I26923E3785F5DD82",
@@ -25528,12 +28032,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "defence_road_halloki",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-ICC255CD540381EB4",
@@ -25552,7 +28058,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ID44F7F3ED60EC698",
@@ -25569,12 +28077,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I4EF9ED7F889297AD",
@@ -25593,7 +28103,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IBE784502DF750484",
@@ -25611,12 +28123,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "lake_city_raiwind",
     "phone": "+92-42-111-254-649",
-    "hoursRaw": "Every Day 8:30 AM – 11:00 PM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "15_hours",
-    "dailyHoursDuration": 14.5,
-    "openTimeMinutes": 510,
-    "closeTimeMinutes": 1380,
-    "isBestPharmacy": false
+    "dailyHoursDuration": 17,
+    "openTimeMinutes": 480,
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 12
   },
   {
     "id": "amk-I11908AE5D585E866",
@@ -25633,12 +28147,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "lake_city_raiwind",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I895305C67E65EEC4",
@@ -25655,12 +28171,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I258A55A077A4CBEF",
@@ -25677,12 +28195,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I344675B1D125C827",
@@ -25699,12 +28219,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bagrian",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I5F3FB343D2C783B",
@@ -25723,7 +28245,9 @@ const RAW_PHARMACIES = [
     "zone": "bagrian",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IED839349EA4F0F9",
@@ -25740,12 +28264,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IC659C11F8FC2BC9D",
@@ -25762,12 +28288,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-ID8D2EA2C93507B91",
@@ -25784,12 +28312,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IACAEF062F8C46DF3",
@@ -25808,7 +28338,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB524E45D648A694A",
@@ -25825,12 +28357,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IA7B5168403E893D3",
@@ -25847,12 +28381,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IEDEB025F96D0B75D",
@@ -25869,12 +28405,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-ICDB429026C6577B0",
@@ -25891,12 +28429,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I4C1981379745F996",
@@ -25915,7 +28455,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I3293C907F77DDCB6",
@@ -25934,7 +28476,9 @@ const RAW_PHARMACIES = [
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IF68B2C8EAE4E3E94",
@@ -25951,12 +28495,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I7D852DB95D067454",
@@ -25973,12 +28519,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ICD1F5263518B09F2",
@@ -25995,12 +28543,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha_phase9_bedian",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-ID3C53BB6C090120A",
@@ -26017,12 +28567,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha_phase9_bedian",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ICBA5C62B8BD68168",
@@ -26039,12 +28591,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha_phase9_bedian",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I118B1F42CABC9A4E",
@@ -26061,12 +28615,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I41440664A4D09CAE",
@@ -26083,12 +28639,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I7F5329C188475B50",
@@ -26105,12 +28663,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I2B8A7E5308237D15",
@@ -26127,12 +28687,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I21C8D6BF19D9B553",
@@ -26149,12 +28711,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I71087AC04DEFD383",
@@ -26171,12 +28735,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I7FD9127E8CE92DB2",
@@ -26193,12 +28759,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I7F2D499FC46AC6ED",
@@ -26217,7 +28785,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IE7C010C41AD056DF",
@@ -26236,7 +28806,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I558BC18C3F3B7443",
@@ -26255,7 +28827,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IE3439DACA13BC063",
@@ -26274,7 +28848,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I620699ADB63692D4",
@@ -26293,7 +28869,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IC6462F3C055642CE",
@@ -26310,12 +28888,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I30597239147E2EE0",
@@ -26333,12 +28913,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
     "phone": "+92-42-111-377-377",
-    "hoursRaw": "Every Day 8:00 AM – 11:00 PM",
-    "operatingCategory": "15_hours",
-    "dailyHoursDuration": 15,
+    "hoursRaw": "Every Day 8:00 AM \u2013 2:00 AM",
+    "operatingCategory": "20_hours",
+    "dailyHoursDuration": 18,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 1380,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 120,
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 18
   },
   {
     "id": "amk-IDC11F8FEB0EB4C8F",
@@ -26355,12 +28937,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I68275E21FC6A84DD",
@@ -26377,12 +28961,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I1598E10D1B2329AC",
@@ -26401,7 +28987,9 @@ const RAW_PHARMACIES = [
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I94DCE2DE6BD51F8B",
@@ -26418,12 +29006,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IEAEC944061677293",
@@ -26440,12 +29030,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IE721B5DD3FED6F8C",
@@ -26462,12 +29054,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I42E1A67BA9577E62",
@@ -26484,12 +29078,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I561EF158CFAF0F17",
@@ -26506,12 +29102,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I86076F5819C946F1",
@@ -26528,12 +29126,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IAEDC520CD83A4538",
@@ -26552,7 +29152,9 @@ const RAW_PHARMACIES = [
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I4740AC818B1559D4",
@@ -26571,7 +29173,9 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IA6FBAF5D05CA6B4",
@@ -26588,12 +29192,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1271",
@@ -26609,12 +29215,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I478957A208158D2A",
@@ -26633,7 +29241,9 @@ const RAW_PHARMACIES = [
     "zone": "sabzazar_band_road",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I39BB66C7D1DBC7B6",
@@ -26650,12 +29260,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IA9D3DE64C0255C82",
@@ -26672,12 +29284,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I7653B4CBBDDCFE58",
@@ -26694,12 +29308,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IE03382B6563FD696",
@@ -26716,12 +29332,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IB0E21229BA8B3B42",
@@ -26738,12 +29356,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I5EB2ED4BB13FAE2E",
@@ -26760,12 +29380,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I9B6BB5C40F2C1299",
@@ -26783,12 +29405,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "phone": "+92-42-111-377-377",
-    "hoursRaw": "Every Day 8:00 AM – 2:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 2:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 18,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 18
   },
   {
     "id": "amk-IBD9CB0B3BCBEE3DB",
@@ -26805,12 +29429,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IBDCC0D600166D4F9",
@@ -26827,12 +29453,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I27DC45850A12DAEA",
@@ -26849,12 +29477,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-ID533D39007C5D213",
@@ -26871,12 +29501,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I81EC3A717A508B45",
@@ -26893,12 +29525,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-IE775CBA4664AA97F",
@@ -26917,7 +29551,9 @@ const RAW_PHARMACIES = [
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IC646C5BE17C5BFE6",
@@ -26934,12 +29570,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I3F9705FB90614F18",
@@ -26956,12 +29594,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I34E5B1BB321BA9B",
@@ -26980,7 +29620,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IA684FA70EB3C7A6C",
@@ -26997,12 +29639,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IAE4FC3F789F3B7DA",
@@ -27019,12 +29663,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "harbanspura_barki",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I85B1B7CE0EAB2001",
@@ -27043,7 +29689,9 @@ const RAW_PHARMACIES = [
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I9DF86B3BBB89F8FC",
@@ -27060,12 +29708,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I6D0334DDE015A41F",
@@ -27082,12 +29732,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I3BF0D1678BFF4D0C",
@@ -27106,7 +29758,9 @@ const RAW_PHARMACIES = [
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I8AE7F68EB7A8B06A",
@@ -27125,7 +29779,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IB9DA8A954969F3F",
@@ -27144,7 +29800,9 @@ const RAW_PHARMACIES = [
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I3842E8612E24D158",
@@ -27163,7 +29821,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I5F205B539F881EC2",
@@ -27182,7 +29842,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I628CDBBAD0ADF53B",
@@ -27199,12 +29861,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-ID008EF0CAFC4135D",
@@ -27221,12 +29885,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IF1EE0C6352F16E3D",
@@ -27245,7 +29911,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IF3320D52FAD66EEA",
@@ -27262,12 +29930,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I79158B10AC8F7962",
@@ -27286,7 +29956,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IFE748D0B322DBE31",
@@ -27305,7 +29977,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I27A6E4B48DE33D07",
@@ -27322,12 +29996,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I45F741D24CD39140",
@@ -27346,7 +30022,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I6287E4786A89D7C3",
@@ -27363,12 +30041,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I2CC36229B296579F",
@@ -27387,7 +30067,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I876A39B6B6401BAE",
@@ -27406,7 +30088,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I37FF05BB2A3F34E2",
@@ -27425,7 +30109,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I422940CE3162D6F7",
@@ -27442,12 +30128,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I8257DDBBF9930A8",
@@ -27464,12 +30152,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IBAB06EE91DD0520E",
@@ -27486,12 +30176,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I5477D9239D679CD",
@@ -27510,7 +30202,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I2B9150B2D501876D",
@@ -27527,12 +30221,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I3327EF5D59870459",
@@ -27549,12 +30245,15 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
     "operatingCategory": "20_hours",
-    "dailyHoursDuration": 17,
-    "openTimeMinutes": 480,
-    "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "dailyHoursDuration": 19,
+    "openTimeMinutes": 420,
+    "closeTimeMinutes": 120,
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1,
+    "phone": "+92 321 4264000"
   },
   {
     "id": "amk-I78DBD1CB088C7920",
@@ -27571,12 +30270,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I8FF455FA37937E0B",
@@ -27595,7 +30296,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-IA23FA30FF076B328",
@@ -27612,12 +30315,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF5AFC20533483054",
@@ -27636,7 +30341,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IFC0058B125B234F4",
@@ -27653,12 +30360,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "harbanspura_barki",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I16839D004637DA0B",
@@ -27677,7 +30386,9 @@ const RAW_PHARMACIES = [
     "zone": "sabzazar_band_road",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IFAEB93B7ED1F971E",
@@ -27694,12 +30405,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I227CE8FBB388D8A0",
@@ -27718,7 +30431,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I96D73FBD7CA0DF33",
@@ -27735,12 +30450,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I230B3EF21E250FC6",
@@ -27759,7 +30476,9 @@ const RAW_PHARMACIES = [
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IC261101C015BC959",
@@ -27776,12 +30495,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I64F0E31140FBB193",
@@ -27800,7 +30521,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I230ED7F17DC09796",
@@ -27817,12 +30540,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I8F90FA62DB50140A",
@@ -27841,7 +30566,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IFEAF4C12739893EF",
@@ -27858,12 +30585,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IA5C3560D6080D2B0",
@@ -27880,12 +30609,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I6A9C76356CDA7A28",
@@ -27902,12 +30633,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IE074526F7F9631BD",
@@ -27924,12 +30657,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IDC5AAA3E2C5210F",
@@ -27946,12 +30681,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I52C977D9B6265C2",
@@ -27970,7 +30707,9 @@ const RAW_PHARMACIES = [
     "zone": "harbanspura_barki",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IACEA75A841471A25",
@@ -27989,7 +30728,9 @@ const RAW_PHARMACIES = [
     "zone": "harbanspura_barki",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I41E2302061D15D65",
@@ -28006,12 +30747,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I7F887F23F575B3BB",
@@ -28028,12 +30771,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I7D4985AC96034EF3",
@@ -28052,7 +30797,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-IA4BF066F2CB7DF55",
@@ -28069,12 +30816,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I2BAEA517BCF3760F",
@@ -28091,12 +30840,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I279CEBAA2620354B",
@@ -28113,12 +30864,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF2BA0C94F88D9957",
@@ -28135,12 +30888,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I9A62CE3D2F84A67C",
@@ -28158,12 +30913,14 @@ const RAW_PHARMACIES = [
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
     "phone": "+92 300 8370571",
-    "hoursRaw": "Every Day 7:00 AM – 2:00 AM",
+    "hoursRaw": "Every Day 7:00 AM \u2013 2:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 19,
     "openTimeMinutes": 420,
     "closeTimeMinutes": 120,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I346BD05A6EF5106C",
@@ -28182,7 +30939,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I289DD2698ECEA71D",
@@ -28199,12 +30958,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I52399846FFCB8DD8",
@@ -28221,12 +30982,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I9FCA3E6C6BB1837D",
@@ -28245,7 +31008,9 @@ const RAW_PHARMACIES = [
     "zone": "purana_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I17F6CC691981E0E9",
@@ -28262,12 +31027,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I2E6F9D14EC1DE50C",
@@ -28284,12 +31051,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I3B5D07FE337A57B2",
@@ -28306,12 +31075,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "karol_mehmood_booti",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I62EE46DEE9FE761D",
@@ -28328,12 +31099,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I3E6FFA8ED6C74D22",
@@ -28352,7 +31125,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I8DD872DCB5507521",
@@ -28369,12 +31144,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I72155EA5523DB8A7",
@@ -28393,7 +31170,9 @@ const RAW_PHARMACIES = [
     "zone": "harbanspura_barki",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I63582794FE503683",
@@ -28410,12 +31189,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-I8E54F1BEC7EAE494",
@@ -28432,12 +31213,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IC7AA1707E63F88D1",
@@ -28454,12 +31237,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IBF332FEAD314DAC0",
@@ -28478,7 +31263,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-I30AC85F87F71E97",
@@ -28495,12 +31282,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I80367B95135420A",
@@ -28519,7 +31308,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-I9358F75B3C8E0514",
@@ -28538,7 +31329,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF342D200DEFE9EFF",
@@ -28557,7 +31350,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-I30FB58171476FA4A",
@@ -28576,7 +31371,9 @@ const RAW_PHARMACIES = [
     "zone": "shahdara",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-ID79298E1B23AB781",
@@ -28593,12 +31390,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-IA6F241F43891428",
@@ -28615,12 +31414,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IDA67DEFD02D0DE59",
@@ -28639,7 +31440,9 @@ const RAW_PHARMACIES = [
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-ID0CE7EE40FCADE73",
@@ -28656,12 +31459,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-IC015044334C62FEB",
@@ -28680,7 +31485,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I5800B9013CA97E5E",
@@ -28697,12 +31504,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I2F35FA41D665D22D",
@@ -28721,7 +31530,9 @@ const RAW_PHARMACIES = [
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IF74A36491378563C",
@@ -28740,7 +31551,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-IADA134AEAB8A6EF",
@@ -28759,7 +31572,9 @@ const RAW_PHARMACIES = [
     "zone": "shahdara",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-I633ECD2538984D51",
@@ -28778,7 +31593,9 @@ const RAW_PHARMACIES = [
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-I86F4D654E9532478",
@@ -28795,12 +31612,14 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097215948-ei1rz8",
@@ -28818,7 +31637,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097217374-ec9jrq",
@@ -28836,7 +31657,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-1795097220771-zq01v8",
@@ -28854,7 +31677,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-1795097222345-dumv3s",
@@ -28872,7 +31697,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097223439-8j2s0y",
@@ -28890,7 +31717,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097224730-j7bj0i",
@@ -28908,7 +31737,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-1795097228455-ivxafq",
@@ -28926,7 +31757,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097230899-9kr7kw",
@@ -28944,7 +31777,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097234383-5ckxvr",
@@ -28962,7 +31797,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-1795097237879-vjoxat",
@@ -28980,7 +31817,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097241682-lom60h",
@@ -28998,7 +31837,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-1795097247041-aawhcf",
@@ -29016,7 +31857,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-1795097254101-ob7r8j",
@@ -29034,7 +31877,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097256522-6g5gm1",
@@ -29052,7 +31897,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097260055-tv34v4",
@@ -29070,7 +31917,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-1795097263016-cldnas",
@@ -29088,7 +31937,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097263906-bv952z",
@@ -29106,7 +31957,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-1795097265622-tx3d5x",
@@ -29124,7 +31977,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-1795097266459-9cpek0",
@@ -29142,7 +31997,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097268516-dhn0p3",
@@ -29160,7 +32017,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097271856-5j2fx5",
@@ -29178,7 +32037,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-1795097274640-5l4mwz",
@@ -29196,7 +32057,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-1795097277526-8d23e8",
@@ -29214,7 +32077,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-1795097280391-y08v7v",
@@ -29232,7 +32097,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-1795097282832-jkn805",
@@ -29250,7 +32117,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097285241-rjz5t7",
@@ -29268,7 +32137,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097287635-14o4pa",
@@ -29286,7 +32157,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-1795097292339-e5ztwv",
@@ -29304,7 +32177,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097297048-iy85x6",
@@ -29322,7 +32197,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097298343-rb13ve",
@@ -29340,7 +32217,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097300794-r2nkbh",
@@ -29358,7 +32237,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097305459-x7j4h0",
@@ -29376,7 +32257,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-1795097312190-9fzvlk",
@@ -29394,7 +32277,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-1795097313941-wwu00c",
@@ -29412,7 +32297,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097314800-om4xnl",
@@ -29430,7 +32317,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097315571-no5r1i",
@@ -29448,7 +32337,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-1795097318355-ii32v8",
@@ -29466,7 +32357,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-1795097321154-mtijb2",
@@ -29484,7 +32377,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097322394-2snsfc",
@@ -29502,7 +32397,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-1795097324549-u74dty",
@@ -29520,7 +32417,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-1795097327343-huge88",
@@ -29538,7 +32437,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-1795097328160-vgx9yw",
@@ -29556,7 +32457,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-1795097331715-iot81y",
@@ -29574,7 +32477,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-1795097336001-xerdla",
@@ -29592,7 +32497,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-1795097339905-sss5uo",
@@ -29610,7 +32517,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 92,
+    "ratingCount": 5
   },
   {
     "id": "amk-1795097343265-vnhob4",
@@ -29628,7 +32537,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097346447-hr28rw",
@@ -29646,7 +32557,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-1795097350281-f17j67",
@@ -29664,7 +32577,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 95,
+    "ratingCount": 2
   },
   {
     "id": "amk-1795097353695-uwwkna",
@@ -29682,7 +32597,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-1795097358345-xeeabi",
@@ -29700,7 +32617,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097361132-hrwjxd",
@@ -29718,7 +32637,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-1795097361974-67pfva",
@@ -29736,7 +32657,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-1795097364039-6nah0j",
@@ -29754,7 +32677,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-1795097367052-qpwxd1",
@@ -29772,7 +32697,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097368361-8xtn87",
@@ -29789,12 +32716,14 @@ const RAW_PHARMACIES = [
     "discoveredAt": "2026-11-19T14:09:28.361Z",
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "phone": "+92-42-35756789",
-    "hoursRaw": "Every Day 8:00 AM – 12:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "15_hours",
-    "dailyHoursDuration": 16,
+    "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
-    "closeTimeMinutes": 0,
-    "isBestPharmacy": false
+    "closeTimeMinutes": 60,
+    "isBestPharmacy": false,
+    "rating": 97,
+    "ratingCount": 22
   },
   {
     "id": "amk-1795097369612-yvpf9m",
@@ -29812,7 +32741,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795097370428-sn90fv",
@@ -29830,7 +32761,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795099253122-vnolh9",
@@ -29846,12 +32779,14 @@ const RAW_PHARMACIES = [
     "zone": "township",
     "discoveredAt": "2026-11-19T14:40:53.122Z",
     "lastUpdated": "2026-11-23T14:04:46.449Z",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795099253122-ro3wll",
@@ -29867,12 +32802,14 @@ const RAW_PHARMACIES = [
     "zone": "wapda_town",
     "discoveredAt": "2026-11-19T14:40:53.122Z",
     "lastUpdated": "2026-11-23T14:04:46.449Z",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-1795099253122-i1ksc0",
@@ -29888,12 +32825,14 @@ const RAW_PHARMACIES = [
     "zone": "wapda_town",
     "discoveredAt": "2026-11-19T14:40:53.122Z",
     "lastUpdated": "2026-11-23T14:04:46.449Z",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795099253122-f4144t",
@@ -29909,12 +32848,14 @@ const RAW_PHARMACIES = [
     "zone": "wapda_town",
     "discoveredAt": "2026-11-19T14:40:53.122Z",
     "lastUpdated": "2026-11-23T14:04:46.449Z",
-    "hoursRaw": "Every Day 8:30 AM – 11:30 PM",
+    "hoursRaw": "Every Day 8:30 AM \u2013 11:30 PM",
     "operatingCategory": "15_hours",
     "dailyHoursDuration": 15,
     "openTimeMinutes": 510,
     "closeTimeMinutes": 1410,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795099253122-02eqys",
@@ -29932,7 +32873,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 90,
+    "ratingCount": 8
   },
   {
     "id": "amk-1795099257513-sk8e69",
@@ -29950,7 +32893,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795175356135-d5i79w",
@@ -29966,12 +32911,14 @@ const RAW_PHARMACIES = [
     "zone": "lake_city_raiwind",
     "discoveredAt": "2026-11-20T11:49:16.135Z",
     "lastUpdated": "2026-11-23T14:04:46.449Z",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795175356135-292vv9",
@@ -29987,12 +32934,14 @@ const RAW_PHARMACIES = [
     "zone": "thokar_societies",
     "discoveredAt": "2026-11-20T11:49:16.135Z",
     "lastUpdated": "2026-11-23T14:04:46.449Z",
-    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "hoursRaw": "Every Day 8:00 AM \u2013 1:00 AM",
     "operatingCategory": "20_hours",
     "dailyHoursDuration": 17,
     "openTimeMinutes": 480,
     "closeTimeMinutes": 60,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795175356135-r68odc",
@@ -30010,7 +32959,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795175356135-y6efdn",
@@ -30026,12 +32977,14 @@ const RAW_PHARMACIES = [
     "zone": "defence_road_halloki",
     "discoveredAt": "2026-11-20T11:49:16.135Z",
     "lastUpdated": "2026-11-23T14:04:46.449Z",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795175356135-4i1iqo",
@@ -30049,7 +33002,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 96,
+    "ratingCount": 3
   },
   {
     "id": "amk-1795175356135-gdwq7j",
@@ -30065,12 +33020,14 @@ const RAW_PHARMACIES = [
     "zone": "lake_city_raiwind",
     "discoveredAt": "2026-11-20T11:49:16.135Z",
     "lastUpdated": "2026-11-23T14:04:46.449Z",
-    "hoursRaw": "Mon-Sun 9:00 AM – 10:00 PM",
+    "hoursRaw": "Mon-Sun 9:00 AM \u2013 10:00 PM",
     "operatingCategory": "12_hours",
     "dailyHoursDuration": 13,
     "openTimeMinutes": 540,
     "closeTimeMinutes": 1320,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795175356135-340yws",
@@ -30088,7 +33045,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795175357096-ho21v3",
@@ -30106,7 +33065,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 88,
+    "ratingCount": 12
   },
   {
     "id": "amk-1795175357096-xvh661",
@@ -30124,7 +33085,9 @@ const RAW_PHARMACIES = [
     "lastUpdated": "2026-11-23T14:04:46.449Z",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "rating": 100,
+    "ratingCount": 1
   }
 ];
 

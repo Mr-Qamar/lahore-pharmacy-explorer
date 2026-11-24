@@ -78,6 +78,9 @@ export type LahoreZone =
 export interface Pharmacy {
   id: string;                          // Unique internal ID
   appleMapPlaceId?: string;            // Apple Maps Place ID (for dedup)
+  appleMapUrl?: string;                // Direct URL to Apple Maps place
+  rating?: number;                     // Rating percentage (e.g., 100 for 100%)
+  ratingCount?: number;                // Total user ratings count (e.g., 1, 5, 24)
   name: string;
   address: string;
   lat: number;
