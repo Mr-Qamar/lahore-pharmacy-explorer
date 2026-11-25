@@ -289,9 +289,18 @@ function saveScrapedOverride(pharmacyId, data) {
 }
 
 // ── Reusable Warm Chrome Pool & Mutex ──────────────────────────────────────
+const SHARED_USER_AGENTS = [
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36',
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_4_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+];
+
 let sharedBrowser = null;
+let sharedContext = null;
 let sharedPage = null;
+let resolverPage = null;
 let sharedScrapeCount = 0;
+let contextScrapeCount = 0;
 let chromeLockChain = Promise.resolve();
 
 function withChromeLock(fn) {
@@ -300,42 +309,179 @@ function withChromeLock(fn) {
   return next;
 }
 
-async function closeSharedChrome() {
-  try {
-    if (sharedPage && !sharedPage.isClosed()) {
-      await sharedPage.close().catch(() => {});
+/**
+ * Lightweight standalone MapKit JS page served on localhost:3001 so Puppeteer can resolve missing Apple Place IDs quickly without depending on Vite.
+ */
+app.get('/internal-mapkit-resolver', (req, res) => {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(`<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <script src="https://cdn.apple-mapkit.com/mk/5.x.x/mapkit.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<script>
+  window.__mapkitReady = false;
+  function haversineKm(lat1, lng1, lat2, lng2) {
+    const R = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLng = (lng2 - lng1) * Math.PI / 180;
+    const a = Math.sin(dLat / 2) ** 2 +
+      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+  function normName(s) {
+    return (s || '').toLowerCase().replace(/[^a-z0-9\\s]/g, ' ').replace(/\\s+/g, ' ').trim();
+  }
+  function initMK() {
+    if (!window.mapkit || !window.mapkit.init) {
+      setTimeout(initMK, 100);
+      return;
     }
-  } catch {}
+    window.mapkit.init({
+      authorizationCallback: function(done) {
+        fetch('/api/map-token').then(r => r.json()).then(d => done(d.token));
+      },
+      language: 'en'
+    });
+    window.__mapkitReady = true;
+  }
+  initMK();
+
+  window.__resolvePlace = function(name, lat, lng) {
+    return new Promise(function(resolve) {
+      if (!window.mapkit || !window.mapkit.Search) {
+        resolve(null);
+        return;
+      }
+      try {
+        const cleanQuery = (name || '').replace(/[+()]/g, ' ').replace(/\\s+/g, ' ').trim();
+        const region = new window.mapkit.CoordinateRegion(
+          new window.mapkit.Coordinate(lat, lng),
+          new window.mapkit.CoordinateSpan(0.025, 0.025)
+        );
+        const search = new window.mapkit.Search({
+          region: region,
+          includePointsOfInterest: true,
+          includeAddresses: false
+        });
+        const timer = setTimeout(() => resolve(null), 7000);
+        search.search(cleanQuery, function(err, data) {
+          clearTimeout(timer);
+          if (err || !data || !data.places || data.places.length === 0) {
+            resolve(null);
+            return;
+          }
+          const targetWords = normName(name).split(' ').filter(w => w.length > 2 && !['pharmacy','medical','store','lahore'].includes(w));
+          let best = null;
+          let bestScore = -1;
+          for (const p of data.places) {
+            if (!p.id || !p.coordinate) continue;
+            const dKm = haversineKm(lat, lng, p.coordinate.latitude, p.coordinate.longitude);
+            if (dKm > 0.65) continue;
+            const pNorm = normName(p.name);
+            const wordHits = targetWords.length > 0
+              ? targetWords.filter(w => pNorm.includes(w)).length / targetWords.length
+              : (pNorm === normName(name) ? 1 : 0.4);
+            // Require close proximity or clear name match to eliminate wrong-branch contamination
+            if (dKm > 0.12 && wordHits < 0.5) continue;
+            const score = (1 - Math.min(dKm, 0.65)) * 2 + wordHits * 3;
+            if (score > bestScore) {
+              bestScore = score;
+              best = {
+                placeId: p.id,
+                name: p.name,
+                telephone: p.telephone || null,
+                formattedAddress: p.formattedAddress || null,
+                distKm: Math.round(dKm * 1000) / 1000,
+                lat: p.coordinate.latitude,
+                lng: p.coordinate.longitude
+              };
+            }
+          }
+          resolve(best);
+        });
+      } catch (e) {
+        resolve(null);
+      }
+    });
+  };
+</script>
+</body>
+</html>`);
+});
+
+async function closeSharedChrome() {
+  for (const p of [resolverPage, sharedPage]) {
+    try {
+      if (p && !p.isClosed()) await p.close().catch(() => {});
+    } catch {}
+  }
+  resolverPage = null;
   sharedPage = null;
   try {
-    if (sharedBrowser) {
-      await sharedBrowser.close().catch(() => {});
-    }
+    if (sharedContext) await sharedContext.close().catch(() => {});
+  } catch {}
+  sharedContext = null;
+  try {
+    if (sharedBrowser) await sharedBrowser.close().catch(() => {});
   } catch {}
   sharedBrowser = null;
   sharedScrapeCount = 0;
+  contextScrapeCount = 0;
 }
 
-async function getReusablePage() {
-  // Recycle Chrome cleanly every 45 places so long batch runs never leak RAM
+async function applyStealthToPage(page) {
+  await page.evaluateOnNewDocument(() => {
+    Object.defineProperty(navigator, 'webdriver', { get: () => false });
+  });
+  const ua = SHARED_USER_AGENTS[sharedScrapeCount % SHARED_USER_AGENTS.length];
+  await page.setViewport({ width: 1180, height: 820 });
+  await page.setUserAgent(ua);
+}
+
+async function ensureSharedBrowser() {
   if (sharedScrapeCount >= 45 || (sharedBrowser && !sharedBrowser.connected)) {
     await closeSharedChrome();
   }
-
   if (!sharedBrowser) {
     sharedBrowser = await puppeteer.launch({
       executablePath: CHROME_EXECUTABLE_PATH,
       headless: true,
-      args: ['--no-sandbox', '--disable-setuid-sandbox', '--window-size=1100,820'],
+      args: [
+        '--no-sandbox',
+        '--disable-setuid-sandbox',
+        '--disable-blink-features=AutomationControlled',
+        '--disable-dev-shm-usage',
+        '--window-size=1180,820',
+      ],
     });
+  }
+  return sharedBrowser;
+}
+
+async function getReusablePage() {
+  const browser = await ensureSharedBrowser();
+
+  // Rotate isolated incognito browser context every 20 scrapes to prevent Akamai cookie/session tracking
+  if (contextScrapeCount >= 20 && sharedContext) {
+    try {
+      if (sharedPage && !sharedPage.isClosed()) await sharedPage.close().catch(() => {});
+      await sharedContext.close().catch(() => {});
+    } catch {}
+    sharedPage = null;
+    sharedContext = null;
+    contextScrapeCount = 0;
+  }
+
+  if (!sharedContext) {
+    sharedContext = await browser.createBrowserContext();
   }
 
   if (!sharedPage || sharedPage.isClosed()) {
-    sharedPage = await sharedBrowser.newPage();
-    await sharedPage.setViewport({ width: 1100, height: 820 });
-    await sharedPage.setUserAgent(
-      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
-    );
+    sharedPage = await sharedContext.newPage();
+    await applyStealthToPage(sharedPage);
     await sharedPage.setRequestInterception(true);
     sharedPage.on('request', (req) => {
       const type = req.resourceType();
@@ -349,11 +495,42 @@ async function getReusablePage() {
   }
 
   sharedScrapeCount++;
+  contextScrapeCount++;
   return sharedPage;
 }
 
+async function resolveApplePlaceIdViaMapKit({ name, lat, lng }) {
+  if (DEMO_MODE || !name || lat == null || lng == null) return null;
+  try {
+    const browser = await ensureSharedBrowser();
+    if (!resolverPage || resolverPage.isClosed()) {
+      resolverPage = await browser.newPage();
+      await resolverPage.goto(`http://localhost:${PORT}/internal-mapkit-resolver`, {
+        waitUntil: 'domcontentloaded',
+        timeout: 12000,
+      });
+      await resolverPage.waitForFunction(() => Boolean(window.__mapkitReady && window.mapkit?.Search), {
+        timeout: 10000,
+      });
+    }
+    const resolved = await resolverPage.evaluate(
+      (qName, qLat, qLng) => window.__resolvePlace(qName, qLat, qLng),
+      name,
+      lat,
+      lng
+    );
+    return resolved;
+  } catch {
+    try {
+      if (resolverPage && !resolverPage.isClosed()) await resolverPage.close().catch(() => {});
+    } catch {}
+    resolverPage = null;
+    return null;
+  }
+}
+
 function buildAppleMapsTargetUrl({ url, placeId, name, address, lat, lng }) {
-  if (url) return url;
+  if (url && url.includes('place-id=')) return url;
   if (placeId && String(placeId).length > 5) {
     const addr = encodeURIComponent(address || 'Lahore, Pakistan');
     const n = encodeURIComponent(name || '');
@@ -365,149 +542,209 @@ function buildAppleMapsTargetUrl({ url, placeId, name, address, lat, lng }) {
 
 /**
  * Core Apple Maps Chrome DOM scraper.
- * Reuses shared headless Chrome by default for batch speed (~1.3s/place),
- * or launches a visible Chrome window when showWindow=true.
+ * 1) Resolves missing Apple Maps Place ID cleanly via MapKit JS before loading maps.apple.com.
+ * 2) Uses stealth Chrome + incognito context rotation (defeats headless Akamai throttling without VPN).
+ * 3) Auto-retries once on transient network/Akamai timeout.
+ * 4) Rejects generic coordinate pins so they are never falsely marked "No Info".
  */
 async function scrapeAppleMapsPlaceCore(params, onPhase) {
-  const { pharmacyId, placeId, name, showWindow = false } = params;
-  const targetUrl = buildAppleMapsTargetUrl(params);
+  let { pharmacyId, placeId, name, address, lat, lng, showWindow = false } = params;
   const startedAt = Date.now();
 
-  let tempBrowser = null;
-  let page = null;
+  let mapkitPhoneFallback = null;
 
-  try {
-    if (onPhase) onPhase('Opening Apple Maps…');
-
-    if (showWindow) {
-      tempBrowser = await puppeteer.launch({
-        executablePath: CHROME_EXECUTABLE_PATH,
-        headless: false,
-        args: ['--no-sandbox', '--disable-setuid-sandbox', '--window-size=1100,820'],
-      });
-      page = await tempBrowser.newPage();
-      await page.setViewport({ width: 1100, height: 820 });
-      await page.setUserAgent(
-        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
-      );
-    } else {
-      page = await getReusablePage();
-    }
-
-    await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 22000 });
-
-    if (onPhase) onPhase('Waiting for place card…');
-
-    // Wait for place details card OR search results list when using ?q=...
-    await page
-      .waitForSelector('#axDetails, .sc-place-details, a[href*="/place?place-id="]', { timeout: 14000 })
-      .catch(() => {});
-
-    const hasDetailsInitially = await page.$('#axDetails, .sc-place-details');
-    if (!hasDetailsInitially) {
-      const placeLink = await page.$('a[href*="/place?place-id="]');
-      if (placeLink) {
-        await placeLink.click();
-        await page.waitForSelector('#axDetails, .sc-place-details', { timeout: 10000 }).catch(() => {});
+  // Step 1: Automatically resolve missing Apple Maps Place ID before loading Apple Maps Web
+  if (!placeId || String(placeId).length < 6) {
+    if (onPhase) onPhase('Resolving Apple Maps Place ID…');
+    const resolved = await resolveApplePlaceIdViaMapKit({ name, lat, lng });
+    if (resolved?.placeId) {
+      placeId = resolved.placeId;
+      mapkitPhoneFallback = resolved.telephone || null;
+      if (resolved.formattedAddress && (!address || address.length < 6)) {
+        address = resolved.formattedAddress;
       }
     }
+  }
 
-    // If placeId was specified, ensure canonical matches before extracting (zero cross-contamination)
-    if (placeId && String(placeId).length > 5) {
+  const targetUrl = buildAppleMapsTargetUrl({
+    url: placeId ? undefined : params.url,
+    placeId,
+    name,
+    address,
+    lat,
+    lng,
+  });
+
+  const attemptScrapeOnce = async () => {
+    let tempBrowser = null;
+    let page = null;
+
+    try {
+      if (onPhase) onPhase('Opening Apple Maps…');
+
+      if (showWindow) {
+        tempBrowser = await puppeteer.launch({
+          executablePath: CHROME_EXECUTABLE_PATH,
+          headless: false,
+          args: [
+            '--no-sandbox',
+            '--disable-setuid-sandbox',
+            '--disable-blink-features=AutomationControlled',
+            '--window-size=1180,820',
+          ],
+        });
+        page = await tempBrowser.newPage();
+        await applyStealthToPage(page);
+      } else {
+        page = await getReusablePage();
+      }
+
+      await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 22000 });
+
+      if (onPhase) onPhase('Waiting for place card…');
+
       await page
-        .waitForFunction(
-          (expectedPid) => {
-            const c = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || window.location.href;
-            return c.includes(expectedPid);
-          },
-          { timeout: 3000 },
-          placeId
-        )
+        .waitForSelector('#axDetails, .sc-place-details, a[href*="/place?place-id="]', { timeout: 14000 })
         .catch(() => {});
-    }
 
-    if (onPhase) onPhase('Extracting hours, phone & rating…');
-
-    // Wait briefly for dynamic hours / phone / rating blocks inside #axDetails
-    await page
-      .waitForFunction(
-        () => Boolean(document.querySelector('#axHours .sc-hours-row, #axDetails .sc-phone-number, .sc-ribbon-item.sc-rating')),
-        { timeout: 2000 }
-      )
-      .catch(() => {});
-    await new Promise((r) => setTimeout(r, 400));
-
-    const scraped = await page.evaluate(() => {
-      const phoneNode = document.querySelector('#axDetails .sc-phone-number');
-      let phone = phoneNode?.textContent?.trim() || null;
-      if (!phone) {
-        const telLink = document.querySelector('#axDetails a[href^="tel:"], a.sc-unified-action-row-item[href^="tel:"]');
-        const href = telLink?.getAttribute('href');
-        if (href && href.startsWith('tel:')) {
-          phone = decodeURIComponent(href.replace(/^tel:/i, '')).trim();
+      const hasDetailsInitially = await page.$('#axDetails, .sc-place-details');
+      if (!hasDetailsInitially) {
+        const placeLink = await page.$('a[href*="/place?place-id="]');
+        if (placeLink) {
+          await placeLink.click();
+          await page.waitForSelector('#axDetails, .sc-place-details', { timeout: 10000 }).catch(() => {});
         }
       }
 
-      const hourRows = Array.from(document.querySelectorAll('#axHours .sc-hours-row'))
-        .map((row) => {
-          const day = row.querySelector('.sc-day-range')?.textContent?.trim() || '';
-          const rawRange = row.querySelector('.sc-hours-range')?.textContent?.trim() || '';
-          const formattedRange = rawRange.replace(/(\d)(AM|PM)/gi, '$1 $2');
-          const combined = `${day} ${formattedRange}`.trim();
-          return combined || row.getAttribute('aria-label')?.trim() || '';
-        })
-        .filter(Boolean);
-
-      const openingState = document.querySelector('#axHours .sc-opening-state')?.textContent?.trim() || null;
-      const hoursContainerText = document.querySelector('#axHours')?.textContent?.trim() || '';
-
-      const ratingPctRaw = document.querySelector('.sc-ribbon-item.sc-rating .sc-value')?.textContent?.trim() || null;
-      const ratingCountRaw = document.querySelector('.sc-ribbon-item.sc-rating .sc-ribbon-header')?.textContent?.trim() || null;
-
-      let rating = null;
-      if (ratingPctRaw) {
-        const m = ratingPctRaw.match(/(\d{1,3})%/);
-        if (m) rating = parseInt(m[1], 10);
-      }
-      let ratingCount = null;
-      if (ratingCountRaw) {
-        const m = ratingCountRaw.match(/(\d+)/);
-        if (m) ratingCount = parseInt(m[1], 10);
+      // Ensure canonical matches requested placeId before extracting (prevents cross-branch leakage)
+      if (placeId && String(placeId).length > 5) {
+        await page
+          .waitForFunction(
+            (expectedPid) => {
+              const c = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || window.location.href;
+              return c.includes(expectedPid);
+            },
+            { timeout: 3500 },
+            placeId
+          )
+          .catch(() => {});
       }
 
-      const addrLines = Array.from(document.querySelectorAll('#axDetails .sc-address .mw-dir-label'))
-        .map((el) => el.textContent?.trim())
-        .filter(Boolean);
+      if (onPhase) onPhase('Extracting hours, phone & rating…');
 
-      const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || window.location.href;
-      const pidMatch = canonical.match(/place-id=([^&]+)/);
-      const resolvedPlaceId = pidMatch ? decodeURIComponent(pidMatch[1]) : null;
+      // Wait briefly for dynamic hours / phone / rating platters inside #axDetails
+      await page
+        .waitForFunction(
+          () => Boolean(document.querySelector('#axHours .sc-hours-row, #axDetails .sc-phone-number, .sc-ribbon-item.sc-rating, a.sc-poi-claim')),
+          { timeout: 2800 }
+        )
+        .catch(() => {});
+      await new Promise((r) => setTimeout(r, 450));
 
-      const cardTitle =
-        document.querySelector('.sc-header-title, .sc-place-title, header h1:not(.mw-header-title)')?.textContent?.trim() ||
-        document.querySelector('meta[property="og:title"]')?.getAttribute('content')?.trim() ||
-        null;
+      const scraped = await page.evaluate(() => {
+        const phoneNode = document.querySelector('#axDetails .sc-phone-number');
+        let phone = phoneNode?.textContent?.trim() || null;
+        if (!phone) {
+          const telLink = document.querySelector('#axDetails a[href^="tel:"], a.sc-unified-action-row-item[href^="tel:"]');
+          const href = telLink?.getAttribute('href');
+          if (href && href.startsWith('tel:')) {
+            phone = decodeURIComponent(href.replace(/^tel:/i, '')).trim();
+          }
+        }
 
-      const hasPlaceCard = Boolean(document.querySelector('#axDetails, .sc-place-details'));
+        const hourRows = Array.from(document.querySelectorAll('#axHours .sc-hours-row'))
+          .map((row) => {
+            const day = row.querySelector('.sc-day-range')?.textContent?.trim() || '';
+            const rawRange = row.querySelector('.sc-hours-range')?.textContent?.trim() || '';
+            const formattedRange = rawRange.replace(/(\d)(AM|PM)/gi, '$1 $2');
+            const combined = `${day} ${formattedRange}`.trim();
+            return combined || row.getAttribute('aria-label')?.trim() || '';
+          })
+          .filter(Boolean);
 
-      return {
-        hasPlaceCard,
-        cardTitle,
-        resolvedPlaceId,
-        resolvedUrl: canonical,
-        phone,
-        hourRows,
-        openingState,
-        hoursContainerText,
-        rating,
-        ratingCount,
-        address: addrLines.length > 0 ? addrLines.join(', ') : null,
-      };
-    });
+        const openingState = document.querySelector('#axHours .sc-opening-state')?.textContent?.trim() || null;
+        const hoursContainerText = document.querySelector('#axHours')?.textContent?.trim() || '';
 
-    // Strict canonical guard against wrong place bleeding in
+        const ratingPctRaw = document.querySelector('.sc-ribbon-item.sc-rating .sc-value')?.textContent?.trim() || null;
+        const ratingCountRaw = document.querySelector('.sc-ribbon-item.sc-rating .sc-ribbon-header')?.textContent?.trim() || null;
+
+        let rating = null;
+        if (ratingPctRaw) {
+          const m = ratingPctRaw.match(/(\d{1,3})%/);
+          if (m) rating = parseInt(m[1], 10);
+        }
+        let ratingCount = null;
+        if (ratingCountRaw) {
+          const m = ratingCountRaw.match(/(\d+)/);
+          if (m) ratingCount = parseInt(m[1], 10);
+        }
+
+        const addrLines = Array.from(document.querySelectorAll('#axDetails .sc-address .mw-dir-label'))
+          .map((el) => el.textContent?.trim())
+          .filter(Boolean);
+
+        const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || window.location.href;
+        const pidMatch = canonical.match(/place-id=([^&]+)/);
+        const resolvedPlaceId = pidMatch ? decodeURIComponent(pidMatch[1]) : null;
+
+        const cardTitle =
+          document.querySelector('.sc-header-title, .sc-place-title, header h1:not(.mw-header-title)')?.textContent?.trim() ||
+          document.querySelector('meta[property="og:title"]')?.getAttribute('content')?.trim() ||
+          null;
+
+        const hasDetailsEl = Boolean(document.querySelector('#axDetails, .sc-place-details'));
+        const hasPoiMarkers = Boolean(
+          resolvedPlaceId ||
+            document.querySelector('a.sc-poi-claim, #axHours .sc-hours-row, .sc-phone-number, .sc-ribbon-item.sc-rating')
+        );
+
+        return {
+          hasPlaceCard: hasDetailsEl && hasPoiMarkers,
+          isGenericPinOnly: hasDetailsEl && !hasPoiMarkers,
+          cardTitle,
+          resolvedPlaceId,
+          resolvedUrl: canonical,
+          phone,
+          hourRows,
+          openingState,
+          hoursContainerText,
+          rating,
+          ratingCount,
+          address: addrLines.length > 0 ? addrLines.join(', ') : null,
+        };
+      });
+
+      return scraped;
+    } finally {
+      if (tempBrowser) {
+        await tempBrowser.close().catch(() => {});
+      }
+    }
+  };
+
+  let scraped = null;
+  try {
+    try {
+      scraped = await attemptScrapeOnce();
+    } catch (firstErr) {
+      const isTimeoutOrDetach = /timeout|detached|ERR_/i.test(firstErr?.message || '');
+      if (!showWindow && isTimeoutOrDetach) {
+        // Rotate browser & session cleanly and retry once after brief cooldown
+        if (onPhase) onPhase('Rotating session & retrying…');
+        await closeSharedChrome();
+        await new Promise((r) => setTimeout(r, 2000));
+        scraped = await attemptScrapeOnce();
+      } else {
+        throw firstErr;
+      }
+    }
+
     if (placeId && scraped.resolvedPlaceId && scraped.resolvedPlaceId !== placeId) {
       throw new Error(`Canonical Place ID mismatch (expected ${placeId}, got ${scraped.resolvedPlaceId})`);
+    }
+
+    if (scraped.isGenericPinOnly || !scraped.hasPlaceCard) {
+      throw new Error('Could not resolve Apple Maps Place ID (dropped coordinate pin only)');
     }
 
     let hoursRaw = null;
@@ -526,16 +763,18 @@ async function scrapeAppleMapsPlaceCore(params, onPhase) {
       hoursRaw = 'Temporarily Closed';
     }
 
+    const finalPhone = scraped.phone || mapkitPhoneFallback || null;
+    const finalPlaceId = scraped.resolvedPlaceId || placeId || null;
     const durationMs = Date.now() - startedAt;
-    const hasAnyDetails = Boolean(hoursRaw || scraped.phone || scraped.rating != null);
+    const hasAnyDetails = Boolean(hoursRaw || finalPhone || scraped.rating != null);
 
     let savedOverride = null;
     if (pharmacyId && scraped.hasPlaceCard) {
       const overrideRecord = {
         id: pharmacyId,
-        appleMapPlaceId: scraped.resolvedPlaceId || placeId || undefined,
+        appleMapPlaceId: finalPlaceId || undefined,
         appleMapUrl: scraped.resolvedUrl || targetUrl,
-        phone: scraped.phone || undefined,
+        phone: finalPhone || undefined,
         hoursRaw: hoursRaw || undefined,
         rating: scraped.rating ?? undefined,
         ratingCount: scraped.ratingCount ?? undefined,
@@ -551,9 +790,9 @@ async function scrapeAppleMapsPlaceCore(params, onPhase) {
       success: scraped.hasPlaceCard,
       durationMs,
       url: scraped.resolvedUrl || targetUrl,
-      placeId: scraped.resolvedPlaceId || placeId || null,
+      placeId: finalPlaceId,
       cardTitle: scraped.cardTitle,
-      phone: scraped.phone,
+      phone: finalPhone,
       hoursRaw,
       hourRows: scraped.hourRows,
       openingState: scraped.openingState,
@@ -564,15 +803,10 @@ async function scrapeAppleMapsPlaceCore(params, onPhase) {
       savedOverride,
     };
   } catch (err) {
-    // If reusable browser crashed, tear it down cleanly so next attempt gets fresh Chrome
     if (!showWindow) {
       await closeSharedChrome();
     }
     throw err;
-  } finally {
-    if (tempBrowser) {
-      await tempBrowser.close().catch(() => {});
-    }
   }
 }
 
@@ -768,6 +1002,9 @@ async function runBatchWorker() {
           )
         );
 
+        if (resData.placeId && !item.placeId) {
+          item.placeId = resData.placeId;
+        }
         const foundSomething = Boolean(resData.hoursRaw || resData.phone || resData.rating != null);
         resultRecord = {
           status: resData.success ? (foundSomething ? 'updated' : 'no_details') : 'error',
@@ -1031,8 +1268,10 @@ app.post('/api/scraper/start', async (req, res) => {
     ? items.filter((item) => {
         const ov = overrides[item.id];
         const r = scraperState.results?.[item.id];
-        // Skip only if cleanly verified/scraped before (retry errors!)
-        return !ov && !(r && (r.status === 'updated' || r.status === 'no_details'));
+        // Retry errors even if an earlier override existed; otherwise skip cleanly completed records
+        if (r?.status === 'error') return true;
+        if (r && (r.status === 'updated' || r.status === 'no_details')) return false;
+        return !ov;
       })
     : items;
 

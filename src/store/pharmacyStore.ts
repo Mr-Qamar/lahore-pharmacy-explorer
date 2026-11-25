@@ -169,11 +169,22 @@ export const usePharmacyStore = create<PharmacyStore>()(
 
       applyScrapedOverrides: (overrides) =>
         set((state) => {
-          if (!overrides || Object.keys(overrides).length === 0) return state;
+          const ovMap = overrides || {};
           let changed = false;
           const next = state.pharmacies.map((p) => {
-            const ov = overrides[p.id];
-            if (!ov) return p;
+            const ov = ovMap[p.id];
+            if (!ov) {
+              // If localStorage had an old stale/false scraper mark that was repaired/removed on server, restore cleanly to pending
+              if (p.verifiedBy === 'apple_maps_scraper' && p.hoursStatus === 'UNKNOWN' && !p.phone && p.rating == null) {
+                changed = true;
+                return enrichPharmacyWithOperatingHours({
+                  ...p,
+                  verifiedBy: undefined,
+                  verificationStatus: 'UNVERIFIED',
+                });
+              }
+              return p;
+            }
             changed = true;
             const parsed = ov.hoursRaw ? parseOperatingHours(ov.hoursRaw) : null;
             return enrichPharmacyWithOperatingHours({

@@ -21,6 +21,16 @@ import type { Pharmacy, LahoreZone } from '../types';
 
 const COVERAGE_RADIUS_KM = 1.5;
 
+function extractPlaceId(place: mapkit.Place): string | undefined {
+  const p = place as unknown as { id?: string; _originalResult?: { id?: string } };
+  return p.id || p._originalResult?.id;
+}
+
+function extractPlacePhone(place: mapkit.Place): string | undefined {
+  const p = place as unknown as { telephone?: string; phoneNumber?: string };
+  return p.telephone || p.phoneNumber || undefined;
+}
+
 function extractPlaceHours(place: mapkit.Place): string | undefined {
   const p = place as unknown as {
     hours?: string | string[];
@@ -77,12 +87,12 @@ export function usePharmacySearch() {
             pharmacies.push(
               enrichPharmacyWithOperatingHours({
                 id: generateId('amk'),
-                appleMapPlaceId: (place as unknown as { _originalResult?: { id?: string } })._originalResult?.id,
+                appleMapPlaceId: extractPlaceId(place),
                 name: place.name || 'Unknown Pharmacy',
                 address: place.formattedAddress || '',
                 lat: coord.latitude,
                 lng: coord.longitude,
-                phone: (place as unknown as { phoneNumber?: string }).phoneNumber || undefined,
+                phone: extractPlacePhone(place),
                 hoursStatus: hoursText ? (/24\s*hour|24\/7/i.test(hoursText) ? 'VERIFIED_24_7' : 'REGULAR_HOURS') : 'UNKNOWN',
                 hoursRaw: hoursText,
                 hoursConfidence: hoursText ? 'medium' : 'low',
@@ -142,12 +152,12 @@ export function usePharmacySearch() {
               pharmacies.push(
                 enrichPharmacyWithOperatingHours({
                   id: generateId('poi'),
-                  appleMapPlaceId: (place as unknown as { _originalResult?: { id?: string } })._originalResult?.id,
+                  appleMapPlaceId: extractPlaceId(place),
                   name: place.name || 'Unknown Pharmacy',
                   address: place.formattedAddress || '',
                   lat: coord.latitude,
                   lng: coord.longitude,
-                  phone: (place as unknown as { phoneNumber?: string }).phoneNumber || undefined,
+                  phone: extractPlacePhone(place),
                   hoursStatus: hoursText ? (/24\s*hour|24\/7/i.test(hoursText) ? 'VERIFIED_24_7' : 'REGULAR_HOURS') : 'UNKNOWN',
                   hoursRaw: hoursText,
                   hoursConfidence: hoursText ? 'medium' : 'low',
@@ -362,12 +372,12 @@ export function usePharmacySearch() {
                   allFound.push(
                     enrichPharmacyWithOperatingHours({
                       id: generateId('poi'),
-                      appleMapPlaceId: (place as unknown as { _originalResult?: { id?: string } })._originalResult?.id,
+                      appleMapPlaceId: extractPlaceId(place),
                       name: place.name || 'Pharmacy',
                       address: place.formattedAddress || 'Lahore',
                       lat: coord.latitude,
                       lng: coord.longitude,
-                      phone: (place as unknown as { phoneNumber?: string }).phoneNumber,
+                      phone: extractPlacePhone(place),
                       hoursStatus: hoursText ? (/24\s*hour|24\/7/i.test(hoursText) ? 'VERIFIED_24_7' : 'REGULAR_HOURS') : 'UNKNOWN',
                       hoursRaw: hoursText,
                       hoursConfidence: hoursText ? 'medium' : 'low',
@@ -418,12 +428,12 @@ export function usePharmacySearch() {
                   allFound.push(
                     enrichPharmacyWithOperatingHours({
                       id: generateId('amk'),
-                      appleMapPlaceId: (place as unknown as { _originalResult?: { id?: string } })._originalResult?.id,
+                      appleMapPlaceId: extractPlaceId(place),
                       name: place.name || 'Pharmacy',
                       address: place.formattedAddress || 'Lahore',
                       lat: coord.latitude,
                       lng: coord.longitude,
-                      phone: (place as unknown as { phoneNumber?: string }).phoneNumber,
+                      phone: extractPlacePhone(place),
                       hoursStatus: hoursText ? (/24\s*hour|24\/7/i.test(hoursText) ? 'VERIFIED_24_7' : 'REGULAR_HOURS') : 'UNKNOWN',
                       hoursRaw: hoursText,
                       hoursConfidence: hoursText ? 'medium' : 'low',
@@ -518,12 +528,12 @@ export function usePharmacySearch() {
             results.push(
               enrichPharmacyWithOperatingHours({
                 id: generateId('amk'),
-                appleMapPlaceId: (place as unknown as { _originalResult?: { id?: string } })._originalResult?.id,
+                appleMapPlaceId: extractPlaceId(place),
                 name: place.name || 'Pharmacy',
                 address: place.formattedAddress || 'Lahore',
                 lat: coord.latitude,
                 lng: coord.longitude,
-                phone: (place as unknown as { phoneNumber?: string }).phoneNumber || undefined,
+                phone: extractPlacePhone(place),
                 hoursStatus: hoursText ? (/24\s*hour|24\/7/i.test(hoursText) ? 'VERIFIED_24_7' : 'REGULAR_HOURS') : 'UNKNOWN',
                 hoursRaw: hoursText,
                 hoursConfidence: hoursText ? 'medium' : 'low',

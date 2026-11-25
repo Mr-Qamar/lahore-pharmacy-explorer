@@ -354,11 +354,16 @@ export function PharmacyDetail() {
             }) || data.places[0];
 
             const raw = match as unknown as {
+              id?: string;
+              telephone?: string;
               _originalResult?: { id?: string };
             };
 
-            const discoveredPlaceId = raw._originalResult?.id;
+            const discoveredPlaceId = raw.id || raw._originalResult?.id;
             const updates: Partial<Pharmacy> = {};
+            if (raw.telephone && !pharmacy.phone) {
+              updates.phone = raw.telephone;
+            }
 
             if (discoveredPlaceId) {
               updates.appleMapPlaceId = discoveredPlaceId;

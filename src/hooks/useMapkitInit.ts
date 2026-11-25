@@ -52,7 +52,7 @@ export function useMapkitInit() {
       try {
         const ovRes = await fetch('/api/scraped-overrides');
         const ovData = await ovRes.json();
-        if (ovData?.overrides && Object.keys(ovData.overrides).length > 0) {
+        if (ovData?.overrides) {
           usePharmacyStore.getState().applyScrapedOverrides(ovData.overrides);
         }
       } catch {}

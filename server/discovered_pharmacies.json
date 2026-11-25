@@ -100,12 +100,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T11:33:52.584Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:19:19.135Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.472981%2C74.404247&name=Fazal%20Din%27s%20Pharma%20plus%20Lalik%20Jan%20chowk%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795433632584-pr9smp",
@@ -118,12 +120,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T11:33:52.584Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:19:24.416Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.450755%2C74.420754&name=Ans%20Medical%20Store%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795433632584-6lr21w",
@@ -172,12 +176,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T11:33:52.584Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:19:29.629Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.475256%2C74.402837&name=Mediocean%20Pharmacy%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795433632584-gmnfiq",
@@ -190,12 +196,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T11:33:52.584Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:19:35.166Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.463788%2C74.434907&name=Clinix%20Askari%2011%20Pharmacy%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795433632584-u9zbr1",
@@ -334,12 +342,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T11:33:53.722Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:19:41.015Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.460005%2C74.439414&name=Ahmed%20Medical%20Store%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795433633722-a5dvmi",
@@ -352,12 +362,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T11:33:53.722Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:19:47.036Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.433041%2C74.370363&name=Aban%20medical%20store%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795433633722-odvgvg",
@@ -442,12 +454,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T11:33:53.722Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:19:52.871Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.447153%2C74.361164&name=Pak%20madina%20medical%20store%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795433633722-kly4vd",
@@ -478,12 +492,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T11:33:53.722Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:19:58.506Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.475188%2C74.387466&name=Doctor%20Medical%20Store%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795433634778-xu8bkx",
@@ -496,12 +512,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T11:33:54.778Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:20:04.261Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.463461%2C74.385097&name=Fazal%20Din%27s%20Pharma%20Plus%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795433634778-2xvz5k",
@@ -568,12 +586,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:16:54.988Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:20:09.572Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.442246%2C74.394671&name=Health%20Mart%20plus%20pharmacy%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436214988-q8qidr",
@@ -686,7 +706,7 @@
   {
     "id": "amk-1795436216017-lu1kld",
     "name": "Mughal Medical Store",
-    "address": "Lahore, Pakistan",
+    "address": "Makki Masjid, Lahore, Pakistan",
     "lat": 31.447356,
     "lng": 74.387564,
     "hoursStatus": "UNKNOWN",
@@ -694,12 +714,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:16:56.017Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:20:14.931Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.447356%2C74.387564&name=Mughal%20Medical%20Store%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436216872-aqaafc",
@@ -748,12 +770,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:32.657Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:20:20.441Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.570588%2C74.304836&name=Pakistan%20Medicos%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436852657-ovfypl",
@@ -802,12 +826,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:32.657Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:20:26.260Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.562982%2C74.316707&name=Fazal%20Din%20and%20Sons%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436852657-9qo1nj",
@@ -820,17 +846,19 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:32.657Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:20:31.933Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.580449%2C74.30501&name=Munawar%20Pharmacy%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436852657-05qdud",
     "name": "Punjab University College of Pharmacy",
-    "address": "Mall Road, Lahore, Pakistan",
+    "address": "University of the Punjab - Allama Iqbal Campus, Lahore, Pakistan",
     "lat": 31.569515,
     "lng": 74.307483,
     "hoursStatus": "UNKNOWN",
@@ -838,12 +866,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:32.657Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:20:37.746Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.569515%2C74.307483&name=Punjab%20University%20College%20of%20Pharmacy%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436852657-dnsc4y",
@@ -856,12 +886,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:32.657Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:20:47.670Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.573597%2C74.322311&name=ZZ%20pharmacy%20%26%20General%20store%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436852657-bf2h8k",
@@ -946,12 +978,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:32.657Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:20:52.936Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.568616%2C74.322106&name=Zahid%20and%20Sons%20Pharmacy%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436852657-jtjqrq",
@@ -1000,12 +1034,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:32.657Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:20:58.306Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.555307%2C74.314112&name=Arslan%20medical%20pharmacy%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436852657-z70g5i",
@@ -1036,12 +1072,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:32.657Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:21:03.504Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.574298%2C74.312634&name=Hassan%20Medical%20Store%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436852657-9ei63q",
@@ -1108,12 +1146,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:34.211Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:21:09.589Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.565943%2C74.303377&name=Safi%20Medical%20store%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436854211-rx8q68",
@@ -1144,12 +1184,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:34.211Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:21:15.122Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.587505%2C74.299576&name=Chaudhry%20Medical%20Store%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436854211-y7pdhf",
@@ -1216,12 +1258,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:34.211Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:21:20.763Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.576685%2C74.313521&name=Life%20Medical%20Store%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436855442-08xdia",
@@ -1234,12 +1278,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:35.442Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:21:25.879Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.567342%2C74.329296&name=Mubarak%20Medicos%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436855442-udgxbm",
@@ -1252,12 +1298,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:35.442Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:21:31.513Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.578173%2C74.347895&name=Iqra%20Farid%20Pharma%20Plus%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436865953-uph3zm",
@@ -1288,12 +1336,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:45.953Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:21:36.709Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.547984%2C74.316054&name=SHUJA%20PHARMACY%20%2B%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436865953-palfq0",
@@ -1360,12 +1410,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:58.788Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:21:41.814Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.51983%2C74.343165&name=H%20Pharmacy%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436878788-3ufq5h",
@@ -1558,12 +1610,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:58.788Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:21:46.950Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.520026%2C74.321637&name=Punjab%20Pharmacy%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436878788-b99veq",
@@ -1576,12 +1630,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:58.788Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:21:54.079Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.501896%2C74.358669&name=Ali%20Pharmacy%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436878788-ilih49",
@@ -1648,12 +1704,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:58.788Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:21:59.735Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.532588%2C74.321331&name=Green%20Pharmacy%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436878788-mjchj2",
@@ -1666,12 +1724,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:58.788Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:22:05.431Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.511581%2C74.342894&name=Homeo%20Herbal%20Health%20Care%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436878788-0uk5di",
@@ -1702,12 +1762,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:58.788Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:22:10.931Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.53726%2C74.316406&name=Rehman%20Pharmacy%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436879987-ro0ho2",
@@ -1720,12 +1782,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:59.987Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:22:16.963Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.52851%2C74.32479&name=Mubashir%20Medical%20Store%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436879987-iy1yab",
@@ -1738,12 +1802,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:59.987Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:22:21.962Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.541384%2C74.360241&name=Pakistan%20Medical%20Store%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436879987-z4gz81",
@@ -1756,12 +1822,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:59.987Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:22:27.335Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.508154%2C74.355471&name=Punjab%20Employees%20Social%20Security%20Institution%20Medical%20Center%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436879987-9ux4e6",
@@ -1774,12 +1842,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:59.987Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:22:32.740Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.526425%2C74.317182&name=Kalsoom%20Medical%20Store%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436879987-cur2kg",
@@ -1810,12 +1880,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:28:01.602Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:22:38.072Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.525074%2C74.356644&name=Jagranvi%20House%20-%20%D8%AC%DA%AF%D8%B1%D8%A7%D9%86%D9%88%DB%8C%20%D8%AF%D9%88%D8%A7%D8%AE%D8%A7%D9%86%DB%81%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436881602-0si5h2",
@@ -1990,12 +2062,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:28:08.819Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:22:43.589Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "model_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.488856%2C74.32653&name=Fazal%20Din%27s%20Pharma%20Plus%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436888819-e5s4b0",
@@ -2062,12 +2136,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:28:09.952Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:22:48.822Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.464688%2C74.332438&name=Asif%20Medical%20Store%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436889952-sgk10e",
@@ -2080,12 +2156,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:28:09.952Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:22:54.145Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.467788%2C74.329328&name=Muzammil%20Medical%20Store%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436889952-pzh3vs",
@@ -2098,12 +2176,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:28:09.952Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:22:59.320Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.515046%2C74.30183&name=Noor%20Medical%20Store%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436889952-aen7yg",
@@ -2116,12 +2196,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:28:09.952Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:23:04.387Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.469066%2C74.329152&name=Sardar%20Medical%20Store%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436889952-v7ezsf",
@@ -2170,12 +2252,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:28:11.384Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:23:09.452Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.469357%2C74.298219&name=Alchemist%20Pharmacy%20Allah%20Hoo%20Chowk%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436898653-769c3d",
@@ -2224,12 +2308,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:28:18.653Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:23:14.680Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.459151%2C74.244878&name=Bashir%20Sons%20Pharmacy%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436898653-j9iad3",
@@ -2242,12 +2328,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:28:18.653Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:53:54.343Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IB5F2ACE3C87D8A0D",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "IB5F2ACE3C87D8A0D",
+    "phone": "+92 339 2177177",
+    "hoursRaw": "Every Day, Open 24 Hours"
   },
   {
     "id": "amk-1795436898653-wg5z4m",
@@ -2458,12 +2549,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:28:18.654Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:29:40.842Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.468218%2C74.273009&name=Al-Noor%20Pharmacy%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436898654-ntvty6",
@@ -2476,12 +2569,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:28:18.654Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:29:45.746Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.4613858%2C74.274686&name=Servaid%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436899546-e6un01",
@@ -2548,12 +2643,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:28:19.546Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:29:50.575Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.478044%2C74.239949&name=Shabir%20Medical%20Store%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436899546-8zblml",
@@ -2566,12 +2663,14 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:28:19.546Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T14:29:56.128Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "johar_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.46982%2C74.27337&name=Ammar%20Medical%20Store%20Lahore",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436899546-a80hmj",
@@ -4914,7 +5013,7 @@
     "isBestPharmacy": false
   },
   {
-    "id": "amk-test-mahmood",
+    "id": "amk-ID04ED90C94A9AF44",
     "appleMapPlaceId": "ID04ED90C94A9AF44",
     "name": "Mahmood Pharmacy",
     "address": "Johar Avenue, Lahore, Pakistan",
@@ -4925,12 +5024,18 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:01.772Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T12:55:57.392Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?place-id=ID04ED90C94A9AF44",
+    "phone": "+92 321 4264000",
+    "hoursRaw": "Every Day 7:00 AM – 2:00 AM",
+    "rating": 100,
+    "ratingCount": 1,
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437001772-cdltiu",
@@ -8166,12 +8271,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_POI",
     "discoveredAt": "2026-11-12T13:51:20.345Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-25T14:14:43.139Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I227CE8FBB388D8A0",
+    "phone": "+92 314 0172006",
+    "hoursRaw": "Mon – Sat 9:00 AM – 5:00 PM · Sunday 10:00 AM – 5:00 PM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795441567375-25knu9",

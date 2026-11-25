@@ -54,7 +54,7 @@ interface ScraperStore {
   initialized: boolean;
   sseConnected: boolean;
   status: 'idle' | 'running' | 'paused' | 'completed';
-  mode: 'whole' | 'multi' | 'retry_failed';
+  mode: 'whole' | 'multi' | 'retry_failed' | 'retry_no_info' | 'missing_ids';
   queueIds: string[];
   currentIndex: number;
   currentItem: ScraperCurrentItem | null;
@@ -74,7 +74,7 @@ interface ScraperStore {
 
   startScrape: (
     pharmacies: Pharmacy[],
-    mode: 'whole' | 'multi' | 'retry_failed',
+    mode: 'whole' | 'multi' | 'retry_failed' | 'retry_no_info' | 'missing_ids',
     skipAlreadyScraped: boolean
   ) => Promise<void>;
   pauseScrape: () => Promise<void>;

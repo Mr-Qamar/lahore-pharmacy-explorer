@@ -236,6 +236,12 @@ export function ScraperWorkspace() {
     startScrape(failedList, 'retry_failed', false);
   };
 
+  const handleRetryNoInfo = () => {
+    const noInfoList = pharmacies.filter((p) => getEffectiveStatus(p) === 'no_details');
+    if (noInfoList.length === 0) return;
+    startScrape(noInfoList, 'retry_no_info', false);
+  };
+
   const handleWipeAll = async () => {
     setIsWiping(true);
     await wipeAllDetails();
@@ -371,10 +377,22 @@ export function ScraperWorkspace() {
                   <button
                     type="button"
                     onClick={handleRetryFailed}
-                    className="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
+                    className="px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
                   >
                     <RotateCcw size={13} />
-                    <span>Retry Failed ({globalCounts.error})</span>
+                    <span>Retry Errors ({globalCounts.error})</span>
+                  </button>
+                )}
+
+                {globalCounts.noDetails > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleRetryNoInfo}
+                    className="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
+                    title="Re-scrape only pharmacies currently marked 'No Info' (preserves all Found Info)"
+                  >
+                    <RotateCcw size={13} />
+                    <span>Re-Check No Info ({globalCounts.noDetails})</span>
                   </button>
                 )}
               </>
