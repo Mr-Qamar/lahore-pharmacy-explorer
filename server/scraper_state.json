@@ -1,0 +1,47 @@
+{
+  "status": "idle",
+  "mode": "whole",
+  "jobStartedAt": null,
+  "lastActivityAt": "2026-11-25T12:04:15.774Z",
+  "delayMs": 1200,
+  "stealthJitter": true,
+  "queue": [],
+  "currentIndex": 0,
+  "currentItem": null,
+  "results": {
+    "amk-test-servaid": {
+      "status": "updated",
+      "durationMs": 4414,
+      "phone": "+92 304 1409409",
+      "hoursRaw": "Every Day 9:00 AM – 2:00 AM",
+      "rating": 99,
+      "ratingCount": 5,
+      "address": "Lahore, Pakistan",
+      "placeId": "IF53D183C8F0EBCD3",
+      "scrapedAt": "2026-11-25T12:04:15.751Z"
+    },
+    "amk-test-mahmood": {
+      "status": "updated",
+      "durationMs": 1451,
+      "phone": "+92 321 4264000",
+      "hoursRaw": "Every Day 7:00 AM – 2:00 AM",
+      "rating": 100,
+      "ratingCount": 1,
+      "address": "Johar Avenue, Lahore, Pakistan",
+      "placeId": "ID04ED90C94A9AF44",
+      "scrapedAt": "2026-11-25T12:04:10.036Z"
+    },
+    "amk-test-hanan": {
+      "status": "updated",
+      "durationMs": 5406,
+      "phone": "+92 306 4449369",
+      "hoursRaw": "Mon – Sat 10:00 AM – 10:00 PM · Sunday 2:00 PM – 7:00 PM",
+      "rating": null,
+      "ratingCount": null,
+      "address": "Anarkali Road, Lahore, Pakistan",
+      "placeId": "I62660F0A2E6A225",
+      "scrapedAt": "2026-11-25T12:04:15.589Z"
+    }
+  },
+  "logs": []
+}

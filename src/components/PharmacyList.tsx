@@ -75,11 +75,13 @@ export function PharmacyList() {
                   {catConfig.badge}
                 </span>
 
-                {/* Rating badge */}
-                <span className="text-[9px] text-slate-200 font-medium flex items-center gap-0.5 bg-[#1c2438] px-1.5 py-0.5 rounded border border-[#2a3754]">
-                  <span>👍</span>
-                  <span>{pharmacy.rating || 100}%</span>
-                </span>
+                {/* Rating badge (only if real rating exists) */}
+                {pharmacy.rating != null && (
+                  <span className="text-[9px] text-slate-200 font-medium flex items-center gap-0.5 bg-[#1c2438] px-1.5 py-0.5 rounded border border-[#2a3754]">
+                    <span>👍</span>
+                    <span>{pharmacy.rating}%</span>
+                  </span>
+                )}
 
                 {/* Timing cues */}
                 {pharmacy.hoursRaw && (

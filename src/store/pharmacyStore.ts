@@ -39,6 +39,7 @@ interface PharmacyStore {
   filter: PharmacyFilter;
 
   // ── UI ───────────────────────────────────────────────────────
+  activeView: 'map' | 'scraper';
   sidebarTab: 'filters' | 'list' | 'analysis' | 'import';
   showPharmacyDetail: boolean;
   coverageMode: 'all' | '247_only';
@@ -47,6 +48,7 @@ interface PharmacyStore {
   addPharmacies: (pharmacies: Pharmacy[]) => void;
   updatePharmacy: (id: string, updates: Partial<Pharmacy>) => void;
   applyScrapedOverrides: (overrides: Record<string, Partial<Pharmacy>>) => void;
+  wipeAllPharmacyDetails: () => void;
   removePharmacy: (id: string) => void;
   setPharmacies: (pharmacies: Pharmacy[]) => void;
   selectPharmacy: (id: string | null) => void;
@@ -67,6 +69,7 @@ interface PharmacyStore {
   resetFilter: () => void;
 
   // ── Actions: UI ──────────────────────────────────────────────
+  setActiveView: (view: 'map' | 'scraper') => void;
   setSidebarTab: (tab: PharmacyStore['sidebarTab']) => void;
   setShowPharmacyDetail: (val: boolean) => void;
   setCoverageMode: (mode: 'all' | '247_only') => void;
@@ -119,6 +122,7 @@ export const usePharmacyStore = create<PharmacyStore>()(
       addModalCoords: null,
       showAppleKeyModal: false,
       filter: DEFAULT_FILTER,
+      activeView: 'map',
       sidebarTab: 'filters',
       showPharmacyDetail: false,
       coverageMode: 'all',
@@ -188,6 +192,30 @@ export const usePharmacyStore = create<PharmacyStore>()(
           });
           return changed ? { pharmacies: next } : state;
         }),
+
+      wipeAllPharmacyDetails: () =>
+        set((state) => ({
+          pharmacies: state.pharmacies.map((p) =>
+            enrichPharmacyWithOperatingHours({
+              ...p,
+              phone: undefined,
+              hoursRaw: undefined,
+              hoursStatus: 'UNKNOWN',
+              hoursConfidence: 'low',
+              operatingCategory: 'unknown',
+              dailyHoursDuration: 0,
+              openTimeMinutes: undefined,
+              closeTimeMinutes: undefined,
+              rating: undefined,
+              ratingCount: undefined,
+              verificationStatus: 'UNVERIFIED',
+              verifiedBy: undefined,
+              verifiedAt: undefined,
+              isBestPharmacy: false,
+              lastUpdated: new Date().toISOString(),
+            })
+          ),
+        })),
 
       removePharmacy: (id) =>
         set((state) => ({
@@ -284,6 +312,7 @@ export const usePharmacyStore = create<PharmacyStore>()(
       resetFilter: () => set({ filter: DEFAULT_FILTER }),
 
       setSidebarTab: (tab) => set({ sidebarTab: tab }),
+      setActiveView: (view) => set({ activeView: view }),
       setShowPharmacyDetail: (val) => set({ showPharmacyDetail: val }),
       setCoverageMode: (mode) => set({ coverageMode: mode }),
 
@@ -370,7 +399,7 @@ export const usePharmacyStore = create<PharmacyStore>()(
       },
     }),
     {
-      name: 'lahore-pharmacy-store-v21',
+      name: 'lahore-pharmacy-store-v22',
       // Don't persist transient UI state or set objects
       partialize: (state) => ({
         pharmacies: state.pharmacies,
@@ -392,84 +421,15 @@ export const usePharmacyStore = create<PharmacyStore>()(
           state.mapSettings.selectedPharmacyIds = new Set(
             (state.mapSettings.selectedPharmacyIds as unknown as string[]) || []
           );
-          
-          // Strict 1-to-1 Apple Maps Verified Directory keyed by unique Place ID
-          const VERIFIED_APPLE_PLACE_IDS: Record<string, Partial<Pharmacy>> = {
-            // Servaid Pharmacy Johar Town (Verified from Apple Maps URL)
-            'IF53D183C8F0EBCD3': {
-              name: 'Servaid Pharmacy',
-              address: 'Johar Town, Lahore, Pakistan',
-              lat: 31.461621,
-              lng: 74.269461,
-              hoursRaw: 'Every Day 9:00 AM – 2:00 AM',
-              hoursStatus: 'REGULAR_HOURS',
-              operatingCategory: '20_hours',
-              dailyHoursDuration: 17,
-              openTimeMinutes: 540,
-              closeTimeMinutes: 120,
-              phone: '+92 304 1409409',
-              rating: 100,
-              ratingCount: 1,
-              verificationStatus: 'VERIFIED',
-            },
-            // Mahmood Pharmacy Johar Avenue (Verified from Apple Maps URL)
-            'ID04ED90C94A9AF44': {
-              name: 'Mahmood Pharmacy',
-              address: 'Johar Avenue, Lahore, Pakistan',
-              lat: 31.375015,
-              lng: 74.174058,
-              hoursRaw: 'Every Day 7:00 AM – 2:00 AM',
-              hoursStatus: 'REGULAR_HOURS',
-              operatingCategory: '20_hours',
-              dailyHoursDuration: 19,
-              openTimeMinutes: 420,
-              closeTimeMinutes: 120,
-              phone: '+92 321 4264000',
-              rating: 100,
-              ratingCount: 1,
-              verificationStatus: 'VERIFIED',
-            },
-            // Bashir Sons Pharmacy Ameer Chowk (Verified from Apple Maps URL)
-            'IA2563F610CA26627': {
-              name: 'Bashir Sons Pharmacy (Ameer Chowk)',
-              address: 'College Road, near Cakes & Bakes, Ameer Chowk, Lahore',
-              lat: 31.432020,
-              lng: 74.288650,
-              hoursRaw: 'Every Day 7:00 AM – 2:00 AM',
-              hoursStatus: 'REGULAR_HOURS',
-              operatingCategory: '20_hours',
-              dailyHoursDuration: 19,
-              openTimeMinutes: 420,
-              closeTimeMinutes: 120,
-              phone: '+92 300 8370571',
-              rating: 100,
-              ratingCount: 1,
-              verificationStatus: 'VERIFIED',
-              isBestPharmacy: true,
-            },
-          };
 
           const sampleMap = new Map(SAMPLE_PHARMACIES.map((p) => [p.id, p]));
           state.pharmacies = state.pharmacies.map((p) => {
-            const pid = p.appleMapPlaceId || '';
-            const internalPid = p.id.replace('amk-', '');
-            
-            // 1. Strict Place ID match takes absolute precedence
-            const verified = VERIFIED_APPLE_PLACE_IDS[pid] || VERIFIED_APPLE_PLACE_IDS[internalPid];
-            if (verified) {
-              return enrichPharmacyWithOperatingHours({
-                ...p,
-                ...verified,
-                appleMapPlaceId: pid || internalPid,
-              });
-            }
-
-            // 1.5 Preserve user-scraped authentic Apple Maps records across reloads
+            // Preserve authentic user-scraped Apple Maps records across reloads
             if (p.verifiedBy === 'apple_maps_scraper') {
               return enrichPharmacyWithOperatingHours(p);
             }
 
-            // 2. Sample map matching: if sampleData has no phone, purge old cached phone!
+            // Sample map matching: keep authentic coordinates/zones & never re-inject old dummy phone/rating
             const updated = sampleMap.get(p.id);
             if (updated) {
               return enrichPharmacyWithOperatingHours({
@@ -477,7 +437,7 @@ export const usePharmacyStore = create<PharmacyStore>()(
                 zone: updated.zone,
                 hoursStatus: updated.hoursStatus,
                 hoursRaw: updated.hoursRaw,
-                phone: updated.phone, // Strictly respect updated.phone (purges reused hotlines)
+                phone: updated.phone,
                 appleMapPlaceId: updated.appleMapPlaceId || p.appleMapPlaceId,
                 lat: updated.lat || p.lat,
                 lng: updated.lng || p.lng,
@@ -485,8 +445,8 @@ export const usePharmacyStore = create<PharmacyStore>()(
                 dailyHoursDuration: updated.dailyHoursDuration,
                 openTimeMinutes: updated.openTimeMinutes,
                 closeTimeMinutes: updated.closeTimeMinutes,
-                rating: updated.rating ?? p.rating ?? 100,
-                ratingCount: updated.ratingCount ?? p.ratingCount ?? 1,
+                rating: updated.rating,
+                ratingCount: updated.ratingCount,
                 verificationStatus: updated.verificationStatus,
               });
             }
@@ -495,15 +455,9 @@ export const usePharmacyStore = create<PharmacyStore>()(
               return enrichPharmacyWithOperatingHours({
                 ...p,
                 zone: p.lat >= 31.430 ? 'green_town' : 'bagrian',
-                rating: p.rating ?? 100,
-                ratingCount: p.ratingCount ?? 1,
               });
             }
-            return enrichPharmacyWithOperatingHours({
-              ...p,
-              rating: p.rating ?? 100,
-              ratingCount: p.ratingCount ?? 1,
-            });
+            return enrichPharmacyWithOperatingHours(p);
           });
           const existingIds = new Set(state.pharmacies.map((p) => p.id));
           const missing = SAMPLE_PHARMACIES.filter((p) => !existingIds.has(p.id)).map(

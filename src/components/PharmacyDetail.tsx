@@ -183,10 +183,8 @@ export function PharmacyDetail() {
   const opInfo = getPharmacyOperatingInfo(pharmacy);
   const isOpen = opInfo.isOpenNow === true;
   const isClosed = opInfo.isOpenNow === false;
-  const isScrapedRecord = pharmacy.verifiedBy === 'apple_maps_scraper';
-  const hasRealRating = pharmacy.rating != null;
-  const ratingValue = hasRealRating ? pharmacy.rating! : (isScrapedRecord ? 0 : 100);
-  const ratingCount = pharmacy.ratingCount != null ? pharmacy.ratingCount : (isScrapedRecord ? 0 : 1);
+  const ratingValue = pharmacy.rating ?? 0;
+  const ratingCount = pharmacy.ratingCount ?? 0;
 
   // 1.5 km coverage circle active state
   const isGlobalOn = mapSettings.showCoverageCircles && mapSettings.coverageCircleMode === 'all';
@@ -485,8 +483,8 @@ export function PharmacyDetail() {
       notes: pharmacy.notes,
       verificationStatus: pharmacy.verificationStatus,
       isBestPharmacy: pharmacy.isBestPharmacy,
-      rating: pharmacy.rating || 100,
-      ratingCount: pharmacy.ratingCount || 1,
+      rating: pharmacy.rating,
+      ratingCount: pharmacy.ratingCount,
     });
     setEditing(true);
     setShowMoreMenu(false);

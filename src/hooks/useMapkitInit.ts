@@ -39,25 +39,24 @@ export function useMapkitInit() {
       }
     };
 
-    // Load dynamically discovered pharmacies safely on startup
-    fetch('/api/discovered-pharmacies')
-      .then((r) => r.json())
-      .then((data) => {
-        if (Array.isArray(data?.pharmacies) && data.pharmacies.length > 0) {
-          usePharmacyStore.getState().addPharmacies(data.pharmacies);
+    // Load dynamically discovered pharmacies first, then apply persisted scraped Apple Maps overrides
+    (async () => {
+      try {
+        const discRes = await fetch('/api/discovered-pharmacies');
+        const discData = await discRes.json();
+        if (Array.isArray(discData?.pharmacies) && discData.pharmacies.length > 0) {
+          usePharmacyStore.getState().addPharmacies(discData.pharmacies);
         }
-      })
-      .catch(() => {});
+      } catch {}
 
-    // Hydrate persisted scraped Apple Maps overrides on startup
-    fetch('/api/scraped-overrides')
-      .then((r) => r.json())
-      .then((data) => {
-        if (data?.overrides && Object.keys(data.overrides).length > 0) {
-          usePharmacyStore.getState().applyScrapedOverrides(data.overrides);
+      try {
+        const ovRes = await fetch('/api/scraped-overrides');
+        const ovData = await ovRes.json();
+        if (ovData?.overrides && Object.keys(ovData.overrides).length > 0) {
+          usePharmacyStore.getState().applyScrapedOverrides(ovData.overrides);
         }
-      })
-      .catch(() => {});
+      } catch {}
+    })();
 
     // Only switch to Apple Maps automatically once BOTH token & Apple SDK are loaded
     fetch('/api/map-token')

@@ -238,7 +238,14 @@ app.post('/api/save-discovered-pharmacies', (req, res) => {
 });
 
 const SCRAPED_OVERRIDES_PATH = path.resolve(__dirname, 'scraped_overrides.json');
+const SCRAPER_STATE_PATH = path.resolve(__dirname, 'scraper_state.json');
 const CHROME_EXECUTABLE_PATH = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+
+function atomicWriteJson(filePath, data) {
+  const tmpPath = `${filePath}.tmp`;
+  fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), 'utf8');
+  fs.renameSync(tmpPath, filePath);
+}
 
 function loadScrapedOverrides() {
   if (!fs.existsSync(SCRAPED_OVERRIDES_PATH)) return {};
@@ -250,16 +257,17 @@ function loadScrapedOverrides() {
 }
 
 function saveScrapedOverride(pharmacyId, data) {
-  if (!pharmacyId) return;
+  if (!pharmacyId) return null;
   const overrides = loadScrapedOverrides();
-  overrides[pharmacyId] = {
+  const nextRecord = {
     ...overrides[pharmacyId],
     ...data,
     scrapedAt: new Date().toISOString(),
   };
-  fs.writeFileSync(SCRAPED_OVERRIDES_PATH, JSON.stringify(overrides, null, 2), 'utf8');
+  overrides[pharmacyId] = nextRecord;
+  atomicWriteJson(SCRAPED_OVERRIDES_PATH, overrides);
 
-  // Also update matching entry inside discovered_pharmacies.json if present
+  // Also keep discovered_pharmacies.json in sync if present
   const discoveredPath = path.resolve(__dirname, 'discovered_pharmacies.json');
   if (fs.existsSync(discoveredPath)) {
     try {
@@ -273,72 +281,128 @@ function saveScrapedOverride(pharmacyId, data) {
         return p;
       });
       if (changed) {
-        fs.writeFileSync(discoveredPath, JSON.stringify(updated, null, 2), 'utf8');
+        atomicWriteJson(discoveredPath, updated);
       }
     } catch {}
   }
+  return nextRecord;
+}
+
+// ── Reusable Warm Chrome Pool & Mutex ──────────────────────────────────────
+let sharedBrowser = null;
+let sharedPage = null;
+let sharedScrapeCount = 0;
+let chromeLockChain = Promise.resolve();
+
+function withChromeLock(fn) {
+  const next = chromeLockChain.then(fn, fn);
+  chromeLockChain = next.catch(() => {});
+  return next;
+}
+
+async function closeSharedChrome() {
+  try {
+    if (sharedPage && !sharedPage.isClosed()) {
+      await sharedPage.close().catch(() => {});
+    }
+  } catch {}
+  sharedPage = null;
+  try {
+    if (sharedBrowser) {
+      await sharedBrowser.close().catch(() => {});
+    }
+  } catch {}
+  sharedBrowser = null;
+  sharedScrapeCount = 0;
+}
+
+async function getReusablePage() {
+  // Recycle Chrome cleanly every 45 places so long batch runs never leak RAM
+  if (sharedScrapeCount >= 45 || (sharedBrowser && !sharedBrowser.connected)) {
+    await closeSharedChrome();
+  }
+
+  if (!sharedBrowser) {
+    sharedBrowser = await puppeteer.launch({
+      executablePath: CHROME_EXECUTABLE_PATH,
+      headless: true,
+      args: ['--no-sandbox', '--disable-setuid-sandbox', '--window-size=1100,820'],
+    });
+  }
+
+  if (!sharedPage || sharedPage.isClosed()) {
+    sharedPage = await sharedBrowser.newPage();
+    await sharedPage.setViewport({ width: 1100, height: 820 });
+    await sharedPage.setUserAgent(
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
+    );
+    await sharedPage.setRequestInterception(true);
+    sharedPage.on('request', (req) => {
+      const type = req.resourceType();
+      // Abort heavy map-tile images/fonts/media to keep loading ~1.3s without breaking Apple Maps JS/API
+      if (type === 'image' || type === 'media' || type === 'font') {
+        req.abort();
+      } else {
+        req.continue();
+      }
+    });
+  }
+
+  sharedScrapeCount++;
+  return sharedPage;
+}
+
+function buildAppleMapsTargetUrl({ url, placeId, name, address, lat, lng }) {
+  if (url) return url;
+  if (placeId && String(placeId).length > 5) {
+    const addr = encodeURIComponent(address || 'Lahore, Pakistan');
+    const n = encodeURIComponent(name || '');
+    return `https://maps.apple.com/place?place-id=${encodeURIComponent(placeId)}&address=${addr}&coordinate=${lat}%2C${lng}&name=${n}`;
+  }
+  const q = encodeURIComponent(`${name || ''} Lahore`);
+  return `https://maps.apple.com/?q=${q}&ll=${lat},${lng}&z=17`;
 }
 
 /**
- * Get persisted scraped pharmacy overrides (phone, hours, ratings fetched from Apple Maps)
+ * Core Apple Maps Chrome DOM scraper.
+ * Reuses shared headless Chrome by default for batch speed (~1.3s/place),
+ * or launches a visible Chrome window when showWindow=true.
  */
-app.get('/api/scraped-overrides', (req, res) => {
-  return res.json({ overrides: loadScrapedOverrides() });
-});
-
-/**
- * Scrape real pharmacy info by opening Apple Maps in Google Chrome,
- * waiting for the place card to render, extracting hours/phone/ratings/address,
- * closing Apple Maps, and returning the extracted record.
- */
-app.post('/api/scrape-apple-maps-place', async (req, res) => {
-  const { pharmacyId, url: providedUrl, placeId, name, address, lat, lng, showWindow } = req.body || {};
-
-  if (!providedUrl && !placeId && (!name || lat == null || lng == null)) {
-    return res.status(400).json({ error: 'url, placeId, or pharmacy coordinates/name required' });
-  }
-
-  let targetUrl = providedUrl;
-  if (!targetUrl) {
-    if (placeId && String(placeId).length > 5) {
-      const addr = encodeURIComponent(address || 'Lahore, Pakistan');
-      const n = encodeURIComponent(name || '');
-      targetUrl = `https://maps.apple.com/place?place-id=${encodeURIComponent(placeId)}&address=${addr}&coordinate=${lat}%2C${lng}&name=${n}`;
-    } else {
-      const q = encodeURIComponent(`${name} Lahore`);
-      targetUrl = `https://maps.apple.com/?q=${q}&ll=${lat},${lng}&z=17`;
-    }
-  }
-
-  let browser = null;
+async function scrapeAppleMapsPlaceCore(params, onPhase) {
+  const { pharmacyId, placeId, name, showWindow = false } = params;
+  const targetUrl = buildAppleMapsTargetUrl(params);
   const startedAt = Date.now();
-  console.log(`[${new Date().toISOString()}] 🌐 Opening Apple Maps in Chrome for: ${name || placeId} -> ${targetUrl}`);
+
+  let tempBrowser = null;
+  let page = null;
 
   try {
-    browser = await puppeteer.launch({
-      executablePath: CHROME_EXECUTABLE_PATH,
-      headless: showWindow ? false : true,
-      args: [
-        '--no-sandbox',
-        '--disable-setuid-sandbox',
-        '--window-size=1100,820',
-      ],
-    });
+    if (onPhase) onPhase('Opening Apple Maps…');
 
-    const page = await browser.newPage();
-    await page.setViewport({ width: 1100, height: 820 });
-    await page.setUserAgent(
-      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
-    );
+    if (showWindow) {
+      tempBrowser = await puppeteer.launch({
+        executablePath: CHROME_EXECUTABLE_PATH,
+        headless: false,
+        args: ['--no-sandbox', '--disable-setuid-sandbox', '--window-size=1100,820'],
+      });
+      page = await tempBrowser.newPage();
+      await page.setViewport({ width: 1100, height: 820 });
+      await page.setUserAgent(
+        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
+      );
+    } else {
+      page = await getReusablePage();
+    }
 
-    await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 20000 });
+    await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 22000 });
 
-    // Wait for either place details card (#axDetails) OR search result list link if opened via ?q=
+    if (onPhase) onPhase('Waiting for place card…');
+
+    // Wait for place details card OR search results list when using ?q=...
     await page
       .waitForSelector('#axDetails, .sc-place-details, a[href*="/place?place-id="]', { timeout: 14000 })
       .catch(() => {});
 
-    // If a search results list opened instead of the place card directly, click the first matching place link
     const hasDetailsInitially = await page.$('#axDetails, .sc-place-details');
     if (!hasDetailsInitially) {
       const placeLink = await page.$('a[href*="/place?place-id="]');
@@ -348,17 +412,32 @@ app.post('/api/scrape-apple-maps-place', async (req, res) => {
       }
     }
 
-    // Wait briefly so dynamic hours and ratings platter blocks finish rendering inside the card
+    // If placeId was specified, ensure canonical matches before extracting (zero cross-contamination)
+    if (placeId && String(placeId).length > 5) {
+      await page
+        .waitForFunction(
+          (expectedPid) => {
+            const c = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || window.location.href;
+            return c.includes(expectedPid);
+          },
+          { timeout: 3000 },
+          placeId
+        )
+        .catch(() => {});
+    }
+
+    if (onPhase) onPhase('Extracting hours, phone & rating…');
+
+    // Wait briefly for dynamic hours / phone / rating blocks inside #axDetails
     await page
       .waitForFunction(
-        () => Boolean(document.querySelector('#axHours, #axDetails .sc-phone-number, .sc-ribbon-item.sc-rating')),
-        { timeout: 3500 }
+        () => Boolean(document.querySelector('#axHours .sc-hours-row, #axDetails .sc-phone-number, .sc-ribbon-item.sc-rating')),
+        { timeout: 2000 }
       )
       .catch(() => {});
-    await new Promise((r) => setTimeout(r, 800));
+    await new Promise((r) => setTimeout(r, 400));
 
     const scraped = await page.evaluate(() => {
-      // Exact phone number
       const phoneNode = document.querySelector('#axDetails .sc-phone-number');
       let phone = phoneNode?.textContent?.trim() || null;
       if (!phone) {
@@ -369,20 +448,19 @@ app.post('/api/scrape-apple-maps-place', async (req, res) => {
         }
       }
 
-      // Hours rows inside #axHours
-      const hourRows = Array.from(document.querySelectorAll('#axHours .sc-hours-row')).map((row) => {
-        const day = row.querySelector('.sc-day-range')?.textContent?.trim() || '';
-        const rawRange = row.querySelector('.sc-hours-range')?.textContent?.trim() || '';
-        // Normalize spacing like "9:00AM" -> "9:00 AM"
-        const formattedRange = rawRange.replace(/(\d)(AM|PM)/gi, '$1 $2');
-        const combined = `${day} ${formattedRange}`.trim();
-        return combined || row.getAttribute('aria-label')?.trim() || '';
-      }).filter(Boolean);
+      const hourRows = Array.from(document.querySelectorAll('#axHours .sc-hours-row'))
+        .map((row) => {
+          const day = row.querySelector('.sc-day-range')?.textContent?.trim() || '';
+          const rawRange = row.querySelector('.sc-hours-range')?.textContent?.trim() || '';
+          const formattedRange = rawRange.replace(/(\d)(AM|PM)/gi, '$1 $2');
+          const combined = `${day} ${formattedRange}`.trim();
+          return combined || row.getAttribute('aria-label')?.trim() || '';
+        })
+        .filter(Boolean);
 
       const openingState = document.querySelector('#axHours .sc-opening-state')?.textContent?.trim() || null;
       const hoursContainerText = document.querySelector('#axHours')?.textContent?.trim() || '';
 
-      // Place rating (only real published rating; null if none published)
       const ratingPctRaw = document.querySelector('.sc-ribbon-item.sc-rating .sc-value')?.textContent?.trim() || null;
       const ratingCountRaw = document.querySelector('.sc-ribbon-item.sc-rating .sc-ribbon-header')?.textContent?.trim() || null;
 
@@ -397,17 +475,14 @@ app.post('/api/scrape-apple-maps-place', async (req, res) => {
         if (m) ratingCount = parseInt(m[1], 10);
       }
 
-      // Address lines
       const addrLines = Array.from(document.querySelectorAll('#axDetails .sc-address .mw-dir-label'))
         .map((el) => el.textContent?.trim())
         .filter(Boolean);
 
-      // Canonical place URL / Place ID
       const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || window.location.href;
       const pidMatch = canonical.match(/place-id=([^&]+)/);
       const resolvedPlaceId = pidMatch ? decodeURIComponent(pidMatch[1]) : null;
 
-      // Exact Place title inside card header (avoid page "Apple Maps" title)
       const cardTitle =
         document.querySelector('.sc-header-title, .sc-place-title, header h1:not(.mw-header-title)')?.textContent?.trim() ||
         document.querySelector('meta[property="og:title"]')?.getAttribute('content')?.trim() ||
@@ -430,14 +505,17 @@ app.post('/api/scrape-apple-maps-place', async (req, res) => {
       };
     });
 
-    // Build clean normalized hours string prioritizing weekday/daily schedule first for duration parsing
+    // Strict canonical guard against wrong place bleeding in
+    if (placeId && scraped.resolvedPlaceId && scraped.resolvedPlaceId !== placeId) {
+      throw new Error(`Canonical Place ID mismatch (expected ${placeId}, got ${scraped.resolvedPlaceId})`);
+    }
+
     let hoursRaw = null;
     if (scraped.hourRows.length > 0) {
-      // Order "Every Day" or "Mon..." rows first before "Sunday" so primary schedule parses cleanly
       const sortedRows = [...scraped.hourRows].sort((a, b) => {
-        const aIsSunOnly = /^sun(day)?\b/i.test(a) ? 1 : 0;
-        const bIsSunOnly = /^sun(day)?\b/i.test(b) ? 1 : 0;
-        return aIsSunOnly - bIsSunOnly;
+        const aSun = /^sun(day)?\b/i.test(a) ? 1 : 0;
+        const bSun = /^sun(day)?\b/i.test(b) ? 1 : 0;
+        return aSun - bSun;
       });
       hoursRaw = sortedRows.join(' · ');
     } else if (/24\s*hours/i.test(scraped.hoursContainerText)) {
@@ -449,13 +527,9 @@ app.post('/api/scrape-apple-maps-place', async (req, res) => {
     }
 
     const durationMs = Date.now() - startedAt;
-    console.log(
-      `[${new Date().toISOString()}] ✅ Closed Apple Maps (${durationMs}ms) for ${name || placeId} | Hours: ${hoursRaw || 'Not provided'} | Phone: ${scraped.phone || 'Not provided'} | Rating: ${scraped.rating != null ? scraped.rating + '%' : 'None'}`
-    );
+    const hasAnyDetails = Boolean(hoursRaw || scraped.phone || scraped.rating != null);
 
-    const hasAnyDetails = Boolean(hoursRaw || scraped.phone || scraped.rating != null || scraped.address);
-
-    // Persist scraped fields so reload preserves genuine Apple Maps data
+    let savedOverride = null;
     if (pharmacyId && scraped.hasPlaceCard) {
       const overrideRecord = {
         id: pharmacyId,
@@ -470,10 +544,10 @@ app.post('/api/scrape-apple-maps-place', async (req, res) => {
       if (scraped.address) {
         overrideRecord.address = scraped.address;
       }
-      saveScrapedOverride(pharmacyId, overrideRecord);
+      savedOverride = saveScrapedOverride(pharmacyId, overrideRecord);
     }
 
-    return res.json({
+    return {
       success: scraped.hasPlaceCard,
       durationMs,
       url: scraped.resolvedUrl || targetUrl,
@@ -487,7 +561,409 @@ app.post('/api/scrape-apple-maps-place', async (req, res) => {
       ratingCount: scraped.ratingCount,
       address: scraped.address,
       hasDetails: hasAnyDetails,
+      savedOverride,
+    };
+  } catch (err) {
+    // If reusable browser crashed, tear it down cleanly so next attempt gets fresh Chrome
+    if (!showWindow) {
+      await closeSharedChrome();
+    }
+    throw err;
+  } finally {
+    if (tempBrowser) {
+      await tempBrowser.close().catch(() => {});
+    }
+  }
+}
+
+// ── Persistent Sequential Batch Scraper Engine & SSE Hub ───────────────────
+const DEFAULT_SCRAPER_STATE = {
+  status: 'idle', // 'idle' | 'running' | 'paused' | 'completed'
+  mode: 'whole',  // 'whole' | 'multi' | 'retry_failed'
+  jobStartedAt: null,
+  lastActivityAt: null,
+  delayMs: 1200,
+  stealthJitter: true,
+  queue: [],
+  currentIndex: 0,
+  currentItem: null,
+  results: {},
+  logs: [],
+};
+
+function loadScraperState() {
+  if (!fs.existsSync(SCRAPER_STATE_PATH)) return { ...DEFAULT_SCRAPER_STATE };
+  try {
+    const parsed = JSON.parse(fs.readFileSync(SCRAPER_STATE_PATH, 'utf8'));
+    const loaded = { ...DEFAULT_SCRAPER_STATE, ...parsed };
+    // Recover safely from unexpected server shutdown: transition running -> paused
+    if (loaded.status === 'running') {
+      loaded.status = 'paused';
+      loaded.currentItem = null;
+      loaded.logs = [
+        ...(loaded.logs || []).slice(-199),
+        {
+          id: `log-${Date.now()}`,
+          timestamp: new Date().toLocaleTimeString('en-US', { hour12: false }),
+          pharmacyId: 'system',
+          pharmacyName: 'Scraper Engine',
+          status: 'paused',
+          message: `Recovered from server restart at #${loaded.currentIndex + 1} / ${loaded.queue.length}. Click Resume to continue.`,
+        },
+      ];
+      atomicWriteJson(SCRAPER_STATE_PATH, loaded);
+    }
+    return loaded;
+  } catch {
+    return { ...DEFAULT_SCRAPER_STATE };
+  }
+}
+
+let scraperState = loadScraperState();
+const sseClients = new Set();
+let pauseRequested = false;
+let stopRequested = false;
+let workerActive = false;
+
+function computeScraperStats(state) {
+  const queue = state.queue || [];
+  const totalInQueue = queue.length;
+  let updated = 0;
+  let noDetails = 0;
+  let failed = 0;
+  let totalDuration = 0;
+  let timedCount = 0;
+
+  for (const item of queue) {
+    const r = state.results?.[item.id];
+    if (!r) continue;
+    if (r.status === 'updated') updated++;
+    else if (r.status === 'no_details') noDetails++;
+    else if (r.status === 'error') failed++;
+    if (r.durationMs) {
+      totalDuration += r.durationMs;
+      timedCount++;
+    }
+  }
+
+  const done = updated + noDetails + failed;
+  const remaining = Math.max(0, totalInQueue - done);
+  const avgMs = timedCount > 0 ? Math.round(totalDuration / timedCount) : 2000;
+  const etaSeconds = Math.round((remaining * (avgMs + (state.delayMs || 1200))) / 1000);
+
+  return {
+    totalInQueue,
+    done,
+    updated,
+    noDetails,
+    failed,
+    remaining,
+    avgMs,
+    etaSeconds,
+    percent: totalInQueue > 0 ? Math.round((done / totalInQueue) * 100) : 0,
+  };
+}
+
+function broadcastSse(payload) {
+  const encoded = `data: ${JSON.stringify(payload)}\n\n`;
+  for (const res of sseClients) {
+    try {
+      res.write(encoded);
+    } catch {
+      sseClients.delete(res);
+    }
+  }
+}
+
+function persistScraperState() {
+  scraperState.lastActivityAt = new Date().toISOString();
+  atomicWriteJson(SCRAPER_STATE_PATH, scraperState);
+}
+
+function pushLog(entry) {
+  const item = {
+    id: `log-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    timestamp: new Date().toLocaleTimeString('en-US', { hour12: false }),
+    ...entry,
+  };
+  scraperState.logs = [...(scraperState.logs || []).slice(-199), item];
+  return item;
+}
+
+async function runBatchWorker() {
+  if (workerActive) return;
+  workerActive = true;
+  pauseRequested = false;
+  stopRequested = false;
+  scraperState.status = 'running';
+  if (!scraperState.jobStartedAt) scraperState.jobStartedAt = new Date().toISOString();
+  persistScraperState();
+  broadcastSse({
+    type: 'status',
+    status: scraperState.status,
+    currentIndex: scraperState.currentIndex,
+    currentItem: null,
+    stats: computeScraperStats(scraperState),
+  });
+
+  try {
+    while (
+      scraperState.currentIndex < scraperState.queue.length &&
+      !pauseRequested &&
+      !stopRequested
+    ) {
+      const idx = scraperState.currentIndex;
+      const item = scraperState.queue[idx];
+
+      // Skip already completed items cleanly if resuming after partial overlap
+      const existingRes = scraperState.results[item.id];
+      if (existingRes && (existingRes.status === 'updated' || existingRes.status === 'no_details')) {
+        scraperState.currentIndex++;
+        continue;
+      }
+
+      scraperState.currentItem = {
+        id: item.id,
+        name: item.name,
+        zone: item.zone,
+        placeId: item.placeId,
+        index: idx,
+        phase: 'Opening Apple Maps…',
+        startedAt: new Date().toISOString(),
+      };
+      broadcastSse({
+        type: 'tick',
+        status: scraperState.status,
+        currentIndex: idx,
+        currentItem: scraperState.currentItem,
+        stats: computeScraperStats(scraperState),
+      });
+
+      let resultRecord = null;
+      let savedOverride = null;
+      let logItem = null;
+
+      try {
+        const resData = await withChromeLock(() =>
+          scrapeAppleMapsPlaceCore(
+            {
+              pharmacyId: item.id,
+              placeId: item.placeId,
+              name: item.name,
+              address: item.address,
+              lat: item.lat,
+              lng: item.lng,
+              showWindow: false,
+            },
+            (phase) => {
+              if (scraperState.currentItem?.id === item.id) {
+                scraperState.currentItem.phase = phase;
+                broadcastSse({
+                  type: 'phase',
+                  currentIndex: idx,
+                  currentItem: scraperState.currentItem,
+                });
+              }
+            }
+          )
+        );
+
+        const foundSomething = Boolean(resData.hoursRaw || resData.phone || resData.rating != null);
+        resultRecord = {
+          status: resData.success ? (foundSomething ? 'updated' : 'no_details') : 'error',
+          durationMs: resData.durationMs,
+          phone: resData.phone || null,
+          hoursRaw: resData.hoursRaw || null,
+          rating: resData.rating ?? null,
+          ratingCount: resData.ratingCount ?? null,
+          address: resData.address || null,
+          placeId: resData.placeId || item.placeId || null,
+          scrapedAt: new Date().toISOString(),
+        };
+        savedOverride = resData.savedOverride || null;
+
+        if (!resData.success) {
+          resultRecord.error = 'Place card failed to render on Apple Maps';
+          logItem = pushLog({
+            pharmacyId: item.id,
+            pharmacyName: item.name,
+            status: 'error',
+            durationMs: resData.durationMs,
+            message: 'Place card did not render on Apple Maps.',
+          });
+        } else if (foundSomething) {
+          const parts = [];
+          if (resData.hoursRaw) parts.push(`Hours: ${resData.hoursRaw}`);
+          if (resData.phone) parts.push(`Phone: ${resData.phone}`);
+          if (resData.rating != null) parts.push(`Rating: ${resData.rating}%`);
+          logItem = pushLog({
+            pharmacyId: item.id,
+            pharmacyName: item.name,
+            status: 'updated',
+            durationMs: resData.durationMs,
+            message: parts.join(' | '),
+          });
+        } else {
+          logItem = pushLog({
+            pharmacyId: item.id,
+            pharmacyName: item.name,
+            status: 'no_details',
+            durationMs: resData.durationMs,
+            message: 'Apple Maps card verified — owner has not published hours, phone, or ratings.',
+          });
+        }
+      } catch (err) {
+        resultRecord = {
+          status: 'error',
+          error: err.message || 'Scrape error',
+          scrapedAt: new Date().toISOString(),
+        };
+        logItem = pushLog({
+          pharmacyId: item.id,
+          pharmacyName: item.name,
+          status: 'error',
+          message: err.message || 'Failed to load Apple Maps page',
+        });
+      }
+
+      scraperState.results[item.id] = resultRecord;
+      scraperState.currentIndex = idx + 1;
+      scraperState.currentItem = null;
+      persistScraperState();
+
+      broadcastSse({
+        type: 'item_done',
+        status: scraperState.status,
+        currentIndex: scraperState.currentIndex,
+        currentItem: null,
+        stats: computeScraperStats(scraperState),
+        pharmacyId: item.id,
+        result: resultRecord,
+        override: savedOverride,
+        log: logItem,
+      });
+
+      if (pauseRequested || stopRequested || scraperState.currentIndex >= scraperState.queue.length) {
+        break;
+      }
+
+      // Polite configurable delay + optional stealth jitter
+      let waitMs = Math.max(200, scraperState.delayMs || 1200);
+      if (scraperState.stealthJitter) {
+        waitMs = Math.round(waitMs * (0.75 + Math.random() * 0.55));
+      }
+      await new Promise((r) => setTimeout(r, waitMs));
+    }
+  } finally {
+    workerActive = false;
+    scraperState.currentItem = null;
+
+    if (stopRequested) {
+      scraperState.status = 'idle';
+      pushLog({
+        pharmacyId: 'system',
+        pharmacyName: 'Scraper Engine',
+        status: 'paused',
+        message: 'Stopped by user. All scraped data has been saved safely.',
+      });
+      await closeSharedChrome();
+    } else if (pauseRequested) {
+      scraperState.status = 'paused';
+      pushLog({
+        pharmacyId: 'system',
+        pharmacyName: 'Scraper Engine',
+        status: 'paused',
+        message: `Paused at #${scraperState.currentIndex} / ${scraperState.queue.length}. Ready to resume anytime.`,
+      });
+      await closeSharedChrome();
+    } else if (scraperState.currentIndex >= scraperState.queue.length) {
+      scraperState.status = 'completed';
+      pushLog({
+        pharmacyId: 'system',
+        pharmacyName: 'Scraper Engine',
+        status: 'updated',
+        message: `Completed all ${scraperState.queue.length} pharmacies in queue!`,
+      });
+      await closeSharedChrome();
+    }
+
+    persistScraperState();
+    broadcastSse({
+      type: 'status',
+      status: scraperState.status,
+      currentIndex: scraperState.currentIndex,
+      currentItem: null,
+      stats: computeScraperStats(scraperState),
+      logs: scraperState.logs.slice(-10),
     });
+  }
+}
+
+/**
+ * Get persisted scraped pharmacy overrides (phone, hours, ratings fetched from Apple Maps)
+ */
+app.get('/api/scraped-overrides', (req, res) => {
+  return res.json({ overrides: loadScrapedOverrides() });
+});
+
+/**
+ * Single pharmacy Apple Maps scrape endpoint (used by Detail Card & single-row Scrape button)
+ */
+app.post('/api/scrape-apple-maps-place', async (req, res) => {
+  const body = req.body || {};
+  const { pharmacyId, url, placeId, name, lat, lng, showWindow } = body;
+
+  if (!url && !placeId && (!name || lat == null || lng == null)) {
+    return res.status(400).json({ error: 'url, placeId, or pharmacy coordinates/name required' });
+  }
+
+  console.log(`[${new Date().toISOString()}] 🌐 Single scrape for: ${name || placeId}`);
+
+  try {
+    const data = await withChromeLock(() => scrapeAppleMapsPlaceCore(body));
+
+    // Also reflect in scraperState.results & logs so Scraper Center stays synchronized
+    if (pharmacyId) {
+      const foundSomething = Boolean(data.hoursRaw || data.phone || data.rating != null);
+      scraperState.results[pharmacyId] = {
+        status: data.success ? (foundSomething ? 'updated' : 'no_details') : 'error',
+        durationMs: data.durationMs,
+        phone: data.phone || null,
+        hoursRaw: data.hoursRaw || null,
+        rating: data.rating ?? null,
+        ratingCount: data.ratingCount ?? null,
+        address: data.address || null,
+        placeId: data.placeId || placeId || null,
+        scrapedAt: new Date().toISOString(),
+      };
+      const logItem = pushLog({
+        pharmacyId,
+        pharmacyName: name || pharmacyId,
+        status: scraperState.results[pharmacyId].status,
+        durationMs: data.durationMs,
+        message: foundSomething
+          ? `[Single] ${[data.hoursRaw, data.phone, data.rating != null ? `${data.rating}%` : null].filter(Boolean).join(' | ')}`
+          : '[Single] Verified on Apple Maps — no hours/phone published.',
+      });
+      persistScraperState();
+      broadcastSse({
+        type: 'item_done',
+        status: scraperState.status,
+        currentIndex: scraperState.currentIndex,
+        currentItem: scraperState.currentItem,
+        stats: computeScraperStats(scraperState),
+        pharmacyId,
+        result: scraperState.results[pharmacyId],
+        override: data.savedOverride || null,
+        log: logItem,
+      });
+    }
+
+    if (!showWindow && !workerActive) {
+      // Leave warm Chrome briefly or keep ready; user can scrape next pharmacy immediately in ~1.3s!
+    }
+
+    return res.json(data);
   } catch (err) {
     console.error(`[${new Date().toISOString()}] ❌ Scraper error for ${name || placeId}:`, err.message);
     return res.status(500).json({
@@ -495,11 +971,245 @@ app.post('/api/scrape-apple-maps-place', async (req, res) => {
       placeId: placeId || null,
       error: err.message || 'Failed to open Apple Maps in Chrome',
     });
-  } finally {
-    if (browser) {
-      await browser.close().catch(() => {});
+  }
+});
+
+/**
+ * Batch Scraper Endpoints (Status, SSE Stream, Start, Pause, Resume, Stop, Config, Edit, Wipe)
+ */
+app.get('/api/scraper/status', (req, res) => {
+  return res.json({
+    ...scraperState,
+    stats: computeScraperStats(scraperState),
+    overridesCount: Object.keys(loadScrapedOverrides()).length,
+  });
+});
+
+app.get('/api/scraper/stream', (req, res) => {
+  res.writeHead(200, {
+    'Content-Type': 'text/event-stream',
+    'Cache-Control': 'no-cache, no-transform',
+    Connection: 'keep-alive',
+    'X-Accel-Buffering': 'no',
+  });
+  res.flushHeaders?.();
+  res.write(`data: ${JSON.stringify({
+    type: 'connected',
+    status: scraperState.status,
+    currentIndex: scraperState.currentIndex,
+    currentItem: scraperState.currentItem,
+    stats: computeScraperStats(scraperState),
+  })}\n\n`);
+  sseClients.add(res);
+  const keepalive = setInterval(() => {
+    try {
+      res.write(': keepalive\n\n');
+    } catch {
+      clearInterval(keepalive);
+    }
+  }, 25000);
+  req.on('close', () => {
+    clearInterval(keepalive);
+    sseClients.delete(res);
+  });
+});
+
+app.post('/api/scraper/start', async (req, res) => {
+  const { items, mode = 'whole', skipAlreadyScraped = true, delayMs = 1200, stealthJitter = true } = req.body || {};
+  if (!Array.isArray(items) || items.length === 0) {
+    return res.status(400).json({ error: 'Queue items required to start scraping.' });
+  }
+
+  // Stop any existing worker loop before resetting queue
+  if (workerActive) {
+    stopRequested = true;
+    await new Promise((r) => setTimeout(r, 400));
+  }
+
+  const overrides = loadScrapedOverrides();
+  const filteredQueue = skipAlreadyScraped
+    ? items.filter((item) => {
+        const ov = overrides[item.id];
+        const r = scraperState.results?.[item.id];
+        // Skip only if cleanly verified/scraped before (retry errors!)
+        return !ov && !(r && (r.status === 'updated' || r.status === 'no_details'));
+      })
+    : items;
+
+  scraperState.mode = mode;
+  scraperState.delayMs = delayMs;
+  scraperState.stealthJitter = stealthJitter;
+  scraperState.jobStartedAt = new Date().toISOString();
+  scraperState.queue = filteredQueue.map((p) => ({
+    id: p.id,
+    placeId: p.appleMapPlaceId || p.placeId || null,
+    name: p.name,
+    address: p.address || 'Lahore, Pakistan',
+    lat: p.lat,
+    lng: p.lng,
+    zone: p.zone || 'unknown',
+  }));
+  scraperState.currentIndex = 0;
+
+  if (!skipAlreadyScraped) {
+    for (const p of scraperState.queue) {
+      delete scraperState.results[p.id];
     }
   }
+
+  pushLog({
+    pharmacyId: 'system',
+    pharmacyName: 'Scraper Engine',
+    status: 'searching',
+    message: `Starting ${mode} batch: ${scraperState.queue.length} pharmacies queued (delay ${delayMs}ms, jitter ${stealthJitter ? 'ON' : 'OFF'}).`,
+  });
+
+  if (scraperState.queue.length === 0) {
+    scraperState.status = 'completed';
+    persistScraperState();
+    return res.json({ success: true, state: scraperState, stats: computeScraperStats(scraperState) });
+  }
+
+  runBatchWorker();
+  return res.json({ success: true, state: scraperState, stats: computeScraperStats(scraperState) });
+});
+
+app.post('/api/scraper/pause', (req, res) => {
+  pauseRequested = true;
+  if (!workerActive && scraperState.status === 'running') {
+    scraperState.status = 'paused';
+    persistScraperState();
+  }
+  return res.json({ success: true, status: scraperState.status });
+});
+
+app.post('/api/scraper/resume', (req, res) => {
+  if (workerActive) {
+    return res.json({ success: true, status: 'running' });
+  }
+  if (!scraperState.queue || scraperState.currentIndex >= scraperState.queue.length) {
+    return res.status(400).json({ error: 'No remaining items in paused queue.' });
+  }
+  pushLog({
+    pharmacyId: 'system',
+    pharmacyName: 'Scraper Engine',
+    status: 'searching',
+    message: `Resuming sequential scrape from #${scraperState.currentIndex + 1} / ${scraperState.queue.length}.`,
+  });
+  runBatchWorker();
+  return res.json({ success: true, status: 'running' });
+});
+
+app.post('/api/scraper/stop', async (req, res) => {
+  stopRequested = true;
+  if (!workerActive) {
+    scraperState.status = 'idle';
+    scraperState.currentItem = null;
+    persistScraperState();
+    await closeSharedChrome();
+  }
+  return res.json({ success: true, status: 'idle' });
+});
+
+app.post('/api/scraper/config', (req, res) => {
+  const { delayMs, stealthJitter } = req.body || {};
+  if (typeof delayMs === 'number' && delayMs >= 200 && delayMs <= 15000) {
+    scraperState.delayMs = delayMs;
+  }
+  if (typeof stealthJitter === 'boolean') {
+    scraperState.stealthJitter = stealthJitter;
+  }
+  persistScraperState();
+  return res.json({ success: true, delayMs: scraperState.delayMs, stealthJitter: scraperState.stealthJitter });
+});
+
+app.post('/api/scraper/update-pharmacy', (req, res) => {
+  const { pharmacyId, updates } = req.body || {};
+  if (!pharmacyId || !updates) {
+    return res.status(400).json({ error: 'pharmacyId and updates required' });
+  }
+
+  const savedOverride = saveScrapedOverride(pharmacyId, {
+    ...updates,
+    id: pharmacyId,
+    verifiedBy: 'apple_maps_scraper',
+  });
+
+  const hasInfo = Boolean(savedOverride.hoursRaw || savedOverride.phone || savedOverride.rating != null);
+  scraperState.results[pharmacyId] = {
+    ...(scraperState.results[pharmacyId] || {}),
+    status: hasInfo ? 'updated' : 'no_details',
+    phone: savedOverride.phone || null,
+    hoursRaw: savedOverride.hoursRaw || null,
+    rating: savedOverride.rating ?? null,
+    ratingCount: savedOverride.ratingCount ?? null,
+    address: savedOverride.address || null,
+    scrapedAt: new Date().toISOString(),
+  };
+
+  pushLog({
+    pharmacyId,
+    pharmacyName: updates.name || pharmacyId,
+    status: 'updated',
+    message: '[Manual Edit] Updated scraped record details.',
+  });
+  persistScraperState();
+
+  broadcastSse({
+    type: 'item_done',
+    status: scraperState.status,
+    currentIndex: scraperState.currentIndex,
+    currentItem: scraperState.currentItem,
+    stats: computeScraperStats(scraperState),
+    pharmacyId,
+    result: scraperState.results[pharmacyId],
+    override: savedOverride,
+  });
+
+  return res.json({ success: true, override: savedOverride });
+});
+
+app.post('/api/scraper/wipe-details', async (req, res) => {
+  if (workerActive) {
+    stopRequested = true;
+    await new Promise((r) => setTimeout(r, 400));
+  }
+  await closeSharedChrome();
+
+  atomicWriteJson(SCRAPED_OVERRIDES_PATH, {});
+  scraperState = { ...DEFAULT_SCRAPER_STATE };
+  atomicWriteJson(SCRAPER_STATE_PATH, scraperState);
+
+  const discoveredPath = path.resolve(__dirname, 'discovered_pharmacies.json');
+  if (fs.existsSync(discoveredPath)) {
+    try {
+      const list = JSON.parse(fs.readFileSync(discoveredPath, 'utf8'));
+      const wiped = list.map((p) => ({
+        id: p.id,
+        ...(p.appleMapPlaceId ? { appleMapPlaceId: p.appleMapPlaceId } : {}),
+        name: p.name,
+        address: p.address || 'Lahore, Pakistan',
+        lat: p.lat,
+        lng: p.lng,
+        hoursStatus: 'UNKNOWN',
+        hoursConfidence: 'low',
+        verificationStatus: 'UNVERIFIED',
+        dataSource: p.dataSource || 'APPLE_MAPS_POI',
+        discoveredAt: p.discoveredAt || new Date().toISOString(),
+        lastUpdated: new Date().toISOString(),
+        contactStatus: p.contactStatus || 'NOT_CONTACTED',
+        zone: p.zone || 'unknown',
+        operatingCategory: 'unknown',
+        dailyHoursDuration: 0,
+        isBestPharmacy: false,
+        ...(p.isRecentlyAdded ? { isRecentlyAdded: true } : {}),
+      }));
+      atomicWriteJson(discoveredPath, wiped);
+    } catch {}
+  }
+
+  broadcastSse({ type: 'wiped', status: 'idle', currentIndex: 0, stats: computeScraperStats(scraperState) });
+  return res.json({ success: true });
 });
 
 app.listen(PORT, () => {
