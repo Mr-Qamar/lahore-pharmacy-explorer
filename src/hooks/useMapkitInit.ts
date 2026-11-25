@@ -49,6 +49,16 @@ export function useMapkitInit() {
       })
       .catch(() => {});
 
+    // Hydrate persisted scraped Apple Maps overrides on startup
+    fetch('/api/scraped-overrides')
+      .then((r) => r.json())
+      .then((data) => {
+        if (data?.overrides && Object.keys(data.overrides).length > 0) {
+          usePharmacyStore.getState().applyScrapedOverrides(data.overrides);
+        }
+      })
+      .catch(() => {});
+
     // Only switch to Apple Maps automatically once BOTH token & Apple SDK are loaded
     fetch('/api/map-token')
       .then((r) => r.json())

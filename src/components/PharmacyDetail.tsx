@@ -6,7 +6,7 @@ import {
   ChevronLeft, X, Phone, Navigation, MoreHorizontal, Clock, ThumbsUp,
   MapPin, CheckCircle, ShieldCheck, Share2, Sparkles, Loader2,
   Edit3, Save, XCircle, Trash2, Star, Check, ExternalLink, Link2,
-  Copy, AlertCircle, Layers, Zap
+  Copy, AlertCircle, Layers, Globe
 } from 'lucide-react';
 import { usePharmacyStore } from '../store/pharmacyStore';
 import {
@@ -100,7 +100,6 @@ export function PharmacyDetail() {
     removePharmacy,
     mapSettings,
     togglePharmacyCircle,
-    setShowPharmacyScraperModal,
   } = usePharmacyStore();
   const pharmacy = getSelectedPharmacy();
 
@@ -108,6 +107,8 @@ export function PharmacyDetail() {
   const [draft, setDraft] = useState<Partial<Pharmacy>>({});
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [isSyncingApple, setIsSyncingApple] = useState(false);
+  const [isScrapingApple, setIsScrapingApple] = useState(false);
+  const [showAppleBrowser, setShowAppleBrowser] = useState(false);
   const [syncStatus, setSyncStatus] = useState<string | null>(null);
   const [showMoreMenu, setShowMoreMenu] = useState(false);
   const [showPasteModal, setShowPasteModal] = useState(false);
@@ -128,6 +129,13 @@ export function PharmacyDetail() {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  useEffect(() => {
+    setSyncStatus(null);
+    setEditing(false);
+    setShowDeleteConfirm(false);
+    setShowMoreMenu(false);
+  }, [pharmacy?.id]);
 
   if (!pharmacy) return null;
 
@@ -175,8 +183,10 @@ export function PharmacyDetail() {
   const opInfo = getPharmacyOperatingInfo(pharmacy);
   const isOpen = opInfo.isOpenNow === true;
   const isClosed = opInfo.isOpenNow === false;
-  const ratingValue = pharmacy.rating || 100;
-  const ratingCount = pharmacy.ratingCount || 1;
+  const isScrapedRecord = pharmacy.verifiedBy === 'apple_maps_scraper';
+  const hasRealRating = pharmacy.rating != null;
+  const ratingValue = hasRealRating ? pharmacy.rating! : (isScrapedRecord ? 0 : 100);
+  const ratingCount = pharmacy.ratingCount != null ? pharmacy.ratingCount : (isScrapedRecord ? 0 : 1);
 
   // 1.5 km coverage circle active state
   const isGlobalOn = mapSettings.showCoverageCircles && mapSettings.coverageCircleMode === 'all';
@@ -209,6 +219,101 @@ export function PharmacyDetail() {
       window.open(`https://register.apple.com/placesonmaps/`, '_blank');
       setClaimStatus(null);
     }, 1200);
+  };
+
+  // Auto-open official Apple Maps in Chrome, wait for place details to load, scrape real info, close Apple Maps & update pharmacy
+  const handleScrapeRealAppleMaps = async () => {
+    if (isScrapingApple) return;
+    setIsScrapingApple(true);
+    setSyncStatus('Opening Apple Maps & waiting for pharmacy to load…');
+
+    const targetId = pharmacy.id;
+    const bodyPayload = {
+      pharmacyId: pharmacy.id,
+      url: appleMapsPlaceUrl,
+      placeId: pharmacy.appleMapPlaceId,
+      name: pharmacy.name,
+      address: pharmacy.address,
+      lat: pharmacy.lat,
+      lng: pharmacy.lng,
+      showWindow: showAppleBrowser,
+    };
+
+    try {
+      const response = await fetch('/api/scrape-apple-maps-place', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(bodyPayload),
+      }).catch(() =>
+        fetch('http://localhost:3001/api/scrape-apple-maps-place', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(bodyPayload),
+        })
+      );
+
+      const data = await response.json();
+
+      if (!data?.success) {
+        setSyncStatus(`❌ Could not load place card from Apple Maps${data?.error ? `: ${data.error}` : ''}`);
+        setTimeout(() => setSyncStatus(null), 5000);
+        return;
+      }
+
+      const updates: Partial<Pharmacy> = {
+        verifiedBy: 'apple_maps_scraper',
+        verificationStatus: 'VERIFIED',
+        appleMapPlaceId: data.placeId || pharmacy.appleMapPlaceId,
+        appleMapUrl: data.url || appleMapsPlaceUrl,
+        phone: data.phone || undefined,
+        rating: data.rating ?? undefined,
+        ratingCount: data.ratingCount ?? undefined,
+      };
+
+      if (data.hoursRaw) {
+        const parsed = parseOperatingHours(data.hoursRaw);
+        updates.hoursRaw = data.hoursRaw;
+        updates.hoursStatus = parsed.hoursStatus;
+        updates.operatingCategory = parsed.category;
+        updates.dailyHoursDuration = parsed.dailyHoursDuration;
+        updates.openTimeMinutes = parsed.openTimeMinutes;
+        updates.closeTimeMinutes = parsed.closeTimeMinutes;
+        updates.hoursConfidence = 'high';
+      } else {
+        updates.hoursRaw = undefined;
+        updates.hoursStatus = 'UNKNOWN';
+        updates.operatingCategory = 'unknown';
+        updates.dailyHoursDuration = 0;
+        updates.openTimeMinutes = undefined;
+        updates.closeTimeMinutes = undefined;
+        updates.hoursConfidence = 'low';
+      }
+
+      if (data.address && data.address.length > 5) {
+        updates.address = data.address;
+      }
+
+      updatePharmacy(targetId, updates);
+
+      const foundParts: string[] = [];
+      if (data.hoursRaw) foundParts.push('Hours');
+      if (data.phone) foundParts.push('Phone');
+      if (data.rating != null) foundParts.push(`Rating (${data.rating}%)`);
+
+      const sec = data.durationMs ? ` in ${(data.durationMs / 1000).toFixed(1)}s` : '';
+      if (foundParts.length > 0) {
+        setSyncStatus(`✅ Scraped real info${sec}: ${foundParts.join(', ')} updated`);
+      } else {
+        setSyncStatus(`ℹ️ Checked Apple Maps${sec}: No hours, phone, or ratings listed`);
+      }
+      setTimeout(() => setSyncStatus(null), 5000);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Server unreachable';
+      setSyncStatus(`❌ Scrape failed: ${msg}`);
+      setTimeout(() => setSyncStatus(null), 4500);
+    } finally {
+      setIsScrapingApple(false);
+    }
   };
 
   // Sync with Apple Maps strictly by unique Place ID — never by name guessing!
@@ -536,16 +641,6 @@ export function PharmacyDetail() {
                     <button
                       onClick={() => {
                         setShowMoreMenu(false);
-                        setShowPharmacyScraperModal(true);
-                      }}
-                      className="w-full px-3.5 py-2 text-left hover:bg-[#1f2b42] flex items-center gap-2.5 text-amber-300"
-                    >
-                      <Zap size={14} className="text-amber-400" />
-                      <span>Apple Maps Scraper Center</span>
-                    </button>
-                    <button
-                      onClick={() => {
-                        setShowMoreMenu(false);
                         handleSyncAppleMaps();
                       }}
                       className="w-full px-3.5 py-2 text-left hover:bg-[#1f2b42] flex items-center gap-2.5 text-cyan-300"
@@ -603,6 +698,43 @@ export function PharmacyDetail() {
             </div>
           </div>
 
+          {/* Real Apple Maps Scraper Button (opens Apple Maps, scrapes real info, closes & updates) */}
+          <div className="bg-[#161f30] border border-[#2a3754] rounded-2xl p-2.5 flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={handleScrapeRealAppleMaps}
+              disabled={isScrapingApple}
+              className="flex-1 bg-gradient-to-r from-[#147efb] to-[#0a66d1] hover:from-[#1f88ff] hover:to-[#147efb] active:scale-[0.99] disabled:opacity-70 text-white font-semibold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-2 shadow-md shadow-blue-900/25 transition-all cursor-pointer"
+              title="Auto-open Apple Maps for this pharmacy, wait for details to load, scrape real hours/phone/rating, close Apple Maps & update"
+            >
+              {isScrapingApple ? (
+                <>
+                  <Loader2 size={14} className="animate-spin" />
+                  <span>Scraping Apple Maps…</span>
+                </>
+              ) : (
+                <>
+                  <Globe size={14} />
+                  <span>Scrape Real Info from Apple Maps</span>
+                </>
+              )}
+            </button>
+
+            <label
+              className="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-[#121620] border border-[#232d42] text-[10px] text-slate-300 cursor-pointer select-none flex-shrink-0"
+              title="Show the Chrome window while Apple Maps loads and scrapes"
+            >
+              <input
+                type="checkbox"
+                checked={showAppleBrowser}
+                onChange={(e) => setShowAppleBrowser(e.target.checked)}
+                disabled={isScrapingApple}
+                className="accent-[#147efb] rounded cursor-pointer"
+              />
+              <span>Show Chrome</span>
+            </label>
+          </div>
+
           {/* Quick Stats Cards Row (HOURS & RATINGS side by side) */}
           <div className="grid grid-cols-2 gap-2.5">
             {/* Hours summary card */}
@@ -623,16 +755,25 @@ export function PharmacyDetail() {
             {/* Rating summary card */}
             <div className="bg-[#1c2438] border border-[#2a3754] rounded-2xl p-3 flex flex-col justify-between">
               <span className="text-[10px] tracking-wider font-bold text-slate-400 uppercase">
-                {ratingCount} {ratingCount === 1 ? 'RATING' : 'RATINGS'}
+                {ratingCount > 0 ? `${ratingCount} ${ratingCount === 1 ? 'RATING' : 'RATINGS'}` : 'RATINGS'}
               </span>
               <div className="mt-1">
-                <div className="flex items-center gap-1.5 text-base font-bold text-white">
-                  <span>👍</span>
-                  <span>{ratingValue}%</span>
-                </div>
-                <span className="text-[11px] text-slate-400 block mt-0.5">
-                  100% recommended
-                </span>
+                {ratingCount > 0 ? (
+                  <>
+                    <div className="flex items-center gap-1.5 text-base font-bold text-white">
+                      <span>👍</span>
+                      <span>{ratingValue}%</span>
+                    </div>
+                    <span className="text-[11px] text-slate-400 block mt-0.5">
+                      {ratingValue}% recommended
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <span className="text-sm font-semibold text-slate-400 block">Not listed</span>
+                    <span className="text-[10px] text-slate-500 block mt-0.5">No Apple Maps ratings</span>
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -641,20 +782,28 @@ export function PharmacyDetail() {
           <div className="space-y-1.5">
             <h3 className="text-sm font-bold text-white px-1">Ratings</h3>
             <div className="bg-[#161f30] border border-[#26324b] rounded-2xl p-3.5 space-y-2.5">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-white">Overall</span>
-                <span className="text-xs text-slate-300 font-bold flex items-center gap-1">
-                  <span>👍 {ratingValue}%</span>
-                  <span className="text-slate-500 font-normal">• {ratingCount} rating{ratingCount > 1 ? 's' : ''}</span>
-                </span>
-              </div>
-              {/* Apple Maps style percentage bar */}
-              <div className="w-full bg-[#1c2438] h-2 rounded-full overflow-hidden">
-                <div
-                  className="bg-emerald-400 h-full rounded-full transition-all duration-500"
-                  style={{ width: `${ratingValue}%` }}
-                />
-              </div>
+              {ratingCount > 0 ? (
+                <>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-medium text-white">Overall</span>
+                    <span className="text-xs text-slate-300 font-bold flex items-center gap-1">
+                      <span>👍 {ratingValue}%</span>
+                      <span className="text-slate-500 font-normal">• {ratingCount} rating{ratingCount > 1 ? 's' : ''}</span>
+                    </span>
+                  </div>
+                  {/* Apple Maps style percentage bar */}
+                  <div className="w-full bg-[#1c2438] h-2 rounded-full overflow-hidden">
+                    <div
+                      className="bg-emerald-400 h-full rounded-full transition-all duration-500"
+                      style={{ width: `${ratingValue}%` }}
+                    />
+                  </div>
+                </>
+              ) : (
+                <div className="text-xs text-slate-400 italic">
+                  No ratings published on Apple Maps for this pharmacy.
+                </div>
+              )}
             </div>
           </div>
 
@@ -666,12 +815,19 @@ export function PharmacyDetail() {
               {/* Hours Item */}
               <div className="p-3.5 space-y-1">
                 <span className="text-xs text-slate-400 font-medium block">Hours</span>
-                <div className="text-sm font-medium text-white">
-                  {pharmacy.hoursRaw ? (pharmacy.hoursRaw.includes('24') ? 'Every Day' : 'Every Day') : 'Schedule'}
-                </div>
-                <div className="text-xs text-slate-300 font-mono">
-                  {pharmacy.hoursRaw || 'Hours not listed on Apple Maps'}
-                </div>
+                {pharmacy.hoursRaw ? (
+                  <div className="space-y-0.5">
+                    {pharmacy.hoursRaw.split('·').map((line, i) => (
+                      <div key={i} className="text-xs text-slate-200 font-mono">
+                        {line.trim()}
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-xs text-slate-400 italic">
+                    Hours not listed on Apple Maps
+                  </div>
+                )}
                 <div className="flex items-center gap-1.5 pt-0.5">
                   <span className={`w-2 h-2 rounded-full ${isOpen ? 'bg-emerald-400 animate-pulse' : isClosed ? 'bg-rose-400' : 'bg-slate-400'}`} />
                   <span className={`text-xs font-semibold ${isOpen ? 'text-emerald-400' : isClosed ? 'text-rose-400' : 'text-slate-400'}`}>

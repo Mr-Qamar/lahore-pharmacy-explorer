@@ -6,7 +6,6 @@ import { PharmacyDetail } from './components/PharmacyDetail';
 import { Legend } from './components/Legend';
 import { AddPharmacyModal } from './components/AddPharmacyModal';
 import { AppleCredentialsModal } from './components/AppleCredentialsModal';
-import { PharmacyScraper } from './components/PharmacyScraper';
 import { usePharmacyStore } from './store/pharmacyStore';
 
 export default function App() {
@@ -42,9 +41,6 @@ export default function App() {
 
       {/* Apple Developer Credentials Guide Modal */}
       <AppleCredentialsModal />
-
-      {/* Apple Maps Pharmacy Scraper & Detail Enricher Modal */}
-      <PharmacyScraper />
     </div>
   );
 }

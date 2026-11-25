@@ -16,6 +16,7 @@ import {
   isValidPharmacyPlace,
   enrichPharmacyWithOperatingHours,
   getPharmacyOperatingInfo,
+  parseOperatingHours,
 } from '../utils/geoUtils';
 
 interface PharmacyStore {
@@ -33,7 +34,6 @@ interface PharmacyStore {
   // ── Modals & Context ─────────────────────────────────────────
   addModalCoords: { lat: number; lng: number } | null;
   showAppleKeyModal: boolean;
-  showPharmacyScraperModal: boolean;
 
   // ── Filters ──────────────────────────────────────────────────
   filter: PharmacyFilter;
@@ -46,6 +46,7 @@ interface PharmacyStore {
   // ── Actions: Pharmacies ──────────────────────────────────────
   addPharmacies: (pharmacies: Pharmacy[]) => void;
   updatePharmacy: (id: string, updates: Partial<Pharmacy>) => void;
+  applyScrapedOverrides: (overrides: Record<string, Partial<Pharmacy>>) => void;
   removePharmacy: (id: string) => void;
   setPharmacies: (pharmacies: Pharmacy[]) => void;
   selectPharmacy: (id: string | null) => void;
@@ -60,7 +61,6 @@ interface PharmacyStore {
   setIsSearching: (val: boolean, progress?: string) => void;
   setAddModalCoords: (coords: { lat: number; lng: number } | null) => void;
   setShowAppleKeyModal: (show: boolean) => void;
-  setShowPharmacyScraperModal: (show: boolean) => void;
 
   // ── Actions: Filters ─────────────────────────────────────────
   setFilter: (filter: Partial<PharmacyFilter>) => void;
@@ -118,7 +118,6 @@ export const usePharmacyStore = create<PharmacyStore>()(
       searchProgress: '',
       addModalCoords: null,
       showAppleKeyModal: false,
-      showPharmacyScraperModal: false,
       filter: DEFAULT_FILTER,
       sidebarTab: 'filters',
       showPharmacyDetail: false,
@@ -163,6 +162,32 @@ export const usePharmacyStore = create<PharmacyStore>()(
             return enrichPharmacyWithOperatingHours(updated);
           }),
         })),
+
+      applyScrapedOverrides: (overrides) =>
+        set((state) => {
+          if (!overrides || Object.keys(overrides).length === 0) return state;
+          let changed = false;
+          const next = state.pharmacies.map((p) => {
+            const ov = overrides[p.id];
+            if (!ov) return p;
+            changed = true;
+            const parsed = ov.hoursRaw ? parseOperatingHours(ov.hoursRaw) : null;
+            return enrichPharmacyWithOperatingHours({
+              ...p,
+              ...ov,
+              hoursStatus: parsed ? parsed.hoursStatus : 'UNKNOWN',
+              hoursRaw: ov.hoursRaw || undefined,
+              hoursConfidence: ov.hoursRaw ? 'high' : 'low',
+              operatingCategory: parsed ? parsed.category : 'unknown',
+              dailyHoursDuration: parsed ? parsed.dailyHoursDuration : 0,
+              openTimeMinutes: parsed?.openTimeMinutes,
+              closeTimeMinutes: parsed?.closeTimeMinutes,
+              verificationStatus: 'VERIFIED',
+              verifiedBy: 'apple_maps_scraper',
+            });
+          });
+          return changed ? { pharmacies: next } : state;
+        }),
 
       removePharmacy: (id) =>
         set((state) => ({
@@ -240,7 +265,6 @@ export const usePharmacyStore = create<PharmacyStore>()(
 
       setAddModalCoords: (coords) => set({ addModalCoords: coords }),
       setShowAppleKeyModal: (show) => set({ showAppleKeyModal: show }),
-      setShowPharmacyScraperModal: (show) => set({ showPharmacyScraperModal: show }),
 
       setFilter: (newFilter) =>
         set((state) => {
@@ -438,6 +462,11 @@ export const usePharmacyStore = create<PharmacyStore>()(
                 ...verified,
                 appleMapPlaceId: pid || internalPid,
               });
+            }
+
+            // 1.5 Preserve user-scraped authentic Apple Maps records across reloads
+            if (p.verifiedBy === 'apple_maps_scraper') {
+              return enrichPharmacyWithOperatingHours(p);
             }
 
             // 2. Sample map matching: if sampleData has no phone, purge old cached phone!
