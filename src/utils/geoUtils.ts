@@ -39,8 +39,9 @@ export function getPharmacyMarkerColor(p: Pharmacy, isDarkMode = false): string 
   if (p.hoursStatus === 'REPORTED_24_7') return '#f97316'; // Orange
   if (p.operatingCategory === '20_hours') return '#06b6d4'; // Cyan/Teal (20h+)
   if (p.operatingCategory === '15_hours') return '#3b82f6'; // Blue (15h+)
-  if (p.operatingCategory === '12_hours') return '#a855f7'; // Purple (12h / Standard)
-  if (p.hoursStatus === 'REGULAR_HOURS') return '#38bdf8';
+  if (p.operatingCategory === '12_hours') return '#a855f7'; // Purple (12h+)
+  if (p.operatingCategory === 'under_12') return '#eab308'; // Amber (<12h)
+  if (p.hoursStatus === 'REGULAR_HOURS') return '#eab308';
   if (isDarkMode) return '#ffffff'; // Crisp white in dark mode for Hours Unknown
   return MARKER_COLORS[p.hoursStatus] || '#6b7280';
 }
@@ -141,9 +142,17 @@ export function computeMeasurement(from: MeasurePoint, to: MeasurePoint): Measur
  * 24_hours / 20_hours / 15_hours / 12_hours (never leaving published hours inside 'unknown').
  */
 export function getEffectiveOperatingCategory(p: Pharmacy): OperatingCategory {
-  if (p.hoursStatus === 'VERIFIED_24_7' || p.hoursStatus === 'REPORTED_24_7') return '24_hours';
+  if (p.hoursStatus === 'CLOSED') return 'unknown';
   if (p.operatingCategory && p.operatingCategory !== 'unknown') return p.operatingCategory;
-  if (p.hoursStatus === 'REGULAR_HOURS') return '12_hours';
+  if (p.hoursStatus === 'VERIFIED_24_7' || p.hoursStatus === 'REPORTED_24_7') return '24_hours';
+  if (p.dailyHoursDuration && p.dailyHoursDuration > 0) {
+    if (p.dailyHoursDuration >= 23.9) return '24_hours';
+    if (p.dailyHoursDuration >= 20) return '20_hours';
+    if (p.dailyHoursDuration >= 15) return '15_hours';
+    if (p.dailyHoursDuration >= 12) return '12_hours';
+    return 'under_12';
+  }
+  if (p.hoursStatus === 'REGULAR_HOURS') return 'under_12';
   return 'unknown';
 }
 
@@ -185,15 +194,16 @@ export function matchesPharmacyBaseFilter(p: Pharmacy, filter: PharmacyFilter): 
 /**
  * Priority rank for Sparse 1.5 km Circle Filter:
  * Strictly preserves Highest Operating Hours First:
- *   24 Hours (5) > 20h+ Daily (4) > 15h+ Daily (3) > 12h+ Daily (2) > Unknown (1)
+ *   24 Hours (6) > 20h+ Daily (5) > 15h+ Daily (4) > 12h+ Daily (3) > <12h Daily (2) > Unknown (1)
  */
-function getSparsePriorityScore(p: Pharmacy): { tier: number; subScore: number } {
+function getSparsePriorityScore(p: Pharmacy): { cat: OperatingCategory; tier: number; subScore: number } {
   const cat = getEffectiveOperatingCategory(p);
   const tierMap: Record<OperatingCategory, number> = {
-    '24_hours': 5,
-    '20_hours': 4,
-    '15_hours': 3,
-    '12_hours': 2,
+    '24_hours': 6,
+    '20_hours': 5,
+    '15_hours': 4,
+    '12_hours': 3,
+    under_12: 2,
     unknown: 1,
   };
   const tier = p.hoursStatus === 'CLOSED' ? 0 : tierMap[cat] ?? 1;
@@ -202,6 +212,7 @@ function getSparsePriorityScore(p: Pharmacy): { tier: number; subScore: number }
   const bestBonus = p.isBestPharmacy ? 15 : 0;
   const phoneBonus = p.phone ? 5 : 0;
   return {
+    cat,
     tier,
     subScore: Math.round(dur * 10) + verifiedBonus + bestBonus + phoneBonus,
   };
@@ -210,25 +221,31 @@ function getSparsePriorityScore(p: Pharmacy): { tier: number; subScore: number }
 /**
  * Filters pharmacies so every kept pharmacy holds a 1.5 km radius (3 km diameter)
  * without overlapping another hub inside 1.5 km.
- * STRICT PRIORITY: Always selects highest operating hours first (24h -> 20h -> 15h -> 12h -> Unknown)
- * so if 2 or 3 pharmacies exist in the same area, the 24h / longest-hours pharmacy is always kept!
- * When seed > 0 ("Re-shuffle"), tie-breaking shuffles ONLY within identical priority buckets.
+ * STRICT PRIORITY: Always selects highest operating hours first (24h -> 20h+ -> 15h+ -> 12h+ -> <12h -> Unknown)
+ * Supports independent per-tier random shuffling via `tierSeeds` as well as global `seed`.
  */
 export function filterSparseCoveragePharmacies(
   pharmacies: Pharmacy[],
   radiusKm = 1.5,
   seed = 0,
-  _areaWise = true
+  _areaWise = true,
+  tierSeeds?: Partial<Record<OperatingCategory, number>>
 ): Pharmacy[] {
   if (pharmacies.length <= 1) return pharmacies;
 
-  const deterministicJitter = (id: string, s: number): number => {
-    if (s <= 0) return 0;
-    let h = s * 2654435761;
-    for (let i = 0; i < id.length; i++) {
-      h = (h ^ id.charCodeAt(i)) * 16777619;
+  const deterministicJitter = (key: string, s: number): number => {
+    let h = 2166136261 ^ Math.imul(s + 1, 2654435761);
+    for (let i = 0; i < key.length; i++) {
+      h ^= key.charCodeAt(i);
+      h = Math.imul(h, 16777619);
     }
-    return (Math.abs(h) % 1000) / 1000;
+    // Final Murmur3 avalanche so small seeds scatter uniformly
+    h ^= h >>> 16;
+    h = Math.imul(h, 0x85ebca6b);
+    h ^= h >>> 13;
+    h = Math.imul(h, 0xc2b2ae35);
+    h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
   };
 
   // Sort strictly from Highest Priority Tier -> Lowest Priority Tier
@@ -236,10 +253,16 @@ export function filterSparseCoveragePharmacies(
     const sa = getSparsePriorityScore(a);
     const sb = getSparsePriorityScore(b);
     if (sb.tier !== sa.tier) return sb.tier - sa.tier;
-    if (sb.subScore !== sa.subScore) return sb.subScore - sa.subScore;
-    if (seed > 0) {
-      return deterministicJitter(b.id, seed) - deterministicJitter(a.id, seed);
+
+    const effectiveSeed = (seed || 0) + (tierSeeds?.[sa.cat] || 0);
+    if (effectiveSeed > 0) {
+      return (
+        deterministicJitter(`${sa.cat}:${b.id}`, effectiveSeed) -
+        deterministicJitter(`${sa.cat}:${a.id}`, effectiveSeed)
+      );
     }
+
+    if (sb.subScore !== sa.subScore) return sb.subScore - sa.subScore;
     return a.name.localeCompare(b.name);
   });
 
@@ -593,6 +616,7 @@ export const OPERATING_CATEGORIES: OperatingCategory[] = [
   '20_hours',
   '15_hours',
   '12_hours',
+  'under_12',
   'unknown',
 ];
 
@@ -619,47 +643,59 @@ export const OPERATING_CATEGORY_CONFIG: Record<
     bgClass: 'bg-emerald-500/15',
     textClass: 'text-emerald-400',
     borderClass: 'border-emerald-500/40',
-    description: 'Open 24/7 day and night continuously',
+    description: 'Open 24/7 day and night (24 hrs/day)',
     minHours: 24,
     sortOrder: 1,
   },
   '20_hours': {
-    label: '20+ Hours (Late Night, e.g. ~2 AM)',
+    label: '20+ Hours (20–23.9 hrs/day)',
     shortLabel: '20h+ Daily',
-    badge: '20h Daily',
+    badge: '20h+ Daily',
     color: '#06b6d4', // Cyan
     bgClass: 'bg-cyan-500/15',
     textClass: 'text-cyan-400',
     borderClass: 'border-cyan-500/40',
-    description: 'Open 18–21 hours daily (e.g. 7:00 AM – 2:00 AM)',
-    minHours: 18,
+    description: 'Open 20–23.9 hrs/day (e.g. 6:00 AM – 2:00 AM)',
+    minHours: 20,
     sortOrder: 2,
   },
   '15_hours': {
-    label: '15+ Hours (Extended, e.g. ~11 PM)',
+    label: '15+ Hours (15–19.9 hrs/day)',
     shortLabel: '15h+ Daily',
-    badge: '15h Daily',
+    badge: '15h+ Daily',
     color: '#3b82f6', // Blue
     bgClass: 'bg-blue-500/15',
     textClass: 'text-blue-400',
     borderClass: 'border-blue-500/40',
-    description: 'Open 14–17 hours daily (e.g. 8:00 AM – 11:00 PM)',
-    minHours: 14,
+    description: 'Open 15–19.9 hrs/day (e.g. 7:00 AM – 2:00 AM)',
+    minHours: 15,
     sortOrder: 3,
   },
   '12_hours': {
-    label: '12+ Hours (Standard Retail, e.g. ~10 PM)',
+    label: '12+ Hours (12–14.9 hrs/day)',
     shortLabel: '12h+ Daily',
-    badge: '12h Daily',
+    badge: '12h+ Daily',
     color: '#a855f7', // Purple
     bgClass: 'bg-purple-500/15',
     textClass: 'text-purple-400',
     borderClass: 'border-purple-500/40',
-    description: 'Standard retail hours (e.g. 9:00 AM – 9:00 PM / 10:00 PM)',
-    minHours: 10,
+    description: 'Open 12–14.9 hrs/day (e.g. 9:00 AM – 11:00 PM)',
+    minHours: 12,
     sortOrder: 4,
   },
-  'unknown': {
+  under_12: {
+    label: 'Under 12 Hours (<12 hrs/day)',
+    shortLabel: '< 12h Daily',
+    badge: '<12h Daily',
+    color: '#eab308', // Amber/Yellow
+    bgClass: 'bg-amber-500/15',
+    textClass: 'text-amber-300',
+    borderClass: 'border-amber-500/40',
+    description: 'Daytime / short shift (<12 hrs/day, e.g. 9 AM – 5 PM)',
+    minHours: 1,
+    sortOrder: 5,
+  },
+  unknown: {
     label: 'Hours Unspecified',
     shortLabel: 'Unknown',
     badge: 'Unknown',
@@ -669,7 +705,7 @@ export const OPERATING_CATEGORY_CONFIG: Record<
     borderClass: 'border-gray-500/40',
     description: 'Hours not published on Apple Maps',
     minHours: 0,
-    sortOrder: 5,
+    sortOrder: 6,
   },
 };
 
@@ -700,8 +736,127 @@ export function parseTimeToMinutes(timeStr: string, defaultAmPm?: 'AM' | 'PM'): 
   return hour * 60 + min;
 }
 
+interface ScheduleInterval {
+  startM: number;
+  endM: number; // 1440 for full 24h day, or 0..1439 clock time (endM < startM means crosses midnight)
+  durationMins: number;
+}
+
+const DAY_PREFIX_ORDER = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
+const DAY_SHORT_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
+
+function parseDayTokenIndex(tok: string): number {
+  const s = tok.trim().toLowerCase().slice(0, 3);
+  return DAY_PREFIX_ORDER.indexOf(s as (typeof DAY_PREFIX_ORDER)[number]);
+}
+
+function expandDaySpec(spec: string): number[] | null {
+  const clean = spec.trim().toLowerCase();
+  if (!clean || /every\s*day|daily|mon\s*[-–]\s*sun|sun\s*[-–]\s*sat/i.test(clean)) {
+    return [0, 1, 2, 3, 4, 5, 6];
+  }
+  const rangeMatch = clean.match(/^([a-z]+)\s*(?:[-–]|to)\s*([a-z]+)$/i);
+  if (rangeMatch) {
+    const startIdx = parseDayTokenIndex(rangeMatch[1]);
+    const endIdx = parseDayTokenIndex(rangeMatch[2]);
+    if (startIdx >= 0 && endIdx >= 0) {
+      const days: number[] = [];
+      let cur = startIdx;
+      for (let guard = 0; guard < 7; guard++) {
+        days.push(cur);
+        if (cur === endIdx) break;
+        cur = (cur + 1) % 7;
+      }
+      return days;
+    }
+  }
+  const single = parseDayTokenIndex(clean);
+  return single >= 0 ? [single] : null;
+}
+
 /**
- * Parses raw hours string or status from Apple Maps into structured category, duration, and minutes
+ * Parses single-day or multi-day Apple Maps hours (including Jumma breaks & day-closed clauses)
+ * into a 7-day schedule array indexed by JS/PKT day (0=Sun .. 6=Sat).
+ */
+function parseWeeklySchedule(raw: string): { matchedAny: boolean; dayMap: ScheduleInterval[][] } {
+  const dayMap: ScheduleInterval[][] = Array.from({ length: 7 }, () => []);
+  const segments = raw.split(/\s*·\s*/);
+  let matchedAny = false;
+
+  const dayRegex =
+    /^(Every\s*Day|Daily|(?:Mon|Tues?|Wed(?:nes)?|Thu(?:rs?)?|Fri|Sat(?:ur)?|Sun)(?:day)?(?:\s*(?:–|-|to)\s*(?:Mon|Tues?|Wed(?:nes)?|Thu(?:rs?)?|Fri|Sat(?:ur)?|Sun)(?:day)?)?)\s*[:,]?\s*(.*)$/i;
+
+  for (const seg of segments) {
+    const trimmedSeg = seg.trim();
+    if (!trimmedSeg) continue;
+
+    let targetDays = [0, 1, 2, 3, 4, 5, 6];
+    let body = trimmedSeg;
+
+    const dm = trimmedSeg.match(dayRegex);
+    if (dm) {
+      const parsedDays = expandDaySpec(dm[1]);
+      if (parsedDays) {
+        targetDays = parsedDays;
+        body = dm[2].trim();
+      }
+    }
+
+    if (/\bclosed\b/i.test(body)) {
+      matchedAny = true;
+      for (const d of targetDays) dayMap[d] = [];
+      continue;
+    }
+
+    if (/24\s*(hours?|hrs?|\/7)|round\s*the\s*clock|always\s*open/i.test(body)) {
+      matchedAny = true;
+      for (const d of targetDays) {
+        dayMap[d] = [{ startM: 0, endM: 1440, durationMins: 1440 }];
+      }
+      continue;
+    }
+
+    const rangeMatches = Array.from(
+      body.matchAll(
+        /(\d{1,2}(?::\d{2})?\s*(?:AM|PM)?)\s*(?:–|-|to)\s*(\d{1,2}(?::\d{2})?\s*(?:AM|PM)?)/gi
+      )
+    );
+    if (rangeMatches.length > 0) {
+      const ivs: ScheduleInterval[] = [];
+      for (const rm of rangeMatches) {
+        const s = parseTimeToMinutes(rm[1].trim());
+        const e = parseTimeToMinutes(rm[2].trim());
+        if (s !== null && e !== null) {
+          let durationMins: number;
+          let normalizedEnd = e;
+          if (s === e && /am|pm/i.test(rm[0])) {
+            durationMins = 1440;
+            normalizedEnd = 1440;
+          } else if (e < s) {
+            durationMins = 1440 - s + e;
+          } else {
+            durationMins = e - s;
+          }
+          ivs.push({ startM: s === e ? 0 : s, endM: normalizedEnd, durationMins });
+        }
+      }
+      if (ivs.length > 0) {
+        matchedAny = true;
+        for (const d of targetDays) dayMap[d] = ivs;
+      }
+    }
+  }
+
+  return { matchedAny, dayMap };
+}
+
+function isUnspecifiedHoursRaw(raw: string): boolean {
+  return !raw || /^(hours?\s*unknown|unknown|n\/a|none|-)$/i.test(raw);
+}
+
+/**
+ * Parses raw hours string or status from Apple Maps into structured category, duration, and minutes.
+ * Always resolves strictly from real `hoursRaw` when present, never leaving stale status tags behind.
  */
 export function parseOperatingHours(
   hoursRaw?: string,
@@ -715,25 +870,76 @@ export function parseOperatingHours(
   hoursStatus: HoursStatus;
 } {
   const raw = (hoursRaw || '').trim();
+  const unspecified = isUnspecifiedHoursRaw(raw);
 
-  // 1. Explicit 24/7 status or 24h pattern
-  if (
-    hoursStatus === 'VERIFIED_24_7' ||
-    hoursStatus === 'REPORTED_24_7' ||
-    /24\s*(hours?|hrs?|\/7)|round\s*the\s*clock|always\s*open/i.test(raw)
-  ) {
-    return {
-      category: '24_hours',
-      dailyHoursDuration: 24,
-      openTimeMinutes: 0,
-      closeTimeMinutes: 1440,
-      hoursRawFormatted: raw || 'Open 24 Hours',
-      hoursStatus: 'VERIFIED_24_7',
-    };
+  // 1. Always evaluate real raw schedule string when published
+  if (!unspecified) {
+    if (/^(permanently|temporarily)\s*closed$/i.test(raw)) {
+      return {
+        category: 'unknown',
+        dailyHoursDuration: 0,
+        hoursRawFormatted: raw,
+        hoursStatus: 'CLOSED',
+      };
+    }
+
+    const { matchedAny, dayMap } = parseWeeklySchedule(raw);
+    if (matchedAny) {
+      const dayMins = dayMap.map((ivs) => ivs.reduce((sum, iv) => sum + iv.durationMins, 0));
+      const totalWeeklyMins = dayMins.reduce((a, b) => a + b, 0);
+
+      if (totalWeeklyMins === 0) {
+        return {
+          category: 'unknown',
+          dailyHoursDuration: 0,
+          hoursRawFormatted: raw,
+          hoursStatus: 'CLOSED',
+        };
+      }
+
+      const avgHours = totalWeeklyMins / 60 / 7;
+      const allDays24 = dayMins.every((m) => m >= 1435);
+
+      // Representative open/close minutes from first open day (prefer Mon/Sun weekday if uniform)
+      const firstOpenDay = dayMap.find((ivs) => ivs.length > 0) || [];
+      const openTimeMinutes = firstOpenDay[0]?.startM;
+      const closeTimeMinutes = firstOpenDay[firstOpenDay.length - 1]?.endM;
+
+      if (allDays24) {
+        return {
+          category: '24_hours',
+          dailyHoursDuration: 24,
+          openTimeMinutes: 0,
+          closeTimeMinutes: 1440,
+          hoursRawFormatted: raw,
+          hoursStatus: hoursStatus === 'REPORTED_24_7' ? 'REPORTED_24_7' : 'VERIFIED_24_7',
+        };
+      }
+
+      let category: OperatingCategory = 'under_12';
+      if (avgHours >= 20) {
+        category = '20_hours';
+      } else if (avgHours >= 15) {
+        category = '15_hours';
+      } else if (avgHours >= 12) {
+        category = '12_hours';
+      } else {
+        category = 'under_12';
+      }
+
+      return {
+        category,
+        dailyHoursDuration: Math.round(avgHours * 10) / 10,
+        openTimeMinutes,
+        closeTimeMinutes,
+        hoursRawFormatted: raw,
+        hoursStatus: 'REGULAR_HOURS',
+      };
+    }
   }
 
-  // 2. Explicit Closed
-  if (hoursStatus === 'CLOSED' || /permanently\s*closed|temporarily\s*closed/i.test(raw)) {
+  // 2. Fallback when raw hours string is absent/unrecognized
+  if (hoursStatus === 'CLOSED') {
     return {
       category: 'unknown',
       dailyHoursDuration: 0,
@@ -742,78 +948,34 @@ export function parseOperatingHours(
     };
   }
 
-  // 3. Time range pattern (e.g., "7:00 AM – 2:00 AM", "8:00 AM - 11:00 PM")
-  const rangeMatch = raw.match(
-    /(?:(?:Every Day|Mon\s*[-–]\s*Sun|Daily|Mon\s*[-–]\s*Sat)\s*[:,]?\s*)?(\d{1,2}(?::\d{2})?\s*(?:AM|PM)?)\s*(?:–|-|to)\s*(\d{1,2}(?::\d{2})?\s*(?:AM|PM)?)/i
-  );
-
-  if (rangeMatch) {
-    const rawStart = rangeMatch[1].trim();
-    const rawEnd = rangeMatch[2].trim();
-
-    // Determine AM/PM if omitted on one of the parts
-    const endHasAmPm = /AM|PM/i.test(rawEnd);
-    const startHasAmPm = /AM|PM/i.test(rawStart);
-
-    let startM = parseTimeToMinutes(rawStart);
-    let endM = parseTimeToMinutes(rawEnd);
-
-    // If start didn't specify AM/PM, but end is PM/AM, infer reasonable morning start
-    if (startM !== null && !startHasAmPm) {
-      if (startM < 720) {
-        // already morning hours
-      }
-    }
-
-    if (startM !== null && endM !== null) {
-      let durationHours: number;
-      if (startM === endM && /am|pm/i.test(raw)) {
-        durationHours = 24;
-      } else if (endM < startM) {
-        // Crosses midnight, e.g. 7:00 AM (420) to 2:00 AM (120)
-        durationHours = (1440 - startM + endM) / 60;
-      } else {
-        // Normal daytime, e.g. 8:00 AM (480) to 11:00 PM (1380)
-        durationHours = (endM - startM) / 60;
-      }
-
-      let category: OperatingCategory = '12_hours';
-      let resolvedHoursStatus: HoursStatus = 'REGULAR_HOURS';
-      if (durationHours >= 22.5) {
-        category = '24_hours';
-        resolvedHoursStatus = 'VERIFIED_24_7';
-      } else if (durationHours >= 17.5) {
-        category = '20_hours';
-      } else if (durationHours >= 13.5) {
-        category = '15_hours';
-      } else {
-        category = '12_hours';
-      }
-
-      return {
-        category,
-        dailyHoursDuration: Math.round(durationHours * 10) / 10,
-        openTimeMinutes: startM,
-        closeTimeMinutes: endM,
-        hoursRawFormatted: raw,
-        hoursStatus: resolvedHoursStatus,
-      };
-    }
+  if (hoursStatus === 'VERIFIED_24_7' || hoursStatus === 'REPORTED_24_7') {
+    return {
+      category: '24_hours',
+      dailyHoursDuration: 24,
+      openTimeMinutes: 0,
+      closeTimeMinutes: 1440,
+      hoursRawFormatted: !unspecified ? raw : 'Open 24 Hours',
+      hoursStatus,
+    };
   }
 
-  // 4. Default Unknown
+  // 3. Default Unknown
   return {
     category: 'unknown',
     dailyHoursDuration: 0,
-    hoursRawFormatted: raw || 'Hours Unknown',
+    hoursRawFormatted: !unspecified ? raw : 'Hours Unknown',
     hoursStatus: hoursStatus || 'UNKNOWN',
   };
 }
 
 /**
- * Returns current minutes and formatted local time in Pakistan Standard Time (PKT, UTC+5)
+ * Returns current minutes, formatted local time, and day of week (0=Sun..6=Sat) in PKT (UTC+5)
  */
-export function getPakistanCurrentMinutes(targetDate?: Date): { currentMinutes: number; timeString: string } {
+export function getPakistanCurrentMinutes(targetDate?: Date): {
+  currentMinutes: number;
+  timeString: string;
+  dayOfWeek: number;
+} {
   const now = targetDate || new Date();
   const utc = now.getTime() + now.getTimezoneOffset() * 60000;
   const pktDate = new Date(utc + 5 * 3600000);
@@ -824,20 +986,29 @@ export function getPakistanCurrentMinutes(targetDate?: Date): { currentMinutes: 
   const h12 = h % 12 === 0 ? 12 : h % 12;
   const mm = m < 10 ? `0${m}` : m;
   const timeString = `${h12}:${mm} ${ampm} PKT`;
-  return { currentMinutes, timeString };
+  return { currentMinutes, timeString, dayOfWeek: pktDate.getDay() };
 }
 
 /**
  * Real-time calculator for pharmacy open/closed status and tier
  */
 export function getPharmacyOperatingInfo(p: Pharmacy, targetDate?: Date): OperatingHoursInfo {
-  // 1. 24/7 Pharmacy
-  if (
-    p.hoursStatus === 'VERIFIED_24_7' ||
-    p.hoursStatus === 'REPORTED_24_7' ||
-    p.operatingCategory === '24_hours' ||
-    /24\s*(hours?|hrs?|\/7)|round\s*the\s*clock|always\s*open/i.test(p.hoursRaw || '')
-  ) {
+  const effectiveCategory = getEffectiveOperatingCategory(p);
+
+  // 1. Closed status
+  if (p.hoursStatus === 'CLOSED') {
+    return {
+      category: 'unknown',
+      durationHours: 0,
+      isOpenNow: false,
+      statusLabel: '🔴 CLOSED',
+      detailText: 'Temporarily / Permanently Closed',
+      badgeColor: '#ef4444',
+    };
+  }
+
+  // 2. Full 7-day 24/7 Pharmacy
+  if (effectiveCategory === '24_hours') {
     return {
       category: '24_hours',
       durationHours: 24,
@@ -850,75 +1021,134 @@ export function getPharmacyOperatingInfo(p: Pharmacy, targetDate?: Date): Operat
     };
   }
 
-  // 2. Closed
-  if (p.hoursStatus === 'CLOSED') {
+  // 3. Evaluate weekly schedule against current PKT day & time (supports day-specific closures & split shifts)
+  const raw = (p.hoursRaw || '').trim();
+  const duration = p.dailyHoursDuration || 0;
+  const { currentMinutes, dayOfWeek } = getPakistanCurrentMinutes(targetDate);
+
+  if (raw && !isUnspecifiedHoursRaw(raw)) {
+    const { matchedAny, dayMap } = parseWeeklySchedule(raw);
+    if (matchedAny) {
+      const prevDay = (dayOfWeek + 6) % 7;
+
+      // Check overnight shift carried over from yesterday (e.g. yesterday 7 AM – 2 AM checked at 1 AM today)
+      for (const iv of dayMap[prevDay]) {
+        if (iv.endM < 1440 && iv.endM < iv.startM && currentMinutes < iv.endM) {
+          const closeStr = formatMinutesTo12h(iv.endM);
+          return {
+            category: effectiveCategory,
+            durationHours: duration,
+            isOpenNow: true,
+            statusLabel: '🟢 OPEN NOW',
+            detailText: `Closes at ${closeStr}`,
+            badgeColor: '#22c55e',
+            openTimeStr: formatMinutesTo12h(iv.startM),
+            closeTimeStr: closeStr,
+          };
+        }
+      }
+
+      const todayIntervals = dayMap[dayOfWeek];
+      // Check all intervals scheduled for today
+      for (const iv of todayIntervals) {
+        if (iv.startM === 0 && iv.endM === 1440) {
+          return {
+            category: effectiveCategory,
+            durationHours: duration,
+            isOpenNow: true,
+            statusLabel: '🟢 OPEN NOW',
+            detailText: `Open 24 Hours today (${DAY_SHORT_LABELS[dayOfWeek]})`,
+            badgeColor: '#22c55e',
+            openTimeStr: '12:00 AM',
+            closeTimeStr: '11:59 PM',
+          };
+        }
+        const isInShift =
+          iv.endM <= iv.startM
+            ? currentMinutes >= iv.startM
+            : currentMinutes >= iv.startM && currentMinutes < iv.endM;
+        if (isInShift) {
+          const closeStr = iv.endM === 0 || iv.endM === 1440 ? '12:00 AM' : formatMinutesTo12h(iv.endM);
+          return {
+            category: effectiveCategory,
+            durationHours: duration,
+            isOpenNow: true,
+            statusLabel: '🟢 OPEN NOW',
+            detailText: `Closes at ${closeStr}`,
+            badgeColor: '#22c55e',
+            openTimeStr: formatMinutesTo12h(iv.startM),
+            closeTimeStr: closeStr,
+          };
+        }
+      }
+
+      // Upcoming shift later today (including post-Jumma afternoon shift)
+      const nextToday = todayIntervals.find((iv) => iv.startM > currentMinutes);
+      if (nextToday) {
+        const openStr = formatMinutesTo12h(nextToday.startM);
+        return {
+          category: effectiveCategory,
+          durationHours: duration,
+          isOpenNow: false,
+          statusLabel: '🔴 CLOSED NOW',
+          detailText: `Opens today at ${openStr}`,
+          badgeColor: '#ef4444',
+          openTimeStr: openStr,
+          closeTimeStr: formatMinutesTo12h(nextToday.endM),
+        };
+      }
+
+      // Look ahead to the next open day
+      for (let offset = 1; offset <= 7; offset++) {
+        const nextDayIdx = (dayOfWeek + offset) % 7;
+        const iv = dayMap[nextDayIdx][0];
+        if (iv) {
+          const nextOpenStr = formatMinutesTo12h(iv.startM);
+          const dayNote =
+            todayIntervals.length === 0
+              ? `Closed ${DAY_SHORT_LABELS[dayOfWeek]} • Opens ${DAY_SHORT_LABELS[nextDayIdx]} ${nextOpenStr}`
+              : `Opens ${offset === 1 ? 'tomorrow' : DAY_SHORT_LABELS[nextDayIdx]} at ${nextOpenStr}`;
+          return {
+            category: effectiveCategory,
+            durationHours: duration,
+            isOpenNow: false,
+            statusLabel: '🔴 CLOSED NOW',
+            detailText: dayNote,
+            badgeColor: '#ef4444',
+            openTimeStr: nextOpenStr,
+            closeTimeStr: formatMinutesTo12h(iv.endM),
+          };
+        }
+      }
+    }
+  }
+
+  // 4. Fallback for stored openTimeMinutes / closeTimeMinutes without raw string
+  const openM = p.openTimeMinutes;
+  const closeM = p.closeTimeMinutes;
+  if (openM !== undefined && closeM !== undefined) {
+    const isOpen =
+      closeM < openM
+        ? currentMinutes >= openM || currentMinutes < closeM
+        : currentMinutes >= openM && currentMinutes < closeM;
+    const openTimeStr = formatMinutesTo12h(openM);
+    const closeTimeStr = formatMinutesTo12h(closeM);
     return {
-      category: p.operatingCategory || 'unknown',
-      durationHours: 0,
-      isOpenNow: false,
-      statusLabel: '🔴 CLOSED',
-      detailText: 'Temporarily Closed',
-      badgeColor: '#ef4444',
+      category: effectiveCategory,
+      durationHours: duration,
+      isOpenNow: isOpen,
+      statusLabel: isOpen ? '🟢 OPEN NOW' : '🔴 CLOSED NOW',
+      detailText: isOpen ? `Closes at ${closeTimeStr}` : `Opens at ${openTimeStr}`,
+      badgeColor: isOpen ? '#22c55e' : '#ef4444',
+      openTimeStr,
+      closeTimeStr,
     };
   }
 
-  // 3. Evaluate opening & closing minutes
-  let openM = p.openTimeMinutes;
-  let closeM = p.closeTimeMinutes;
-  let category: OperatingCategory = p.operatingCategory || 'unknown';
-  let duration = p.dailyHoursDuration || 0;
-
-  if (openM === undefined && p.hoursRaw) {
-    const parsed = parseOperatingHours(p.hoursRaw, p.hoursStatus);
-    openM = parsed.openTimeMinutes;
-    closeM = parsed.closeTimeMinutes;
-    if (!category || category === 'unknown') category = parsed.category;
-    if (!duration) duration = parsed.dailyHoursDuration;
-  }
-
-  if (openM !== undefined && closeM !== undefined) {
-    const { currentMinutes } = getPakistanCurrentMinutes(targetDate);
-    let isOpen: boolean;
-    if (closeM < openM) {
-      // Crosses midnight, e.g. 7:00 AM (420) to 2:00 AM (120)
-      isOpen = currentMinutes >= openM || currentMinutes < closeM;
-    } else {
-      // Normal day, e.g. 8:00 AM (480) to 11:00 PM (1380)
-      isOpen = currentMinutes >= openM && currentMinutes < closeM;
-    }
-
-    const openTimeStr = formatMinutesTo12h(openM);
-    const closeTimeStr = formatMinutesTo12h(closeM);
-
-    if (isOpen) {
-      return {
-        category: category || '15_hours',
-        durationHours: duration,
-        isOpenNow: true,
-        statusLabel: '🟢 OPEN NOW',
-        detailText: `Closes at ${closeTimeStr}`,
-        badgeColor: '#22c55e',
-        openTimeStr,
-        closeTimeStr,
-      };
-    } else {
-      return {
-        category: category || '15_hours',
-        durationHours: duration,
-        isOpenNow: false,
-        statusLabel: '🔴 CLOSED NOW',
-        detailText: `Opens at ${openTimeStr}`,
-        badgeColor: '#ef4444',
-        openTimeStr,
-        closeTimeStr,
-      };
-    }
-  }
-
-  // 4. Unknown
+  // 5. Unknown
   return {
-    category: category || 'unknown',
-    durationHours: duration || 0,
+    category: effectiveCategory,
+    durationHours: duration,
     isOpenNow: null,
     statusLabel: '⚪ HOURS UNKNOWN',
     detailText: 'Hours not specified on Apple Maps',
@@ -931,10 +1161,11 @@ export function getPharmacyOperatingInfo(p: Pharmacy, targetDate?: Date): Operat
  */
 export function enrichPharmacyWithOperatingHours(p: Pharmacy): Pharmacy {
   const parsed = parseOperatingHours(p.hoursRaw, p.hoursStatus);
+  const hasRealRaw = !isUnspecifiedHoursRaw((p.hoursRaw || '').trim());
   return {
     ...p,
     hoursStatus: parsed.hoursStatus,
-    hoursRaw: p.hoursRaw || parsed.hoursRawFormatted,
+    hoursRaw: hasRealRaw ? p.hoursRaw : undefined,
     operatingCategory: parsed.category,
     dailyHoursDuration: parsed.dailyHoursDuration,
     openTimeMinutes: parsed.openTimeMinutes,
@@ -953,6 +1184,7 @@ export function countPharmaciesByOperatingTier(
     '20_hours': 0,
     '15_hours': 0,
     '12_hours': 0,
+    under_12: 0,
     unknown: 0,
   };
   for (const p of pharmacies) {

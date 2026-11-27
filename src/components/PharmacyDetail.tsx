@@ -46,7 +46,7 @@ const VERIFIED_APPLE_PLACE_RECORDS: Record<string, Partial<Pharmacy>> = {
     lng: 74.269461,
     hoursRaw: 'Every Day 9:00 AM – 2:00 AM',
     hoursStatus: 'REGULAR_HOURS',
-    operatingCategory: '20_hours',
+    operatingCategory: '15_hours',
     dailyHoursDuration: 17,
     openTimeMinutes: 540,
     closeTimeMinutes: 120,
@@ -63,7 +63,7 @@ const VERIFIED_APPLE_PLACE_RECORDS: Record<string, Partial<Pharmacy>> = {
     lng: 74.174058,
     hoursRaw: 'Every Day 7:00 AM – 2:00 AM',
     hoursStatus: 'REGULAR_HOURS',
-    operatingCategory: '20_hours',
+    operatingCategory: '15_hours',
     dailyHoursDuration: 19,
     openTimeMinutes: 420,
     closeTimeMinutes: 120,
@@ -80,7 +80,7 @@ const VERIFIED_APPLE_PLACE_RECORDS: Record<string, Partial<Pharmacy>> = {
     lng: 74.288650,
     hoursRaw: 'Every Day 7:00 AM – 2:00 AM',
     hoursStatus: 'REGULAR_HOURS',
-    operatingCategory: '20_hours',
+    operatingCategory: '15_hours',
     dailyHoursDuration: 19,
     openTimeMinutes: 420,
     closeTimeMinutes: 120,
@@ -498,7 +498,17 @@ export function PharmacyDetail() {
 
   const saveEdit = () => {
     let updates = { ...draft };
-    if (draft.hoursRaw || draft.hoursStatus) {
+    if (draft.hoursStatus === 'CLOSED' && draft.hoursRaw === pharmacy.hoursRaw) {
+      updates = {
+        ...updates,
+        hoursRaw: 'Closed',
+        hoursStatus: 'CLOSED',
+        operatingCategory: 'unknown',
+        dailyHoursDuration: 0,
+        openTimeMinutes: undefined,
+        closeTimeMinutes: undefined,
+      };
+    } else if (draft.hoursRaw || draft.hoursStatus) {
       const parsed = parseOperatingHours(draft.hoursRaw, draft.hoursStatus);
       updates = {
         ...updates,

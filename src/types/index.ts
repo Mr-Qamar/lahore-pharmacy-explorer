@@ -14,6 +14,7 @@ export type OperatingCategory =
   | '20_hours'
   | '15_hours'
   | '12_hours'
+  | 'under_12'
   | 'unknown';
 
 export interface OperatingHoursInfo {
@@ -134,7 +135,8 @@ export interface PharmacyFilter {
   showOnlyCurrentlyClosed: boolean;
   sparseCoverageFilter: boolean; // 1.5km radius / 3km diameter sparse coverage filter
   sparseRadiusKm: number;        // Default 1.5 km
-  sparseSeed: number;            // Random seed for starting pharmacy
+  sparseSeed: number;            // Global random seed (shuffles all tiers at once)
+  sparseTierSeeds?: Partial<Record<OperatingCategory, number>>; // Independent per-tier shuffle seeds
   showRecentlyAddedOnly?: boolean; // Highlight newly discovered pharmacies
 }
 

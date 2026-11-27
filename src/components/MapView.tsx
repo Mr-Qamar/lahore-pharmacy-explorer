@@ -104,6 +104,8 @@ export function MapView() {
     setAddModalCoords,
     getFilteredPharmacies,
     convertAllNewToExisting,
+    shuffleSparseTier,
+    resetSparseShuffle,
   } = usePharmacyStore();
 
   const filtered = useMemo(
@@ -491,7 +493,7 @@ export function MapView() {
 
     // 2. Add or update in-scope circles with prominent white edges in dark mode
     for (const p of circleTargets) {
-      const color = MARKER_COLORS[p.hoursStatus];
+      const color = getPharmacyMarkerColor(p, false);
       const is247 = p.hoursStatus === 'VERIFIED_24_7';
       const targetStyle = getCircleStyle(isDarkMode, color, mapSettings.coverageOpacity, is247);
 
@@ -785,7 +787,7 @@ export function MapView() {
       {/* ── Non-overlapping Top Toolbar + Left HUD Stack ── */}
       <div className="absolute inset-x-3 top-3 z-[1000] flex flex-col gap-2.5 pointer-events-none">
         {/* Left HUD Column (always stacked cleanly below the Top Map Action Toolbar via order-2) */}
-        <div className="order-2 self-start flex flex-col gap-2 w-[345px] max-w-full">
+        <div className="order-2 self-start flex flex-col gap-2 w-[385px] max-w-full">
           {/* ── Floating Sparse 1.5 km Grid HUD ── */}
           {filter.sparseCoverageFilter && (
             <div className="order-1 pointer-events-auto bg-gis-panel/95 backdrop-blur-md border border-cyan-500/60 rounded-xl px-3.5 py-2.5 shadow-2xl text-gis-text flex flex-col gap-2">
@@ -800,13 +802,23 @@ export function MapView() {
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5 flex-shrink-0">
+                  {((filter.sparseSeed || 0) > 0 ||
+                    Object.values(filter.sparseTierSeeds || {}).some((n) => (n || 0) > 0)) && (
+                    <button
+                      onClick={resetSparseShuffle}
+                      className="px-1.5 py-1 rounded bg-gis-bg hover:bg-gis-border border border-gis-border text-[10px] font-semibold text-gis-muted hover:text-white transition-colors"
+                      title="Reset all tiers back to default highest-hours priority"
+                    >
+                      ↺
+                    </button>
+                  )}
                   <button
-                    onClick={() => setFilter({ sparseSeed: (filter.sparseSeed || 0) + 1 })}
+                    onClick={() => shuffleSparseTier()}
                     className="px-2 py-1 rounded bg-cyan-500/20 hover:bg-cyan-500/40 border border-cyan-400/50 text-[10px] font-semibold text-cyan-300 transition-colors flex items-center gap-1"
-                    title="Pick different random starting pharmacies in each area"
+                    title="Shuffle all operating tiers randomly at once"
                   >
                     <Shuffle size={11} />
-                    <span>Shuffle</span>
+                    <span>Shuffle All</span>
                   </button>
                   <button
                     onClick={() => setFilter({ sparseCoverageFilter: false })}
@@ -817,11 +829,19 @@ export function MapView() {
                   </button>
                 </div>
               </div>
-              <TierBreakdownBadges
-                counts={filteredTierCounts}
-                selectedCategories={filter.operatingCategories}
-                className="pt-1.5 border-t border-cyan-500/25 gap-1.5"
-              />
+              <div className="pt-1.5 border-t border-cyan-500/25 space-y-1">
+                <div className="text-[9px] text-gis-muted">
+                  Click any tier below to shuffle independently:
+                </div>
+                <TierBreakdownBadges
+                  counts={filteredTierCounts}
+                  selectedCategories={filter.operatingCategories}
+                  tierSeeds={filter.sparseTierSeeds}
+                  globalSeed={filter.sparseSeed}
+                  onShuffleTier={shuffleSparseTier}
+                  className="gap-1.5"
+                />
+              </div>
             </div>
           )}
 

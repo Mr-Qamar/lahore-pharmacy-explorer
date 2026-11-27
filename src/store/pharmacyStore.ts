@@ -9,6 +9,7 @@ import type {
   MapkitInitStatus,
   HoursStatus,
   LahoreZone,
+  OperatingCategory,
 } from '../types';
 import { SAMPLE_PHARMACIES } from '../data/sampleData';
 import {
@@ -69,6 +70,8 @@ interface PharmacyStore {
   // ── Actions: Filters ─────────────────────────────────────────
   setFilter: (filter: Partial<PharmacyFilter>) => void;
   resetFilter: () => void;
+  shuffleSparseTier: (category?: OperatingCategory) => void;
+  resetSparseShuffle: () => void;
 
   // ── Actions: UI ──────────────────────────────────────────────
   setActiveView: (view: 'map' | 'scraper') => void;
@@ -95,6 +98,7 @@ const DEFAULT_FILTER: PharmacyFilter = {
   sparseCoverageFilter: false,
   sparseRadiusKm: 1.5,
   sparseSeed: 0,
+  sparseTierSeeds: {},
 };
 
 const DEFAULT_MAP_SETTINGS: MapSettings = {
@@ -344,6 +348,37 @@ export const usePharmacyStore = create<PharmacyStore>()(
 
       resetFilter: () => set({ filter: DEFAULT_FILTER }),
 
+      shuffleSparseTier: (category) =>
+        set((state) => {
+          if (!category) {
+            return {
+              filter: {
+                ...state.filter,
+                sparseSeed: (state.filter.sparseSeed || 0) + 1,
+              },
+            };
+          }
+          const prevSeeds = state.filter.sparseTierSeeds || {};
+          return {
+            filter: {
+              ...state.filter,
+              sparseTierSeeds: {
+                ...prevSeeds,
+                [category]: (prevSeeds[category] || 0) + 1,
+              },
+            },
+          };
+        }),
+
+      resetSparseShuffle: () =>
+        set((state) => ({
+          filter: {
+            ...state.filter,
+            sparseSeed: 0,
+            sparseTierSeeds: {},
+          },
+        })),
+
       setSidebarTab: (tab) => set({ sidebarTab: tab }),
       setActiveView: (view) => set({ activeView: view }),
       setShowPharmacyDetail: (val) => set({ showPharmacyDetail: val }),
@@ -360,7 +395,7 @@ export const usePharmacyStore = create<PharmacyStore>()(
           sorted = [...base].sort((a, b) => {
             const durA = a.dailyHoursDuration ?? (a.operatingCategory === '24_hours' ? 24 : 0);
             const durB = b.dailyHoursDuration ?? (b.operatingCategory === '24_hours' ? 24 : 0);
-            if (durB !== durA) return durB - durA; // highest hours first (24h -> 20h -> 15h -> 12h -> unknown)
+            if (durB !== durA) return durB - durA; // highest hours first (24h -> 20h+ -> 15h+ -> 12h+ -> <12h -> unknown)
             const infoA = getPharmacyOperatingInfo(a);
             const infoB = getPharmacyOperatingInfo(b);
             if (infoA.isOpenNow !== infoB.isOpenNow) {
@@ -380,7 +415,8 @@ export const usePharmacyStore = create<PharmacyStore>()(
             sorted,
             filter.sparseRadiusKm || 1.5,
             filter.sparseSeed || 0,
-            true
+            true,
+            filter.sparseTierSeeds
           );
         }
 

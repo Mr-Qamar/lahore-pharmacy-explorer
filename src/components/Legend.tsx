@@ -26,7 +26,8 @@ export function Legend() {
             { label: '24 Hours Open', color: '#22c55e' },
             { label: '20h+ Daily', color: '#06b6d4' },
             { label: '15h+ Daily', color: '#3b82f6' },
-            { label: '12h / Standard', color: '#a855f7' },
+            { label: '12h+ Daily', color: '#a855f7' },
+            { label: '< 12h Daily', color: '#eab308' },
             { label: 'Hours Unknown', color: isDarkMode ? '#ffffff' : '#6b7280', isWhite: isDarkMode },
             { label: 'Closed', color: '#ef4444' },
           ].map((item) => (

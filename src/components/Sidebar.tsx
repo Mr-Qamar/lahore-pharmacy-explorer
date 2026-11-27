@@ -16,7 +16,6 @@ import {
   OPERATING_CATEGORIES,
   OPERATING_CATEGORY_CONFIG,
   getPharmacyOperatingInfo,
-  getEffectiveOperatingCategory,
   matchesPharmacyBaseFilter,
   countPharmaciesByOperatingTier,
 } from '../utils/geoUtils';
@@ -45,6 +44,8 @@ export function Sidebar() {
     selectPharmacy,
     getFilteredPharmacies,
     convertAllNewToExisting,
+    shuffleSparseTier,
+    resetSparseShuffle,
     setActiveView,
   } = usePharmacyStore();
   const { runCityWideSearch, runZoneSearch } = usePharmacySearch();
@@ -126,20 +127,10 @@ export function Sidebar() {
     }
   };
 
-  const categoryCounts = useMemo(() => {
-    const counts: Record<OperatingCategory, number> = {
-      '24_hours': 0,
-      '20_hours': 0,
-      '15_hours': 0,
-      '12_hours': 0,
-      unknown: 0,
-    };
-    for (const p of pharmacies) {
-      const cat = getEffectiveOperatingCategory(p);
-      counts[cat] = (counts[cat] || 0) + 1;
-    }
-    return counts;
-  }, [pharmacies]);
+  const categoryCounts = useMemo(
+    () => countPharmaciesByOperatingTier(pharmacies),
+    [pharmacies]
+  );
 
   const openClosedCounts = useMemo(() => {
     let open = 0;
@@ -363,7 +354,7 @@ export function Sidebar() {
               </div>
             </div>
 
-            {/* Operating Duration Categories (24h, 20h+, 15h+, 12h+, Unknown) */}
+            {/* Operating Duration Categories (24h, 20h+, 15h+, 12h+, <12h, Unknown) */}
             <div>
               <div className="flex items-center justify-between">
                 <SectionLabel>Operating Hours Tier</SectionLabel>
@@ -424,7 +415,7 @@ export function Sidebar() {
                 value={filter.sortBy || 'operating_hours'}
                 onChange={(e) => setFilter({ sortBy: e.target.value as PharmacyFilter['sortBy'] })}
               >
-                <option value="operating_hours">⏱ Operating Duration (24h → 20h → 15h → 12h)</option>
+                <option value="operating_hours">⏱ Operating Duration (24h → 20h+ → 15h+ → 12h+ → &lt;12h)</option>
                 <option value="name">🔤 Pharmacy Name (A to Z)</option>
                 <option value="zone">📍 Lahore Zone</option>
               </select>
@@ -560,7 +551,7 @@ export function Sidebar() {
               </div>
 
               <p className="text-[10px] text-gis-muted leading-tight">
-                Draws a <span className="text-cyan-300 font-semibold">1.5 km radius (3 km diameter)</span> circle prioritizing highest operating hours first (<span className="text-emerald-300 font-medium">24h → 20h → 15h → 12h → Unknown</span>).
+                Draws a <span className="text-cyan-300 font-semibold">1.5 km radius (3 km diameter)</span> circle prioritizing highest operating hours first (<span className="text-emerald-300 font-medium">24h → 20h+ → 15h+ → 12h+ → &lt;12h → Unknown</span>).
               </p>
 
               {filter.sparseCoverageFilter && (
@@ -573,19 +564,38 @@ export function Sidebar() {
                     <span className="text-gis-muted">Clustered Hidden:</span>
                     <span className="font-mono font-bold text-cyan-300">{sparseHiddenCount} pharmacies</span>
                   </div>
-                  <TierBreakdownBadges
-                    counts={filteredTierCounts}
-                    selectedCategories={filter.operatingCategories}
-                    className="pt-1 border-t border-cyan-500/20"
-                  />
-                  <button
-                    onClick={() => setFilter({ sparseSeed: (filter.sparseSeed || 0) + 1 })}
-                    className="w-full mt-1 py-1 px-2 rounded bg-cyan-600/20 hover:bg-cyan-600/35 border border-cyan-500/50 text-[10px] font-semibold text-cyan-200 flex items-center justify-center gap-1.5 transition-colors"
-                    title="Pick different random starting pharmacies in each area"
-                  >
-                    <Shuffle size={11} />
-                    <span>Re-shuffle Random Hubs</span>
-                  </button>
+                  <div className="pt-1 border-t border-cyan-500/20 space-y-1">
+                    <span className="block text-[9px] text-gis-muted">
+                      Click any tier pill to shuffle independently:
+                    </span>
+                    <TierBreakdownBadges
+                      counts={filteredTierCounts}
+                      selectedCategories={filter.operatingCategories}
+                      tierSeeds={filter.sparseTierSeeds}
+                      globalSeed={filter.sparseSeed}
+                      onShuffleTier={shuffleSparseTier}
+                    />
+                  </div>
+                  <div className="flex items-center gap-1.5 mt-1">
+                    <button
+                      onClick={() => shuffleSparseTier()}
+                      className="flex-1 py-1 px-2 rounded bg-cyan-600/20 hover:bg-cyan-600/35 border border-cyan-500/50 text-[10px] font-semibold text-cyan-200 flex items-center justify-center gap-1.5 transition-colors"
+                      title="Shuffle all operating tiers at once"
+                    >
+                      <Shuffle size={11} />
+                      <span>Re-shuffle All Tiers</span>
+                    </button>
+                    {((filter.sparseSeed || 0) > 0 ||
+                      Object.values(filter.sparseTierSeeds || {}).some((n) => (n || 0) > 0)) && (
+                      <button
+                        onClick={resetSparseShuffle}
+                        className="py-1 px-2 rounded bg-gis-bg hover:bg-gis-border border border-gis-border text-[10px] font-semibold text-gis-muted hover:text-white transition-colors"
+                        title="Reset shuffle back to default order"
+                      >
+                        ↺ Reset
+                      </button>
+                    )}
+                  </div>
                 </div>
               )}
             </div>
