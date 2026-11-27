@@ -2,6 +2,7 @@
 
 import type {
   Pharmacy,
+  PharmacyFilter,
   LahoreZone,
   HoursStatus,
   VerificationStatus,
@@ -30,16 +31,17 @@ export const VERIFICATION_LABELS: Record<VerificationStatus, string> = {
   NEEDS_REVIEW: 'Needs Review',
 };
 
-/** Resolves marker pin color based on verification status, hours status, and dark mode */
+/** Resolves marker pin color based on Operating Hours tier, status tag, and dark mode */
 export function getPharmacyMarkerColor(p: Pharmacy, isDarkMode = false): string {
   if (p.isRecentlyAdded) return '#06b6d4'; // Glowing Cyan for newly discovered pharmacies
-  if (p.verificationStatus === 'VERIFIED') return '#22c55e'; // Green
-  if (p.verificationStatus === 'VERIFIED_PLUS') return '#eab308'; // Yellow
-  if (p.hoursStatus === 'VERIFIED_24_7') return '#22c55e';
-  if (p.hoursStatus === 'REPORTED_24_7') return '#f97316';
-  if (p.hoursStatus === 'REGULAR_HOURS') return '#38bdf8';
   if (p.hoursStatus === 'CLOSED') return '#ef4444';
-  if (isDarkMode) return '#ffffff'; // Crisp white in dark mode for prominent visibility
+  if (p.hoursStatus === 'VERIFIED_24_7' || p.operatingCategory === '24_hours') return '#22c55e'; // Emerald Green (24h)
+  if (p.hoursStatus === 'REPORTED_24_7') return '#f97316'; // Orange
+  if (p.operatingCategory === '20_hours') return '#06b6d4'; // Cyan/Teal (20h+)
+  if (p.operatingCategory === '15_hours') return '#3b82f6'; // Blue (15h+)
+  if (p.operatingCategory === '12_hours') return '#a855f7'; // Purple (12h / Standard)
+  if (p.hoursStatus === 'REGULAR_HOURS') return '#38bdf8';
+  if (isDarkMode) return '#ffffff'; // Crisp white in dark mode for Hours Unknown
   return MARKER_COLORS[p.hoursStatus] || '#6b7280';
 }
 
@@ -135,63 +137,114 @@ export function computeMeasurement(from: MeasurePoint, to: MeasurePoint): Measur
 // ── Sparse 1.5 km Coverage Filter (3 km Diameter Grid) ─────────────────────
 
 /**
- * Filters pharmacies area-wise so that every selected pharmacy draws a 1.5 km
- * radius circle (3 km diameter). Any other pharmacy inside that circle is removed.
- * Uses real pharmacies from the dataset, optionally starting from a random seed.
+ * Resolves the effective OperatingCategory cleanly, ensuring any known-hours entry falls into
+ * 24_hours / 20_hours / 15_hours / 12_hours (never leaving published hours inside 'unknown').
+ */
+export function getEffectiveOperatingCategory(p: Pharmacy): OperatingCategory {
+  if (p.hoursStatus === 'VERIFIED_24_7' || p.hoursStatus === 'REPORTED_24_7') return '24_hours';
+  if (p.operatingCategory && p.operatingCategory !== 'unknown') return p.operatingCategory;
+  if (p.hoursStatus === 'REGULAR_HOURS') return '12_hours';
+  return 'unknown';
+}
+
+/**
+ * Shared filter predicate so Sidebar, MapView, and Store stay 100% consistent.
+ */
+export function matchesPharmacyBaseFilter(p: Pharmacy, filter: PharmacyFilter): boolean {
+  if (filter.hoursStatus.length > 0 && !filter.hoursStatus.includes(p.hoursStatus)) {
+    return false;
+  }
+  if (filter.operatingCategories && filter.operatingCategories.length > 0) {
+    const effectiveCat = getEffectiveOperatingCategory(p);
+    if (!filter.operatingCategories.includes(effectiveCat)) {
+      return false;
+    }
+  }
+  if (filter.openStatusFilter && filter.openStatusFilter !== 'all') {
+    const opInfo = getPharmacyOperatingInfo(p);
+    if (filter.openStatusFilter === 'open_now' && opInfo.isOpenNow !== true) return false;
+    if (filter.openStatusFilter === 'closed_now' && opInfo.isOpenNow !== false) return false;
+  }
+  if (filter.verificationStatus.length > 0 && !filter.verificationStatus.includes(p.verificationStatus)) {
+    return false;
+  }
+  if (filter.contactStatus.length > 0 && !filter.contactStatus.includes(p.contactStatus)) {
+    return false;
+  }
+  if (filter.zone !== 'all' && p.zone !== filter.zone) return false;
+  if (filter.showRecentlyAddedOnly && !p.isRecentlyAdded) return false;
+  if (filter.searchQuery) {
+    const q = filter.searchQuery.toLowerCase();
+    if (!p.name.toLowerCase().includes(q) && !p.address.toLowerCase().includes(q)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * Priority rank for Sparse 1.5 km Circle Filter:
+ * Strictly preserves Highest Operating Hours First:
+ *   24 Hours (5) > 20h+ Daily (4) > 15h+ Daily (3) > 12h+ Daily (2) > Unknown (1)
+ */
+function getSparsePriorityScore(p: Pharmacy): { tier: number; subScore: number } {
+  const cat = getEffectiveOperatingCategory(p);
+  const tierMap: Record<OperatingCategory, number> = {
+    '24_hours': 5,
+    '20_hours': 4,
+    '15_hours': 3,
+    '12_hours': 2,
+    unknown: 1,
+  };
+  const tier = p.hoursStatus === 'CLOSED' ? 0 : tierMap[cat] ?? 1;
+  const dur = p.dailyHoursDuration ?? (cat === '24_hours' ? 24 : 0);
+  const verifiedBonus = p.verificationStatus === 'VERIFIED_PLUS' ? 40 : p.verificationStatus === 'VERIFIED' ? 20 : 0;
+  const bestBonus = p.isBestPharmacy ? 15 : 0;
+  const phoneBonus = p.phone ? 5 : 0;
+  return {
+    tier,
+    subScore: Math.round(dur * 10) + verifiedBonus + bestBonus + phoneBonus,
+  };
+}
+
+/**
+ * Filters pharmacies so every kept pharmacy holds a 1.5 km radius (3 km diameter)
+ * without overlapping another hub inside 1.5 km.
+ * STRICT PRIORITY: Always selects highest operating hours first (24h -> 20h -> 15h -> 12h -> Unknown)
+ * so if 2 or 3 pharmacies exist in the same area, the 24h / longest-hours pharmacy is always kept!
+ * When seed > 0 ("Re-shuffle"), tie-breaking shuffles ONLY within identical priority buckets.
  */
 export function filterSparseCoveragePharmacies(
   pharmacies: Pharmacy[],
   radiusKm = 1.5,
   seed = 0,
-  areaWise = true
+  _areaWise = true
 ): Pharmacy[] {
   if (pharmacies.length <= 1) return pharmacies;
 
-  const shuffle = <T>(array: T[], s: number): T[] => {
-    const copy = [...array];
-    let currentSeed = Math.abs((s + 1) * 9301 + 49297) % 233280;
-    for (let i = copy.length - 1; i > 0; i--) {
-      currentSeed = (currentSeed * 9301 + 49297) % 233280;
-      const rnd = currentSeed / 233280;
-      const j = Math.floor(rnd * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
+  const deterministicJitter = (id: string, s: number): number => {
+    if (s <= 0) return 0;
+    let h = s * 2654435761;
+    for (let i = 0; i < id.length; i++) {
+      h = (h ^ id.charCodeAt(i)) * 16777619;
     }
-    return copy;
+    return (Math.abs(h) % 1000) / 1000;
   };
 
-  if (areaWise) {
-    const byZone = new Map<string, Pharmacy[]>();
-    for (const p of pharmacies) {
-      const z = p.zone || 'unknown';
-      let arr = byZone.get(z);
-      if (!arr) {
-        arr = [];
-        byZone.set(z, arr);
-      }
-      arr.push(p);
+  // Sort strictly from Highest Priority Tier -> Lowest Priority Tier
+  const prioritized = [...pharmacies].sort((a, b) => {
+    const sa = getSparsePriorityScore(a);
+    const sb = getSparsePriorityScore(b);
+    if (sb.tier !== sa.tier) return sb.tier - sa.tier;
+    if (sb.subScore !== sa.subScore) return sb.subScore - sa.subScore;
+    if (seed > 0) {
+      return deterministicJitter(b.id, seed) - deterministicJitter(a.id, seed);
     }
+    return a.name.localeCompare(b.name);
+  });
 
-    const selected: Pharmacy[] = [];
-    for (const [, zoneList] of byZone.entries()) {
-      const candidates = shuffle(zoneList, seed);
-      const keptInZone: Pharmacy[] = [];
-
-      for (const candidate of candidates) {
-        const isCovered = keptInZone.some(
-          (k) => haversineDistance(k.lat, k.lng, candidate.lat, candidate.lng) < radiusKm
-        );
-        if (!isCovered) {
-          keptInZone.push(candidate);
-        }
-      }
-      selected.push(...keptInZone);
-    }
-    return selected;
-  }
-
-  const candidates = shuffle(pharmacies, seed);
   const kept: Pharmacy[] = [];
-  for (const candidate of candidates) {
+  for (const candidate of prioritized) {
     const isCovered = kept.some(
       (k) => haversineDistance(k.lat, k.lng, candidate.lat, candidate.lng) < radiusKm
     );
@@ -714,7 +767,9 @@ export function parseOperatingHours(
 
     if (startM !== null && endM !== null) {
       let durationHours: number;
-      if (endM < startM) {
+      if (startM === endM && /am|pm/i.test(raw)) {
+        durationHours = 24;
+      } else if (endM < startM) {
         // Crosses midnight, e.g. 7:00 AM (420) to 2:00 AM (120)
         durationHours = (1440 - startM + endM) / 60;
       } else {
@@ -722,17 +777,17 @@ export function parseOperatingHours(
         durationHours = (endM - startM) / 60;
       }
 
-      let category: OperatingCategory = 'unknown';
+      let category: OperatingCategory = '12_hours';
+      let resolvedHoursStatus: HoursStatus = 'REGULAR_HOURS';
       if (durationHours >= 22.5) {
         category = '24_hours';
+        resolvedHoursStatus = 'VERIFIED_24_7';
       } else if (durationHours >= 17.5) {
         category = '20_hours';
       } else if (durationHours >= 13.5) {
         category = '15_hours';
-      } else if (durationHours >= 8.0) {
-        category = '12_hours';
       } else {
-        category = 'unknown';
+        category = '12_hours';
       }
 
       return {
@@ -741,7 +796,7 @@ export function parseOperatingHours(
         openTimeMinutes: startM,
         closeTimeMinutes: endM,
         hoursRawFormatted: raw,
-        hoursStatus: 'REGULAR_HOURS',
+        hoursStatus: resolvedHoursStatus,
       };
     }
   }

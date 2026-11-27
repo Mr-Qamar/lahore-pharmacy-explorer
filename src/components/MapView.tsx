@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { usePharmacyStore } from '../store/pharmacyStore';
 import { LAHORE_CENTER, LAHORE_ZONES, LAHORE_SPAN, LAHORE_BOUNDARY } from '../data/lahoreZones';
-import { MARKER_COLORS, MARKER_LABELS, getPharmacyMarkerColor, computeZoneCoverageSummary, computeMeasurement } from '../utils/geoUtils';
+import { MARKER_COLORS, MARKER_LABELS, getPharmacyMarkerColor, computeZoneCoverageSummary, computeMeasurement, matchesPharmacyBaseFilter } from '../utils/geoUtils';
 import { usePharmacySearch } from '../hooks/usePharmacySearch';
 import type { Pharmacy, LahoreZone, MeasurePoint } from '../types';
 import { MapPin, Plus, Ruler, X, Target, Shuffle, Radar, Loader2, CheckCheck } from 'lucide-react';
@@ -136,19 +136,10 @@ export function MapView() {
     return inView;
   }, [filtered, viewport, selectedPharmacyId, pharmacies]);
 
-  const totalInScope = useMemo(() => {
-    return pharmacies.filter((p) => {
-      if (filter.hoursStatus.length > 0 && !filter.hoursStatus.includes(p.hoursStatus)) return false;
-      if (filter.verificationStatus.length > 0 && !filter.verificationStatus.includes(p.verificationStatus)) return false;
-      if (filter.contactStatus.length > 0 && !filter.contactStatus.includes(p.contactStatus)) return false;
-      if (filter.zone !== 'all' && p.zone !== filter.zone) return false;
-      if (filter.searchQuery) {
-        const q = filter.searchQuery.toLowerCase();
-        if (!p.name.toLowerCase().includes(q) && !p.address.toLowerCase().includes(q)) return false;
-      }
-      return true;
-    }).length;
-  }, [pharmacies, filter.hoursStatus, filter.verificationStatus, filter.contactStatus, filter.zone, filter.searchQuery]);
+  const totalInScope = useMemo(
+    () => pharmacies.filter((p) => matchesPharmacyBaseFilter(p, filter)).length,
+    [pharmacies, filter]
+  );
 
   const sparseHiddenCount = Math.max(0, totalInScope - filtered.length);
 
@@ -503,7 +494,7 @@ export function MapView() {
         circlesMap.set(p.id, circle);
       }
     }
-  }, [visiblePharmacies, filter.sparseCoverageFilter, mapSettings.showCoverageCircles, mapSettings.coverageCircleMode, mapSettings.coverageOpacity, mapSettings.selectedPharmacyIds, mapkitStatus.mode, isAppleMapReady, mapSettings.appleColorScheme]);
+  }, [filtered, visiblePharmacies, filter.sparseCoverageFilter, mapSettings.showCoverageCircles, mapSettings.coverageCircleMode, mapSettings.coverageOpacity, mapSettings.selectedPharmacyIds, mapkitStatus.mode, isAppleMapReady, mapSettings.appleColorScheme]);
 
   // Apple MapKit Markers Sync (All pharmacies loaded upfront with keyed diffing)
   useEffect(() => {

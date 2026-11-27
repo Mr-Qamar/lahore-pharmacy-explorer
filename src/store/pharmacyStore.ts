@@ -17,6 +17,7 @@ import {
   enrichPharmacyWithOperatingHours,
   getPharmacyOperatingInfo,
   parseOperatingHours,
+  matchesPharmacyBaseFilter,
 } from '../utils/geoUtils';
 
 interface PharmacyStore {
@@ -50,6 +51,7 @@ interface PharmacyStore {
   applyScrapedOverrides: (overrides: Record<string, Partial<Pharmacy>>) => void;
   wipeAllPharmacyDetails: () => void;
   removePharmacy: (id: string) => void;
+  removePharmacies: (ids: string[]) => void;
   setPharmacies: (pharmacies: Pharmacy[]) => void;
   selectPharmacy: (id: string | null) => void;
   hoverPharmacy: (id: string | null) => void;
@@ -228,11 +230,31 @@ export const usePharmacyStore = create<PharmacyStore>()(
           ),
         })),
 
-      removePharmacy: (id) =>
+      removePharmacy: (id) => {
         set((state) => ({
           pharmacies: state.pharmacies.filter((p) => p.id !== id),
           selectedPharmacyId: state.selectedPharmacyId === id ? null : state.selectedPharmacyId,
-        })),
+        }));
+        try {
+          fetch('/api/delete-pharmacies', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ids: [id], mode: 'remove_pharmacies' }),
+          }).catch(() => {});
+        } catch {}
+      },
+
+      removePharmacies: (ids) => {
+        if (!ids || ids.length === 0) return;
+        const removeSet = new Set(ids);
+        set((state) => ({
+          pharmacies: state.pharmacies.filter((p) => !removeSet.has(p.id)),
+          selectedPharmacyId:
+            state.selectedPharmacyId && removeSet.has(state.selectedPharmacyId)
+              ? null
+              : state.selectedPharmacyId,
+        }));
+      },
 
       convertAllNewToExisting: () => {
         set((state) => ({
@@ -329,46 +351,7 @@ export const usePharmacyStore = create<PharmacyStore>()(
 
       getFilteredPharmacies: () => {
         const { pharmacies, filter } = get();
-        const base = pharmacies.filter((p) => {
-          if (filter.hoursStatus.length > 0 && !filter.hoursStatus.includes(p.hoursStatus))
-            return false;
-          if (
-            filter.operatingCategories &&
-            filter.operatingCategories.length > 0 &&
-            !filter.operatingCategories.includes(p.operatingCategory || 'unknown')
-          )
-            return false;
-          if (filter.openStatusFilter && filter.openStatusFilter !== 'all') {
-            const opInfo = getPharmacyOperatingInfo(p);
-            if (filter.openStatusFilter === 'open_now' && opInfo.isOpenNow !== true) {
-              return false;
-            }
-            if (filter.openStatusFilter === 'closed_now' && opInfo.isOpenNow !== false) {
-              return false;
-            }
-          }
-          if (
-            filter.verificationStatus.length > 0 &&
-            !filter.verificationStatus.includes(p.verificationStatus)
-          )
-            return false;
-          if (
-            filter.contactStatus.length > 0 &&
-            !filter.contactStatus.includes(p.contactStatus)
-          )
-            return false;
-          if (filter.zone !== 'all' && p.zone !== filter.zone) return false;
-          if (filter.showRecentlyAddedOnly && !p.isRecentlyAdded) return false;
-          if (filter.searchQuery) {
-            const q = filter.searchQuery.toLowerCase();
-            if (
-              !p.name.toLowerCase().includes(q) &&
-              !p.address.toLowerCase().includes(q)
-            )
-              return false;
-          }
-          return true;
-        });
+        const base = pharmacies.filter((p) => matchesPharmacyBaseFilter(p, filter));
 
         // Sort results
         let sorted = base;

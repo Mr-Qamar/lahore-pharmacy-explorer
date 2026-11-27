@@ -93,6 +93,10 @@ interface ScraperStore {
       address?: string;
     }
   ) => Promise<boolean>;
+  deletePharmaciesByIds: (
+    ids: string[],
+    mode: 'remove_pharmacies' | 'clear_scraped_data_only'
+  ) => Promise<void>;
   wipeAllDetails: () => Promise<void>;
 }
 
@@ -235,6 +239,22 @@ export const useScraperStore = create<ScraperStore>((set, get) => ({
                 });
               }
             }
+          } else if (msg.type === 'deleted' && Array.isArray(msg.ids)) {
+            const delSet = new Set<string>(msg.ids);
+            set((state) => {
+              const nextResults = { ...state.results };
+              for (const id of delSet) delete nextResults[id];
+              const nextSelected = new Set(state.selectedIds);
+              for (const id of delSet) nextSelected.delete(id);
+              return {
+                status: msg.status ?? state.status,
+                currentIndex: msg.currentIndex ?? state.currentIndex,
+                stats: msg.stats ?? state.stats,
+                queueIds: msg.mode === 'remove_pharmacies' ? state.queueIds.filter((id) => !delSet.has(id)) : state.queueIds,
+                results: nextResults,
+                selectedIds: nextSelected,
+              };
+            });
           } else if (msg.type === 'wiped') {
             set({
               status: 'idle',
@@ -384,6 +404,37 @@ export const useScraperStore = create<ScraperStore>((set, get) => ({
       return res.ok;
     } catch {
       return false;
+    }
+  },
+
+  deletePharmaciesByIds: async (ids, mode) => {
+    if (!ids || ids.length === 0) return;
+    await apiFetch('/api/delete-pharmacies', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ids, mode }),
+    });
+    const store = usePharmacyStore.getState();
+    if (mode === 'remove_pharmacies') {
+      store.removePharmacies(ids);
+    } else {
+      for (const id of ids) {
+        store.updatePharmacy(id, {
+          phone: undefined,
+          hoursRaw: undefined,
+          hoursStatus: 'UNKNOWN',
+          hoursConfidence: 'low',
+          operatingCategory: 'unknown',
+          dailyHoursDuration: 0,
+          openTimeMinutes: undefined,
+          closeTimeMinutes: undefined,
+          rating: undefined,
+          ratingCount: undefined,
+          verificationStatus: 'UNVERIFIED',
+          verifiedBy: undefined,
+          verifiedAt: undefined,
+        });
+      }
     }
   },
 

@@ -239,7 +239,18 @@ app.post('/api/save-discovered-pharmacies', (req, res) => {
 
 const SCRAPED_OVERRIDES_PATH = path.resolve(__dirname, 'scraped_overrides.json');
 const SCRAPER_STATE_PATH = path.resolve(__dirname, 'scraper_state.json');
+const DELETED_PHARMACIES_PATH = path.resolve(__dirname, 'deleted_pharmacies.json');
 const CHROME_EXECUTABLE_PATH = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+
+function loadDeletedIds() {
+  if (!fs.existsSync(DELETED_PHARMACIES_PATH)) return [];
+  try {
+    const parsed = JSON.parse(fs.readFileSync(DELETED_PHARMACIES_PATH, 'utf8'));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
 
 function atomicWriteJson(filePath, data) {
   const tmpPath = `${filePath}.tmp`;
@@ -1497,6 +1508,134 @@ app.post('/api/scraper/wipe-details', async (req, res) => {
 
   broadcastSse({ type: 'wiped', status: 'idle', currentIndex: 0, stats: computeScraperStats(scraperState) });
   return res.json({ success: true });
+});
+
+/**
+ * Get permanently deleted pharmacy IDs so static sampleData items stay deleted across reloads.
+ */
+app.get('/api/deleted-pharmacies', (req, res) => {
+  return res.json({ deletedIds: loadDeletedIds() });
+});
+
+/**
+ * Bulk delete pharmacies (permanently remove from map/lists OR clear only their scraped data back to Pending).
+ */
+app.post('/api/delete-pharmacies', async (req, res) => {
+  try {
+    const { ids, mode = 'remove_pharmacies' } = req.body || {};
+    if (!Array.isArray(ids) || ids.length === 0) {
+      return res.json({ success: true, affected: 0 });
+    }
+
+    const idSet = new Set(ids);
+
+    // 1. Clean scraped_overrides.json
+    const overrides = loadScrapedOverrides();
+    let ovChanged = false;
+    for (const id of idSet) {
+      if (overrides[id]) {
+        delete overrides[id];
+        ovChanged = true;
+      }
+    }
+    if (ovChanged) atomicWriteJson(SCRAPED_OVERRIDES_PATH, overrides);
+
+    // 2. Clean scraper_state.json (results & if removing pharmacies, clean active queue too)
+    for (const id of idSet) {
+      if (scraperState.results?.[id]) {
+        delete scraperState.results[id];
+      }
+    }
+    if (mode === 'remove_pharmacies') {
+      const beforeQueue = scraperState.queue || [];
+      let skippedBeforeCurrent = 0;
+      const filteredQueue = [];
+      for (let i = 0; i < beforeQueue.length; i++) {
+        if (idSet.has(beforeQueue[i].id)) {
+          if (i < scraperState.currentIndex) skippedBeforeCurrent++;
+        } else {
+          filteredQueue.push(beforeQueue[i]);
+        }
+      }
+      scraperState.queue = filteredQueue;
+      scraperState.currentIndex = Math.max(0, scraperState.currentIndex - skippedBeforeCurrent);
+
+      // 3. Remove from discovered_pharmacies.json
+      const discoveredPath = path.resolve(__dirname, 'discovered_pharmacies.json');
+      if (fs.existsSync(discoveredPath)) {
+        try {
+          const list = JSON.parse(fs.readFileSync(discoveredPath, 'utf8'));
+          const remaining = list.filter((p) => !idSet.has(p.id));
+          if (remaining.length !== list.length) {
+            atomicWriteJson(discoveredPath, remaining);
+          }
+        } catch {}
+      }
+
+      // 4. Persist deleted IDs so sampleData.ts entries also remain deleted on refresh
+      const deleted = new Set(loadDeletedIds());
+      for (const id of idSet) deleted.add(id);
+      atomicWriteJson(DELETED_PHARMACIES_PATH, Array.from(deleted));
+    } else {
+      // Clear scraped data in discovered_pharmacies.json too while keeping pharmacy node on map
+      const discoveredPath = path.resolve(__dirname, 'discovered_pharmacies.json');
+      if (fs.existsSync(discoveredPath)) {
+        try {
+          const list = JSON.parse(fs.readFileSync(discoveredPath, 'utf8'));
+          let discChanged = false;
+          const resetList = list.map((p) => {
+            if (!idSet.has(p.id)) return p;
+            discChanged = true;
+            return {
+              id: p.id,
+              ...(p.appleMapPlaceId ? { appleMapPlaceId: p.appleMapPlaceId } : {}),
+              name: p.name,
+              address: p.address || 'Lahore, Pakistan',
+              lat: p.lat,
+              lng: p.lng,
+              hoursStatus: 'UNKNOWN',
+              hoursConfidence: 'low',
+              verificationStatus: 'UNVERIFIED',
+              dataSource: p.dataSource || 'APPLE_MAPS_POI',
+              discoveredAt: p.discoveredAt || new Date().toISOString(),
+              lastUpdated: new Date().toISOString(),
+              contactStatus: p.contactStatus || 'NOT_CONTACTED',
+              zone: p.zone || 'unknown',
+              operatingCategory: 'unknown',
+              dailyHoursDuration: 0,
+              isBestPharmacy: false,
+            };
+          });
+          if (discChanged) atomicWriteJson(discoveredPath, resetList);
+        } catch {}
+      }
+    }
+
+    pushLog({
+      pharmacyId: 'system',
+      pharmacyName: 'Database Manager',
+      status: mode === 'remove_pharmacies' ? 'error' : 'paused',
+      message:
+        mode === 'remove_pharmacies'
+          ? `Deleted ${idSet.size} pharmacies permanently from map & database.`
+          : `Cleared scraped details for ${idSet.size} pharmacies back to Pending.`,
+    });
+    persistScraperState();
+
+    broadcastSse({
+      type: 'deleted',
+      ids: Array.from(idSet),
+      mode,
+      status: scraperState.status,
+      currentIndex: scraperState.currentIndex,
+      stats: computeScraperStats(scraperState),
+    });
+
+    return res.json({ success: true, affected: idSet.size });
+  } catch (err) {
+    console.error('Error deleting pharmacies:', err);
+    return res.status(500).json({ error: err.message });
+  }
 });
 
 app.listen(PORT, () => {

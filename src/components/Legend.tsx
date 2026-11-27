@@ -2,11 +2,7 @@
 
 import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
-import { MARKER_COLORS, MARKER_LABELS } from '../utils/geoUtils';
 import { usePharmacyStore } from '../store/pharmacyStore';
-import type { HoursStatus } from '../types';
-
-const LEGEND_ITEMS: HoursStatus[] = ['VERIFIED_24_7', 'REPORTED_24_7', 'REGULAR_HOURS', 'UNKNOWN', 'CLOSED'];
 
 export function Legend() {
   const [open, setOpen] = useState(true);
@@ -25,23 +21,26 @@ export function Legend() {
 
       {open && (
         <div className="px-3 pb-3 space-y-1.5 border-t border-gis-border">
-          <p className="text-[9px] text-gis-border uppercase tracking-widest pt-2 mb-2">Pharmacy Status</p>
-          {LEGEND_ITEMS.map((status) => {
-            const isUnknownWhite = isDarkMode && status === 'UNKNOWN';
-            const dotColor = isUnknownWhite ? '#ffffff' : MARKER_COLORS[status];
-            return (
-              <div key={status} className="flex items-center gap-2">
-                <span
-                  className={`w-3 h-3 rounded-full flex-shrink-0 shadow ${isUnknownWhite ? 'border border-slate-700' : ''}`}
-                  style={{ background: dotColor }}
-                />
-                <span className="text-[10px] text-gis-muted">
-                  {MARKER_LABELS[status]}
-                  {isUnknownWhite && <span className="text-white text-[9px] ml-1">(White Pin)</span>}
-                </span>
-              </div>
-            );
-          })}
+          <p className="text-[9px] text-gis-border uppercase tracking-widest pt-2 mb-2">Operating Tier</p>
+          {[
+            { label: '24 Hours Open', color: '#22c55e' },
+            { label: '20h+ Daily', color: '#06b6d4' },
+            { label: '15h+ Daily', color: '#3b82f6' },
+            { label: '12h / Standard', color: '#a855f7' },
+            { label: 'Hours Unknown', color: isDarkMode ? '#ffffff' : '#6b7280', isWhite: isDarkMode },
+            { label: 'Closed', color: '#ef4444' },
+          ].map((item) => (
+            <div key={item.label} className="flex items-center gap-2">
+              <span
+                className={`w-3 h-3 rounded-full flex-shrink-0 shadow ${item.isWhite ? 'border border-slate-700' : ''}`}
+                style={{ background: item.color }}
+              />
+              <span className="text-[10px] text-gis-muted">
+                {item.label}
+                {item.isWhite && <span className="text-white text-[9px] ml-1">(White Pin)</span>}
+              </span>
+            </div>
+          ))}
           <div className="border-t border-gis-border pt-2 mt-2">
             <p className="text-[9px] text-gis-border uppercase tracking-widest mb-1.5">Coverage</p>
             <div className="flex items-center gap-2">

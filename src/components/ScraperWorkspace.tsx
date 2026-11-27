@@ -66,6 +66,7 @@ export function ScraperWorkspace() {
     updateConfig,
     scrapeOnePharmacy,
     updatePharmacyDetails,
+    deletePharmaciesByIds,
     wipeAllDetails,
   } = useScraperStore();
 
@@ -78,9 +79,15 @@ export function ScraperWorkspace() {
   const [page, setPage] = useState(1);
   const pageSize = 50;
 
-  // Wipe confirmation state
+  // Wipe & Bulk Delete confirmation states
   const [confirmWipe, setConfirmWipe] = useState(false);
   const [isWiping, setIsWiping] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState<{
+    ids: string[];
+    label: string;
+    mode: 'remove_pharmacies' | 'clear_scraped_data_only';
+  } | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   // Inline Edit Modal State
   const [editingPharmacy, setEditingPharmacy] = useState<Pharmacy | null>(null);
@@ -247,6 +254,14 @@ export function ScraperWorkspace() {
     await wipeAllDetails();
     setConfirmWipe(false);
     setIsWiping(false);
+  };
+
+  const handleConfirmBulkDelete = async () => {
+    if (!pendingDelete) return;
+    setIsDeleting(true);
+    await deletePharmaciesByIds(pendingDelete.ids, pendingDelete.mode);
+    setPendingDelete(null);
+    setIsDeleting(false);
   };
 
   const previewParsedEdit = editForm.hoursRaw.trim()
@@ -621,13 +636,98 @@ export function ScraperWorkspace() {
                 </button>
               )}
               {selectedIds.size > 0 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setPendingDelete({
+                        ids: Array.from(selectedIds),
+                        label: `Delete ${selectedIds.size} selected pharmacies permanently?`,
+                        mode: 'remove_pharmacies',
+                      })
+                    }
+                    className="px-2 py-1 rounded-lg bg-rose-600/80 hover:bg-rose-500 text-white font-semibold cursor-pointer flex items-center gap-1"
+                    title="Permanently delete selected pharmacies from map & database"
+                  >
+                    <Trash2 size={11} />
+                    <span>Delete ({selectedIds.size})</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setPendingDelete({
+                        ids: Array.from(selectedIds),
+                        label: `Clear scraped details for ${selectedIds.size} selected back to Pending?`,
+                        mode: 'clear_scraped_data_only',
+                      })
+                    }
+                    className="px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40 cursor-pointer"
+                    title="Clear phone/hours/rating only (keeps pins on map)"
+                  >
+                    Clear Info ({selectedIds.size})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={clearSelection}
+                    className="px-2 py-1 rounded-lg bg-[#1c2438] hover:bg-[#25304a] text-slate-300 border border-[#2a3754] cursor-pointer"
+                  >
+                    Uncheck
+                  </button>
+                </>
+              )}
+              {status !== 'running' && globalCounts.error > 0 && (
                 <button
                   type="button"
-                  onClick={clearSelection}
-                  className="px-2 py-1 rounded-lg bg-rose-950/40 hover:bg-rose-900/50 text-rose-300 border border-rose-500/30 cursor-pointer"
+                  onClick={() =>
+                    setPendingDelete({
+                      ids: pharmacies.filter((p) => getEffectiveStatus(p) === 'error').map((p) => p.id),
+                      label: `Permanently delete all ${globalCounts.error} error-state pharmacies?`,
+                      mode: 'remove_pharmacies',
+                    })
+                  }
+                  className="px-2 py-1 rounded-lg bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 border border-rose-500/40 cursor-pointer flex items-center gap-1"
+                  title="Delete all error-state pharmacies (e.g. non-pharmacy coordinate pins)"
                 >
-                  Clear ({selectedIds.size})
+                  <Trash2 size={11} />
+                  <span>Delete Errors ({globalCounts.error})</span>
                 </button>
+              )}
+              {status !== 'running' && statusFilter === 'no_details' && globalCounts.noDetails > 0 && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setPendingDelete({
+                      ids: pharmacies.filter((p) => getEffectiveStatus(p) === 'no_details').map((p) => p.id),
+                      label: `Permanently delete all ${globalCounts.noDetails} empty "No Info" pharmacies?`,
+                      mode: 'remove_pharmacies',
+                    })
+                  }
+                  className="px-2 py-1 rounded-lg bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 border border-rose-500/40 cursor-pointer flex items-center gap-1"
+                  title="Delete all empty-state pharmacies without Apple Maps hours/phone"
+                >
+                  <Trash2 size={11} />
+                  <span>Delete Empty ({globalCounts.noDetails})</span>
+                </button>
+              )}
+              {pendingDelete && (
+                <div className="flex items-center gap-1.5 bg-rose-950/80 border border-rose-500/60 rounded-xl px-2.5 py-1">
+                  <span className="text-[11px] font-semibold text-rose-200">{pendingDelete.label}</span>
+                  <button
+                    type="button"
+                    onClick={handleConfirmBulkDelete}
+                    disabled={isDeleting}
+                    className="px-2 py-0.5 rounded bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold cursor-pointer"
+                  >
+                    {isDeleting ? 'Deleting…' : 'Confirm'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPendingDelete(null)}
+                    className="px-2 py-0.5 rounded bg-[#1c2438] text-slate-300 text-[11px] cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                </div>
               )}
               <label className="flex items-center gap-1 text-slate-400 ml-1 cursor-pointer">
                 <input
@@ -811,6 +911,20 @@ export function ScraperWorkspace() {
                           >
                             <ExternalLink size={12} />
                           </a>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setPendingDelete({
+                                ids: [p.id],
+                                label: `Delete "${p.name}"?`,
+                                mode: 'remove_pharmacies',
+                              })
+                            }
+                            className="p-1.5 rounded-lg bg-[#1c2438] hover:bg-rose-900/60 text-slate-400 hover:text-rose-300 border border-[#2a3754] transition-colors cursor-pointer"
+                            title="Delete Pharmacy"
+                          >
+                            <Trash2 size={12} />
+                          </button>
                         </div>
                       </td>
                     </tr>

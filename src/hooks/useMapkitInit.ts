@@ -50,6 +50,14 @@ export function useMapkitInit() {
       } catch {}
 
       try {
+        const delRes = await fetch('/api/deleted-pharmacies');
+        const delData = await delRes.json();
+        if (Array.isArray(delData?.deletedIds) && delData.deletedIds.length > 0) {
+          usePharmacyStore.getState().removePharmacies(delData.deletedIds);
+        }
+      } catch {}
+
+      try {
         const ovRes = await fetch('/api/scraped-overrides');
         const ovData = await ovRes.json();
         if (ovData?.overrides) {

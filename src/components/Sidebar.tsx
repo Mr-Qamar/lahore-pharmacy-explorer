@@ -16,6 +16,8 @@ import {
   OPERATING_CATEGORIES,
   OPERATING_CATEGORY_CONFIG,
   getPharmacyOperatingInfo,
+  getEffectiveOperatingCategory,
+  matchesPharmacyBaseFilter,
 } from '../utils/geoUtils';
 import { PharmacyList } from './PharmacyList';
 import { CoverageAnalysis } from './CoverageAnalysis';
@@ -61,19 +63,10 @@ export function Sidebar() {
 
   const filteredPharmacies = getFilteredPharmacies();
 
-  const totalInScope = useMemo(() => {
-    return pharmacies.filter((p) => {
-      if (filter.hoursStatus.length > 0 && !filter.hoursStatus.includes(p.hoursStatus)) return false;
-      if (filter.verificationStatus.length > 0 && !filter.verificationStatus.includes(p.verificationStatus)) return false;
-      if (filter.contactStatus.length > 0 && !filter.contactStatus.includes(p.contactStatus)) return false;
-      if (filter.zone !== 'all' && p.zone !== filter.zone) return false;
-      if (filter.searchQuery) {
-        const q = filter.searchQuery.toLowerCase();
-        if (!p.name.toLowerCase().includes(q) && !p.address.toLowerCase().includes(q)) return false;
-      }
-      return true;
-    }).length;
-  }, [pharmacies, filter.hoursStatus, filter.verificationStatus, filter.contactStatus, filter.zone, filter.searchQuery]);
+  const totalInScope = useMemo(
+    () => pharmacies.filter((p) => matchesPharmacyBaseFilter(p, filter)).length,
+    [pharmacies, filter]
+  );
 
   const sparseHiddenCount = Math.max(0, totalInScope - filteredPharmacies.length);
 
@@ -135,7 +128,7 @@ export function Sidebar() {
       unknown: 0,
     };
     for (const p of pharmacies) {
-      const cat = p.operatingCategory || 'unknown';
+      const cat = getEffectiveOperatingCategory(p);
       counts[cat] = (counts[cat] || 0) + 1;
     }
     return counts;
@@ -560,7 +553,7 @@ export function Sidebar() {
               </div>
 
               <p className="text-[10px] text-gis-muted leading-tight">
-                Draws a <span className="text-cyan-300 font-semibold">1.5 km radius (3 km diameter)</span> circle per real pharmacy. All other pharmacies inside that circle are removed area-wise.
+                Draws a <span className="text-cyan-300 font-semibold">1.5 km radius (3 km diameter)</span> circle prioritizing highest operating hours first (<span className="text-emerald-300 font-medium">24h → 20h → 15h → 12h → Unknown</span>).
               </p>
 
               {filter.sparseCoverageFilter && (
@@ -617,7 +610,7 @@ export function Sidebar() {
             </div>
 
             {/* Reset */}
-            {(filter.hoursStatus.length > 0 || filter.verificationStatus.length > 0 || filter.zone !== 'all' || filter.searchQuery || filter.sparseCoverageFilter) && (
+            {(filter.hoursStatus.length > 0 || (filter.operatingCategories && filter.operatingCategories.length > 0) || (filter.openStatusFilter && filter.openStatusFilter !== 'all') || filter.verificationStatus.length > 0 || filter.zone !== 'all' || filter.searchQuery || filter.sparseCoverageFilter) && (
               <button
                 onClick={resetFilter}
                 className="w-full py-1.5 rounded border border-gis-border text-gis-muted hover:border-gis-accent hover:text-gis-accent text-xs transition-colors"
