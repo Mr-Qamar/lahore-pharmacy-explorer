@@ -174,7 +174,8 @@ export function PharmacyDetail() {
     pharmacy.lng,
     pharmacy.name,
     pharmacy.appleMapPlaceId,
-    pharmacy.address
+    pharmacy.address,
+    pharmacy.appleMapUrl
   );
 
   const appleMapsDirectionsUrl = `https://maps.apple.com/?daddr=${pharmacy.lat},${pharmacy.lng}&dirflg=d`;

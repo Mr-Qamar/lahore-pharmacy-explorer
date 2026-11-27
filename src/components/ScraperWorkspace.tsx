@@ -803,7 +803,7 @@ export function ScraperWorkspace() {
                             <MapPin size={12} />
                           </button>
                           <a
-                            href={getOpenInAppleMapsUrl(p.lat, p.lng, p.name, p.appleMapPlaceId, p.address)}
+                            href={getOpenInAppleMapsUrl(p.lat, p.lng, p.name, p.appleMapPlaceId, p.address, p.appleMapUrl)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="p-1.5 rounded-lg bg-[#1c2438] hover:bg-[#25304a] text-slate-400 hover:text-white border border-[#2a3754] transition-colors"

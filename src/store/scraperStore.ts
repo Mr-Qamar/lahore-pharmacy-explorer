@@ -348,7 +348,8 @@ export const useScraperStore = create<ScraperStore>((set, get) => ({
         pharmacy.lng,
         pharmacy.name,
         pharmacy.appleMapPlaceId,
-        pharmacy.address
+        pharmacy.address,
+        pharmacy.appleMapUrl
       );
       await apiFetch('/api/scrape-apple-maps-place', {
         method: 'POST',

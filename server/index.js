@@ -355,6 +355,72 @@ app.get('/internal-mapkit-resolver', (req, res) => {
         resolve(null);
         return;
       }
+
+      const targetWords = normName(name)
+        .split(' ')
+        .filter(w => w.length > 2 && !['pharmacy','medical','store','lahore','chemist','medicos'].includes(w));
+
+      function pickBest(places, strictDistLimit) {
+        let best = null;
+        let bestScore = -1;
+        for (const p of (places || [])) {
+          if (!p.coordinate) continue;
+          if (!p.id && !p._wpURL) continue;
+          const dKm = haversineKm(lat, lng, p.coordinate.latitude, p.coordinate.longitude);
+          if (dKm > strictDistLimit) continue;
+          const pNorm = normName(p.name);
+          const wordHits = targetWords.length > 0
+            ? targetWords.filter(w => pNorm.includes(w)).length / targetWords.length
+            : (pNorm === normName(name) ? 1 : 0.4);
+          // Require very close proximity or clear word overlap so wrong branch cannot leak in
+          if (dKm > 0.10 && wordHits < 0.5) continue;
+          const idBonus = p.id ? 0.5 : 0;
+          const score = (1 - Math.min(dKm, strictDistLimit)) * 2 + wordHits * 3 + idBonus;
+          if (score > bestScore) {
+            bestScore = score;
+            best = {
+              placeId: p.id || null,
+              wpUrl: p._wpURL || null,
+              muid: p.muid || null,
+              name: p.name,
+              telephone: p.telephone || null,
+              formattedAddress: p.formattedAddress || null,
+              distKm: Math.round(dKm * 1000) / 1000,
+              lat: p.coordinate.latitude,
+              lng: p.coordinate.longitude
+            };
+          }
+        }
+        return best;
+      }
+
+      function tryPoiFallback() {
+        if (!window.mapkit.PointsOfInterestSearch) {
+          resolve(null);
+          return;
+        }
+        try {
+          const center = new window.mapkit.Coordinate(lat, lng);
+          const filter = window.mapkit.PointOfInterestFilter.including([window.mapkit.PointOfInterestCategory.Pharmacy]);
+          const poiSearch = new window.mapkit.PointsOfInterestSearch({
+            center: center,
+            radius: 300,
+            pointOfInterestFilter: filter
+          });
+          const poiTimer = setTimeout(() => resolve(null), 6000);
+          poiSearch.search(function(err, data) {
+            clearTimeout(poiTimer);
+            if (err || !data || !data.places) {
+              resolve(null);
+              return;
+            }
+            resolve(pickBest(data.places, 0.30));
+          });
+        } catch (e) {
+          resolve(null);
+        }
+      }
+
       try {
         const cleanQuery = (name || '').replace(/[+()]/g, ' ').replace(/\\s+/g, ' ').trim();
         const region = new window.mapkit.CoordinateRegion(
@@ -366,44 +432,18 @@ app.get('/internal-mapkit-resolver', (req, res) => {
           includePointsOfInterest: true,
           includeAddresses: false
         });
-        const timer = setTimeout(() => resolve(null), 7000);
+        const timer = setTimeout(() => tryPoiFallback(), 6500);
         search.search(cleanQuery, function(err, data) {
           clearTimeout(timer);
-          if (err || !data || !data.places || data.places.length === 0) {
-            resolve(null);
-            return;
+          const bestFromSearch = !err && data && data.places ? pickBest(data.places, 0.65) : null;
+          if (bestFromSearch) {
+            resolve(bestFromSearch);
+          } else {
+            tryPoiFallback();
           }
-          const targetWords = normName(name).split(' ').filter(w => w.length > 2 && !['pharmacy','medical','store','lahore'].includes(w));
-          let best = null;
-          let bestScore = -1;
-          for (const p of data.places) {
-            if (!p.id || !p.coordinate) continue;
-            const dKm = haversineKm(lat, lng, p.coordinate.latitude, p.coordinate.longitude);
-            if (dKm > 0.65) continue;
-            const pNorm = normName(p.name);
-            const wordHits = targetWords.length > 0
-              ? targetWords.filter(w => pNorm.includes(w)).length / targetWords.length
-              : (pNorm === normName(name) ? 1 : 0.4);
-            // Require close proximity or clear name match to eliminate wrong-branch contamination
-            if (dKm > 0.12 && wordHits < 0.5) continue;
-            const score = (1 - Math.min(dKm, 0.65)) * 2 + wordHits * 3;
-            if (score > bestScore) {
-              bestScore = score;
-              best = {
-                placeId: p.id,
-                name: p.name,
-                telephone: p.telephone || null,
-                formattedAddress: p.formattedAddress || null,
-                distKm: Math.round(dKm * 1000) / 1000,
-                lat: p.coordinate.latitude,
-                lng: p.coordinate.longitude
-              };
-            }
-          }
-          resolve(best);
         });
       } catch (e) {
-        resolve(null);
+        tryPoiFallback();
       }
     });
   };
@@ -529,9 +569,10 @@ async function resolveApplePlaceIdViaMapKit({ name, lat, lng }) {
   }
 }
 
-function buildAppleMapsTargetUrl({ url, placeId, name, address, lat, lng }) {
-  if (url && url.includes('place-id=')) return url;
-  if (placeId && String(placeId).length > 5) {
+function buildAppleMapsTargetUrl({ url, wpUrl, placeId, name, address, lat, lng }) {
+  if (url && (url.includes('place-id=') || url.includes('auid='))) return url;
+  if (wpUrl && (wpUrl.includes('auid=') || wpUrl.includes('place-id='))) return wpUrl;
+  if (placeId && String(placeId).length > 5 && /^I[A-Z0-9]+$/i.test(String(placeId))) {
     const addr = encodeURIComponent(address || 'Lahore, Pakistan');
     const n = encodeURIComponent(name || '');
     return `https://maps.apple.com/place?place-id=${encodeURIComponent(placeId)}&address=${addr}&coordinate=${lat}%2C${lng}&name=${n}`;
@@ -542,9 +583,9 @@ function buildAppleMapsTargetUrl({ url, placeId, name, address, lat, lng }) {
 
 /**
  * Core Apple Maps Chrome DOM scraper.
- * 1) Resolves missing Apple Maps Place ID cleanly via MapKit JS before loading maps.apple.com.
+ * 1) Resolves missing Apple Maps Place ID or _wpURL (auid) via MapKit JS + POI proximity fallback.
  * 2) Uses stealth Chrome + incognito context rotation (defeats headless Akamai throttling without VPN).
- * 3) Auto-retries once on transient network/Akamai timeout.
+ * 3) Auto-retries once on transient network/Akamai timeout or detached frame.
  * 4) Rejects generic coordinate pins so they are never falsely marked "No Info".
  */
 async function scrapeAppleMapsPlaceCore(params, onPhase) {
@@ -552,14 +593,18 @@ async function scrapeAppleMapsPlaceCore(params, onPhase) {
   const startedAt = Date.now();
 
   let mapkitPhoneFallback = null;
+  let resolvedWpUrl = null;
 
-  // Step 1: Automatically resolve missing Apple Maps Place ID before loading Apple Maps Web
-  if (!placeId || String(placeId).length < 6) {
-    if (onPhase) onPhase('Resolving Apple Maps Place ID…');
+  // Step 1: Resolve missing Apple Maps Place ID or auid (_wpURL) via MapKit JS before loading maps.apple.com
+  const hasRealPlaceId = Boolean(placeId && /^I[A-Z0-9]{8,}$/i.test(String(placeId)));
+  const alreadyHasAuidUrl = Boolean(params.url && params.url.includes('auid='));
+  if (!hasRealPlaceId && !alreadyHasAuidUrl) {
+    if (onPhase) onPhase('Resolving Apple Maps Place ID / AUID…');
     const resolved = await resolveApplePlaceIdViaMapKit({ name, lat, lng });
-    if (resolved?.placeId) {
-      placeId = resolved.placeId;
-      mapkitPhoneFallback = resolved.telephone || null;
+    if (resolved) {
+      if (resolved.placeId) placeId = resolved.placeId;
+      if (resolved.wpUrl) resolvedWpUrl = resolved.wpUrl;
+      if (resolved.telephone) mapkitPhoneFallback = resolved.telephone;
       if (resolved.formattedAddress && (!address || address.length < 6)) {
         address = resolved.formattedAddress;
       }
@@ -568,6 +613,7 @@ async function scrapeAppleMapsPlaceCore(params, onPhase) {
 
   const targetUrl = buildAppleMapsTargetUrl({
     url: placeId ? undefined : params.url,
+    wpUrl: resolvedWpUrl,
     placeId,
     name,
     address,
@@ -599,12 +645,12 @@ async function scrapeAppleMapsPlaceCore(params, onPhase) {
         page = await getReusablePage();
       }
 
-      await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 22000 });
+      await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 28000 });
 
       if (onPhase) onPhase('Waiting for place card…');
 
       await page
-        .waitForSelector('#axDetails, .sc-place-details, a[href*="/place?place-id="]', { timeout: 14000 })
+        .waitForSelector('#axDetails, .sc-place-details, a[href*="/place?place-id="]', { timeout: 15000 })
         .catch(() => {});
 
       const hasDetailsInitially = await page.$('#axDetails, .sc-place-details');
@@ -686,6 +732,7 @@ async function scrapeAppleMapsPlaceCore(params, onPhase) {
         const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || window.location.href;
         const pidMatch = canonical.match(/place-id=([^&]+)/);
         const resolvedPlaceId = pidMatch ? decodeURIComponent(pidMatch[1]) : null;
+        const hasAuidInUrl = window.location.href.includes('auid=') || canonical.includes('auid=');
 
         const cardTitle =
           document.querySelector('.sc-header-title, .sc-place-title, header h1:not(.mw-header-title)')?.textContent?.trim() ||
@@ -695,6 +742,7 @@ async function scrapeAppleMapsPlaceCore(params, onPhase) {
         const hasDetailsEl = Boolean(document.querySelector('#axDetails, .sc-place-details'));
         const hasPoiMarkers = Boolean(
           resolvedPlaceId ||
+            hasAuidInUrl ||
             document.querySelector('a.sc-poi-claim, #axHours .sc-hours-row, .sc-phone-number, .sc-ribbon-item.sc-rating')
         );
 
@@ -727,12 +775,12 @@ async function scrapeAppleMapsPlaceCore(params, onPhase) {
     try {
       scraped = await attemptScrapeOnce();
     } catch (firstErr) {
-      const isTimeoutOrDetach = /timeout|detached|ERR_/i.test(firstErr?.message || '');
+      const isTimeoutOrDetach = /timeout|detached|frame|target|ERR_/i.test(firstErr?.message || '');
       if (!showWindow && isTimeoutOrDetach) {
         // Rotate browser & session cleanly and retry once after brief cooldown
         if (onPhase) onPhase('Rotating session & retrying…');
         await closeSharedChrome();
-        await new Promise((r) => setTimeout(r, 2000));
+        await new Promise((r) => setTimeout(r, 2500));
         scraped = await attemptScrapeOnce();
       } else {
         throw firstErr;

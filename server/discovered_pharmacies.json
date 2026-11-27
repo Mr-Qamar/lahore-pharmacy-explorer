@@ -100,14 +100,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T11:33:52.584Z",
-    "lastUpdated": "2026-11-25T14:19:19.135Z",
+    "lastUpdated": "2026-11-25T15:03:56.080Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.472981%2C74.404247&name=Fazal%20Din%27s%20Pharma%20plus%20Lalik%20Jan%20chowk%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=ID13B0914BDFBB91F",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "ID13B0914BDFBB91F",
+    "phone": "+92 321 1125652",
+    "hoursRaw": "Every Day, Open 24 Hours"
   },
   {
     "id": "amk-1795433632584-pr9smp",
@@ -120,14 +123,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T11:33:52.584Z",
-    "lastUpdated": "2026-11-25T14:19:24.416Z",
+    "lastUpdated": "2026-11-27T11:54:15.212Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.450755%2C74.420754&name=Ans%20Medical%20Store%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I91A5C378F3FBCEEB",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I91A5C378F3FBCEEB"
   },
   {
     "id": "amk-1795433632584-6lr21w",
@@ -176,14 +180,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T11:33:52.584Z",
-    "lastUpdated": "2026-11-25T14:19:29.629Z",
+    "lastUpdated": "2026-11-27T11:54:18.236Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.475256%2C74.402837&name=Mediocean%20Pharmacy%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IEB1186D0D8642B27",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "IEB1186D0D8642B27"
   },
   {
     "id": "amk-1795433632584-gmnfiq",
@@ -196,14 +201,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T11:33:52.584Z",
-    "lastUpdated": "2026-11-25T14:19:35.166Z",
+    "lastUpdated": "2026-11-25T15:04:07.049Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.463788%2C74.434907&name=Clinix%20Askari%2011%20Pharmacy%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IF323EE9ACC39DC54",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "IF323EE9ACC39DC54",
+    "phone": "+92 329 6903351",
+    "hoursRaw": "Every Day 7:00 AM – 2:00 AM"
   },
   {
     "id": "amk-1795433632584-u9zbr1",
@@ -342,14 +350,19 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T11:33:53.722Z",
-    "lastUpdated": "2026-11-25T14:19:41.015Z",
+    "lastUpdated": "2026-11-25T15:04:10.425Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.460005%2C74.439414&name=Ahmed%20Medical%20Store%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I40EC598A69830040",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I40EC598A69830040",
+    "phone": "+92 300 4569565",
+    "hoursRaw": "Every Day 8:00 AM – 11:00 PM",
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795433633722-a5dvmi",
@@ -362,14 +375,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T11:33:53.722Z",
-    "lastUpdated": "2026-11-25T14:19:47.036Z",
+    "lastUpdated": "2026-11-27T11:54:23.444Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.433041%2C74.370363&name=Aban%20medical%20store%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I1EC16E6957C0E649",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I1EC16E6957C0E649"
   },
   {
     "id": "amk-1795433633722-odvgvg",
@@ -454,14 +468,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T11:33:53.722Z",
-    "lastUpdated": "2026-11-25T14:19:52.871Z",
+    "lastUpdated": "2026-11-27T11:54:26.037Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.447153%2C74.361164&name=Pak%20madina%20medical%20store%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I6ADCC110640D6808",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I6ADCC110640D6808"
   },
   {
     "id": "amk-1795433633722-kly4vd",
@@ -492,14 +507,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T11:33:53.722Z",
-    "lastUpdated": "2026-11-25T14:19:58.506Z",
+    "lastUpdated": "2026-11-27T11:54:32.010Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.475188%2C74.387466&name=Doctor%20Medical%20Store%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I40F8E962A0CD9FA0",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I40F8E962A0CD9FA0"
   },
   {
     "id": "amk-1795433634778-xu8bkx",
@@ -512,14 +528,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T11:33:54.778Z",
-    "lastUpdated": "2026-11-25T14:20:04.261Z",
+    "lastUpdated": "2026-11-25T15:04:39.010Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.463461%2C74.385097&name=Fazal%20Din%27s%20Pharma%20Plus%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I5357F987B750C0B6",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I5357F987B750C0B6",
+    "phone": "+92 42 35742262",
+    "hoursRaw": "Every Day, Open 24 Hours"
   },
   {
     "id": "amk-1795433634778-2xvz5k",
@@ -586,14 +605,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:16:54.988Z",
-    "lastUpdated": "2026-11-25T14:20:09.572Z",
+    "lastUpdated": "2026-11-25T15:05:18.762Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.442246%2C74.394671&name=Health%20Mart%20plus%20pharmacy%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I18939A7B0C24AB83",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I18939A7B0C24AB83",
+    "phone": "+92 320 4873901"
   },
   {
     "id": "amk-1795436214988-q8qidr",
@@ -706,7 +727,7 @@
   {
     "id": "amk-1795436216017-lu1kld",
     "name": "Mughal Medical Store",
-    "address": "Makki Masjid, Lahore, Pakistan",
+    "address": "Lahore, Pakistan",
     "lat": 31.447356,
     "lng": 74.387564,
     "hoursStatus": "UNKNOWN",
@@ -714,14 +735,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:16:56.017Z",
-    "lastUpdated": "2026-11-25T14:20:14.931Z",
+    "lastUpdated": "2026-11-25T15:05:25.615Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.447356%2C74.387564&name=Mughal%20Medical%20Store%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I2F29D1E83B1962E",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I2F29D1E83B1962E",
+    "phone": "+92 323 4306492",
+    "hoursRaw": "Every Day 9:00 AM – 10:00 PM"
   },
   {
     "id": "amk-1795436216872-aqaafc",
@@ -770,14 +794,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:32.657Z",
-    "lastUpdated": "2026-11-25T14:20:20.441Z",
+    "lastUpdated": "2026-11-25T15:05:29.264Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.570588%2C74.304836&name=Pakistan%20Medicos%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I4D5E183ABE081E1C",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I4D5E183ABE081E1C",
+    "phone": "+92 42 37234138",
+    "hoursRaw": "Mon – Sat 9:30 AM – 6:00 PM · Sunday Closed"
   },
   {
     "id": "amk-1795436852657-ovfypl",
@@ -826,14 +853,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:32.657Z",
-    "lastUpdated": "2026-11-25T14:20:26.260Z",
+    "lastUpdated": "2026-11-25T15:05:33.068Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.562982%2C74.316707&name=Fazal%20Din%20and%20Sons%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IAD4D8BBA63126A17",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "IAD4D8BBA63126A17",
+    "phone": "+92 306 1556999",
+    "hoursRaw": "Mon – Sat 9:00 AM – 9:00 PM · Sunday Closed"
   },
   {
     "id": "amk-1795436852657-9qo1nj",
@@ -846,19 +876,22 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:32.657Z",
-    "lastUpdated": "2026-11-25T14:20:31.933Z",
+    "lastUpdated": "2026-11-25T15:05:36.890Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.580449%2C74.30501&name=Munawar%20Pharmacy%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I57C76D7CE1E58D2A",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I57C76D7CE1E58D2A",
+    "phone": "+92 321 4603483",
+    "hoursRaw": "Every Day 7:30 AM – 3:00 AM"
   },
   {
     "id": "amk-1795436852657-05qdud",
     "name": "Punjab University College of Pharmacy",
-    "address": "University of the Punjab - Allama Iqbal Campus, Lahore, Pakistan",
+    "address": "Mall Road, Lahore, Pakistan",
     "lat": 31.569515,
     "lng": 74.307483,
     "hoursStatus": "UNKNOWN",
@@ -866,14 +899,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:32.657Z",
-    "lastUpdated": "2026-11-25T14:20:37.746Z",
+    "lastUpdated": "2026-11-25T15:05:41.265Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.569515%2C74.307483&name=Punjab%20University%20College%20of%20Pharmacy%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IF8B7927397B2624B",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "IF8B7927397B2624B",
+    "phone": "+92 300 6495669"
   },
   {
     "id": "amk-1795436852657-dnsc4y",
@@ -886,14 +921,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:32.657Z",
-    "lastUpdated": "2026-11-25T14:20:47.670Z",
+    "lastUpdated": "2026-11-27T11:54:35.114Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.573597%2C74.322311&name=ZZ%20pharmacy%20%26%20General%20store%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I74C92ABFBD4E0DC0",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I74C92ABFBD4E0DC0"
   },
   {
     "id": "amk-1795436852657-bf2h8k",
@@ -978,14 +1014,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:32.657Z",
-    "lastUpdated": "2026-11-25T14:20:52.936Z",
+    "lastUpdated": "2026-11-25T15:05:49.042Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.568616%2C74.322106&name=Zahid%20and%20Sons%20Pharmacy%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IFC017FB7DD59D14A",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "IFC017FB7DD59D14A",
+    "phone": "+92 322 4175078",
+    "hoursRaw": "Monday 9:00 AM – 2:00 AM · Tue – Sat 10:00 AM – 2:00 AM · Sunday 4:00 PM – 1:00 AM"
   },
   {
     "id": "amk-1795436852657-jtjqrq",
@@ -1034,14 +1073,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:32.657Z",
-    "lastUpdated": "2026-11-25T14:20:58.306Z",
+    "lastUpdated": "2026-11-27T11:54:39.245Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.555307%2C74.314112&name=Arslan%20medical%20pharmacy%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I4225F9C81F7400AF",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I4225F9C81F7400AF"
   },
   {
     "id": "amk-1795436852657-z70g5i",
@@ -1072,14 +1112,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:32.657Z",
-    "lastUpdated": "2026-11-25T14:21:03.504Z",
+    "lastUpdated": "2026-11-25T15:05:59.278Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.574298%2C74.312634&name=Hassan%20Medical%20Store%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I46F82EDE5509A395",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I46F82EDE5509A395",
+    "phone": "+92 312 7336408",
+    "hoursRaw": "Mon – Sat Open 24 Hours · Sunday Closed"
   },
   {
     "id": "amk-1795436852657-9ei63q",
@@ -1146,14 +1189,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:34.211Z",
-    "lastUpdated": "2026-11-25T14:21:09.589Z",
+    "lastUpdated": "2026-11-27T11:54:44.380Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.565943%2C74.303377&name=Safi%20Medical%20store%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I9DDFD9FB052CFE5F",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I9DDFD9FB052CFE5F"
   },
   {
     "id": "amk-1795436854211-rx8q68",
@@ -1184,14 +1228,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:34.211Z",
-    "lastUpdated": "2026-11-25T14:21:15.122Z",
+    "lastUpdated": "2026-11-25T15:06:09.830Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.587505%2C74.299576&name=Chaudhry%20Medical%20Store%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IC98A39A087650E51",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "IC98A39A087650E51",
+    "phone": "+92 324 4117472",
+    "hoursRaw": "Mon – Sat 10:15 AM – 12:30 AM · Sunday 10:30 AM – 7:00 PM"
   },
   {
     "id": "amk-1795436854211-y7pdhf",
@@ -1258,14 +1305,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:34.211Z",
-    "lastUpdated": "2026-11-25T14:21:20.763Z",
+    "lastUpdated": "2026-11-27T11:54:46.910Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "purana_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.576685%2C74.313521&name=Life%20Medical%20Store%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I39600C9C769E9CA7",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I39600C9C769E9CA7"
   },
   {
     "id": "amk-1795436855442-08xdia",
@@ -1278,14 +1326,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:35.442Z",
-    "lastUpdated": "2026-11-25T14:21:25.879Z",
+    "lastUpdated": "2026-11-25T15:06:17.249Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.567342%2C74.329296&name=Mubarak%20Medicos%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I99FE5019AC6FF333",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I99FE5019AC6FF333",
+    "phone": "+92 42 36360445",
+    "hoursRaw": "Mon – Sat 11:00 AM – 12:30 AM · Sunday 12:00 PM – 12:00 AM"
   },
   {
     "id": "amk-1795436855442-udgxbm",
@@ -1298,14 +1349,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:35.442Z",
-    "lastUpdated": "2026-11-25T14:21:31.513Z",
+    "lastUpdated": "2026-11-25T15:06:22.131Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.578173%2C74.347895&name=Iqra%20Farid%20Pharma%20Plus%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I675212DFCFA03C67",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I675212DFCFA03C67",
+    "phone": "+92 336 8771514",
+    "hoursRaw": "Mon – Sat 1:00 PM – 9:00 PM · Sunday Closed"
   },
   {
     "id": "amk-1795436865953-uph3zm",
@@ -1336,14 +1390,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:45.953Z",
-    "lastUpdated": "2026-11-25T14:21:36.709Z",
+    "lastUpdated": "2026-11-25T15:06:26.166Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.547984%2C74.316054&name=SHUJA%20PHARMACY%20%2B%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IBFBD5DBAAECF099F",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "IBFBD5DBAAECF099F",
+    "phone": "+92 311 4537839",
+    "hoursRaw": "Every Day 8:00 AM – 1:30 AM"
   },
   {
     "id": "amk-1795436865953-palfq0",
@@ -1410,14 +1467,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:58.788Z",
-    "lastUpdated": "2026-11-25T14:21:41.814Z",
+    "lastUpdated": "2026-11-25T15:06:30.208Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.51983%2C74.343165&name=H%20Pharmacy%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IE861CCB1C080832D",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "IE861CCB1C080832D",
+    "phone": "+92 300 8448128",
+    "hoursRaw": "Every Day 9:00 AM – 10:00 PM"
   },
   {
     "id": "amk-1795436878788-3ufq5h",
@@ -1704,14 +1764,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:58.788Z",
-    "lastUpdated": "2026-11-25T14:21:59.735Z",
+    "lastUpdated": "2026-11-27T11:54:51.587Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.532588%2C74.321331&name=Green%20Pharmacy%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I8FE056D03AE7566C",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I8FE056D03AE7566C"
   },
   {
     "id": "amk-1795436878788-mjchj2",
@@ -1724,14 +1785,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:58.788Z",
-    "lastUpdated": "2026-11-25T14:22:05.431Z",
+    "lastUpdated": "2026-11-25T15:08:50.347Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.511581%2C74.342894&name=Homeo%20Herbal%20Health%20Care%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I1F5E14F300ACF247",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I1F5E14F300ACF247",
+    "phone": "+92 42 35784166"
   },
   {
     "id": "amk-1795436878788-0uk5di",
@@ -1762,14 +1825,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:58.788Z",
-    "lastUpdated": "2026-11-25T14:22:10.931Z",
+    "lastUpdated": "2026-11-27T11:54:54.001Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.53726%2C74.316406&name=Rehman%20Pharmacy%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IA7C750099F06EAAC",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "IA7C750099F06EAAC"
   },
   {
     "id": "amk-1795436879987-ro0ho2",
@@ -1782,14 +1846,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:59.987Z",
-    "lastUpdated": "2026-11-25T14:22:16.963Z",
+    "lastUpdated": "2026-11-25T15:08:57.532Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.52851%2C74.32479&name=Mubashir%20Medical%20Store%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I70797B59674FC899",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I70797B59674FC899",
+    "phone": "+92 321 4142340",
+    "hoursRaw": "Every Day 9:00 AM – 11:50 PM"
   },
   {
     "id": "amk-1795436879987-iy1yab",
@@ -1802,14 +1869,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:59.987Z",
-    "lastUpdated": "2026-11-25T14:22:21.962Z",
+    "lastUpdated": "2026-11-25T15:09:01.767Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.541384%2C74.360241&name=Pakistan%20Medical%20Store%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I1DD6D0AC9A68D285",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I1DD6D0AC9A68D285",
+    "phone": "+92 307 1375255"
   },
   {
     "id": "amk-1795436879987-z4gz81",
@@ -1822,14 +1891,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:59.987Z",
-    "lastUpdated": "2026-11-25T14:22:27.335Z",
+    "lastUpdated": "2026-11-27T11:54:56.549Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.508154%2C74.355471&name=Punjab%20Employees%20Social%20Security%20Institution%20Medical%20Center%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I437BC7A490D49F00",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I437BC7A490D49F00"
   },
   {
     "id": "amk-1795436879987-9ux4e6",
@@ -1842,14 +1912,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:27:59.987Z",
-    "lastUpdated": "2026-11-25T14:22:32.740Z",
+    "lastUpdated": "2026-11-25T15:09:11.912Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.526425%2C74.317182&name=Kalsoom%20Medical%20Store%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I7B646E798B70EC5",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I7B646E798B70EC5",
+    "phone": "+92 322 4139067",
+    "hoursRaw": "Every Day 10:30 AM – 12:00 PM"
   },
   {
     "id": "amk-1795436879987-cur2kg",
@@ -1880,14 +1953,19 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:28:01.602Z",
-    "lastUpdated": "2026-11-25T14:22:38.072Z",
+    "lastUpdated": "2026-11-25T15:09:16.326Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.525074%2C74.356644&name=Jagranvi%20House%20-%20%D8%AC%DA%AF%D8%B1%D8%A7%D9%86%D9%88%DB%8C%20%D8%AF%D9%88%D8%A7%D8%AE%D8%A7%D9%86%DB%81%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I96D68441A77143CC",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I96D68441A77143CC",
+    "phone": "+92 300 4311250",
+    "hoursRaw": "Every Day 10:00 AM – 5:00 PM",
+    "rating": 100,
+    "ratingCount": 1
   },
   {
     "id": "amk-1795436881602-0si5h2",
@@ -2062,14 +2140,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:28:08.819Z",
-    "lastUpdated": "2026-11-25T14:22:43.589Z",
+    "lastUpdated": "2026-11-25T15:09:20.198Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "model_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.488856%2C74.32653&name=Fazal%20Din%27s%20Pharma%20Plus%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IB478CD355F03B2BD",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "IB478CD355F03B2BD",
+    "phone": "+92 308 0655558",
+    "hoursRaw": "Every Day, Open 24 Hours"
   },
   {
     "id": "amk-1795436888819-e5s4b0",
@@ -2136,14 +2217,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:28:09.952Z",
-    "lastUpdated": "2026-11-25T14:22:48.822Z",
+    "lastUpdated": "2026-11-25T15:09:24.087Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.464688%2C74.332438&name=Asif%20Medical%20Store%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I7399F1E797B6CAB9",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I7399F1E797B6CAB9",
+    "phone": "+92 310 4126222",
+    "hoursRaw": "Every Day, Open 24 Hours"
   },
   {
     "id": "amk-1795436889952-sgk10e",
@@ -2156,14 +2240,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:28:09.952Z",
-    "lastUpdated": "2026-11-25T14:22:54.145Z",
+    "lastUpdated": "2026-11-25T15:09:27.461Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.467788%2C74.329328&name=Muzammil%20Medical%20Store%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I657D881C50F253E1",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I657D881C50F253E1",
+    "hoursRaw": "Mon – Sat 9:30 AM – 12:00 AM · Sunday 9:00 AM – 12:00 AM"
   },
   {
     "id": "amk-1795436889952-pzh3vs",
@@ -2176,14 +2262,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:28:09.952Z",
-    "lastUpdated": "2026-11-25T14:22:59.320Z",
+    "lastUpdated": "2026-11-27T11:54:59.732Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.515046%2C74.30183&name=Noor%20Medical%20Store%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I39E5C95CFA9C825B",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I39E5C95CFA9C825B"
   },
   {
     "id": "amk-1795436889952-aen7yg",
@@ -2196,14 +2283,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:28:09.952Z",
-    "lastUpdated": "2026-11-25T14:23:04.387Z",
+    "lastUpdated": "2026-11-25T15:09:37.484Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.469066%2C74.329152&name=Sardar%20Medical%20Store%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=ID97129A04DCC74D7",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "ID97129A04DCC74D7",
+    "phone": "+92 42 35440003"
   },
   {
     "id": "amk-1795436889952-v7ezsf",
@@ -2252,14 +2341,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:28:11.384Z",
-    "lastUpdated": "2026-11-25T14:23:09.452Z",
+    "lastUpdated": "2026-11-25T15:09:41.370Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.469357%2C74.298219&name=Alchemist%20Pharmacy%20Allah%20Hoo%20Chowk%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=ID4CF6D8A5B29F540",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "ID4CF6D8A5B29F540",
+    "phone": "+92 325 8444487",
+    "hoursRaw": "Every Day, Open 24 Hours"
   },
   {
     "id": "amk-1795436898653-769c3d",
@@ -2308,14 +2400,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:28:18.653Z",
-    "lastUpdated": "2026-11-25T14:23:14.680Z",
+    "lastUpdated": "2026-11-25T15:09:45.267Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
     "isBestPharmacy": false,
-    "appleMapUrl": "https://maps.apple.com/place?z=17&coordinate=31.459151%2C74.244878&name=Bashir%20Sons%20Pharmacy%20Lahore",
-    "verifiedBy": "apple_maps_scraper"
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I242198E1989F55F7",
+    "verifiedBy": "apple_maps_scraper",
+    "appleMapPlaceId": "I242198E1989F55F7",
+    "hoursRaw": "Every Day, Open 24 Hours"
   },
   {
     "id": "amk-1795436898653-j9iad3",
@@ -3097,12 +3191,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:28:49.681Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:24:40.652Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I9B5223018A1830F8",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I9B5223018A1830F8",
+    "phone": "+92 347 4900383",
+    "hoursRaw": "Every Day 9:00 AM – 11:30 PM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436929681-fwa54o",
@@ -3115,12 +3214,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:28:49.681Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:24:44.491Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IE656A6BC5E92B5B4",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IE656A6BC5E92B5B4",
+    "phone": "+92 303 4925604",
+    "hoursRaw": "Every Day, Open 24 Hours",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436929681-3jdoct",
@@ -3259,12 +3363,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:29:00.618Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:24:48.838Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "ID29B8C6D01BEB3A5",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=ID29B8C6D01BEB3A5",
+    "phone": "+92 323 4936941",
+    "hoursRaw": "Every Day 9:00 AM – 2:00 PM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436940618-2l38fd",
@@ -3287,7 +3396,7 @@
   {
     "id": "amk-1795436940618-966r6c",
     "name": "Integrated Medical Care Hospital",
-    "address": "153/1, Sector F, Phase V\nDefence Housing Authority\nLahore\nPakistan",
+    "address": "153/1, Sector F, Phase V, Defence Housing Authority, Lahore, Pakistan",
     "lat": 31.4675078,
     "lng": 74.4123092,
     "hoursStatus": "UNKNOWN",
@@ -3295,12 +3404,19 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:29:00.618Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:24:53.246Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I824311D153F7EB86",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I824311D153F7EB86",
+    "phone": "+92 42111111462",
+    "hoursRaw": "Every Day, Open 24 Hours",
+    "rating": 100,
+    "ratingCount": 3,
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436940618-u4xj6x",
@@ -3457,12 +3573,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:29:01.824Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:24:57.860Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IE4A86FB08DB54DCB",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IE4A86FB08DB54DCB",
+    "phone": "+92 344 4677615",
+    "hoursRaw": "Every Day 8:30 AM – 12:00 AM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436941824-yhco4a",
@@ -3547,12 +3668,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:29:10.879Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:25:03.826Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I8114DB9DCAF895D6",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I8114DB9DCAF895D6",
+    "phone": "+92 42 36631025",
+    "hoursRaw": "Every Day 8:00 AM – 2:00 AM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436950879-dbeatl",
@@ -3601,12 +3727,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:29:10.879Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:25:07.888Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I8EF23CF173208683",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I8EF23CF173208683",
+    "phone": "+92 301 0012525",
+    "hoursRaw": "Every Day 9:30 AM – 1:30 AM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436950879-ebs4bv",
@@ -3691,12 +3822,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:29:10.879Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:25:11.900Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I6D8C7A39AA75CF2B",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I6D8C7A39AA75CF2B",
+    "phone": "+92 301 9009966",
+    "hoursRaw": "Mon – Sat 8:30 AM – 2:00 AM · Sunday 9:30 AM – 12:00 AM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436950879-b99av5",
@@ -3745,12 +3881,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:29:11.868Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-27T11:55:04.566Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I9FBF79AA3F631B5B",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I9FBF79AA3F631B5B",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436951868-ybmyqm",
@@ -3763,12 +3902,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:29:11.868Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-27T11:55:07.164Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "ID907C957AE04314C",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=ID907C957AE04314C",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436951868-pvqegp",
@@ -3817,12 +3959,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:29:11.868Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-27T11:55:12.278Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IDA014D92616E59BC",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IDA014D92616E59BC",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436952820-ytfbvz",
@@ -3961,12 +4106,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:29:20.905Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:25:42.669Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I52778E09E74DB18C",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I52778E09E74DB18C",
+    "phone": "+92 42 37809519",
+    "hoursRaw": "Every Day 7:00 AM – 2:00 AM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436960905-kakb2j",
@@ -4033,12 +4183,19 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:29:20.905Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:25:48.754Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I5D826DD473C34171",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I5D826DD473C34171",
+    "phone": "+92 327 7431240",
+    "hoursRaw": "Every Day 8:00 AM – 2:00 AM",
+    "rating": 100,
+    "ratingCount": 1,
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436960905-vbrskw",
@@ -4177,12 +4334,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:29:22.040Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:25:53.401Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "ID8107DB4DC68C627",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=ID8107DB4DC68C627",
+    "phone": "+92 42 37462886",
+    "hoursRaw": "Every Day 8:00 AM – 2:00 PM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436962040-bfp640",
@@ -4195,12 +4357,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:29:22.040Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-27T11:55:14.838Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IDE6C3788C29FF7AF",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IDE6C3788C29FF7AF",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436962040-a5vvtv",
@@ -4231,12 +4396,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:29:22.040Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:26:04.384Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I722082041F2D4ECB",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I722082041F2D4ECB",
+    "phone": "+92 321 1000420",
+    "hoursRaw": "Every Day 7:00 AM – 12:00 AM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436962040-5kjh6p",
@@ -4267,12 +4437,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:29:22.964Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:26:10.476Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "iqbal_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IFDB1705C24C11DDF",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IFDB1705C24C11DDF",
+    "phone": "+92 332 6832907",
+    "hoursRaw": "Every Day 8:00 AM – 2:00 AM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436971271-ytddnk",
@@ -4303,12 +4478,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:29:31.271Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:26:15.679Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I53A06D74E0EC762A",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I53A06D74E0EC762A",
+    "phone": "+92 300 2569885",
+    "hoursRaw": "Every Day 6:00 AM – 2:00 AM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436971271-y0ksmq",
@@ -4321,12 +4501,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:29:31.271Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-27T11:55:17.079Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "samanabad",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IAE2A3BF4D7545F73",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IAE2A3BF4D7545F73",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436971271-rddscq",
@@ -4393,12 +4576,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:29:31.272Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:26:26.791Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I9C7061F52B1A42D2",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I9C7061F52B1A42D2",
+    "phone": "+92 304 4227068",
+    "hoursRaw": "Every Day, Open 24 Hours",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436971272-mcw2ca",
@@ -4609,12 +4797,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:29:40.681Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:27:34.043Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "wapda_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I1495902FBCD37435",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I1495902FBCD37435",
+    "hoursRaw": "Every Day 10:00 AM – 11:00 PM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436980681-nn28gv",
@@ -4843,12 +5035,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:29:50.508Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:27:37.342Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "valencia",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I938FBD329970AF0F",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I938FBD329970AF0F",
+    "phone": "+92 320 5929234",
+    "hoursRaw": "Every Day 8:00 AM – 11:00 PM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436990508-03huu3",
@@ -4861,12 +5058,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:29:50.508Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:27:41.839Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "valencia",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I20DAB2CB358F4DD2",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I20DAB2CB358F4DD2",
+    "phone": "+92 42 35224646",
+    "hoursRaw": "Every Day 10:00 AM – 12:00 AM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436990508-u5k33l",
@@ -4933,12 +5135,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:29:51.429Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-27T11:55:22.111Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I30AAFF1A4A2BE653",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I30AAFF1A4A2BE653",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436991429-8zttft",
@@ -4951,12 +5156,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:29:51.429Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:27:55.150Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "valencia",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IEC3459045C5E48BB",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IEC3459045C5E48BB",
+    "phone": "+92 42 35225851",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795436993991-deoeav",
@@ -4969,12 +5178,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:29:53.991Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:27:59.479Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I605FD728B9F4A790",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I605FD728B9F4A790",
+    "phone": "+92 324 5415091",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437001772-2z4dwg",
@@ -5048,12 +5261,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:01.772Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:28:03.501Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I4035F82A0E706673",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I4035F82A0E706673",
+    "hoursRaw": "Mon – Sat 4:00 PM – 9:00 PM · Sunday Closed",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437001772-aik6yw",
@@ -5264,12 +5481,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:01.772Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:28:09.073Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IDC2E5E1CD92D14E4",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IDC2E5E1CD92D14E4",
+    "phone": "+92 334 9717151",
+    "hoursRaw": "Every Day 8:00 AM – 1:00 AM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437001772-o2qeyg",
@@ -5372,12 +5594,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:02.748Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:28:13.209Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "ICD4A9BF2D76ECD1D",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=ICD4A9BF2D76ECD1D",
+    "phone": "+92 42 37861825",
+    "hoursRaw": "Mon – Fri 9:00 AM – 5:00 PM · Saturday Closed · Sunday Closed",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437002748-hlzzn7",
@@ -5390,12 +5617,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:02.748Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-27T11:55:27.129Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bahria_town",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IFE43079475832153",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IFE43079475832153",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437003708-b3c0t5",
@@ -5534,12 +5764,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:14.181Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:28:23.749Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I9678023C483B0274",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I9678023C483B0274",
+    "phone": "+92 300 5467411",
+    "hoursRaw": "Every Day 9:00 AM – 11:30 PM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437014181-63e7j5",
@@ -5606,12 +5841,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:14.181Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:28:28.192Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IA5E260E12FA1F040",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IA5E260E12FA1F040",
+    "phone": "+92 312 4890985",
+    "hoursRaw": "Every Day 7:00 AM – 11:45 PM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437014181-emn1qu",
@@ -5642,12 +5882,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:14.181Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-27T11:55:29.490Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I4F3FBD8B47E50E28",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I4F3FBD8B47E50E28",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437014181-p99zxx",
@@ -5678,12 +5921,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:15.142Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-27T11:55:31.582Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I8CC96E8B10FA5309",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I8CC96E8B10FA5309",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437015142-wgr0gi",
@@ -5696,12 +5942,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:15.142Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:28:39.736Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "central_lahore",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I4E19001B22363C6E",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I4E19001B22363C6E",
+    "phone": "+92 333 4700390",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437015142-2cp0bs",
@@ -5714,12 +5964,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:15.142Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-27T11:55:36.862Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I499EB3C1DF131FEB",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I499EB3C1DF131FEB",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437015142-d12wzt",
@@ -5732,12 +5985,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:15.142Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:28:52.097Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IA87890B04D8B2613",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IA87890B04D8B2613",
+    "phone": "+92 333 4109693",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437015142-xuqtok",
@@ -5750,12 +6007,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:15.142Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:28:56.833Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IB09B92F2603F7AF5",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IB09B92F2603F7AF5",
+    "phone": "+92 322 4592470",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437015142-d742y4",
@@ -5768,12 +6029,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:15.142Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:29:13.363Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shahdara",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IB85D8A6D165B1E41",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IB85D8A6D165B1E41",
+    "phone": "+92 333 4088188",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437015142-h71p84",
@@ -5822,12 +6087,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:15.142Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:29:18.027Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IA271D1407BD31741",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IA271D1407BD31741",
+    "phone": "+92 300 4532871",
+    "hoursRaw": "Every Day 9:00 AM – 11:00 PM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437016108-89q7ui",
@@ -6020,12 +6290,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:25.663Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:32:04.005Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IBC0FE04167D4EA2B",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IBC0FE04167D4EA2B",
+    "phone": "+92 316 2220910",
+    "hoursRaw": "Every Day 7:00 AM – 2:00 AM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437025663-mjak4b",
@@ -6038,12 +6313,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:25.663Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:32:08.776Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IF05AE9A3F50CEF12",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IF05AE9A3F50CEF12",
+    "phone": "+92 328 9854366",
+    "hoursRaw": "Every Day, Open 24 Hours",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437025663-3mhenb",
@@ -6056,12 +6336,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:25.663Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:32:49.766Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IE11FF6C76A82C345",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IE11FF6C76A82C345",
+    "phone": "+92 326 4081162",
+    "hoursRaw": "Mon – Sat 9:30 AM – 1:00 AM · Sunday 9:30 AM – 11:30 PM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437026506-j7fz29",
@@ -6074,12 +6359,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:26.506Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-27T11:55:39.316Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I2E2A61162C9D805D",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I2E2A61162C9D805D",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437026506-cpzdmg",
@@ -6092,12 +6380,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:26.506Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:33:15.931Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I8C897CBD6B70EB45",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I8C897CBD6B70EB45",
+    "phone": "+92 302 6510899",
+    "hoursRaw": "Every Day 8:00 AM – 12:30 AM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437026506-t7b34f",
@@ -6146,12 +6439,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:26.506Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:33:23.833Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I36CBA13EB49EA0B4",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I36CBA13EB49EA0B4",
+    "phone": "+92 321 4212958",
+    "hoursRaw": "Mon – Thu 10:30 AM – 2:30 PM6:30 PM – 12:00 AM · Friday 10:30 AM – 1:00 PM6:30 PM – 12:00 AM · Saturday 10:30 AM – 2:30 PM6:30 PM – 12:00 AM · Sunday 7:00 AM – 12:00 AM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437026506-faw1hp",
@@ -6182,12 +6480,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:26.506Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:33:31.744Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IF98A6B15BE96934B",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IF98A6B15BE96934B",
+    "hoursRaw": "Every Day 10:00 AM – 11:00 PM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437026506-ms0xe3",
@@ -6200,12 +6502,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:26.506Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:33:39.448Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "ID3BE53D4B9E3F300",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=ID3BE53D4B9E3F300",
+    "hoursRaw": "Every Day 10:30 AM – 12:00 AM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437026506-bewu9h",
@@ -6254,12 +6560,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:26.506Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:33:43.341Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I50D93A10595070AB",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I50D93A10595070AB",
+    "phone": "+92 322 4330787",
+    "hoursRaw": "Friday Closed · Saturday Open 24 Hours · Sun – Thu Open 24 Hours",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437026506-m14kdt",
@@ -6344,12 +6655,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:35.257Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:34:53.908Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bagrian",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IC203FD4CC778074",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IC203FD4CC778074",
+    "hoursRaw": "Every Day, Open 24 Hours",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437035257-5mwfcf",
@@ -6380,12 +6695,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:35.257Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-27T11:55:41.804Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "township",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I7717EB639155D4ED",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I7717EB639155D4ED",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437035257-bbao0r",
@@ -6488,12 +6806,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:48.058Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-27T11:55:44.549Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "bagrian",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I5FA05A645946C20E",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I5FA05A645946C20E",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437056250-z59ofh",
@@ -6560,12 +6881,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:56.250Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:35:14.000Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I8E0E41D06B3921B",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I8E0E41D06B3921B",
+    "phone": "+92 301 5241264",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437056250-opvw7v",
@@ -6632,12 +6957,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:56.250Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:35:18.616Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I6832B70095E3CB04",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I6832B70095E3CB04",
+    "phone": "+92 321 7776886",
+    "hoursRaw": "Every Day 8:00 AM – 11:59 PM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437056250-2rqajo",
@@ -6704,12 +7034,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:57.376Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-27T11:55:49.551Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IAD86EA75D078E5AE",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IAD86EA75D078E5AE",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437057376-y4rynk",
@@ -6722,12 +7055,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:30:57.376Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:35:30.390Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "chungi_amar_sidhu",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I309A39CECADFA673",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I309A39CECADFA673",
+    "phone": "+92 345 4234602",
+    "hoursRaw": "Every Day 8:00 PM – 11:30 PM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437057376-siw9t2",
@@ -6776,12 +7114,19 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:31:05.365Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:35:37.723Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I806AD986210D5A8F",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I806AD986210D5A8F",
+    "phone": "+92 300 8432151",
+    "hoursRaw": "Mon – Fri 8:30 AM – 3:30 PM · Saturday Closed · Sunday Closed",
+    "rating": 100,
+    "ratingCount": 1,
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437065365-st7svq",
@@ -6830,12 +7175,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:31:05.365Z",
-    "lastUpdated": "2026-11-25T12:04:15.757Z",
+    "lastUpdated": "2026-11-25T15:36:11.658Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I940150FBE67FF694",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I940150FBE67FF694",
+    "phone": "+92 300 4893163",
+    "hoursRaw": "Mon – Tue 4:00 PM – 9:00 PM · Wednesday 5:00 PM – 9:00 PM · Thursday 4:00 PM – 9:00 PM · Friday Closed · Saturday 1:00 PM – 10:00 PM · Sunday 1:00 PM – 10:00 PM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437065365-x6khpu",
@@ -6866,12 +7216,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:31:05.365Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-25T15:36:21.513Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I3C1AE0F47CC36CBB",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I3C1AE0F47CC36CBB",
+    "phone": "+92 329 4015015",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437065365-wu4vha",
@@ -6902,12 +7256,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:31:05.365Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-25T15:36:27.640Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I75E99B2F71BD1FED",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I75E99B2F71BD1FED",
+    "phone": "+92 308 4113307",
+    "hoursRaw": "Every Day 7:00 AM – 11:00 PM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437065365-gluk2y",
@@ -6992,12 +7351,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:31:06.460Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-27T11:55:52.664Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I8EF84E18FBC71C79",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I8EF84E18FBC71C79",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437066460-84nw5f",
@@ -7118,12 +7480,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:31:07.541Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-25T15:36:39.093Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "kahna_gajjumatta",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IC1030897B72E6629",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IC1030897B72E6629",
+    "phone": "+92 303 4044533",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437074758-yyu4qn",
@@ -7406,12 +7772,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:31:15.620Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-27T11:55:57.456Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IE934FB98CAAEA09C",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IE934FB98CAAEA09C",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437075620-ven73d",
@@ -7460,12 +7829,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:31:15.620Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-25T15:36:50.375Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I42F91DF955D187DA",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I42F91DF955D187DA",
+    "phone": "+1 (210) 468-7779",
+    "hoursRaw": "Mon – Tue 9:00 AM – 9:00 PM · Wednesday 9:00 AM – 9:30 PM · Thu – Fri 9:00 AM – 9:00 PM · Saturday Closed · Sunday Closed",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437075620-5urkfc",
@@ -7514,12 +7888,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:31:16.589Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-25T15:36:54.552Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I8398774A0F85DBBB",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I8398774A0F85DBBB",
+    "phone": "+92 323 4305220",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437086422-grvg8w",
@@ -7730,12 +8108,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:31:40.282Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-25T15:37:14.044Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I384FB93F83EAB3ED",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I384FB93F83EAB3ED",
+    "phone": "+92 305 7711277",
+    "hoursRaw": "Mon – Sat 8:00 AM – 12:00 AM · Sunday 12:00 PM – 12:00 AM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437100282-kdasbl",
@@ -7748,12 +8131,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:31:40.282Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-25T15:37:30.428Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IDE19C1121780BCF",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IDE19C1121780BCF",
+    "phone": "+92 306 2845749",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437101511-ogkawi",
@@ -7784,12 +8171,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:31:41.511Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-27T11:56:03.908Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I714900111CF93AB2",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I714900111CF93AB2",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437101511-psbc8p",
@@ -7838,12 +8228,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:31:56.257Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-27T11:56:06.693Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I88A6176AAEA3924C",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I88A6176AAEA3924C",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437116257-dyegnm",
@@ -7874,12 +8267,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:31:58.202Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-27T11:56:09.413Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IF5C37AB2FB1DD572",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IF5C37AB2FB1DD572",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437118202-wutav9",
@@ -7892,12 +8288,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:31:58.202Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-25T15:37:49.346Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "unknown",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I1449EB4775118A41",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I1449EB4775118A41",
+    "hoursRaw": "Every Day 6:00 AM – 10:00 PM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437148616-rs5d6x",
@@ -7982,12 +8382,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:32:28.616Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-27T11:56:14.753Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I2691AE2F4D23DD9B",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I2691AE2F4D23DD9B",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437148616-kx9w0u",
@@ -8036,12 +8439,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:32:30.151Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-27T11:56:17.259Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I49E7CAAB29A0070D",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I49E7CAAB29A0070D",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437150151-hxlg2k",
@@ -8126,12 +8532,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:32:30.151Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-27T11:56:20.292Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "ICA90DE0CBE4B692F",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=ICA90DE0CBE4B692F",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437151135-q8r1v6",
@@ -8198,12 +8607,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T12:32:48.072Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-27T11:56:23.464Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "defence_road_halloki",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IF4BC9D61C4EE2DB6",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IF4BC9D61C4EE2DB6",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795437168073-r8w57j",
@@ -8252,12 +8664,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T13:32:21.853Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-25T15:38:15.364Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "sabzazar_band_road",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I32E25A13134B3C7F",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I32E25A13134B3C7F",
+    "phone": "+92 333 6009120",
+    "hoursRaw": "Friday 9:00 AM – 5:00 PM · Saturday Closed · Sun – Thu Closed",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-I227CE8FBB388D8A0",
@@ -8311,12 +8728,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T13:46:07.375Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-25T15:38:22.956Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I805FB59E76EAD362",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I805FB59E76EAD362",
+    "phone": "+92 304 5810589",
+    "hoursRaw": "Every Day, Open 24 Hours",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795441567375-jfdql3",
@@ -8347,12 +8769,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T13:46:07.375Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-25T15:38:27.186Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I2A5967D1F8F18DAD",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I2A5967D1F8F18DAD",
+    "phone": "+92 333 4478584",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795441567375-pnt8b9",
@@ -8365,12 +8791,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T13:46:07.375Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-25T15:38:47.287Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I36EA7E87B8C70DAA",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I36EA7E87B8C70DAA",
+    "phone": "+92 312 4143114",
+    "hoursRaw": "Every Day 8:00 AM – 2:00 AM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795441567375-bmsgph",
@@ -8383,12 +8814,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T13:46:07.375Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-25T15:38:56.958Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I4FD6B29612E0767",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I4FD6B29612E0767",
+    "phone": "+92 42 36630810",
+    "hoursRaw": "Every Day, Open 24 Hours",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795441568546-5rpk6f",
@@ -8401,12 +8837,15 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T13:46:08.546Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-27T11:56:26.418Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "cantt",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I565DFC5D52F5178",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I565DFC5D52F5178",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795441569964-r5fwd1",
@@ -8419,12 +8858,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T13:46:09.964Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-25T15:39:14.359Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IA72A4C632DFEA60",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IA72A4C632DFEA60",
+    "phone": "+92 321 8897427",
+    "hoursRaw": "Every Day 9:30 AM – 11:30 PM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795441646575-fehccs",
@@ -8437,12 +8881,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T13:47:26.575Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-25T15:39:19.557Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I9FBB76CC3AD8FF07",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I9FBB76CC3AD8FF07",
+    "phone": "+92 323 5550178",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795441646575-ebau1v",
@@ -8455,12 +8903,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T13:47:26.575Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-25T15:39:23.986Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "shalimar",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "IB3277702F161E44C",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=IB3277702F161E44C",
+    "phone": "+92 333 8319981",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795441799447-xos0qx",
@@ -8473,12 +8925,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T13:49:59.447Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-25T15:39:31.892Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "thokar_societies",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I4AFF6A678DB046D4",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I4AFF6A678DB046D4",
+    "phone": "+92 339 4833676",
+    "hoursRaw": "Every Day 8:00 AM – 12:30 AM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795444763306-kq1wwr",
@@ -8491,12 +8948,19 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T14:39:23.306Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-25T15:39:42.040Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "dha",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I23EFF008417505BA",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I23EFF008417505BA",
+    "phone": "+92 42111626364",
+    "hoursRaw": "Every Day 7:00 AM – 2:00 AM",
+    "rating": 100,
+    "ratingCount": 1,
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795444763306-uj2eph",
@@ -8509,12 +8973,17 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T14:39:23.306Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-25T15:39:48.500Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapPlaceId": "I556E96752CC47E80",
+    "appleMapUrl": "https://maps.apple.com/place?place-id=I556E96752CC47E80",
+    "phone": "+92 317 4094201",
+    "hoursRaw": "Every Day 7:00 AM – 2:00 AM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795444763306-frlwwz",
@@ -8527,12 +8996,16 @@
     "verificationStatus": "UNVERIFIED",
     "dataSource": "APPLE_MAPS_SEARCH",
     "discoveredAt": "2026-11-23T14:39:23.306Z",
-    "lastUpdated": "2026-11-25T12:04:15.758Z",
+    "lastUpdated": "2026-11-27T12:05:34.410Z",
     "contactStatus": "NOT_CONTACTED",
     "zone": "gulberg",
     "operatingCategory": "unknown",
     "dailyHoursDuration": 0,
-    "isBestPharmacy": false
+    "isBestPharmacy": false,
+    "appleMapUrl": "https://maps.apple.com/place?auid=15824939055663728459",
+    "phone": "+92 313 4775161",
+    "hoursRaw": "Every Day 7:00 AM – 2:00 AM",
+    "verifiedBy": "apple_maps_scraper"
   },
   {
     "id": "amk-1795445688569-0fa0ck",

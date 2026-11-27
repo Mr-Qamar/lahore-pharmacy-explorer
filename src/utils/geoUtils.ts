@@ -518,9 +518,13 @@ export function getOpenInAppleMapsUrl(
   lng: number,
   name: string,
   appleMapPlaceId?: string,
-  address?: string
+  address?: string,
+  appleMapUrl?: string
 ): string {
-  if (appleMapPlaceId && appleMapPlaceId.length > 5) {
+  if (appleMapUrl && (appleMapUrl.includes('place-id=') || appleMapUrl.includes('auid='))) {
+    return appleMapUrl;
+  }
+  if (appleMapPlaceId && appleMapPlaceId.length > 5 && /^I[A-Z0-9]+$/i.test(appleMapPlaceId)) {
     const addr = encodeURIComponent(address || 'Lahore, Pakistan');
     const n = encodeURIComponent(name);
     return `https://maps.apple.com/place?place-id=${appleMapPlaceId}&address=${addr}&coordinate=${lat}%2C${lng}&name=${n}`;
