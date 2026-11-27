@@ -18,10 +18,12 @@ import {
   getPharmacyOperatingInfo,
   getEffectiveOperatingCategory,
   matchesPharmacyBaseFilter,
+  countPharmaciesByOperatingTier,
 } from '../utils/geoUtils';
 import { PharmacyList } from './PharmacyList';
 import { CoverageAnalysis } from './CoverageAnalysis';
 import { ImportExport } from './ImportExport';
+import { TierBreakdownBadges } from './TierBreakdownBadges';
 import type { HoursStatus, LahoreZone, OperatingCategory, PharmacyFilter } from '../types';
 
 const HOURS_FILTERS: { status: HoursStatus; label: string }[] = [
@@ -69,6 +71,11 @@ export function Sidebar() {
   );
 
   const sparseHiddenCount = Math.max(0, totalInScope - filteredPharmacies.length);
+
+  const filteredTierCounts = useMemo(
+    () => countPharmaciesByOperatingTier(filteredPharmacies),
+    [filteredPharmacies]
+  );
 
   const trimmedQuery = filter.searchQuery.trim().toLowerCase();
   const allSearchMatches = trimmedQuery
@@ -566,6 +573,11 @@ export function Sidebar() {
                     <span className="text-gis-muted">Clustered Hidden:</span>
                     <span className="font-mono font-bold text-cyan-300">{sparseHiddenCount} pharmacies</span>
                   </div>
+                  <TierBreakdownBadges
+                    counts={filteredTierCounts}
+                    selectedCategories={filter.operatingCategories}
+                    className="pt-1 border-t border-cyan-500/20"
+                  />
                   <button
                     onClick={() => setFilter({ sparseSeed: (filter.sparseSeed || 0) + 1 })}
                     className="w-full mt-1 py-1 px-2 rounded bg-cyan-600/20 hover:bg-cyan-600/35 border border-cyan-500/50 text-[10px] font-semibold text-cyan-200 flex items-center justify-center gap-1.5 transition-colors"

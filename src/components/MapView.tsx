@@ -4,7 +4,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { usePharmacyStore } from '../store/pharmacyStore';
 import { LAHORE_CENTER, LAHORE_ZONES, LAHORE_SPAN, LAHORE_BOUNDARY } from '../data/lahoreZones';
-import { MARKER_COLORS, MARKER_LABELS, getPharmacyMarkerColor, computeZoneCoverageSummary, computeMeasurement, matchesPharmacyBaseFilter } from '../utils/geoUtils';
+import {
+  MARKER_COLORS,
+  MARKER_LABELS,
+  getPharmacyMarkerColor,
+  computeZoneCoverageSummary,
+  computeMeasurement,
+  matchesPharmacyBaseFilter,
+  countPharmaciesByOperatingTier,
+} from '../utils/geoUtils';
+import { TierBreakdownBadges } from './TierBreakdownBadges';
 import { usePharmacySearch } from '../hooks/usePharmacySearch';
 import type { Pharmacy, LahoreZone, MeasurePoint } from '../types';
 import { MapPin, Plus, Ruler, X, Target, Shuffle, Radar, Loader2, CheckCheck } from 'lucide-react';
@@ -142,6 +151,11 @@ export function MapView() {
   );
 
   const sparseHiddenCount = Math.max(0, totalInScope - filtered.length);
+
+  const filteredTierCounts = useMemo(
+    () => countPharmaciesByOperatingTier(filtered),
+    [filtered]
+  );
 
   const getCircleTargets = () => {
     const visibleIds = new Set(visiblePharmacies.map((p) => p.id));
@@ -760,195 +774,195 @@ export function MapView() {
         className="w-full h-full"
       />
 
-      {/* ── Floating Zone Coverage Details HUD ── */}
-      {zoneSummary && (
-        <div className="absolute top-14 left-3 z-[1000] bg-gis-panel/95 backdrop-blur-md border border-gis-border rounded-xl p-3.5 shadow-2xl text-gis-text max-w-[320px] transition-all">
-          {/* Zone Title & Close Button */}
-          <div className="flex items-center justify-between pb-2 mb-2 border-b border-gis-border/60">
-            <div className="flex items-center gap-2">
-              <span
-                className="w-3 h-3 rounded-full shadow-sm animate-pulse"
-                style={{ backgroundColor: zoneSummary.color }}
-              />
-              <h3 className="font-bold text-xs text-white tracking-wide">
-                {zoneSummary.zoneName}
-              </h3>
-            </div>
-            <button
-              onClick={() => setFilter({ zone: 'all' })}
-              className="text-gis-muted hover:text-white px-1.5 py-0.5 rounded bg-gis-bg border border-gis-border text-[10px] transition-colors"
-              title="Reset to All Zones"
-            >
-              ✕ All Zones
-            </button>
-          </div>
-
-          {/* Metric Cards Grid */}
-          <div className="grid grid-cols-2 gap-2 mb-2.5">
-            <div className="bg-gis-bg/80 border border-gis-border/50 rounded-lg p-2">
-              <span className="text-[10px] text-gis-muted block font-medium">Zone Total Area</span>
-              <span className="text-sm font-bold text-white font-mono">
-                {zoneSummary.totalAreaKm2} <span className="text-[10px] font-normal text-gis-muted">km²</span>
-              </span>
-            </div>
-
-            <div className="bg-gis-bg/80 border border-gis-border/50 rounded-lg p-2">
-              <span className="text-[10px] text-gis-muted block font-medium">Covered Area</span>
-              <span className="text-sm font-bold text-emerald-400 font-mono">
-                {zoneSummary.coveredAreaKm2} <span className="text-[10px] font-normal text-gis-muted">km²</span>
-              </span>
-            </div>
-
-            <div className="bg-gis-bg/80 border border-gis-border/50 rounded-lg p-2">
-              <span className="text-[10px] text-gis-muted block font-medium">Coverage Level</span>
-              <div className="flex items-baseline gap-1">
-                <span className={`text-sm font-bold font-mono ${zoneSummary.coveragePercentage >= 80 ? 'text-emerald-400' : zoneSummary.coveragePercentage >= 50 ? 'text-amber-400' : 'text-red-400'
-                  }`}>
-                  {zoneSummary.coveragePercentage}%
-                </span>
-                <span className="text-[9px] text-gis-muted uppercase">
-                  {zoneSummary.coveragePercentage >= 80 ? 'High' : zoneSummary.coveragePercentage >= 50 ? 'Med' : 'Low'}
-                </span>
-              </div>
-            </div>
-
-            <div className="bg-gis-bg/80 border border-gis-border/50 rounded-lg p-2">
-              <span className="text-[10px] text-gis-muted block font-medium">Pharmacies</span>
-              <span className="text-sm font-bold text-blue-400 font-mono">
-                {zoneSummary.totalPharmacies} <span className="text-[10px] font-normal text-gis-muted font-sans">({zoneSummary.verified247Count} 24/7)</span>
-              </span>
-            </div>
-          </div>
-
-          {/* Coverage Progress Bar */}
-          <div className="space-y-1 mb-2">
-            <div className="flex justify-between text-[10px] text-gis-muted">
-              <span>Coverage (1.5 km radius)</span>
-              <span className="font-mono text-white font-semibold">{zoneSummary.coveragePercentage}%</span>
-            </div>
-            <div className="w-full h-2 bg-gis-bg rounded-full overflow-hidden border border-gis-border/60">
-              <div
-                className="h-full rounded-full transition-all duration-700 bg-gradient-to-r from-emerald-500 to-teal-400"
-                style={{ width: `${zoneSummary.coveragePercentage}%` }}
-              />
-            </div>
-            <div className="flex justify-between text-[9px] text-gis-muted">
-              <span>Covered: {zoneSummary.coveredAreaKm2} km²</span>
-              <span>Gap: {zoneSummary.uncoveredAreaKm2} km²</span>
-            </div>
-          </div>
-
-          {/* Quick Visibility Helper if circles or markers are turned off */}
-          {(!mapSettings.showCoverageCircles || !mapSettings.showMarkers) && (
-            <div className="pt-2 border-t border-gis-border/50 flex flex-col gap-1.5">
-              {!mapSettings.showCoverageCircles && (
-                <button
-                  onClick={() => setMapSettings({ showCoverageCircles: true })}
-                  className="w-full py-1 px-2 rounded bg-blue-600/30 hover:bg-blue-600/50 border border-blue-500/50 text-[10px] font-medium text-blue-300 flex items-center justify-center gap-1.5 transition-colors"
-                >
-                  <span>👁️ Click to Show 1.5 km Coverage Circles</span>
-                </button>
-              )}
-              {!mapSettings.showMarkers && (
-                <button
-                  onClick={() => setMapSettings({ showMarkers: true })}
-                  className="w-full py-1 px-2 rounded bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-500/50 text-[10px] font-medium text-emerald-300 flex items-center justify-center gap-1.5 transition-colors"
-                >
-                  <span>📍 Click to Show Pharmacy Markers</span>
-                </button>
-              )}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* ── Floating Sparse 1.5 km Grid HUD ── */}
-      {filter.sparseCoverageFilter && (
-        <div
-          className={`absolute left-3 z-[1000] bg-gis-panel/95 backdrop-blur-md border border-cyan-500/60 rounded-xl px-3.5 py-2.5 shadow-2xl text-gis-text max-w-[340px] flex items-center justify-between gap-3 ${zoneSummary && isSearchActive
-              ? 'top-[365px]'
-              : zoneSummary
-                ? 'top-[295px]'
-                : isSearchActive
-                  ? 'top-[75px]'
-                  : 'top-3'
-            }`}
-        >
-          <div className="min-w-0">
-            <div className="text-[11px] font-bold text-cyan-400 flex items-center gap-1.5 truncate">
-              <span>🎯 1.5 km Radius Filter (3 km Grid)</span>
-            </div>
-            <div className="text-[10px] text-gis-muted mt-0.5">
-              <span className="text-white font-semibold">{filtered.length}</span> Hubs shown •{' '}
-              <span className="text-cyan-300 font-semibold">{sparseHiddenCount}</span> clustered hidden
-            </div>
-          </div>
-          <div className="flex items-center gap-1.5 flex-shrink-0">
-            <button
-              onClick={() => setFilter({ sparseSeed: (filter.sparseSeed || 0) + 1 })}
-              className="px-2 py-1 rounded bg-cyan-500/20 hover:bg-cyan-500/40 border border-cyan-400/50 text-[10px] font-semibold text-cyan-300 transition-colors flex items-center gap-1"
-              title="Pick different random starting pharmacies in each area"
-            >
-              <Shuffle size={11} />
-              <span>Shuffle</span>
-            </button>
-            <button
-              onClick={() => setFilter({ sparseCoverageFilter: false })}
-              className="px-1.5 py-1 rounded bg-gis-bg hover:bg-gis-border border border-gis-border text-[10px] text-gis-muted hover:text-white transition-colors"
-              title="Turn off 1.5km radius filter"
-            >
-              ✕
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* ── Floating Multi-Branch Search HUD ── */}
-      {isSearchActive && (
-        <div
-          className={`absolute left-3 z-[1000] bg-gis-panel/95 backdrop-blur-md border border-amber-500/60 rounded-xl px-3.5 py-2.5 shadow-2xl text-gis-text max-w-[340px] flex items-center justify-between gap-3 ${zoneSummary ? 'top-[295px]' : 'top-3'
-            }`}
-        >
-          <div className="min-w-0">
-            <div className="text-[11px] font-bold text-amber-400 truncate">
-              🔍 "{filter.searchQuery}"
-            </div>
-            <div className="text-[10px] text-gis-muted">
-              <span className="text-white font-semibold">{filtered.length}</span> branches highlighted in{' '}
-              <span className="text-white font-semibold">{matchingZoneIds.size}</span> zones
-            </div>
-          </div>
-          <div className="flex items-center gap-1.5 flex-shrink-0">
-            {filtered.length > 0 && (
-              <button
-                onClick={fitSearchResults}
-                className="px-2 py-1 rounded bg-amber-500/20 hover:bg-amber-500/40 border border-amber-400/50 text-[10px] font-semibold text-amber-300 transition-colors"
-                title="Zoom to fit all matching branches"
-              >
-                Fit All
-              </button>
-            )}
-            <button
-              onClick={() => setFilter({ searchQuery: '' })}
-              className="px-1.5 py-1 rounded bg-gis-bg hover:bg-gis-border border border-gis-border text-[10px] text-gis-muted hover:text-white transition-colors"
-              title="Clear search"
-            >
-              ✕
-            </button>
-          </div>
-        </div>
-      )}
-
       {/* ── Live Apple Maps Scan Toast ── */}
       {scanResultToast && (
-        <div className="absolute top-14 left-1/2 -translate-x-1/2 z-[1050] bg-gis-panel/95 backdrop-blur-md border border-emerald-500/80 rounded-xl px-4 py-2.5 shadow-2xl text-gis-text text-xs flex items-center gap-2.5">
+        <div className="absolute top-16 left-1/2 -translate-x-1/2 z-[1050] bg-gis-panel/95 backdrop-blur-md border border-emerald-500/80 rounded-xl px-4 py-2.5 shadow-2xl text-gis-text text-xs flex items-center gap-2.5">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
           <span className="font-semibold text-white">{scanResultToast}</span>
         </div>
       )}
 
-      {/* ── Top Map Action Toolbar (Symmetrical, High-Contrast & Elegant) ── */}
-      <div className="absolute top-3 right-3 z-[1000] flex flex-wrap justify-end items-center gap-2 max-w-[calc(100%-24px)]">
+      {/* ── Non-overlapping Top Toolbar + Left HUD Stack ── */}
+      <div className="absolute inset-x-3 top-3 z-[1000] flex flex-col gap-2.5 pointer-events-none">
+        {/* Left HUD Column (always stacked cleanly below the Top Map Action Toolbar via order-2) */}
+        <div className="order-2 self-start flex flex-col gap-2 w-[345px] max-w-full">
+          {/* ── Floating Sparse 1.5 km Grid HUD ── */}
+          {filter.sparseCoverageFilter && (
+            <div className="order-1 pointer-events-auto bg-gis-panel/95 backdrop-blur-md border border-cyan-500/60 rounded-xl px-3.5 py-2.5 shadow-2xl text-gis-text flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="text-[11px] font-bold text-cyan-400 flex items-center gap-1.5 truncate">
+                    <span>🎯 1.5 km Radius Filter (3 km Grid)</span>
+                  </div>
+                  <div className="text-[10px] text-gis-muted mt-0.5">
+                    <span className="text-white font-semibold">{filtered.length}</span> Hubs shown •{' '}
+                    <span className="text-cyan-300 font-semibold">{sparseHiddenCount}</span> clustered hidden
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5 flex-shrink-0">
+                  <button
+                    onClick={() => setFilter({ sparseSeed: (filter.sparseSeed || 0) + 1 })}
+                    className="px-2 py-1 rounded bg-cyan-500/20 hover:bg-cyan-500/40 border border-cyan-400/50 text-[10px] font-semibold text-cyan-300 transition-colors flex items-center gap-1"
+                    title="Pick different random starting pharmacies in each area"
+                  >
+                    <Shuffle size={11} />
+                    <span>Shuffle</span>
+                  </button>
+                  <button
+                    onClick={() => setFilter({ sparseCoverageFilter: false })}
+                    className="px-1.5 py-1 rounded bg-gis-bg hover:bg-gis-border border border-gis-border text-[10px] text-gis-muted hover:text-white transition-colors"
+                    title="Turn off 1.5km radius filter"
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+              <TierBreakdownBadges
+                counts={filteredTierCounts}
+                selectedCategories={filter.operatingCategories}
+                className="pt-1.5 border-t border-cyan-500/25 gap-1.5"
+              />
+            </div>
+          )}
+
+          {/* ── Floating Multi-Branch Search HUD ── */}
+          {isSearchActive && (
+            <div className="order-2 pointer-events-auto bg-gis-panel/95 backdrop-blur-md border border-amber-500/60 rounded-xl px-3.5 py-2.5 shadow-2xl text-gis-text flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <div className="text-[11px] font-bold text-amber-400 truncate">
+                  🔍 "{filter.searchQuery}"
+                </div>
+                <div className="text-[10px] text-gis-muted">
+                  <span className="text-white font-semibold">{filtered.length}</span> branches highlighted in{' '}
+                  <span className="text-white font-semibold">{matchingZoneIds.size}</span> zones
+                </div>
+              </div>
+              <div className="flex items-center gap-1.5 flex-shrink-0">
+                {filtered.length > 0 && (
+                  <button
+                    onClick={fitSearchResults}
+                    className="px-2 py-1 rounded bg-amber-500/20 hover:bg-amber-500/40 border border-amber-400/50 text-[10px] font-semibold text-amber-300 transition-colors"
+                    title="Zoom to fit all matching branches"
+                  >
+                    Fit All
+                  </button>
+                )}
+                <button
+                  onClick={() => setFilter({ searchQuery: '' })}
+                  className="px-1.5 py-1 rounded bg-gis-bg hover:bg-gis-border border border-gis-border text-[10px] text-gis-muted hover:text-white transition-colors"
+                  title="Clear search"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* ── Floating Zone Coverage Details HUD ── */}
+          {zoneSummary && (
+            <div className="order-3 pointer-events-auto bg-gis-panel/95 backdrop-blur-md border border-gis-border rounded-xl p-3.5 shadow-2xl text-gis-text max-w-[320px] transition-all">
+              {/* Zone Title & Close Button */}
+              <div className="flex items-center justify-between pb-2 mb-2 border-b border-gis-border/60">
+                <div className="flex items-center gap-2">
+                  <span
+                    className="w-3 h-3 rounded-full shadow-sm animate-pulse"
+                    style={{ backgroundColor: zoneSummary.color }}
+                  />
+                  <h3 className="font-bold text-xs text-white tracking-wide">
+                    {zoneSummary.zoneName}
+                  </h3>
+                </div>
+                <button
+                  onClick={() => setFilter({ zone: 'all' })}
+                  className="text-gis-muted hover:text-white px-1.5 py-0.5 rounded bg-gis-bg border border-gis-border text-[10px] transition-colors"
+                  title="Reset to All Zones"
+                >
+                  ✕ All Zones
+                </button>
+              </div>
+
+              {/* Metric Cards Grid */}
+              <div className="grid grid-cols-2 gap-2 mb-2.5">
+                <div className="bg-gis-bg/80 border border-gis-border/50 rounded-lg p-2">
+                  <span className="text-[10px] text-gis-muted block font-medium">Zone Total Area</span>
+                  <span className="text-sm font-bold text-white font-mono">
+                    {zoneSummary.totalAreaKm2} <span className="text-[10px] font-normal text-gis-muted">km²</span>
+                  </span>
+                </div>
+
+                <div className="bg-gis-bg/80 border border-gis-border/50 rounded-lg p-2">
+                  <span className="text-[10px] text-gis-muted block font-medium">Covered Area</span>
+                  <span className="text-sm font-bold text-emerald-400 font-mono">
+                    {zoneSummary.coveredAreaKm2} <span className="text-[10px] font-normal text-gis-muted">km²</span>
+                  </span>
+                </div>
+
+                <div className="bg-gis-bg/80 border border-gis-border/50 rounded-lg p-2">
+                  <span className="text-[10px] text-gis-muted block font-medium">Coverage Level</span>
+                  <div className="flex items-baseline gap-1">
+                    <span className={`text-sm font-bold font-mono ${zoneSummary.coveragePercentage >= 80 ? 'text-emerald-400' : zoneSummary.coveragePercentage >= 50 ? 'text-amber-400' : 'text-red-400'
+                      }`}>
+                      {zoneSummary.coveragePercentage}%
+                    </span>
+                    <span className="text-[9px] text-gis-muted uppercase">
+                      {zoneSummary.coveragePercentage >= 80 ? 'High' : zoneSummary.coveragePercentage >= 50 ? 'Med' : 'Low'}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="bg-gis-bg/80 border border-gis-border/50 rounded-lg p-2">
+                  <span className="text-[10px] text-gis-muted block font-medium">Pharmacies</span>
+                  <span className="text-sm font-bold text-blue-400 font-mono">
+                    {zoneSummary.totalPharmacies} <span className="text-[10px] font-normal text-gis-muted font-sans">({zoneSummary.verified247Count} 24/7)</span>
+                  </span>
+                </div>
+              </div>
+
+              {/* Coverage Progress Bar */}
+              <div className="space-y-1 mb-2">
+                <div className="flex justify-between text-[10px] text-gis-muted">
+                  <span>Coverage (1.5 km radius)</span>
+                  <span className="font-mono text-white font-semibold">{zoneSummary.coveragePercentage}%</span>
+                </div>
+                <div className="w-full h-2 bg-gis-bg rounded-full overflow-hidden border border-gis-border/60">
+                  <div
+                    className="h-full rounded-full transition-all duration-700 bg-gradient-to-r from-emerald-500 to-teal-400"
+                    style={{ width: `${zoneSummary.coveragePercentage}%` }}
+                  />
+                </div>
+                <div className="flex justify-between text-[9px] text-gis-muted">
+                  <span>Covered: {zoneSummary.coveredAreaKm2} km²</span>
+                  <span>Gap: {zoneSummary.uncoveredAreaKm2} km²</span>
+                </div>
+              </div>
+
+              {/* Quick Visibility Helper if circles or markers are turned off */}
+              {(!mapSettings.showCoverageCircles || !mapSettings.showMarkers) && (
+                <div className="pt-2 border-t border-gis-border/50 flex flex-col gap-1.5">
+                  {!mapSettings.showCoverageCircles && (
+                    <button
+                      onClick={() => setMapSettings({ showCoverageCircles: true })}
+                      className="w-full py-1 px-2 rounded bg-blue-600/30 hover:bg-blue-600/50 border border-blue-500/50 text-[10px] font-medium text-blue-300 flex items-center justify-center gap-1.5 transition-colors"
+                    >
+                      <span>👁️ Click to Show 1.5 km Coverage Circles</span>
+                    </button>
+                  )}
+                  {!mapSettings.showMarkers && (
+                    <button
+                      onClick={() => setMapSettings({ showMarkers: true })}
+                      className="w-full py-1 px-2 rounded bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-500/50 text-[10px] font-medium text-emerald-300 flex items-center justify-center gap-1.5 transition-colors"
+                    >
+                      <span>📍 Click to Show Pharmacy Markers</span>
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* ── Top Map Action Toolbar (Rendered first visually via order-1, right-aligned) ── */}
+        <div className="order-1 self-end flex flex-wrap justify-end items-center gap-2 max-w-full pointer-events-auto">
         {/* Apple Maps Dark / Light Theme Toggle */}
         <div className="bg-gis-panel/90 backdrop-blur-md border border-gis-border rounded-lg shadow-lg flex items-center p-0.5">
           <button
@@ -1103,6 +1117,7 @@ export function MapView() {
           <Plus size={13} />
           <span>Add Pharmacy</span>
         </button>
+        </div>
       </div>
 
       {/* Floating Instructions Banner (bottom-right so top toolbar never overlaps) */}
@@ -1114,7 +1129,7 @@ export function MapView() {
       )}
 
       {/* Loaded Count Pill */}
-      <div className="absolute bottom-3 left-4 z-[990] bg-gis-panel/90 backdrop-blur-md border border-gis-border px-3 py-1.5 rounded-lg text-xs font-mono shadow-lg flex items-center gap-2">
+      <div className="absolute bottom-3 left-4 z-[990] bg-gis-panel/90 backdrop-blur-md border border-gis-border px-3 py-1.5 rounded-lg text-xs font-mono shadow-lg flex flex-wrap items-center gap-2 max-w-[calc(100%-320px)]">
         <span className="relative flex h-2 w-2">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
           <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -1129,6 +1144,14 @@ export function MapView() {
             </span>
           )}
         </span>
+        {filtered.length > 0 && (
+          <TierBreakdownBadges
+            counts={filteredTierCounts}
+            selectedCategories={filter.operatingCategories}
+            compact
+            className="hidden xl:flex pl-2 border-l border-gis-border/70 font-sans"
+          />
+        )}
         {!mapSettings.showMarkers && (
           <span className="text-amber-400 text-[10px] font-medium ml-1">
             (Pins hidden)

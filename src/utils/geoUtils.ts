@@ -942,4 +942,24 @@ export function enrichPharmacyWithOperatingHours(p: Pharmacy): Pharmacy {
   };
 }
 
+/**
+ * Counts pharmacies grouped into each OperatingCategory using resolved hours/status.
+ */
+export function countPharmaciesByOperatingTier(
+  pharmacies: Pharmacy[]
+): Record<OperatingCategory, number> {
+  const counts: Record<OperatingCategory, number> = {
+    '24_hours': 0,
+    '20_hours': 0,
+    '15_hours': 0,
+    '12_hours': 0,
+    unknown: 0,
+  };
+  for (const p of pharmacies) {
+    counts[getEffectiveOperatingCategory(p)]++;
+  }
+  return counts;
+}
+
+
 
