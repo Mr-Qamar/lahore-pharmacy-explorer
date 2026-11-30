@@ -390,6 +390,17 @@ export function MapView() {
     return () => {
       unmounted = true;
       if (timer) clearInterval(timer);
+      const existingMap = appleMapRef.current;
+      if (existingMap) {
+        try {
+          if (typeof (existingMap as any).destroy === 'function') {
+            (existingMap as any).destroy();
+          }
+        } catch {}
+      }
+      appleAnnotationsRef.current.clear();
+      appleCirclesRef.current.clear();
+      applePolygonsRef.current.clear();
       setIsAppleMapReady(false);
       appleMapRef.current = null;
     };
@@ -481,17 +492,34 @@ export function MapView() {
     const targetIds = new Set(circleTargets.map((p) => p.id));
     const isDarkMode = mapSettings.appleColorScheme !== 'light';
 
-    // 1. Remove out-of-scope circles
+    // 1. Batch remove out-of-scope circles + any orphaned pharmacy circles
+    const circlesToRemove: mapkit.CircleOverlay[] = [];
     for (const [id, circ] of circlesMap.entries()) {
       if (!targetIds.has(id)) {
-        try {
-          map.removeOverlay(circ);
-        } catch { }
+        circlesToRemove.push(circ);
         circlesMap.delete(id);
       }
     }
+    if (Array.isArray(map.overlays)) {
+      for (const ov of map.overlays) {
+        const pid = (ov as unknown as { __circlePharmacyId?: string }).__circlePharmacyId;
+        if (pid && !targetIds.has(pid) && !circlesToRemove.includes(ov as mapkit.CircleOverlay)) {
+          circlesToRemove.push(ov as mapkit.CircleOverlay);
+        }
+      }
+    }
+    if (circlesToRemove.length > 0) {
+      try {
+        if (typeof map.removeOverlays === 'function') {
+          map.removeOverlays(circlesToRemove);
+        } else {
+          for (const c of circlesToRemove) map.removeOverlay(c);
+        }
+      } catch {}
+    }
 
     // 2. Add or update in-scope circles with prominent white edges in dark mode
+    const circlesToAdd: mapkit.CircleOverlay[] = [];
     for (const p of circleTargets) {
       const color = getPharmacyMarkerColor(p, false);
       const is247 = p.hoursStatus === 'VERIFIED_24_7';
@@ -505,10 +533,20 @@ export function MapView() {
       } else {
         const coord = new window.mapkit.Coordinate(p.lat, p.lng);
         const circle = new window.mapkit.CircleOverlay(coord, COVERAGE_RADIUS_M);
+        (circle as unknown as { __circlePharmacyId?: string }).__circlePharmacyId = p.id;
         if (targetStyle) circle.style = targetStyle;
-        map.addOverlay(circle);
+        circlesToAdd.push(circle);
         circlesMap.set(p.id, circle);
       }
+    }
+    if (circlesToAdd.length > 0) {
+      try {
+        if (typeof map.addOverlays === 'function') {
+          map.addOverlays(circlesToAdd);
+        } else {
+          for (const c of circlesToAdd) map.addOverlay(c);
+        }
+      } catch {}
     }
   }, [filtered, visiblePharmacies, filter.sparseCoverageFilter, mapSettings.showCoverageCircles, mapSettings.coverageCircleMode, mapSettings.coverageOpacity, mapSettings.selectedPharmacyIds, mapkitStatus.mode, isAppleMapReady, mapSettings.appleColorScheme]);
 
@@ -525,17 +563,34 @@ export function MapView() {
     const schemeChanged = prevSchemeRef.current !== mapSettings.appleColorScheme;
     prevSchemeRef.current = mapSettings.appleColorScheme;
 
-    // 1. Remove markers that are filtered out
+    // 1. Batch remove markers that are filtered out + any orphaned pharmacy pins
+    const annotsToRemove: mapkit.MarkerAnnotation[] = [];
     for (const [id, annot] of annotsMap.entries()) {
       if (!targetIds.has(id)) {
-        try {
-          map.removeAnnotation(annot);
-        } catch { }
+        annotsToRemove.push(annot);
         annotsMap.delete(id);
       }
     }
+    if (Array.isArray(map.annotations)) {
+      for (const a of map.annotations) {
+        const pid = (a as unknown as { __pharmacyId?: string }).__pharmacyId;
+        if (pid && !targetIds.has(pid) && !annotsToRemove.includes(a as mapkit.MarkerAnnotation)) {
+          annotsToRemove.push(a as mapkit.MarkerAnnotation);
+        }
+      }
+    }
+    if (annotsToRemove.length > 0) {
+      try {
+        if (typeof map.removeAnnotations === 'function') {
+          map.removeAnnotations(annotsToRemove);
+        } else {
+          for (const a of annotsToRemove) map.removeAnnotation(a);
+        }
+      } catch {}
+    }
 
     // 2. Add or update all pharmacy markers
+    const annotsToAdd: mapkit.MarkerAnnotation[] = [];
     for (const p of targetPharmacies) {
       const isSelected = p.id === selectedPharmacyId;
       const isRecent = Boolean(p.isRecentlyAdded);
@@ -590,8 +645,10 @@ export function MapView() {
           titleVisibility: (showSearchTitles || isRecent || isSelected) ? window.mapkit.FeatureVisibility.Visible : window.mapkit.FeatureVisibility.Hidden,
           subtitleVisibility: window.mapkit.FeatureVisibility.Hidden,
           calloutEnabled: true,
+          animates: false,
           selected: isSelected,
         });
+        (annot as unknown as { __pharmacyId?: string }).__pharmacyId = p.id;
 
         annot.addEventListener('select', () => {
           if (isMeasuringRef.current) {
@@ -612,9 +669,18 @@ export function MapView() {
           }
         });
 
-        map.addAnnotation(annot);
+        annotsToAdd.push(annot);
         annotsMap.set(p.id, annot);
       }
+    }
+    if (annotsToAdd.length > 0) {
+      try {
+        if (typeof map.addAnnotations === 'function') {
+          map.addAnnotations(annotsToAdd);
+        } else {
+          for (const a of annotsToAdd) map.addAnnotation(a);
+        }
+      } catch {}
     }
   }, [filtered, mapSettings.showMarkers, mapkitStatus.mode, selectPharmacy, hoverPharmacy, isSearchActive, isAppleMapReady, mapSettings.appleColorScheme]);
 

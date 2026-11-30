@@ -19,6 +19,7 @@ import {
   getPharmacyOperatingInfo,
   parseOperatingHours,
   matchesPharmacyBaseFilter,
+  OPERATING_CATEGORIES,
 } from '../utils/geoUtils';
 
 interface PharmacyStore {
@@ -86,7 +87,7 @@ interface PharmacyStore {
 
 const DEFAULT_FILTER: PharmacyFilter = {
   hoursStatus: [],
-  operatingCategories: [],
+  operatingCategories: [...OPERATING_CATEGORIES],
   openStatusFilter: 'all',
   sortBy: 'operating_hours',
   verificationStatus: [],
@@ -95,14 +96,14 @@ const DEFAULT_FILTER: PharmacyFilter = {
   searchQuery: '',
   showOnlyCurrentlyOpen: false,
   showOnlyCurrentlyClosed: false,
-  sparseCoverageFilter: false,
+  sparseCoverageFilter: true,
   sparseRadiusKm: 1.5,
   sparseSeed: 0,
   sparseTierSeeds: {},
 };
 
 const DEFAULT_MAP_SETTINGS: MapSettings = {
-  showCoverageCircles: false,
+  showCoverageCircles: true,
   coverageCircleMode: 'all',
   coverageOpacity: 0.18,
   showHeatmap: false,
@@ -448,6 +449,9 @@ export const usePharmacyStore = create<PharmacyStore>()(
           state.mapSettings.showMarkers = true;
           state.mapSettings.showZones = true;
           state.mapSettings.mapProvider = 'apple';
+          if (DEFAULT_FILTER.sparseCoverageFilter) {
+            state.mapSettings.showCoverageCircles = true;
+          }
           state.mapSettings.selectedPharmacyIds = new Set(
             (state.mapSettings.selectedPharmacyIds as unknown as string[]) || []
           );

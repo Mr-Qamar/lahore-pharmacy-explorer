@@ -46,10 +46,17 @@ declare namespace mapkit {
     showsPointsOfInterest?: boolean;
     pointOfInterestFilter?: PointOfInterestFilter;
     selectedAnnotation?: MarkerAnnotation | null;
+    annotations?: MarkerAnnotation[];
+    overlays?: (CircleOverlay | PolygonOverlay | unknown)[];
     addAnnotation(annotation: MarkerAnnotation): void;
+    addAnnotations(annotations: MarkerAnnotation[]): void;
     removeAnnotation(annotation: MarkerAnnotation): void;
+    removeAnnotations(annotations: MarkerAnnotation[]): void;
     addOverlay(overlay: CircleOverlay | PolygonOverlay | unknown): void;
+    addOverlays(overlays: (CircleOverlay | PolygonOverlay | unknown)[]): void;
     removeOverlay(overlay: CircleOverlay | PolygonOverlay | unknown): void;
+    removeOverlays(overlays: (CircleOverlay | PolygonOverlay | unknown)[]): void;
+    destroy?(): void;
     setCenterAnimated(coord: Coordinate, animate?: boolean): void;
     setRegionAnimated(region: CoordinateRegion, animate?: boolean): void;
     setCameraZoomRangeAnimated(cameraZoomRange: CameraZoomRange, animate?: boolean): void;
@@ -71,6 +78,7 @@ declare namespace mapkit {
       titleVisibility?: string;
       subtitleVisibility?: string;
       calloutEnabled?: boolean;
+      animates?: boolean;
       data?: Record<string, unknown>;
     });
     addEventListener(event: string, handler: (e?: unknown) => void): void;

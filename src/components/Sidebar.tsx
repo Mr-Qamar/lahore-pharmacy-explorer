@@ -358,12 +358,12 @@ export function Sidebar() {
             <div>
               <div className="flex items-center justify-between">
                 <SectionLabel>Operating Hours Tier</SectionLabel>
-                {filter.operatingCategories && filter.operatingCategories.length > 0 && (
+                {filter.operatingCategories && filter.operatingCategories.length < OPERATING_CATEGORIES.length && (
                   <button
-                    onClick={() => setFilter({ operatingCategories: [] })}
+                    onClick={() => setFilter({ operatingCategories: [...OPERATING_CATEGORIES] })}
                     className="text-[10px] text-gis-accent hover:underline"
                   >
-                    Reset
+                    Select All
                   </button>
                 )}
               </div>
@@ -632,7 +632,15 @@ export function Sidebar() {
             </div>
 
             {/* Reset */}
-            {(filter.hoursStatus.length > 0 || (filter.operatingCategories && filter.operatingCategories.length > 0) || (filter.openStatusFilter && filter.openStatusFilter !== 'all') || filter.verificationStatus.length > 0 || filter.zone !== 'all' || filter.searchQuery || filter.sparseCoverageFilter) && (
+            {(filter.hoursStatus.length > 0 ||
+              (filter.operatingCategories && filter.operatingCategories.length < OPERATING_CATEGORIES.length) ||
+              (filter.openStatusFilter && filter.openStatusFilter !== 'all') ||
+              filter.verificationStatus.length > 0 ||
+              filter.zone !== 'all' ||
+              filter.searchQuery ||
+              !filter.sparseCoverageFilter ||
+              (filter.sparseSeed || 0) > 0 ||
+              Object.values(filter.sparseTierSeeds || {}).some((n) => (n || 0) > 0)) && (
               <button
                 onClick={resetFilter}
                 className="w-full py-1.5 rounded border border-gis-border text-gis-muted hover:border-gis-accent hover:text-gis-accent text-xs transition-colors"

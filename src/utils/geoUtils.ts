@@ -163,7 +163,7 @@ export function matchesPharmacyBaseFilter(p: Pharmacy, filter: PharmacyFilter): 
   if (filter.hoursStatus.length > 0 && !filter.hoursStatus.includes(p.hoursStatus)) {
     return false;
   }
-  if (filter.operatingCategories && filter.operatingCategories.length > 0) {
+  if (filter.operatingCategories) {
     const effectiveCat = getEffectiveOperatingCategory(p);
     if (!filter.operatingCategories.includes(effectiveCat)) {
       return false;
