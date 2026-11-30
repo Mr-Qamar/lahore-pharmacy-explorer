@@ -8,6 +8,7 @@ import type {
   VerificationStatus,
   CoverageStats,
   ZoneCoverageSummary,
+  LahoreZoneDefinition,
   MeasurePoint,
   MeasureResult,
   OperatingCategory,
@@ -157,6 +158,15 @@ export function getEffectiveOperatingCategory(p: Pharmacy): OperatingCategory {
 }
 
 /**
+ * Resolves the active selected zones cleanly from filter (`zones` array or legacy `zone`).
+ */
+export function getActiveZones(filter: Pick<PharmacyFilter, 'zone' | 'zones'>): LahoreZone[] {
+  if (filter.zones && filter.zones.length > 0) return filter.zones;
+  if (filter.zone && filter.zone !== 'all') return [filter.zone];
+  return [];
+}
+
+/**
  * Shared filter predicate so Sidebar, MapView, and Store stay 100% consistent.
  */
 export function matchesPharmacyBaseFilter(p: Pharmacy, filter: PharmacyFilter): boolean {
@@ -180,7 +190,8 @@ export function matchesPharmacyBaseFilter(p: Pharmacy, filter: PharmacyFilter): 
   if (filter.contactStatus.length > 0 && !filter.contactStatus.includes(p.contactStatus)) {
     return false;
   }
-  if (filter.zone !== 'all' && p.zone !== filter.zone) return false;
+  const activeZones = getActiveZones(filter);
+  if (activeZones.length > 0 && !activeZones.includes(p.zone)) return false;
   if (filter.showRecentlyAddedOnly && !p.isRecentlyAdded) return false;
   if (filter.searchQuery) {
     const q = filter.searchQuery.toLowerCase();
@@ -392,33 +403,59 @@ export function calculatePolygonAreaKm2(polygon: [number, number][]): number {
 }
 
 /**
- * Computes detailed area coverage metrics for a specific zone.
+ * Computes combined area coverage metrics across one or multiple selected zones.
+ * When adjacent zones are selected together, overlapping boundaries are sampled as a union.
  */
-export function computeZoneCoverageSummary(
-  zoneId: LahoreZone,
+export function computeMultiZoneCoverageSummary(
+  zoneIds: LahoreZone[],
   allPharmacies: Pharmacy[],
   coverageMode: 'all' | '247_only' = 'all',
   radiusKm = 1.5
 ): ZoneCoverageSummary | null {
-  const zone = LAHORE_ZONES.find((z) => z.id === zoneId);
-  if (!zone) return null;
+  if (!zoneIds || zoneIds.length === 0) return null;
 
-  const inZone = allPharmacies.filter((p) => p.zone === zoneId);
-  const candidatesForCoverage = (coverageMode === '247_only'
-    ? allPharmacies.filter((p) => p.hoursStatus === 'VERIFIED_24_7' || p.hoursStatus === 'REPORTED_24_7')
-    : allPharmacies
-  );
+  const zoneIdSet = new Set(zoneIds);
+  const selectedZones = LAHORE_ZONES.filter((z) => zoneIdSet.has(z.id));
+  const inZone = allPharmacies.filter((p) => zoneIdSet.has(p.zone));
 
-  // Compute bounding box
-  let minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
-  for (const [lng, lat] of zone.polygon) {
-    if (lat < minLat) minLat = lat;
-    if (lat > maxLat) maxLat = lat;
-    if (lng < minLng) minLng = lng;
-    if (lng > maxLng) maxLng = lng;
+  if (selectedZones.length === 0) {
+    return {
+      zoneId: zoneIds[0],
+      zoneName: zoneIds[0] === 'unknown' ? 'Other / Outer Lahore' : zoneIds.join(', '),
+      color: '#94a3b8',
+      selectedZones: [],
+      totalAreaKm2: 0,
+      coveredAreaKm2: 0,
+      uncoveredAreaKm2: 0,
+      coveragePercentage: 0,
+      totalPharmacies: inZone.length,
+      verified247Count: inZone.filter((p) => p.hoursStatus === 'VERIFIED_24_7').length,
+      reported247Count: inZone.filter((p) => p.hoursStatus === 'REPORTED_24_7').length,
+      regularHoursCount: inZone.filter((p) => p.hoursStatus === 'REGULAR_HOURS').length,
+      closedCount: inZone.filter((p) => p.hoursStatus === 'CLOSED').length,
+    };
   }
 
-  // Candidates within radius of the zone bounding box
+  const candidatesForCoverage =
+    coverageMode === '247_only'
+      ? allPharmacies.filter(
+          (p) =>
+            p.hoursStatus === 'VERIFIED_24_7' ||
+            p.hoursStatus === 'REPORTED_24_7' ||
+            p.operatingCategory === '24_hours'
+        )
+      : allPharmacies;
+
+  let minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
+  for (const zone of selectedZones) {
+    for (const [lng, lat] of zone.polygon) {
+      if (lat < minLat) minLat = lat;
+      if (lat > maxLat) maxLat = lat;
+      if (lng < minLng) minLng = lng;
+      if (lng > maxLng) maxLng = lng;
+    }
+  }
+
   const nearbyPharmacies = candidatesForCoverage.filter(
     (p) =>
       p.lat >= minLat - 0.02 &&
@@ -433,7 +470,7 @@ export function computeZoneCoverageSummary(
 
   for (let lat = minLat; lat <= maxLat; lat += step) {
     for (let lng = minLng; lng <= maxLng; lng += step) {
-      if (pointInPolygon(lat, lng, zone.polygon)) {
+      if (selectedZones.some((z) => pointInPolygon(lat, lng, z.polygon))) {
         totalInsideCells++;
         const covered = nearbyPharmacies.some(
           (p) => haversineDistance(lat, lng, p.lat, p.lng) <= radiusKm
@@ -443,16 +480,24 @@ export function computeZoneCoverageSummary(
     }
   }
 
-  const cellArea = (step * 110.87) * (step * 94.86);
-  const totalAreaKm2 = totalInsideCells > 0 ? Math.round(totalInsideCells * cellArea * 10) / 10 : calculatePolygonAreaKm2(zone.polygon);
+  const cellArea = step * 110.87 * (step * 94.86);
+  const totalAreaKm2 =
+    totalInsideCells > 0
+      ? Math.round(totalInsideCells * cellArea * 10) / 10
+      : Math.round(selectedZones.reduce((s, z) => s + calculatePolygonAreaKm2(z.polygon), 0) * 10) / 10;
   const coveredAreaKm2 = Math.round(coveredCells * cellArea * 10) / 10;
-  const coveragePercentage = totalInsideCells > 0 ? Math.min(100, Math.round((coveredCells / totalInsideCells) * 1000) / 10) : 0;
+  const coveragePercentage =
+    totalInsideCells > 0 ? Math.min(100, Math.round((coveredCells / totalInsideCells) * 1000) / 10) : 0;
   const uncoveredAreaKm2 = Math.max(0, Math.round((totalAreaKm2 - coveredAreaKm2) * 10) / 10);
 
   return {
-    zoneId: zone.id,
-    zoneName: zone.name,
-    color: zone.color,
+    zoneId: selectedZones[0].id,
+    zoneName:
+      selectedZones.length === 1
+        ? selectedZones[0].name
+        : `${selectedZones.length} Zones (${selectedZones.map((z) => z.name).join(' + ')})`,
+    color: selectedZones[0].color,
+    selectedZones,
     totalAreaKm2,
     coveredAreaKm2,
     uncoveredAreaKm2,
@@ -463,6 +508,18 @@ export function computeZoneCoverageSummary(
     regularHoursCount: inZone.filter((p) => p.hoursStatus === 'REGULAR_HOURS').length,
     closedCount: inZone.filter((p) => p.hoursStatus === 'CLOSED').length,
   };
+}
+
+/**
+ * Computes detailed area coverage metrics for a specific zone.
+ */
+export function computeZoneCoverageSummary(
+  zoneId: LahoreZone,
+  allPharmacies: Pharmacy[],
+  coverageMode: 'all' | '247_only' = 'all',
+  radiusKm = 1.5
+): ZoneCoverageSummary | null {
+  return computeMultiZoneCoverageSummary([zoneId], allPharmacies, coverageMode, radiusKm);
 }
 
 // ── ID Generation ──────────────────────────────────────────────────────────
@@ -1208,17 +1265,24 @@ export interface UncoveredCell {
  */
 export function computeUncoveredGapCells(
   pharmacies: Pharmacy[],
-  zonePolygon: [number, number][],
+  zonePolygons: [number, number][] | [number, number][][],
   radiusKm = 1.5
 ): UncoveredCell[] {
-  if (!zonePolygon || zonePolygon.length < 3) return [];
+  if (!zonePolygons || zonePolygons.length === 0) return [];
+  const polys: [number, number][][] = Array.isArray(zonePolygons[0]?.[0])
+    ? (zonePolygons as [number, number][][])
+    : [zonePolygons as [number, number][]];
+  const validPolys = polys.filter((poly) => poly.length >= 3);
+  if (validPolys.length === 0) return [];
 
   let minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
-  for (const [lng, lat] of zonePolygon) {
-    if (lat < minLat) minLat = lat;
-    if (lat > maxLat) maxLat = lat;
-    if (lng < minLng) minLng = lng;
-    if (lng > maxLng) maxLng = lng;
+  for (const poly of validPolys) {
+    for (const [lng, lat] of poly) {
+      if (lat < minLat) minLat = lat;
+      if (lat > maxLat) maxLat = lat;
+      if (lng < minLng) minLng = lng;
+      if (lng > maxLng) maxLng = lng;
+    }
   }
 
   const stepLat = 0.0025; // ~277m N-S
@@ -1275,7 +1339,7 @@ export function computeUncoveredGapCells(
       const lng0 = minLng + c * stepLng;
       const lng1 = minLng + (c + 1) * stepLng;
       const cLng = (lng0 + lng1) / 2;
-      const uncovered = pointInPolygon(cLat, cLng, zonePolygon) && !isCoveredPoint(cLat, cLng);
+      const uncovered = validPolys.some((poly) => pointInPolygon(cLat, cLng, poly)) && !isCoveredPoint(cLat, cLng);
       if (uncovered) {
         if (runStartCol === null) runStartCol = c;
       } else if (runStartCol !== null) {

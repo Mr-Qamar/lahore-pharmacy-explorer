@@ -45,13 +45,13 @@ declare namespace mapkit {
     colorScheme?: string;
     showsPointsOfInterest?: boolean;
     pointOfInterestFilter?: PointOfInterestFilter;
-    selectedAnnotation?: MarkerAnnotation | null;
-    annotations?: MarkerAnnotation[];
+    selectedAnnotation?: Annotation | MarkerAnnotation | null;
+    annotations?: (Annotation | MarkerAnnotation)[];
     overlays?: (CircleOverlay | PolygonOverlay | unknown)[];
-    addAnnotation(annotation: MarkerAnnotation): void;
-    addAnnotations(annotations: MarkerAnnotation[]): void;
-    removeAnnotation(annotation: MarkerAnnotation): void;
-    removeAnnotations(annotations: MarkerAnnotation[]): void;
+    addAnnotation(annotation: Annotation | MarkerAnnotation): void;
+    addAnnotations(annotations: (Annotation | MarkerAnnotation)[]): void;
+    removeAnnotation(annotation: Annotation | MarkerAnnotation): void;
+    removeAnnotations(annotations: (Annotation | MarkerAnnotation)[]): void;
     addOverlay(overlay: CircleOverlay | PolygonOverlay | unknown): void;
     addOverlays(overlays: (CircleOverlay | PolygonOverlay | unknown)[]): void;
     removeOverlay(overlay: CircleOverlay | PolygonOverlay | unknown): void;
@@ -64,6 +64,26 @@ declare namespace mapkit {
     convertPointOnPageToCoordinate?(point: DOMPoint): Coordinate;
     static MapTypes: { Standard: string; Satellite: string; Hybrid: string };
     static ColorSchemes: { Light: string; Dark: string };
+  }
+
+  class Annotation {
+    constructor(
+      coord: Coordinate,
+      factory: (coord: Coordinate, options: unknown) => HTMLElement,
+      options?: {
+        calloutEnabled?: boolean;
+        animates?: boolean;
+        collisionMode?: string;
+        displayPriority?: number;
+        data?: Record<string, unknown>;
+      }
+    );
+    coordinate: Coordinate;
+    element?: HTMLElement;
+    data?: Record<string, unknown>;
+    addEventListener(event: string, handler: (e?: unknown) => void): void;
+    static CollisionMode: { Rectangle: string; Circle: string; None: string };
+    static DisplayPriority: { Low: number; High: number; Required: number };
   }
 
   class MarkerAnnotation {

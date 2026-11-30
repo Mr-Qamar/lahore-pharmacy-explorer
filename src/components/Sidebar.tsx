@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import {
   Search, Filter, List, BarChart2, Upload, ChevronDown, ChevronUp,
-  RefreshCw, Layers, Eye, EyeOff, Sliders, Target, Shuffle, CheckCheck, Zap
+  RefreshCw, Layers, Eye, EyeOff, Sliders, Target, Shuffle, CheckCheck, Zap, MapPin
 } from 'lucide-react';
 import { usePharmacyStore } from '../store/pharmacyStore';
 import { usePharmacySearch } from '../hooks/usePharmacySearch';
@@ -12,7 +12,8 @@ import {
   MARKER_COLORS,
   MARKER_LABELS,
   getZoneName,
-  computeZoneCoverageSummary,
+  computeMultiZoneCoverageSummary,
+  getActiveZones,
   OPERATING_CATEGORIES,
   OPERATING_CATEGORY_CONFIG,
   getPharmacyOperatingInfo,
@@ -50,16 +51,24 @@ export function Sidebar() {
     sparseExcludedIds,
     clearSparseManualOverrides,
     setActiveView,
+    toggleZoneSelection,
+    clearZones,
+    setZoneMode,
   } = usePharmacyStore();
   const { runCityWideSearch, runZoneSearch } = usePharmacySearch();
   const [mapControlsOpen, setMapControlsOpen] = useState(true);
 
+  const activeZones = useMemo(
+    () => getActiveZones(filter),
+    [filter.zone, filter.zones]
+  );
+
   const selectedZoneSummary = useMemo(
     () =>
-      filter.zone !== 'all'
-        ? computeZoneCoverageSummary(filter.zone, pharmacies, coverageMode)
+      activeZones.length > 0
+        ? computeMultiZoneCoverageSummary(activeZones, pharmacies, coverageMode)
         : null,
-    [filter.zone, pharmacies, coverageMode]
+    [activeZones, pharmacies, coverageMode]
   );
 
   const recentCount = useMemo(
@@ -110,9 +119,9 @@ export function Sidebar() {
       .sort((a, b) => b.count - a.count);
   })();
 
-  const displayedSearchMatches = filter.zone === 'all'
+  const displayedSearchMatches = activeZones.length === 0
     ? allSearchMatches
-    : allSearchMatches.filter((p) => p.zone === filter.zone);
+    : allSearchMatches.filter((p) => activeZones.includes(p.zone));
 
   const tabs = [
     { id: 'filters' as const, icon: <Filter size={14} />, label: 'Filters' },
@@ -256,9 +265,9 @@ export function Sidebar() {
                   {searchZoneBreakdown.length > 0 && (
                     <div className="flex flex-wrap gap-1">
                       <button
-                        onClick={() => setFilter({ zone: 'all' })}
+                        onClick={() => clearZones()}
                         className={`px-1.5 py-0.5 rounded text-[10px] font-medium border transition-colors ${
-                          filter.zone === 'all'
+                          activeZones.length === 0
                             ? 'bg-amber-500/20 border-amber-400 text-amber-300'
                             : 'bg-gis-panel border-gis-border text-gis-muted hover:text-white'
                         }`}
@@ -268,9 +277,9 @@ export function Sidebar() {
                       {searchZoneBreakdown.map((zb) => (
                         <button
                           key={zb.zoneId}
-                          onClick={() => setFilter({ zone: zb.zoneId })}
+                          onClick={() => toggleZoneSelection(zb.zoneId as LahoreZone)}
                           className={`flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium border transition-colors ${
-                            filter.zone === zb.zoneId
+                            activeZones.includes(zb.zoneId as LahoreZone)
                               ? 'bg-amber-500/20 border-amber-400 text-amber-300'
                               : 'bg-gis-panel border-gis-border text-gis-muted hover:text-white'
                           }`}
@@ -456,18 +465,70 @@ export function Sidebar() {
 
             {/* Zone filter */}
             <div>
-              <SectionLabel>Lahore Zone</SectionLabel>
+              <div className="flex items-center justify-between">
+                <SectionLabel>Lahore Zone</SectionLabel>
+                <button
+                  onClick={() => setZoneMode(!filter.zoneMode)}
+                  className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border transition-colors ${
+                    filter.zoneMode
+                      ? 'bg-amber-500/20 border-amber-400 text-amber-300'
+                      : 'bg-gis-bg border-gis-border text-gis-muted hover:text-white hover:border-amber-400/50'
+                  }`}
+                  title="Toggle Interactive Map Zone Mode: highlight zone name popups & double-click zones on map"
+                >
+                  <MapPin size={10} />
+                  <span>{filter.zoneMode ? 'Zone Mode: ON' : 'Zone Mode'}</span>
+                </button>
+              </div>
               <select
                 className="w-full bg-gis-bg border border-gis-border rounded px-2 py-1.5 text-xs text-gis-text mt-1.5 focus:border-gis-accent outline-none"
-                value={filter.zone}
-                onChange={(e) => setFilter({ zone: e.target.value as LahoreZone | 'all' })}
+                value={activeZones.length === 0 ? 'all' : activeZones.length === 1 ? activeZones[0] : '__multi__'}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  if (val !== '__multi__') {
+                    setFilter({ zone: val as LahoreZone | 'all' });
+                  }
+                }}
               >
                 <option value="all">All Zones</option>
+                {activeZones.length > 1 && (
+                  <option value="__multi__" disabled>
+                    {activeZones.length} Zones Selected (multi-zone)
+                  </option>
+                )}
                 {LAHORE_ZONES.map((z) => (
                   <option key={z.id} value={z.id}>{z.name}</option>
                 ))}
                 <option value="unknown">Other / Outer Lahore</option>
               </select>
+
+              {activeZones.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1 mt-1.5">
+                  {activeZones.map((zid) => {
+                    const zDef = LAHORE_ZONES.find((z) => z.id === zid);
+                    return (
+                      <button
+                        key={zid}
+                        onClick={() => toggleZoneSelection(zid)}
+                        className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-gis-bg border border-gis-border text-[10px] text-white hover:border-red-400/60"
+                        title={`Remove ${zDef?.name || getZoneName(zid)}`}
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: zDef?.color || '#94a3b8' }} />
+                        <span>{zDef?.name || getZoneName(zid)}</span>
+                        <span className="text-gis-muted hover:text-red-300">✕</span>
+                      </button>
+                    );
+                  })}
+                  {activeZones.length > 1 && (
+                    <button
+                      onClick={() => clearZones()}
+                      className="px-1.5 py-0.5 rounded text-[10px] text-gis-muted hover:text-white underline"
+                    >
+                      Clear all
+                    </button>
+                  )}
+                </div>
+              )}
 
               {/* Zone Coverage Statistics Detail Card */}
               {selectedZoneSummary && (
@@ -655,7 +716,7 @@ export function Sidebar() {
               (filter.operatingCategories && filter.operatingCategories.length < OPERATING_CATEGORIES.length) ||
               (filter.openStatusFilter && filter.openStatusFilter !== 'all') ||
               filter.verificationStatus.length > 0 ||
-              filter.zone !== 'all' ||
+              (activeZones.length > 0 || filter.zoneMode) ||
               filter.searchQuery ||
               !filter.sparseCoverageFilter ||
               (filter.sparseSeed || 0) > 0 ||

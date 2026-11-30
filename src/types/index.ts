@@ -130,6 +130,8 @@ export interface PharmacyFilter {
   verificationStatus: VerificationStatus[];
   contactStatus: ContactStatus[];
   zone: LahoreZone | 'all';
+  zones: LahoreZone[];             // Selected zones for multi-zone filtering ([] = all zones)
+  zoneMode: boolean;               // Interactive map Zone Mode (double-click areas & zone popups)
   searchQuery: string;
   showOnlyCurrentlyOpen: boolean;
   showOnlyCurrentlyClosed: boolean;
@@ -184,6 +186,7 @@ export interface ZoneCoverageSummary {
   zoneId: LahoreZone;
   zoneName: string;
   color: string;
+  selectedZones?: LahoreZoneDefinition[];
   totalAreaKm2: number;
   coveredAreaKm2: number;
   uncoveredAreaKm2: number;

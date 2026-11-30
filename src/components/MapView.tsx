@@ -8,16 +8,19 @@ import {
   MARKER_COLORS,
   MARKER_LABELS,
   getPharmacyMarkerColor,
-  computeZoneCoverageSummary,
+  computeMultiZoneCoverageSummary,
+  getActiveZones,
+  assignZone,
   computeMeasurement,
   matchesPharmacyBaseFilter,
   countPharmaciesByOperatingTier,
   computeUncoveredGapCells,
 } from '../utils/geoUtils';
 import { TierBreakdownBadges } from './TierBreakdownBadges';
+import { ZoneManagerHud } from './ZoneManagerHud';
 import { usePharmacySearch } from '../hooks/usePharmacySearch';
 import type { Pharmacy, LahoreZone, MeasurePoint } from '../types';
-import { MapPin, Plus, Ruler, X, Target, Shuffle, Radar, Loader2, CheckCheck } from 'lucide-react';
+import { MapPin, Plus, Ruler, X, Target, Shuffle, Radar, Loader2, CheckCheck, Map as MapIcon } from 'lucide-react';
 
 const COVERAGE_RADIUS_M = 1500; // 1.5 km geodesic radius
 
@@ -27,11 +30,22 @@ export function MapView() {
   const [isAppleMapReady, setIsAppleMapReady] = useState(false);
 
   const appleAnnotationsRef = useRef<Map<string, mapkit.MarkerAnnotation>>(new Map());
+  const appleZoneAnnotsRef = useRef<
+    Map<
+      string,
+      {
+        annot: mapkit.Annotation;
+        el: HTMLButtonElement;
+        update: (isSelected: boolean, count: number, isDark: boolean) => void;
+      }
+    >
+  >(new Map());
   const appleCirclesRef = useRef<Map<string, mapkit.CircleOverlay>>(new Map());
   const applePolygonsRef = useRef<Map<string, mapkit.PolygonOverlay>>(new Map());
   const appleGapOverlaysRef = useRef<mapkit.PolygonOverlay[]>([]);
   const circleStyleCache = useRef<Map<string, mapkit.Style>>(new Map());
   const prevSchemeRef = useRef<string | undefined>(undefined);
+  const zoneToastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const appleMeasureOverlaysRef = useRef<{ overlays: unknown[]; annotations: mapkit.MarkerAnnotation[] }>({
     overlays: [],
@@ -111,13 +125,53 @@ export function MapView() {
     sparsePinnedIds,
     sparseExcludedIds,
     clearSparseManualOverrides,
+    toggleZoneSelection,
+    clearZones,
+    setZoneMode,
   } = usePharmacyStore();
+
+  const activeZones = useMemo(
+    () => getActiveZones(filter),
+    [filter.zone, filter.zones]
+  );
+  const activeZonesKey = activeZones.join(',');
 
   const filtered = useMemo(
     () => getFilteredPharmacies(),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [pharmacies, filter, sparsePinnedIds, sparseExcludedIds]
   );
+
+  const zonePharmacyCounts = useMemo(() => {
+    const counts = new Map<LahoreZone, number>();
+    for (const p of pharmacies) {
+      counts.set(p.zone, (counts.get(p.zone) || 0) + 1);
+    }
+    return counts;
+  }, [pharmacies]);
+
+  const showToastNotice = (msg: string, durationMs = 3400) => {
+    if (zoneToastTimerRef.current) clearTimeout(zoneToastTimerRef.current);
+    setScanResultToast(msg);
+    zoneToastTimerRef.current = setTimeout(() => setScanResultToast(null), durationMs);
+  };
+
+  const handleInteractiveZoneToggle = (zoneId: LahoreZone) => {
+    const cur = getActiveZones(usePharmacyStore.getState().filter);
+    const wasSelected = cur.includes(zoneId);
+    toggleZoneSelection(zoneId);
+    const zDef = LAHORE_ZONES.find((z) => z.id === zoneId);
+    const nextCount = wasSelected ? Math.max(0, cur.length - 1) : cur.length + 1;
+    showToastNotice(
+      wasSelected
+        ? `Removed ${zDef?.name || zoneId} (${nextCount} active ${nextCount === 1 ? 'zone' : 'zones'})`
+        : `+ Added ${zDef?.name || zoneId} (${nextCount} active ${nextCount === 1 ? 'zone' : 'zones'}) — double-click nearby zones to combine`,
+      3400
+    );
+  };
+
+  const toggleZoneRef = useRef(handleInteractiveZoneToggle);
+  toggleZoneRef.current = handleInteractiveZoneToggle;
 
   const recentPharmaciesCount = useMemo(() => {
     return pharmacies.filter((p) => p.isRecentlyAdded).length;
@@ -192,10 +246,10 @@ export function MapView() {
 
   const zoneSummary = useMemo(
     () =>
-      filter.zone !== 'all'
-        ? computeZoneCoverageSummary(filter.zone, pharmacies, coverageMode)
+      activeZones.length > 0
+        ? computeMultiZoneCoverageSummary(activeZones, pharmacies, coverageMode)
         : null,
-    [filter.zone, pharmacies, coverageMode]
+    [activeZones, pharmacies, coverageMode]
   );
 
   const isSearchActive = filter.searchQuery.trim().length > 0;
@@ -330,6 +384,45 @@ export function MapView() {
         };
         container?.addEventListener('contextmenu', handleAppleContextMenu);
 
+        // Capture-phase double-click listener: in Zone Mode (or when any zone is selected),
+        // double-clicking inside any Lahore zone toggles that zone instead of zooming the map.
+        const handleAppleDblClick = (e: MouseEvent) => {
+          const target = e.target as HTMLElement | null;
+          if (
+            target?.closest('.zone-popup-badge') ||
+            target?.closest('button') ||
+            target?.closest('select') ||
+            target?.closest('input')
+          ) {
+            return;
+          }
+          if (isMeasuringRef.current) return;
+          const st = usePharmacyStore.getState();
+          const curZones = getActiveZones(st.filter);
+          if (!st.filter.zoneMode && curZones.length === 0) return;
+
+          if (typeof appleMap.convertPointOnPageToCoordinate === 'function') {
+            try {
+              const coord = appleMap.convertPointOnPageToCoordinate(new DOMPoint(e.pageX, e.pageY));
+              if (!coord) return;
+              const zId = assignZone(coord.latitude, coord.longitude);
+              if (zId === 'unknown') return;
+
+              e.preventDefault();
+              e.stopPropagation();
+              if (!st.filter.zoneMode) st.setZoneMode(true);
+              toggleZoneRef.current(zId);
+            } catch (err) {
+              console.warn('Zone double-click notice:', err);
+            }
+          }
+        };
+        container?.addEventListener('dblclick', handleAppleDblClick, true);
+        (appleMap as unknown as { __cleanupListeners?: () => void }).__cleanupListeners = () => {
+          container?.removeEventListener('contextmenu', handleAppleContextMenu);
+          container?.removeEventListener('dblclick', handleAppleDblClick, true);
+        };
+
         appleMap.addEventListener('single-tap', (e: unknown) => {
           if (isMeasuringRef.current) {
             const evt = e as { pointOnPage?: DOMPoint };
@@ -400,12 +493,14 @@ export function MapView() {
       const existingMap = appleMapRef.current;
       if (existingMap) {
         try {
+          (existingMap as unknown as { __cleanupListeners?: () => void }).__cleanupListeners?.();
           if (typeof (existingMap as any).destroy === 'function') {
             (existingMap as any).destroy();
           }
         } catch {}
       }
       appleAnnotationsRef.current.clear();
+      appleZoneAnnotsRef.current.clear();
       appleCirclesRef.current.clear();
       applePolygonsRef.current.clear();
       appleGapOverlaysRef.current = [];
@@ -459,28 +554,26 @@ export function MapView() {
       console.warn('City boundary notice:', e);
     }
 
-    if (!mapSettings.showZones) return;
+    if (!mapSettings.showZones && !filter.zoneMode) return;
 
-    const selectedZoneId = filter.zone;
-    // When a specific zone is selected, only render that zone's boundary for maximum performance
-    const zonesToDraw = selectedZoneId !== 'all'
-      ? LAHORE_ZONES.filter((z) => z.id === selectedZoneId)
-      : LAHORE_ZONES;
+    const activeSet = new Set(activeZones);
+    const hasActiveSelection = activeSet.size > 0;
 
-    for (const zone of zonesToDraw) {
+    // Keep neighboring zone boundaries visible so users can easily spot & double-click adjacent zones
+    for (const zone of LAHORE_ZONES) {
       try {
         const hasSearchMatch = isSearchActive && matchingZoneIds.has(zone.id);
-        const isCurrent = selectedZoneId === zone.id || (selectedZoneId === 'all' && hasSearchMatch);
-        const isAll = selectedZoneId === 'all' && !isSearchActive;
+        const isSelectedZone = activeSet.has(zone.id);
+        const isHighlighted = isSelectedZone || (!hasActiveSelection && hasSearchMatch);
         const coords = zone.polygon.map(([lng, lat]) => new window.mapkit.Coordinate(lat, lng));
         const polygon = new window.mapkit.PolygonOverlay([coords]);
         polygon.style = new window.mapkit.Style({
           strokeColor: zone.color,
-          strokeOpacity: isCurrent ? 0.95 : isAll ? 0.55 : 0.18,
-          lineWidth: isCurrent ? 2.5 : isAll ? 1.2 : 0.8,
-          lineDash: [4, 4],
+          strokeOpacity: isHighlighted ? 0.98 : filter.zoneMode ? 0.65 : !hasActiveSelection ? 0.5 : 0.35,
+          lineWidth: isSelectedZone ? 3 : isHighlighted ? 2.4 : 1.1,
+          lineDash: isSelectedZone ? [] : [4, 4],
           fillColor: zone.color,
-          fillOpacity: isCurrent ? 0.14 : isAll ? 0.04 : 0.01,
+          fillOpacity: isSelectedZone ? 0.16 : isHighlighted ? 0.11 : filter.zoneMode ? 0.04 : 0.02,
         });
         map.addOverlay(polygon);
         applePolygonsRef.current.set(zone.id, polygon);
@@ -488,7 +581,133 @@ export function MapView() {
         console.warn('Zone polygon notice:', e);
       }
     }
-  }, [mapSettings.showZones, filter.zone, mapkitStatus.mode, isSearchActive, matchingZoneKey, isAppleMapReady]);
+  }, [mapSettings.showZones, filter.zoneMode, activeZonesKey, mapkitStatus.mode, isSearchActive, matchingZoneKey, isAppleMapReady]);
+
+  // Interactive Zone Name Popups Sync (shown in Zone Mode or while zones are active)
+  useEffect(() => {
+    const map = appleMapRef.current;
+    if (!map || !window.mapkit || typeof window.mapkit.Annotation !== 'function') return;
+
+    const showLabels = filter.zoneMode || activeZones.length > 0;
+    const isDark = mapSettings.appleColorScheme !== 'light';
+
+    if (!showLabels) {
+      if (appleZoneAnnotsRef.current.size > 0) {
+        const toRemove = Array.from(appleZoneAnnotsRef.current.values()).map((v) => v.annot);
+        try {
+          if (typeof map.removeAnnotations === 'function') map.removeAnnotations(toRemove);
+          else for (const a of toRemove) map.removeAnnotation(a);
+        } catch {}
+        appleZoneAnnotsRef.current.clear();
+      }
+      return;
+    }
+
+    const activeSet = new Set(activeZones);
+
+    if (appleZoneAnnotsRef.current.size === 0) {
+      const toAdd: mapkit.Annotation[] = [];
+      for (const zone of LAHORE_ZONES) {
+        const isSelected = activeSet.has(zone.id);
+        const count = zonePharmacyCounts.get(zone.id) || 0;
+
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'zone-popup-badge';
+        el.dataset.zoneId = zone.id;
+        el.title = `Click or double-click to toggle ${zone.name}`;
+        el.style.cssText =
+          'display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:9999px;font-size:11px;font-weight:700;line-height:1.1;cursor:pointer;user-select:none;pointer-events:auto;white-space:nowrap;transition:all 140ms ease;backdrop-filter:blur(8px);';
+
+        const dot = document.createElement('span');
+        dot.style.cssText = `width:8px;height:8px;border-radius:9999px;background:${zone.color};flex-shrink:0;`;
+
+        const label = document.createElement('span');
+        label.textContent = zone.name;
+
+        const badge = document.createElement('span');
+        badge.style.cssText =
+          'font-family:ui-monospace,monospace;font-size:10px;padding:1px 5px;border-radius:9999px;';
+
+        el.appendChild(dot);
+        el.appendChild(label);
+        el.appendChild(badge);
+
+        const applyStyles = (sel: boolean, c: number, dark: boolean) => {
+          label.textContent = sel ? `✓ ${zone.name}` : zone.name;
+          badge.textContent = String(c);
+          if (sel) {
+            el.style.background = dark ? 'rgba(15, 23, 42, 0.94)' : 'rgba(255, 255, 255, 0.96)';
+            el.style.color = dark ? '#ffffff' : '#0f172a';
+            el.style.border = `2px solid ${zone.color}`;
+            el.style.boxShadow = `0 0 0 3px ${zone.color}44, 0 8px 18px rgba(0,0,0,0.45)`;
+            el.style.transform = 'scale(1.06)';
+            badge.style.background = `${zone.color}33`;
+            badge.style.color = dark ? '#ffffff' : '#0f172a';
+          } else {
+            el.style.background = dark ? 'rgba(15, 23, 42, 0.78)' : 'rgba(248, 250, 252, 0.88)';
+            el.style.color = dark ? '#e2e8f0' : '#334155';
+            el.style.border = `1px solid ${zone.color}88`;
+            el.style.boxShadow = '0 2px 8px rgba(0,0,0,0.3)';
+            el.style.transform = 'scale(1)';
+            badge.style.background = dark ? 'rgba(51, 65, 85, 0.75)' : 'rgba(226, 232, 240, 0.9)';
+            badge.style.color = dark ? '#cbd5e1' : '#475569';
+          }
+        };
+
+        applyStyles(isSelected, count, isDark);
+
+        el.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          if (ev.detail > 1) return;
+          toggleZoneRef.current(zone.id);
+        });
+        el.addEventListener('dblclick', (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+        });
+
+        try {
+          const annot = new window.mapkit.Annotation(
+            new window.mapkit.Coordinate(zone.center.lat, zone.center.lng),
+            () => el,
+            {
+              calloutEnabled: false,
+              animates: false,
+              collisionMode: window.mapkit.Annotation.CollisionMode.None,
+              displayPriority: window.mapkit.Annotation.DisplayPriority.Low,
+              data: { zoneId: zone.id },
+            }
+          );
+          (annot as unknown as { __zoneAnnotationId?: string }).__zoneAnnotationId = zone.id;
+          appleZoneAnnotsRef.current.set(zone.id, { annot, el, update: applyStyles });
+          toAdd.push(annot);
+        } catch (err) {
+          console.warn('Zone annotation notice:', err);
+        }
+      }
+      if (toAdd.length > 0) {
+        try {
+          if (typeof map.addAnnotations === 'function') map.addAnnotations(toAdd);
+          else for (const a of toAdd) map.addAnnotation(a);
+        } catch {}
+      }
+    } else {
+      for (const zone of LAHORE_ZONES) {
+        const entry = appleZoneAnnotsRef.current.get(zone.id);
+        if (entry) {
+          entry.update(activeSet.has(zone.id), zonePharmacyCounts.get(zone.id) || 0, isDark);
+        }
+      }
+    }
+  }, [
+    filter.zoneMode,
+    activeZonesKey,
+    zonePharmacyCounts,
+    mapSettings.appleColorScheme,
+    isAppleMapReady,
+    mapkitStatus.mode,
+  ]);
 
   // Apple MapKit Circles Sync (Keyed Diffing with Cached Styles)
   useEffect(() => {
@@ -577,8 +796,8 @@ export function MapView() {
     if (!mapSettings.showUncoveredAreas) return;
 
     const targetPolygon =
-      filter.zone !== 'all'
-        ? LAHORE_ZONES.find((z) => z.id === filter.zone)?.polygon || LAHORE_BOUNDARY
+      activeZones.length > 0
+        ? LAHORE_ZONES.filter((z) => activeZones.includes(z.id)).map((z) => z.polygon)
         : LAHORE_BOUNDARY;
 
     const activePharmacies =
@@ -627,7 +846,7 @@ export function MapView() {
         appleGapOverlaysRef.current = newOverlays;
       } catch {}
     }
-  }, [mapSettings.showUncoveredAreas, filtered, filter.zone, filter.sparseRadiusKm, coverageMode, isAppleMapReady, mapkitStatus.mode]);
+  }, [mapSettings.showUncoveredAreas, filtered, activeZonesKey, filter.sparseRadiusKm, coverageMode, isAppleMapReady, mapkitStatus.mode]);
 
   // Apple MapKit Markers Sync (All pharmacies loaded upfront with keyed diffing)
   useEffect(() => {
@@ -799,11 +1018,9 @@ export function MapView() {
     }
   }, [selectedPharmacyId, pharmacies]);
 
-  // Auto-fit & Highlight Zone Boundary when zone is selected
-  useEffect(() => {
-    const zoneId = filter.zone;
-
-    if (zoneId === 'all') {
+  const fitZonesRegion = (zonesToFit: LahoreZone[]) => {
+    const selectedDefs = LAHORE_ZONES.filter((z) => zonesToFit.includes(z.id));
+    if (selectedDefs.length === 0) {
       setViewport({
         minLat: LAHORE_CENTER.lat - LAHORE_SPAN.latDelta / 2,
         maxLat: LAHORE_CENTER.lat + LAHORE_SPAN.latDelta / 2,
@@ -824,24 +1041,22 @@ export function MapView() {
       return;
     }
 
-    const zone = LAHORE_ZONES.find((z) => z.id === zoneId);
-    if (!zone) return;
-
-    // Calculate bounding box coordinates
     let minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
-    for (const [lng, lat] of zone.polygon) {
-      if (lat < minLat) minLat = lat;
-      if (lat > maxLat) maxLat = lat;
-      if (lng < minLng) minLng = lng;
-      if (lng > maxLng) maxLng = lng;
+    for (const zone of selectedDefs) {
+      for (const [lng, lat] of zone.polygon) {
+        if (lat < minLat) minLat = lat;
+        if (lat > maxLat) maxLat = lat;
+        if (lng < minLng) minLng = lng;
+        if (lng > maxLng) maxLng = lng;
+      }
     }
 
     const centerLat = (minLat + maxLat) / 2;
     const centerLng = (minLng + maxLng) / 2;
-    const latDelta = Math.max((maxLat - minLat) * 1.5, 0.045);
-    const lngDelta = Math.max((maxLng - minLng) * 1.5, 0.045);
+    const padFactor = selectedDefs.length > 1 ? 1.38 : 1.5;
+    const latDelta = Math.max((maxLat - minLat) * padFactor, 0.045);
+    const lngDelta = Math.max((maxLng - minLng) * padFactor, 0.045);
 
-    // Immediately update viewport for instantaneous progressive rendering
     setViewport({
       minLat: minLat - 0.015,
       maxLat: maxLat + 0.015,
@@ -855,7 +1070,16 @@ export function MapView() {
       const span = new window.mapkit.CoordinateSpan(latDelta, lngDelta);
       appleMapRef.current.setRegionAnimated(new window.mapkit.CoordinateRegion(center, span), true);
     }
-  }, [filter.zone]);
+  };
+
+  // Auto-fit union bounding box whenever active selected zones change
+  const prevActiveZonesKeyRef = useRef<string>(activeZonesKey);
+  useEffect(() => {
+    if (prevActiveZonesKeyRef.current === activeZonesKey) return;
+    prevActiveZonesKeyRef.current = activeZonesKey;
+    fitZonesRegion(activeZones);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeZonesKey]);
 
   // ── Measurement Line & Points Sync (Apple Maps) ─────────────────
   useEffect(() => {
@@ -906,9 +1130,32 @@ export function MapView() {
 
   // Jump to Area helper
   const jumpToZone = (zoneId: string) => {
+    if (zoneId === 'all' || !zoneId) {
+      clearZones();
+      return;
+    }
     setFilter({ zone: zoneId as LahoreZone });
     if (!mapSettings.showMarkers) {
       setMapSettings({ showMarkers: true });
+    }
+  };
+
+  // Pre-fill coordinates inside active zone (prefers map center if within active zone)
+  const handleAddPharmacyInZone = () => {
+    const mapCenter = appleMapRef.current?.region?.center;
+    if (mapCenter) {
+      const centerZone = assignZone(mapCenter.latitude, mapCenter.longitude);
+      if (activeZones.length === 0 || activeZones.includes(centerZone)) {
+        setAddModalCoords({ lat: mapCenter.latitude, lng: mapCenter.longitude });
+        return;
+      }
+    }
+    const targetZone = activeZones[activeZones.length - 1];
+    const zDef = LAHORE_ZONES.find((z) => z.id === targetZone);
+    if (zDef) {
+      setAddModalCoords({ lat: zDef.center.lat, lng: zDef.center.lng });
+    } else {
+      setAddModalCoords({ lat: LAHORE_CENTER.lat, lng: LAHORE_CENTER.lng });
     }
   };
 
@@ -921,10 +1168,10 @@ export function MapView() {
         className="w-full h-full"
       />
 
-      {/* ── Live Apple Maps Scan Toast ── */}
+      {/* ── Live Apple Maps Scan / Zone Toast ── */}
       {scanResultToast && (
-        <div className="absolute top-16 left-1/2 -translate-x-1/2 z-[1050] bg-gis-panel/95 backdrop-blur-md border border-emerald-500/80 rounded-xl px-4 py-2.5 shadow-2xl text-gis-text text-xs flex items-center gap-2.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
+        <div className="pointer-events-none absolute top-14 right-4 z-[1050] bg-gis-panel/95 backdrop-blur-md border border-emerald-500/80 rounded-xl px-3.5 py-2 shadow-2xl text-gis-text text-xs flex items-center gap-2 max-w-md">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0" />
           <span className="font-semibold text-white">{scanResultToast}</span>
         </div>
       )}
@@ -1044,107 +1291,28 @@ export function MapView() {
             </div>
           )}
 
-          {/* ── Floating Zone Coverage Details HUD ── */}
-          {zoneSummary && (
-            <div className="order-3 pointer-events-auto bg-gis-panel/95 backdrop-blur-md border border-gis-border rounded-xl p-3.5 shadow-2xl text-gis-text max-w-[320px] transition-all">
-              {/* Zone Title & Close Button */}
-              <div className="flex items-center justify-between pb-2 mb-2 border-b border-gis-border/60">
-                <div className="flex items-center gap-2">
-                  <span
-                    className="w-3 h-3 rounded-full shadow-sm animate-pulse"
-                    style={{ backgroundColor: zoneSummary.color }}
-                  />
-                  <h3 className="font-bold text-xs text-white tracking-wide">
-                    {zoneSummary.zoneName}
-                  </h3>
-                </div>
-                <button
-                  onClick={() => setFilter({ zone: 'all' })}
-                  className="text-gis-muted hover:text-white px-1.5 py-0.5 rounded bg-gis-bg border border-gis-border text-[10px] transition-colors"
-                  title="Reset to All Zones"
-                >
-                  ✕ All Zones
-                </button>
-              </div>
-
-              {/* Metric Cards Grid */}
-              <div className="grid grid-cols-2 gap-2 mb-2.5">
-                <div className="bg-gis-bg/80 border border-gis-border/50 rounded-lg p-2">
-                  <span className="text-[10px] text-gis-muted block font-medium">Zone Total Area</span>
-                  <span className="text-sm font-bold text-white font-mono">
-                    {zoneSummary.totalAreaKm2} <span className="text-[10px] font-normal text-gis-muted">km²</span>
-                  </span>
-                </div>
-
-                <div className="bg-gis-bg/80 border border-gis-border/50 rounded-lg p-2">
-                  <span className="text-[10px] text-gis-muted block font-medium">Covered Area</span>
-                  <span className="text-sm font-bold text-emerald-400 font-mono">
-                    {zoneSummary.coveredAreaKm2} <span className="text-[10px] font-normal text-gis-muted">km²</span>
-                  </span>
-                </div>
-
-                <div className="bg-gis-bg/80 border border-gis-border/50 rounded-lg p-2">
-                  <span className="text-[10px] text-gis-muted block font-medium">Coverage Level</span>
-                  <div className="flex items-baseline gap-1">
-                    <span className={`text-sm font-bold font-mono ${zoneSummary.coveragePercentage >= 80 ? 'text-emerald-400' : zoneSummary.coveragePercentage >= 50 ? 'text-amber-400' : 'text-red-400'
-                      }`}>
-                      {zoneSummary.coveragePercentage}%
-                    </span>
-                    <span className="text-[9px] text-gis-muted uppercase">
-                      {zoneSummary.coveragePercentage >= 80 ? 'High' : zoneSummary.coveragePercentage >= 50 ? 'Med' : 'Low'}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="bg-gis-bg/80 border border-gis-border/50 rounded-lg p-2">
-                  <span className="text-[10px] text-gis-muted block font-medium">Pharmacies</span>
-                  <span className="text-sm font-bold text-blue-400 font-mono">
-                    {zoneSummary.totalPharmacies} <span className="text-[10px] font-normal text-gis-muted font-sans">({zoneSummary.verified247Count} 24/7)</span>
-                  </span>
-                </div>
-              </div>
-
-              {/* Coverage Progress Bar */}
-              <div className="space-y-1 mb-2">
-                <div className="flex justify-between text-[10px] text-gis-muted">
-                  <span>Coverage (1.5 km radius)</span>
-                  <span className="font-mono text-white font-semibold">{zoneSummary.coveragePercentage}%</span>
-                </div>
-                <div className="w-full h-2 bg-gis-bg rounded-full overflow-hidden border border-gis-border/60">
-                  <div
-                    className="h-full rounded-full transition-all duration-700 bg-gradient-to-r from-emerald-500 to-teal-400"
-                    style={{ width: `${zoneSummary.coveragePercentage}%` }}
-                  />
-                </div>
-                <div className="flex justify-between text-[9px] text-gis-muted">
-                  <span>Covered: {zoneSummary.coveredAreaKm2} km²</span>
-                  <span>Gap: {zoneSummary.uncoveredAreaKm2} km²</span>
-                </div>
-              </div>
-
-              {/* Quick Visibility Helper if circles or markers are turned off */}
-              {(!mapSettings.showCoverageCircles || !mapSettings.showMarkers) && (
-                <div className="pt-2 border-t border-gis-border/50 flex flex-col gap-1.5">
-                  {!mapSettings.showCoverageCircles && (
-                    <button
-                      onClick={() => setMapSettings({ showCoverageCircles: true })}
-                      className="w-full py-1 px-2 rounded bg-blue-600/30 hover:bg-blue-600/50 border border-blue-500/50 text-[10px] font-medium text-blue-300 flex items-center justify-center gap-1.5 transition-colors"
-                    >
-                      <span>👁️ Click to Show 1.5 km Coverage Circles</span>
-                    </button>
-                  )}
-                  {!mapSettings.showMarkers && (
-                    <button
-                      onClick={() => setMapSettings({ showMarkers: true })}
-                      className="w-full py-1 px-2 rounded bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-500/50 text-[10px] font-medium text-emerald-300 flex items-center justify-center gap-1.5 transition-colors"
-                    >
-                      <span>📍 Click to Show Pharmacy Markers</span>
-                    </button>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
+          {/* ── Interactive Multi-Zone Mode HUD (Metrics + View / Edit / Add / Remove) ── */}
+          <ZoneManagerHud
+            activeZones={activeZones}
+            zoneMode={Boolean(filter.zoneMode)}
+            zoneSummary={zoneSummary}
+            pharmacies={pharmacies}
+            filtered={filtered}
+            sparseCoverageFilter={Boolean(filter.sparseCoverageFilter)}
+            mapSettings={mapSettings}
+            isScanningApple={isScanningApple}
+            onToggleZone={handleInteractiveZoneToggle}
+            onClearZones={clearZones}
+            onExitZoneMode={() => {
+              setZoneMode(false);
+              clearZones();
+            }}
+            onFitZones={() => fitZonesRegion(activeZones)}
+            onAddPharmacyInZone={handleAddPharmacyInZone}
+            onScanZone={handleScanAppleViewport}
+            onShowCircles={() => setMapSettings({ showCoverageCircles: true })}
+            onShowMarkers={() => setMapSettings({ showMarkers: true })}
+          />
         </div>
 
         {/* ── Top Map Action Toolbar (Rendered first visually via order-1, right-aligned) ── */}
@@ -1205,17 +1373,53 @@ export function MapView() {
           </div>
         )}
 
+        {/* Interactive Zone Mode Toggle */}
+        <button
+          onClick={() => {
+            const next = !filter.zoneMode;
+            setZoneMode(next);
+            if (next) {
+              showToastNotice(
+                '🗺️ Zone Mode ON — click any zone name badge or double-click areas on map to combine zones',
+                3800
+              );
+            }
+          }}
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold shadow-lg transition-all ${
+            filter.zoneMode
+              ? 'bg-indigo-600 border-indigo-400 text-white shadow-indigo-900/40'
+              : 'bg-gis-panel/90 backdrop-blur-md border-gis-border text-gis-text hover:border-indigo-400 hover:text-white'
+          }`}
+          title="Highlight zone name popups on map & double-click zones to select multiple zones simultaneously"
+        >
+          <MapIcon size={13} />
+          <span>
+            {filter.zoneMode
+              ? activeZones.length > 0
+                ? `Zone Mode (${activeZones.length})`
+                : 'Zone Mode: ON'
+              : 'Zone Mode'}
+          </span>
+        </button>
+
         {/* Quick Area Jump */}
         <div className="bg-gis-panel/90 backdrop-blur-md border border-gis-border rounded-lg shadow-lg flex items-center px-2 py-1">
-          <MapPin size={12} className="text-gis-accent mr-1.5" />
+          <MapPin size={12} className="text-gis-accent mr-1 shrink-0" />
           <select
-            className="bg-transparent text-xs text-gis-text outline-none cursor-pointer"
-            value={filter.zone === 'all' ? '' : filter.zone}
+            className="bg-transparent text-xs text-gis-text outline-none cursor-pointer max-w-[160px]"
+            value={activeZones.length === 0 ? '' : activeZones.length === 1 ? activeZones[0] : '__multi__'}
             onChange={(e) => {
-              jumpToZone(e.target.value || 'all');
+              if (e.target.value !== '__multi__') {
+                jumpToZone(e.target.value || 'all');
+              }
             }}
           >
             <option value="" className="bg-gis-panel text-gis-text">All Zones / Overview</option>
+            {activeZones.length > 1 && (
+              <option value="__multi__" disabled className="bg-gis-panel text-indigo-300">
+                {activeZones.length} Zones Selected
+              </option>
+            )}
             {LAHORE_ZONES.map((z) => (
               <option key={z.id} value={z.id} className="bg-gis-panel text-gis-text">
                 {z.name}
@@ -1270,7 +1474,7 @@ export function MapView() {
           ) : (
             <Radar size={13} className="text-emerald-400" />
           )}
-          <span>{isScanningApple ? 'Scanning Apple Maps…' : 'Scan Apple Maps in View'}</span>
+          <span>{isScanningApple ? 'Scanning…' : 'Scan Apple Maps'}</span>
         </button>
 
         {/* Measure Distance Button */}
@@ -1280,7 +1484,7 @@ export function MapView() {
             setIsMeasuring(next);
             if (!next) setMeasurePoints([]);
           }}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold shadow-lg transition-all ${
+          className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-semibold shadow-lg transition-all ${
             isMeasuring
               ? 'bg-cyan-600 border-cyan-400 text-white animate-pulse'
               : 'bg-gis-panel/90 backdrop-blur-md border-gis-border text-gis-text hover:border-cyan-400 hover:text-white'
@@ -1288,7 +1492,7 @@ export function MapView() {
           title="Measure Distance between 2 Pharmacies or Map Points"
         >
           <Ruler size={13} />
-          <span>{isMeasuring ? 'Measuring ON' : 'Measure Distance'}</span>
+          <span>{isMeasuring ? 'Measuring ON' : 'Measure'}</span>
         </button>
 
         {/* Add / Search Pharmacy Button */}

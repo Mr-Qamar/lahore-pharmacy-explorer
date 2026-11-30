@@ -9,6 +9,7 @@ import {
   Copy, AlertCircle, Layers, Globe, Target, Plus, Minus, RotateCcw
 } from 'lucide-react';
 import { usePharmacyStore } from '../store/pharmacyStore';
+import { LAHORE_ZONES } from '../data/lahoreZones';
 import {
   MARKER_COLORS,
   MARKER_LABELS,
@@ -21,7 +22,7 @@ import {
   parseOperatingHours,
   haversineDistance,
 } from '../utils/geoUtils';
-import type { Pharmacy, HoursStatus, ContactStatus, VerificationStatus } from '../types';
+import type { Pharmacy, HoursStatus, ContactStatus, VerificationStatus, LahoreZone } from '../types';
 
 const HOURS_OPTIONS: HoursStatus[] = ['VERIFIED_24_7', 'REPORTED_24_7', 'REGULAR_HOURS', 'UNKNOWN', 'CLOSED'];
 const VERIFICATION_OPTIONS: VerificationStatus[] = ['VERIFIED', 'VERIFIED_PLUS', 'UNVERIFIED', 'NEEDS_REVIEW'];
@@ -105,6 +106,8 @@ export function PharmacyDetail() {
     removeFromSparseFilter,
     resetPharmacySparseOverride,
     getSparseFilterMemberStatus,
+    editRequestedPharmacyId,
+    clearEditRequest,
   } = usePharmacyStore();
   const pharmacy = getSelectedPharmacy();
 
@@ -124,6 +127,15 @@ export function PharmacyDetail() {
   const [claimStatus, setClaimStatus] = useState<string | null>(null);
 
   const moreMenuRef = useRef<HTMLDivElement>(null);
+  const editFormRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!editing) return;
+    const t = setTimeout(() => {
+      editFormRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 60);
+    return () => clearTimeout(t);
+  }, [editing, pharmacy?.id]);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -137,10 +149,35 @@ export function PharmacyDetail() {
 
   useEffect(() => {
     setSyncStatus(null);
-    setEditing(false);
+    setEditing(Boolean(pharmacy && editRequestedPharmacyId === pharmacy.id));
     setShowDeleteConfirm(false);
     setShowMoreMenu(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pharmacy?.id]);
+
+  useEffect(() => {
+    if (pharmacy && editRequestedPharmacyId === pharmacy.id) {
+      setDraft({
+        name: pharmacy.name,
+        address: pharmacy.address,
+        phone: pharmacy.phone,
+        hoursRaw: pharmacy.hoursRaw,
+        hoursStatus: pharmacy.hoursStatus,
+        contactStatus: pharmacy.contactStatus,
+        notes: pharmacy.notes,
+        verificationStatus: pharmacy.verificationStatus,
+        isBestPharmacy: pharmacy.isBestPharmacy,
+        rating: pharmacy.rating,
+        ratingCount: pharmacy.ratingCount,
+        zone: pharmacy.zone,
+      });
+      setEditing(true);
+      setShowDeleteConfirm(false);
+      setShowMoreMenu(false);
+      clearEditRequest();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pharmacy?.id, editRequestedPharmacyId]);
 
   if (!pharmacy) return null;
 
@@ -498,6 +535,7 @@ export function PharmacyDetail() {
       name: pharmacy.name,
       address: pharmacy.address,
       phone: pharmacy.phone,
+      zone: pharmacy.zone,
       hoursRaw: pharmacy.hoursRaw,
       hoursStatus: pharmacy.hoursStatus,
       contactStatus: pharmacy.contactStatus,
@@ -1032,7 +1070,7 @@ export function PharmacyDetail() {
 
           {/* Edit / Delete actions strip */}
           {editing ? (
-            <div className="space-y-3 pt-2 border-t border-[#232d42]">
+            <div ref={editFormRef} className="space-y-3 pt-2 border-t border-[#232d42]">
               <div className="text-xs font-bold text-white flex items-center gap-1.5">
                 <Edit3 size={13} className="text-amber-400" />
                 <span>Edit Pharmacy Record</span>
@@ -1065,6 +1103,20 @@ export function PharmacyDetail() {
                   onChange={(e) => setDraft((d) => ({ ...d, hoursRaw: e.target.value }))}
                   placeholder="e.g. Every Day 7:00 AM – 2:00 AM"
                 />
+              </label>
+
+              <label className="block">
+                <span className="text-[11px] text-slate-400">Lahore Zone</span>
+                <select
+                  className="w-full bg-[#121620] border border-[#2a3754] rounded-lg px-2.5 py-1.5 text-xs text-white mt-1 focus:border-[#147efb] outline-none"
+                  value={draft.zone || pharmacy.zone}
+                  onChange={(e) => setDraft((d) => ({ ...d, zone: e.target.value as LahoreZone }))}
+                >
+                  {LAHORE_ZONES.map((z) => (
+                    <option key={z.id} value={z.id}>{z.name}</option>
+                  ))}
+                  <option value="unknown">Other / Outer Lahore</option>
+                </select>
               </label>
 
               <div className="flex gap-2 pt-1">

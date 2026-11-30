@@ -19,6 +19,7 @@ import {
   getPharmacyOperatingInfo,
   parseOperatingHours,
   matchesPharmacyBaseFilter,
+  getActiveZones,
   OPERATING_CATEGORIES,
 } from '../utils/geoUtils';
 
@@ -71,8 +72,15 @@ interface PharmacyStore {
   // ── Actions: Filters ─────────────────────────────────────────
   sparsePinnedIds: string[];
   sparseExcludedIds: string[];
+  editRequestedPharmacyId: string | null;
   setFilter: (filter: Partial<PharmacyFilter>) => void;
   resetFilter: () => void;
+  toggleZoneSelection: (zoneId: LahoreZone) => void;
+  setZones: (zones: LahoreZone[]) => void;
+  clearZones: () => void;
+  setZoneMode: (enabled: boolean) => void;
+  openEditPharmacy: (id: string) => void;
+  clearEditRequest: () => void;
   shuffleSparseTier: (category?: OperatingCategory) => void;
   resetSparseShuffle: () => void;
   addToSparseFilter: (id: string) => void;
@@ -100,6 +108,8 @@ const DEFAULT_FILTER: PharmacyFilter = {
   verificationStatus: [],
   contactStatus: [],
   zone: 'all',
+  zones: [],
+  zoneMode: false,
   searchQuery: '',
   showOnlyCurrentlyOpen: false,
   showOnlyCurrentlyClosed: false,
@@ -163,6 +173,7 @@ export const usePharmacyStore = create<PharmacyStore>()(
       filter: DEFAULT_FILTER,
       sparsePinnedIds: [],
       sparseExcludedIds: [],
+      editRequestedPharmacyId: null,
       activeView: 'map',
       sidebarTab: 'filters',
       showPharmacyDetail: false,
@@ -380,11 +391,78 @@ export const usePharmacyStore = create<PharmacyStore>()(
       setShowAppleKeyModal: (show) => set({ showAppleKeyModal: show }),
 
       setFilter: (newFilter) =>
+        set((state) => {
+          const merged = { ...state.filter, ...newFilter };
+          if ('zones' in newFilter && !('zone' in newFilter)) {
+            const nextZones = merged.zones || [];
+            merged.zone = nextZones.length === 1 ? nextZones[0] : 'all';
+          } else if ('zone' in newFilter && !('zones' in newFilter)) {
+            merged.zones =
+              newFilter.zone && newFilter.zone !== 'all' ? [newFilter.zone] : [];
+          }
+          return { filter: merged };
+        }),
+
+      resetFilter: () =>
+        set({
+          filter: {
+            ...DEFAULT_FILTER,
+            operatingCategories: [...OPERATING_CATEGORIES],
+            sparseTierSeeds: {},
+            zones: [],
+            zone: 'all',
+            zoneMode: false,
+          },
+        }),
+
+      toggleZoneSelection: (zoneId) =>
+        set((state) => {
+          const cur = getActiveZones(state.filter);
+          const next = cur.includes(zoneId)
+            ? cur.filter((id) => id !== zoneId)
+            : [...cur, zoneId];
+          return {
+            filter: {
+              ...state.filter,
+              zones: next,
+              zone: next.length === 1 ? next[0] : 'all',
+            },
+          };
+        }),
+
+      setZones: (zoneIds) =>
+        set((state) => {
+          const unique = Array.from(new Set(zoneIds.filter((z) => z && z !== ('all' as unknown as LahoreZone))));
+          return {
+            filter: {
+              ...state.filter,
+              zones: unique,
+              zone: unique.length === 1 ? unique[0] : 'all',
+            },
+          };
+        }),
+
+      clearZones: () =>
         set((state) => ({
-          filter: { ...state.filter, ...newFilter },
+          filter: {
+            ...state.filter,
+            zones: [],
+            zone: 'all',
+          },
         })),
 
-      resetFilter: () => set({ filter: DEFAULT_FILTER }),
+      setZoneMode: (enabled) =>
+        set((state) => ({
+          filter: {
+            ...state.filter,
+            zoneMode: enabled,
+          },
+        })),
+
+      openEditPharmacy: (id) =>
+        set({ selectedPharmacyId: id, editRequestedPharmacyId: id }),
+
+      clearEditRequest: () => set({ editRequestedPharmacyId: null }),
 
       shuffleSparseTier: (category) =>
         set((state) => {
@@ -484,10 +562,11 @@ export const usePharmacyStore = create<PharmacyStore>()(
 
           if (pinnedSet.size > 0) {
             const presentIds = new Set(combined.map((p) => p.id));
+            const activeZones = getActiveZones(filter);
             const q = filter.searchQuery?.trim().toLowerCase() || '';
             for (const p of pharmacies) {
               if (!pinnedSet.has(p.id) || excludedSet.has(p.id) || presentIds.has(p.id)) continue;
-              if (filter.zone !== 'all' && p.zone !== filter.zone) continue;
+              if (activeZones.length > 0 && !activeZones.includes(p.zone)) continue;
               if (q && !p.name.toLowerCase().includes(q) && !p.address.toLowerCase().includes(q)) continue;
               combined.push(p);
             }
