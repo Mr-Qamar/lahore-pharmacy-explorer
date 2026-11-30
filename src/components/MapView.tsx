@@ -599,10 +599,10 @@ export function MapView() {
 
     const gapStyle = new window.mapkit.Style({
       strokeColor: '#ef4444',
-      strokeOpacity: 0.35,
-      lineWidth: 0.6,
+      strokeOpacity: 0,
+      lineWidth: 0,
       fillColor: '#ef4444',
-      fillOpacity: 0.25,
+      fillOpacity: 0.28,
     });
 
     const newOverlays = cells.map((cell) => {

@@ -1201,8 +1201,10 @@ export interface UncoveredCell {
 }
 
 /**
- * Computes ~1.3 km grid squares inside the target boundary polygon that have
- * zero active pharmacies within `radiusKm` (default 1.5 km).
+ * Computes fine ~280m merged uncovered regions inside the target boundary polygon
+ * where zero active pharmacies fall within `radiusKm` (default 1.5 km).
+ * Horizontal and vertical strip merging keeps MapKit overlay count low (~250-400)
+ * while matching the circular coverage boundary tightly.
  */
 export function computeUncoveredGapCells(
   pharmacies: Pharmacy[],
@@ -1219,42 +1221,72 @@ export function computeUncoveredGapCells(
     if (lng > maxLng) maxLng = lng;
   }
 
-  const stepLat = 0.0115; // ~1.28 km N-S
-  const stepLng = 0.0135; // ~1.28 km E-W at Lahore latitude
+  const stepLat = 0.0025; // ~277m N-S
+  const stepLng = 0.0030; // ~284m E-W at Lahore latitude
+  const rowCount = Math.ceil((maxLat - minLat) / stepLat);
+  const colCount = Math.ceil((maxLng - minLng) / stepLng);
   const radiusSq = radiusKm * radiusKm;
   const kmPerDegLat = 110.87;
   const kmPerDegLng = 94.86;
-  const cells: UncoveredCell[] = [];
 
-  for (let lat = minLat; lat < maxLat; lat += stepLat) {
-    const cLat = lat + stepLat / 2;
-    for (let lng = minLng; lng < maxLng; lng += stepLng) {
-      const cLng = lng + stepLng / 2;
-      if (!pointInPolygon(cLat, cLng, zonePolygon)) continue;
+  // Quick coordinate-distance check against covered pharmacies
+  const isCoveredPoint = (cLat: number, cLng: number): boolean => {
+    for (let i = 0; i < pharmacies.length; i++) {
+      const p = pharmacies[i];
+      const dy = (cLat - p.lat) * kmPerDegLat;
+      const dx = (cLng - p.lng) * kmPerDegLng;
+      if (dx * dx + dy * dy <= radiusSq) return true;
+    }
+    return false;
+  };
 
-      let covered = false;
-      for (let i = 0; i < pharmacies.length; i++) {
-        const p = pharmacies[i];
-        const dy = (cLat - p.lat) * kmPerDegLat;
-        const dx = (cLng - p.lng) * kmPerDegLng;
-        if (dx * dx + dy * dy <= radiusSq) {
-          covered = true;
-          break;
-        }
+  const merged: UncoveredCell[] = [];
+  let prevRowMap = new Map<string, UncoveredCell>();
+
+  for (let r = 0; r < rowCount; r++) {
+    const lat0 = minLat + r * stepLat;
+    const lat1 = minLat + (r + 1) * stepLat;
+    const cLat = (lat0 + lat1) / 2;
+
+    const curRowMap = new Map<string, UncoveredCell>();
+    let runStartCol: number | null = null;
+
+    const flushRun = (endCol: number) => {
+      if (runStartCol === null) return;
+      const key = `${runStartCol}:${endCol}`;
+      const existing = prevRowMap.get(key);
+      if (existing) {
+        existing.maxLat = lat1;
+        curRowMap.set(key, existing);
+      } else {
+        const cell: UncoveredCell = {
+          minLat: lat0,
+          maxLat: lat1,
+          minLng: minLng + runStartCol * stepLng,
+          maxLng: minLng + endCol * stepLng,
+        };
+        merged.push(cell);
+        curRowMap.set(key, cell);
       }
+      runStartCol = null;
+    };
 
-      if (!covered) {
-        cells.push({
-          minLat: lat,
-          maxLat: lat + stepLat,
-          minLng: lng,
-          maxLng: lng + stepLng,
-        });
+    for (let c = 0; c < colCount; c++) {
+      const lng0 = minLng + c * stepLng;
+      const lng1 = minLng + (c + 1) * stepLng;
+      const cLng = (lng0 + lng1) / 2;
+      const uncovered = pointInPolygon(cLat, cLng, zonePolygon) && !isCoveredPoint(cLat, cLng);
+      if (uncovered) {
+        if (runStartCol === null) runStartCol = c;
+      } else if (runStartCol !== null) {
+        flushRun(c);
       }
     }
+    flushRun(colCount);
+    prevRowMap = curRowMap;
   }
 
-  return cells;
+  return merged;
 }
 
 
