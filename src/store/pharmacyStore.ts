@@ -69,10 +69,17 @@ interface PharmacyStore {
   setShowAppleKeyModal: (show: boolean) => void;
 
   // ── Actions: Filters ─────────────────────────────────────────
+  sparsePinnedIds: string[];
+  sparseExcludedIds: string[];
   setFilter: (filter: Partial<PharmacyFilter>) => void;
   resetFilter: () => void;
   shuffleSparseTier: (category?: OperatingCategory) => void;
   resetSparseShuffle: () => void;
+  addToSparseFilter: (id: string) => void;
+  removeFromSparseFilter: (id: string) => void;
+  resetPharmacySparseOverride: (id: string) => void;
+  clearSparseManualOverrides: () => void;
+  getSparseFilterMemberStatus: (id: string) => 'pinned' | 'excluded' | 'auto_kept' | 'auto_hidden';
 
   // ── Actions: UI ──────────────────────────────────────────────
   setActiveView: (view: 'map' | 'scraper') => void;
@@ -116,6 +123,31 @@ const DEFAULT_MAP_SETTINGS: MapSettings = {
   showZones: true,
 };
 
+function sortPharmaciesForDisplay(base: Pharmacy[], sortBy: PharmacyFilter['sortBy']): Pharmacy[] {
+  const sortMode = sortBy || 'operating_hours';
+  if (sortMode === 'operating_hours') {
+    return [...base].sort((a, b) => {
+      const durA = a.dailyHoursDuration ?? (a.operatingCategory === '24_hours' ? 24 : 0);
+      const durB = b.dailyHoursDuration ?? (b.operatingCategory === '24_hours' ? 24 : 0);
+      if (durB !== durA) return durB - durA;
+      const infoA = getPharmacyOperatingInfo(a);
+      const infoB = getPharmacyOperatingInfo(b);
+      if (infoA.isOpenNow !== infoB.isOpenNow) {
+        if (infoA.isOpenNow === true) return -1;
+        if (infoB.isOpenNow === true) return 1;
+      }
+      return a.name.localeCompare(b.name);
+    });
+  }
+  if (sortMode === 'name') {
+    return [...base].sort((a, b) => a.name.localeCompare(b.name));
+  }
+  if (sortMode === 'zone') {
+    return [...base].sort((a, b) => a.zone.localeCompare(b.zone));
+  }
+  return base;
+}
+
 export const usePharmacyStore = create<PharmacyStore>()(
   persist(
     (set, get) => ({
@@ -129,6 +161,8 @@ export const usePharmacyStore = create<PharmacyStore>()(
       addModalCoords: null,
       showAppleKeyModal: false,
       filter: DEFAULT_FILTER,
+      sparsePinnedIds: [],
+      sparseExcludedIds: [],
       activeView: 'map',
       sidebarTab: 'filters',
       showPharmacyDetail: false,
@@ -239,6 +273,8 @@ export const usePharmacyStore = create<PharmacyStore>()(
         set((state) => ({
           pharmacies: state.pharmacies.filter((p) => p.id !== id),
           selectedPharmacyId: state.selectedPharmacyId === id ? null : state.selectedPharmacyId,
+          sparsePinnedIds: state.sparsePinnedIds.filter((x) => x !== id),
+          sparseExcludedIds: state.sparseExcludedIds.filter((x) => x !== id),
         }));
         try {
           fetch('/api/delete-pharmacies', {
@@ -258,6 +294,8 @@ export const usePharmacyStore = create<PharmacyStore>()(
             state.selectedPharmacyId && removeSet.has(state.selectedPharmacyId)
               ? null
               : state.selectedPharmacyId,
+          sparsePinnedIds: state.sparsePinnedIds.filter((x) => !removeSet.has(x)),
+          sparseExcludedIds: state.sparseExcludedIds.filter((x) => !removeSet.has(x)),
         }));
       },
 
@@ -380,45 +418,83 @@ export const usePharmacyStore = create<PharmacyStore>()(
           },
         })),
 
+      addToSparseFilter: (id) =>
+        set((state) => ({
+          sparseExcludedIds: state.sparseExcludedIds.filter((x) => x !== id),
+          sparsePinnedIds: state.sparsePinnedIds.includes(id)
+            ? state.sparsePinnedIds
+            : [...state.sparsePinnedIds, id],
+        })),
+
+      removeFromSparseFilter: (id) =>
+        set((state) => ({
+          sparsePinnedIds: state.sparsePinnedIds.filter((x) => x !== id),
+          sparseExcludedIds: state.sparseExcludedIds.includes(id)
+            ? state.sparseExcludedIds
+            : [...state.sparseExcludedIds, id],
+        })),
+
+      resetPharmacySparseOverride: (id) =>
+        set((state) => ({
+          sparsePinnedIds: state.sparsePinnedIds.filter((x) => x !== id),
+          sparseExcludedIds: state.sparseExcludedIds.filter((x) => x !== id),
+        })),
+
+      clearSparseManualOverrides: () =>
+        set({ sparsePinnedIds: [], sparseExcludedIds: [] }),
+
+      getSparseFilterMemberStatus: (id) => {
+        const { pharmacies, filter, sparsePinnedIds, sparseExcludedIds } = get();
+        if (sparseExcludedIds.includes(id)) return 'excluded';
+        if (sparsePinnedIds.includes(id)) return 'pinned';
+        const base = pharmacies.filter((p) => matchesPharmacyBaseFilter(p, filter));
+        const sorted = sortPharmaciesForDisplay(base, filter.sortBy);
+        const autoKept = filterSparseCoveragePharmacies(
+          sorted,
+          filter.sparseRadiusKm || 1.5,
+          filter.sparseSeed || 0,
+          true,
+          filter.sparseTierSeeds
+        );
+        return autoKept.some((p) => p.id === id) ? 'auto_kept' : 'auto_hidden';
+      },
+
       setSidebarTab: (tab) => set({ sidebarTab: tab }),
       setActiveView: (view) => set({ activeView: view }),
       setShowPharmacyDetail: (val) => set({ showPharmacyDetail: val }),
       setCoverageMode: (mode) => set({ coverageMode: mode }),
 
       getFilteredPharmacies: () => {
-        const { pharmacies, filter } = get();
+        const { pharmacies, filter, sparsePinnedIds, sparseExcludedIds } = get();
         const base = pharmacies.filter((p) => matchesPharmacyBaseFilter(p, filter));
-
-        // Sort results
-        let sorted = base;
-        const sortMode = filter.sortBy || 'operating_hours';
-        if (sortMode === 'operating_hours') {
-          sorted = [...base].sort((a, b) => {
-            const durA = a.dailyHoursDuration ?? (a.operatingCategory === '24_hours' ? 24 : 0);
-            const durB = b.dailyHoursDuration ?? (b.operatingCategory === '24_hours' ? 24 : 0);
-            if (durB !== durA) return durB - durA; // highest hours first (24h -> 20h+ -> 15h+ -> 12h+ -> <12h -> unknown)
-            const infoA = getPharmacyOperatingInfo(a);
-            const infoB = getPharmacyOperatingInfo(b);
-            if (infoA.isOpenNow !== infoB.isOpenNow) {
-              if (infoA.isOpenNow === true) return -1;
-              if (infoB.isOpenNow === true) return 1;
-            }
-            return a.name.localeCompare(b.name);
-          });
-        } else if (sortMode === 'name') {
-          sorted = [...base].sort((a, b) => a.name.localeCompare(b.name));
-        } else if (sortMode === 'zone') {
-          sorted = [...base].sort((a, b) => a.zone.localeCompare(b.zone));
-        }
+        const sorted = sortPharmaciesForDisplay(base, filter.sortBy);
 
         if (filter.sparseCoverageFilter) {
-          return filterSparseCoveragePharmacies(
+          const excludedSet = new Set(sparseExcludedIds);
+          const pinnedSet = new Set(sparsePinnedIds);
+
+          const autoKept = filterSparseCoveragePharmacies(
             sorted,
             filter.sparseRadiusKm || 1.5,
             filter.sparseSeed || 0,
             true,
             filter.sparseTierSeeds
           );
+
+          const combined = autoKept.filter((p) => !excludedSet.has(p.id));
+
+          if (pinnedSet.size > 0) {
+            const presentIds = new Set(combined.map((p) => p.id));
+            const q = filter.searchQuery?.trim().toLowerCase() || '';
+            for (const p of pharmacies) {
+              if (!pinnedSet.has(p.id) || excludedSet.has(p.id) || presentIds.has(p.id)) continue;
+              if (filter.zone !== 'all' && p.zone !== filter.zone) continue;
+              if (q && !p.name.toLowerCase().includes(q) && !p.address.toLowerCase().includes(q)) continue;
+              combined.push(p);
+            }
+          }
+
+          return combined;
         }
 
         return sorted;
@@ -434,6 +510,8 @@ export const usePharmacyStore = create<PharmacyStore>()(
       // Don't persist transient UI state or set objects
       partialize: (state) => ({
         pharmacies: state.pharmacies,
+        sparsePinnedIds: state.sparsePinnedIds,
+        sparseExcludedIds: state.sparseExcludedIds,
         mapSettings: {
           ...state.mapSettings,
           selectedPharmacyIds: [],
@@ -442,6 +520,8 @@ export const usePharmacyStore = create<PharmacyStore>()(
       }),
       onRehydrateStorage: () => (state) => {
         if (state) {
+          state.sparsePinnedIds = Array.isArray(state.sparsePinnedIds) ? state.sparsePinnedIds : [];
+          state.sparseExcludedIds = Array.isArray(state.sparseExcludedIds) ? state.sparseExcludedIds : [];
           // Immediately purge any non-pharmacy places and enrich with operating hours
           state.pharmacies = state.pharmacies
             .filter((p) => isValidPharmacyPlace(p.name))

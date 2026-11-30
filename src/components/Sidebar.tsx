@@ -46,6 +46,9 @@ export function Sidebar() {
     convertAllNewToExisting,
     shuffleSparseTier,
     resetSparseShuffle,
+    sparsePinnedIds,
+    sparseExcludedIds,
+    clearSparseManualOverrides,
     setActiveView,
   } = usePharmacyStore();
   const { runCityWideSearch, runZoneSearch } = usePharmacySearch();
@@ -596,6 +599,22 @@ export function Sidebar() {
                       </button>
                     )}
                   </div>
+                  {(sparsePinnedIds.length > 0 || sparseExcludedIds.length > 0) && (
+                    <div className="pt-1.5 border-t border-cyan-500/20 flex items-center justify-between gap-2 text-[9.5px]">
+                      <span className="text-cyan-200 font-medium">
+                        📌 {sparsePinnedIds.length > 0 ? `+${sparsePinnedIds.length} added` : ''}
+                        {sparsePinnedIds.length > 0 && sparseExcludedIds.length > 0 ? ' • ' : ''}
+                        {sparseExcludedIds.length > 0 ? `−${sparseExcludedIds.length} removed` : ''}
+                      </span>
+                      <button
+                        onClick={clearSparseManualOverrides}
+                        className="px-1.5 py-0.5 rounded bg-gis-bg hover:bg-gis-border border border-gis-border text-[9px] text-gis-muted hover:text-white transition-colors"
+                        title="Clear all manually added or removed pharmacies from 1.5 km filter"
+                      >
+                        Clear Manual
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
             </div>

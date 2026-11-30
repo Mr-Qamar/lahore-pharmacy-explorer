@@ -6,7 +6,7 @@ import {
   ChevronLeft, X, Phone, Navigation, MoreHorizontal, Clock, ThumbsUp,
   MapPin, CheckCircle, ShieldCheck, Share2, Sparkles, Loader2,
   Edit3, Save, XCircle, Trash2, Star, Check, ExternalLink, Link2,
-  Copy, AlertCircle, Layers, Globe
+  Copy, AlertCircle, Layers, Globe, Target, Plus, Minus, RotateCcw
 } from 'lucide-react';
 import { usePharmacyStore } from '../store/pharmacyStore';
 import {
@@ -100,6 +100,11 @@ export function PharmacyDetail() {
     removePharmacy,
     mapSettings,
     togglePharmacyCircle,
+    filter,
+    addToSparseFilter,
+    removeFromSparseFilter,
+    resetPharmacySparseOverride,
+    getSparseFilterMemberStatus,
   } = usePharmacyStore();
   const pharmacy = getSelectedPharmacy();
 
@@ -191,6 +196,11 @@ export function PharmacyDetail() {
   const isGlobalOn = mapSettings.showCoverageCircles && mapSettings.coverageCircleMode === 'all';
   const isIndividuallyOn = mapSettings.selectedPharmacyIds.has(pharmacy.id);
   const isCircleActive = isGlobalOn || isIndividuallyOn;
+
+  // Manual 1.5 km Radius Filter membership state
+  const sparseStatus = getSparseFilterMemberStatus(pharmacy.id);
+  const isIncludedInSparse = sparseStatus === 'pinned' || sparseStatus === 'auto_kept';
+  const isManualSparse = sparseStatus === 'pinned' || sparseStatus === 'excluded';
 
   // Handle Share button click
   const handleShare = () => {
@@ -747,6 +757,83 @@ export function PharmacyDetail() {
               />
               <span>Show Chrome</span>
             </label>
+          </div>
+
+          {/* Manual 1.5 km Radius Filter Add-on / Removal Control (bypasses overlap & verification) */}
+          <div className="bg-[#161f30] border border-cyan-500/35 rounded-2xl p-2.5 space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <Target size={14} className="text-cyan-400 shrink-0" />
+                <span className="text-xs font-bold text-white truncate">1.5 km Radius Filter</span>
+                {sparseStatus === 'pinned' ? (
+                  <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-[9.5px] font-semibold text-emerald-300 shrink-0">
+                    Manual Add-on
+                  </span>
+                ) : sparseStatus === 'excluded' ? (
+                  <span className="px-1.5 py-0.5 rounded bg-rose-500/20 border border-rose-400/40 text-[9.5px] font-semibold text-rose-300 shrink-0">
+                    Removed
+                  </span>
+                ) : sparseStatus === 'auto_kept' ? (
+                  <span className="px-1.5 py-0.5 rounded bg-cyan-500/15 border border-cyan-400/35 text-[9.5px] font-semibold text-cyan-300 shrink-0">
+                    Active Hub
+                  </span>
+                ) : (
+                  <span className="px-1.5 py-0.5 rounded bg-slate-700/60 border border-slate-600 text-[9.5px] font-medium text-slate-300 shrink-0">
+                    Hidden by Filter
+                  </span>
+                )}
+              </div>
+              {isManualSparse && (
+                <button
+                  type="button"
+                  onClick={() => resetPharmacySparseOverride(pharmacy.id)}
+                  className="text-[10px] text-slate-400 hover:text-white flex items-center gap-1 px-1.5 py-0.5 rounded hover:bg-[#1c2438] transition-colors shrink-0"
+                  title="Restore automatic 1.5 km filter selection for this pharmacy"
+                >
+                  <RotateCcw size={10} />
+                  <span>Auto</span>
+                </button>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (isIncludedInSparse) {
+                  removeFromSparseFilter(pharmacy.id);
+                  setSyncStatus('Removed from 1.5 km radius filter.');
+                } else {
+                  addToSparseFilter(pharmacy.id);
+                  setSyncStatus('✅ Added to 1.5 km radius filter (manual add-on).');
+                }
+                setTimeout(() => setSyncStatus(null), 2500);
+              }}
+              className={`w-full py-2 px-3 rounded-xl font-semibold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.99] border ${
+                isIncludedInSparse
+                  ? 'bg-rose-500/15 hover:bg-rose-500/30 border-rose-500/45 text-rose-200'
+                  : 'bg-cyan-500/20 hover:bg-cyan-500/35 border-cyan-400/60 text-cyan-200'
+              }`}
+            >
+              {isIncludedInSparse ? (
+                <>
+                  <Minus size={13} />
+                  <span>Remove from 1.5 km Filter</span>
+                </>
+              ) : (
+                <>
+                  <Plus size={13} />
+                  <span>Add to 1.5 km Radius Filter</span>
+                </>
+              )}
+            </button>
+
+            <p className="text-[10px] text-slate-400 leading-snug">
+              {isIncludedInSparse
+                ? filter.sparseCoverageFilter
+                  ? 'Included in the 1.5 km filter with its radius circle. All other hubs remain unchanged.'
+                  : 'Pinned for 1.5 km Circle Filter — turn 3 km Grid ON to view together with active hubs.'
+                : 'Add manually to the 1.5 km filter as an add-on without overlap or verification checks.'}
+            </p>
           </div>
 
           {/* Quick Stats Cards Row (HOURS & RATINGS side by side) */}

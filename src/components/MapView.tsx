@@ -106,12 +106,15 @@ export function MapView() {
     convertAllNewToExisting,
     shuffleSparseTier,
     resetSparseShuffle,
+    sparsePinnedIds,
+    sparseExcludedIds,
+    clearSparseManualOverrides,
   } = usePharmacyStore();
 
   const filtered = useMemo(
     () => getFilteredPharmacies(),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [pharmacies, filter]
+    [pharmacies, filter, sparsePinnedIds, sparseExcludedIds]
   );
 
   const recentPharmaciesCount = useMemo(() => {
@@ -908,6 +911,27 @@ export function MapView() {
                   className="gap-1.5"
                 />
               </div>
+              {(sparsePinnedIds.length > 0 || sparseExcludedIds.length > 0) && (
+                <div className="pt-1.5 border-t border-cyan-500/25 flex items-center justify-between gap-2 text-[10px]">
+                  <span className="text-cyan-200 font-medium">
+                    📌 Manual:{' '}
+                    {sparsePinnedIds.length > 0 && (
+                      <span className="text-emerald-300 font-semibold">+{sparsePinnedIds.length} added</span>
+                    )}
+                    {sparsePinnedIds.length > 0 && sparseExcludedIds.length > 0 && ' • '}
+                    {sparseExcludedIds.length > 0 && (
+                      <span className="text-rose-300 font-semibold">−{sparseExcludedIds.length} removed</span>
+                    )}
+                  </span>
+                  <button
+                    onClick={clearSparseManualOverrides}
+                    className="px-1.5 py-0.5 rounded bg-gis-bg hover:bg-gis-border border border-gis-border text-[9px] text-gis-muted hover:text-white transition-colors"
+                    title="Clear all manually added/removed points from 1.5 km filter"
+                  >
+                    Clear Manual
+                  </button>
+                </div>
+              )}
             </div>
           )}
 
