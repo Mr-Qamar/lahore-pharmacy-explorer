@@ -2,7 +2,7 @@
   "status": "idle",
   "mode": "retry_no_info",
   "jobStartedAt": "2026-11-27T12:11:30.785Z",
-  "lastActivityAt": "2026-11-27T12:35:47.609Z",
+  "lastActivityAt": "2026-11-30T11:53:45.102Z",
   "delayMs": 1200,
   "stealthJitter": true,
   "queue": [
@@ -14754,9 +14754,15 @@
       "scrapedAt": "2026-11-25T15:00:39.992Z"
     },
     "amk-1145": {
-      "status": "error",
-      "error": "Could not resolve Apple Maps Place ID (dropped coordinate pin only)",
-      "scrapedAt": "2026-11-25T15:01:16.969Z"
+      "status": "updated",
+      "durationMs": 11315,
+      "phone": "+92 309 0025890",
+      "hoursRaw": "Every Day, Open 24 Hours",
+      "rating": null,
+      "ratingCount": null,
+      "address": "TeraPand Road, Lahore, Pakistan",
+      "placeId": null,
+      "scrapedAt": "2026-11-27T15:28:28.840Z"
     },
     "amk-1146": {
       "status": "error",
@@ -16487,11 +16493,6 @@
       "placeId": "I72FB6BFD82BD85D5",
       "scrapedAt": "2026-11-27T11:37:15.097Z"
     },
-    "amk-1795097315571-no5r1i": {
-      "status": "error",
-      "error": "Could not resolve Apple Maps Place ID (dropped coordinate pin only)",
-      "scrapedAt": "2026-11-27T11:37:22.025Z"
-    },
     "amk-1795097318355-ii32v8": {
       "status": "updated",
       "durationMs": 6435,
@@ -16798,45 +16799,20 @@
       "address": "Bahawalpur Road, Lahore, Pakistan",
       "placeId": "IF72E3B7B7F41B8F3",
       "scrapedAt": "2026-11-27T12:11:49.831Z"
+    },
+    "amk-1795437168072-9b3ijy": {
+      "status": "no_details",
+      "durationMs": 7598,
+      "phone": null,
+      "hoursRaw": null,
+      "rating": null,
+      "ratingCount": null,
+      "address": "Lahore, Pakistan",
+      "placeId": "IF4BC9D61C4EE2DB6",
+      "scrapedAt": "2026-11-27T15:29:53.682Z"
     }
   },
   "logs": [
-    {
-      "id": "log-1795780011849-p9qo",
-      "timestamp": "16:46:51",
-      "pharmacyId": "amk-I89DC9384BB49253E",
-      "pharmacyName": "Usman Medical store",
-      "status": "no_details",
-      "durationMs": 1582,
-      "message": "Apple Maps card verified — owner has not published hours, phone, or ratings."
-    },
-    {
-      "id": "log-1795780014839-nkrp",
-      "timestamp": "16:46:54",
-      "pharmacyId": "amk-IF46C581F17F6A0B0",
-      "pharmacyName": "Rafiq medical store",
-      "status": "no_details",
-      "durationMs": 1449,
-      "message": "Apple Maps card verified — owner has not published hours, phone, or ratings."
-    },
-    {
-      "id": "log-1795780017423-c71a",
-      "timestamp": "16:46:57",
-      "pharmacyId": "amk-IE90D2C6F016EA98",
-      "pharmacyName": "Wahab pharmacy",
-      "status": "no_details",
-      "durationMs": 1401,
-      "message": "Apple Maps card verified — owner has not published hours, phone, or ratings."
-    },
-    {
-      "id": "log-1795780020511-4vbu",
-      "timestamp": "16:47:00",
-      "pharmacyId": "amk-I30F96721C22DEC3A",
-      "pharmacyName": "Faisal pharmacy",
-      "status": "no_details",
-      "durationMs": 1578,
-      "message": "Apple Maps card verified — owner has not published hours, phone, or ratings."
-    },
     {
       "id": "log-1795780022963-8x9i",
       "timestamp": "16:47:02",
@@ -18592,6 +18568,40 @@
     {
       "id": "log-1795782947597-nh3y",
       "timestamp": "17:35:47",
+      "pharmacyId": "system",
+      "pharmacyName": "Database Manager",
+      "status": "error",
+      "message": "Deleted 1 pharmacies permanently from map & database."
+    },
+    {
+      "id": "log-1795793308840-xjqe",
+      "timestamp": "20:28:28",
+      "pharmacyId": "amk-1145",
+      "pharmacyName": "Haroon medical store",
+      "status": "updated",
+      "durationMs": 11315,
+      "message": "[Single] Every Day, Open 24 Hours | +92 309 0025890"
+    },
+    {
+      "id": "log-1795793393682-c9oa",
+      "timestamp": "20:29:53",
+      "pharmacyId": "amk-1795437168072-9b3ijy",
+      "pharmacyName": "Faaz Medical Store",
+      "status": "no_details",
+      "durationMs": 7598,
+      "message": "[Single] Verified on Apple Maps — no hours/phone published."
+    },
+    {
+      "id": "log-1796038094697-zxf8",
+      "timestamp": "16:28:14",
+      "pharmacyId": "system",
+      "pharmacyName": "Database Manager",
+      "status": "error",
+      "message": "Deleted 1 pharmacies permanently from map & database."
+    },
+    {
+      "id": "log-1796039625102-6wah",
+      "timestamp": "16:53:45",
       "pharmacyId": "system",
       "pharmacyName": "Database Manager",
       "status": "error",

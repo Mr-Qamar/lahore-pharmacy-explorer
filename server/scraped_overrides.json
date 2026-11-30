@@ -13799,7 +13799,7 @@
     "appleMapUrl": "https://maps.apple.com/place?place-id=IF4BC9D61C4EE2DB6",
     "verifiedBy": "apple_maps_scraper",
     "address": "Lahore, Pakistan",
-    "scrapedAt": "2026-11-27T11:56:23.453Z"
+    "scrapedAt": "2026-11-27T15:29:53.672Z"
   },
   "amk-1795440741852-tbh5jv": {
     "id": "amk-1795440741852-tbh5jv",
@@ -14663,5 +14663,14 @@
     "verifiedBy": "apple_maps_scraper",
     "address": "Firozpur Road, Lahore, Pakistan",
     "scrapedAt": "2026-11-27T12:05:34.399Z"
+  },
+  "amk-1145": {
+    "id": "amk-1145",
+    "appleMapUrl": "https://maps.apple.com/place?auid=14393859595194876589",
+    "phone": "+92 309 0025890",
+    "hoursRaw": "Every Day, Open 24 Hours",
+    "verifiedBy": "apple_maps_scraper",
+    "address": "TeraPand Road, Lahore, Pakistan",
+    "scrapedAt": "2026-11-27T15:28:28.828Z"
   }
 }
