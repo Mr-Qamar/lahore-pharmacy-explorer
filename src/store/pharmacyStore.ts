@@ -327,7 +327,7 @@ export const usePharmacyStore = create<PharmacyStore>()(
 
       selectPharmacy: (id) =>
         set((state) => {
-          if (id !== null && !state.mapSettings.showCoverageCircles) {
+          if (id !== null && state.mapSettings.coverageCircleMode === 'selected') {
             const nextIds = new Set(state.mapSettings.selectedPharmacyIds);
             nextIds.add(id);
             return {
@@ -342,13 +342,22 @@ export const usePharmacyStore = create<PharmacyStore>()(
       togglePharmacyCircle: (id) =>
         set((state) => {
           const nextIds = new Set(state.mapSettings.selectedPharmacyIds);
-          if (nextIds.has(id)) {
-            nextIds.delete(id);
-          } else {
+          const turningOn = !nextIds.has(id);
+          if (turningOn) {
             nextIds.add(id);
+          } else {
+            nextIds.delete(id);
           }
           return {
-            mapSettings: { ...state.mapSettings, selectedPharmacyIds: nextIds },
+            mapSettings: {
+              ...state.mapSettings,
+              selectedPharmacyIds: nextIds,
+              showCoverageCircles: turningOn ? true : state.mapSettings.showCoverageCircles,
+              coverageCircleMode:
+                turningOn && state.mapSettings.coverageCircleMode !== 'selected'
+                  ? 'selected'
+                  : state.mapSettings.coverageCircleMode,
+            },
           };
         }),
 
@@ -371,19 +380,9 @@ export const usePharmacyStore = create<PharmacyStore>()(
       setShowAppleKeyModal: (show) => set({ showAppleKeyModal: show }),
 
       setFilter: (newFilter) =>
-        set((state) => {
-          const nextFilter = { ...state.filter, ...newFilter };
-          // If enabling 1.5km radius sparse filter, turn on coverage circles so circles are visible
-          let nextMapSettings = state.mapSettings;
-          if (newFilter.sparseCoverageFilter === true && !state.mapSettings.showCoverageCircles) {
-            nextMapSettings = {
-              ...state.mapSettings,
-              showCoverageCircles: true,
-              coverageCircleMode: 'all',
-            };
-          }
-          return { filter: nextFilter, mapSettings: nextMapSettings };
-        }),
+        set((state) => ({
+          filter: { ...state.filter, ...newFilter },
+        })),
 
       resetFilter: () => set({ filter: DEFAULT_FILTER }),
 

@@ -195,7 +195,12 @@ export function PharmacyDetail() {
   // 1.5 km coverage circle active state
   const isGlobalOn = mapSettings.showCoverageCircles && mapSettings.coverageCircleMode === 'all';
   const isIndividuallyOn = mapSettings.selectedPharmacyIds.has(pharmacy.id);
-  const isCircleActive = isGlobalOn || isIndividuallyOn;
+  const isCircleActive =
+    mapSettings.showCoverageCircles &&
+    (isGlobalOn ||
+      isIndividuallyOn ||
+      (mapSettings.coverageCircleMode === 'verified_247' &&
+        (pharmacy.hoursStatus === 'VERIFIED_24_7' || pharmacy.hoursStatus === 'REPORTED_24_7')));
 
   // Manual 1.5 km Radius Filter membership state
   const sparseStatus = getSparseFilterMemberStatus(pharmacy.id);

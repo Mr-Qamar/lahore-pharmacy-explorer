@@ -1193,5 +1193,69 @@ export function countPharmaciesByOperatingTier(
   return counts;
 }
 
+export interface UncoveredCell {
+  minLat: number;
+  maxLat: number;
+  minLng: number;
+  maxLng: number;
+}
+
+/**
+ * Computes ~1.3 km grid squares inside the target boundary polygon that have
+ * zero active pharmacies within `radiusKm` (default 1.5 km).
+ */
+export function computeUncoveredGapCells(
+  pharmacies: Pharmacy[],
+  zonePolygon: [number, number][],
+  radiusKm = 1.5
+): UncoveredCell[] {
+  if (!zonePolygon || zonePolygon.length < 3) return [];
+
+  let minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
+  for (const [lng, lat] of zonePolygon) {
+    if (lat < minLat) minLat = lat;
+    if (lat > maxLat) maxLat = lat;
+    if (lng < minLng) minLng = lng;
+    if (lng > maxLng) maxLng = lng;
+  }
+
+  const stepLat = 0.0115; // ~1.28 km N-S
+  const stepLng = 0.0135; // ~1.28 km E-W at Lahore latitude
+  const radiusSq = radiusKm * radiusKm;
+  const kmPerDegLat = 110.87;
+  const kmPerDegLng = 94.86;
+  const cells: UncoveredCell[] = [];
+
+  for (let lat = minLat; lat < maxLat; lat += stepLat) {
+    const cLat = lat + stepLat / 2;
+    for (let lng = minLng; lng < maxLng; lng += stepLng) {
+      const cLng = lng + stepLng / 2;
+      if (!pointInPolygon(cLat, cLng, zonePolygon)) continue;
+
+      let covered = false;
+      for (let i = 0; i < pharmacies.length; i++) {
+        const p = pharmacies[i];
+        const dy = (cLat - p.lat) * kmPerDegLat;
+        const dx = (cLng - p.lng) * kmPerDegLng;
+        if (dx * dx + dy * dy <= radiusSq) {
+          covered = true;
+          break;
+        }
+      }
+
+      if (!covered) {
+        cells.push({
+          minLat: lat,
+          maxLat: lat + stepLat,
+          minLng: lng,
+          maxLng: lng + stepLng,
+        });
+      }
+    }
+  }
+
+  return cells;
+}
+
 
 

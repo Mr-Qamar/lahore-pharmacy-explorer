@@ -42,7 +42,7 @@ export function Legend() {
               </span>
             </div>
           ))}
-          <div className="border-t border-gis-border pt-2 mt-2">
+          <div className="border-t border-gis-border pt-2 mt-2 space-y-1.5">
             <p className="text-[9px] text-gis-border uppercase tracking-widest mb-1.5">Coverage</p>
             <div className="flex items-center gap-2">
               <div
@@ -56,6 +56,12 @@ export function Legend() {
                 1.5 km radius {isDarkMode && <span className="text-white text-[9px] font-medium">(White Edge)</span>}
               </span>
             </div>
+            {mapSettings.showUncoveredAreas && (
+              <div className="flex items-center gap-2">
+                <div className="w-6 h-3 rounded flex-shrink-0 border border-red-400/70 bg-red-500/30" />
+                <span className="text-[10px] text-red-300">Uncovered Gap (&gt; 1.5 km)</span>
+              </div>
+            )}
           </div>
         </div>
       )}
