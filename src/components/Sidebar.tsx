@@ -794,14 +794,20 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 
 function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
-    <label className="flex items-center justify-between cursor-pointer">
+    <label className="flex items-center justify-between gap-2 cursor-pointer">
       <span className="text-xs text-gis-text">{checked ? <Eye size={11} className="inline mr-1 text-gis-muted" /> : <EyeOff size={11} className="inline mr-1 text-gis-muted" />}{label}</span>
       <button
-        role="switch" aria-checked={checked}
+        type="button"
+        role="switch"
+        aria-checked={checked}
         onClick={() => onChange(!checked)}
-        className={`relative w-8 h-4 rounded-full transition-colors ${checked ? 'bg-gis-accent' : 'bg-gis-border'}`}
+        className={`relative inline-flex items-center shrink-0 w-8 h-4 rounded-full overflow-hidden transition-colors ${checked ? 'bg-gis-accent' : 'bg-gis-border'}`}
       >
-        <span className={`absolute top-0.5 w-3 h-3 bg-white rounded-full shadow transition-transform ${checked ? 'translate-x-4' : 'translate-x-0.5'}`} />
+        <span
+          className={`absolute left-0.5 top-0.5 w-3 h-3 bg-white rounded-full shadow transition-transform duration-150 ${
+            checked ? 'translate-x-4' : 'translate-x-0'
+          }`}
+        />
       </button>
     </label>
   );
