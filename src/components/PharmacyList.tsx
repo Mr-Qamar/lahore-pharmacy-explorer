@@ -4,7 +4,7 @@ import { MapPin, Clock, ChevronRight } from 'lucide-react';
 import { usePharmacyStore } from '../store/pharmacyStore';
 import {
   MARKER_COLORS,
-  MARKER_LABELS,
+  PARTNER_MARKER_COLOR,
   getZoneName,
   getPharmacyOperatingInfo,
   OPERATING_CATEGORY_CONFIG,
@@ -41,17 +41,32 @@ export function PharmacyList() {
             key={pharmacy.id}
             onClick={() => selectPharmacy(pharmacy.id)}
             className={`w-full text-left px-3 py-2.5 border-b border-gis-border/50 transition-colors hover:bg-gis-bg flex items-start gap-2.5 ${
-              isSelected ? 'bg-gis-accent/10 border-l-2 border-l-gis-accent' : ''
+              isSelected
+                ? 'bg-gis-accent/10 border-l-2 border-l-gis-accent'
+                : pharmacy.isPartner
+                  ? 'bg-orange-500/[0.06] border-l-2 border-l-amber-400'
+                  : ''
             }`}
           >
             {/* Color dot */}
             <span
-              className="w-2.5 h-2.5 rounded-full flex-shrink-0 mt-1"
-              style={{ background: opInfo.isOpenNow === true ? '#22c55e' : opInfo.isOpenNow === false ? '#ef4444' : color }}
+              className={`w-2.5 h-2.5 rounded-full flex-shrink-0 mt-1 ${pharmacy.isPartner ? 'ring-2 ring-amber-400/70' : ''}`}
+              style={{
+                background: pharmacy.isPartner
+                  ? PARTNER_MARKER_COLOR
+                  : opInfo.isOpenNow === true
+                    ? '#22c55e'
+                    : opInfo.isOpenNow === false
+                      ? '#ef4444'
+                      : color,
+              }}
             />
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-1">
-                <p className="text-xs font-semibold text-gis-text truncate leading-tight">{pharmacy.name}</p>
+                <p className="text-xs font-semibold text-gis-text truncate leading-tight">
+                  {pharmacy.isPartner && <span className="text-amber-300 mr-1">✓</span>}
+                  {pharmacy.name}
+                </p>
                 {/* Live Open / Closed indicator */}
                 {opInfo.isOpenNow === true ? (
                   <span className="text-[9px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-1 rounded flex-shrink-0">
@@ -74,6 +89,12 @@ export function PharmacyList() {
                 >
                   {catConfig.badge}
                 </span>
+
+                {pharmacy.isPartner && (
+                  <span className="text-[9px] px-1.5 py-0.5 rounded-full font-bold bg-orange-500/20 border border-amber-400/50 text-amber-300">
+                    ✓ Partner
+                  </span>
+                )}
 
                 {/* Rating badge (only if real rating exists) */}
                 {pharmacy.rating != null && (

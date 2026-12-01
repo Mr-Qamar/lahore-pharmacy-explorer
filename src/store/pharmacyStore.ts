@@ -22,6 +22,16 @@ import {
   getActiveZones,
   OPERATING_CATEGORIES,
 } from '../utils/geoUtils';
+import {
+  isSupabaseConfigured,
+  isLocalDesktopRuntime,
+  fetchAllPharmaciesFromSupabase,
+  upsertPharmaciesInSupabase,
+  deletePharmaciesInSupabase,
+  fetchAppSettingsFromSupabase,
+  saveSparseOverridesInSupabase,
+  subscribeToSupabaseRealtime,
+} from '../lib/supabaseClient';
 
 interface PharmacyStore {
   // ── Data ─────────────────────────────────────────────────────
@@ -46,16 +56,20 @@ interface PharmacyStore {
   activeView: 'map' | 'scraper';
   sidebarTab: 'filters' | 'list' | 'analysis' | 'import';
   showPharmacyDetail: boolean;
-  coverageMode: 'all' | '247_only';
+  coverageMode: 'all' | '247_only' | 'partners_only';
 
   // ── Actions: Pharmacies ──────────────────────────────────────
-  addPharmacies: (pharmacies: Pharmacy[]) => void;
-  updatePharmacy: (id: string, updates: Partial<Pharmacy>) => void;
+  addPharmacies: (pharmacies: Pharmacy[], opts?: { skipPersist?: boolean }) => void;
+  updatePharmacy: (id: string, updates: Partial<Pharmacy>, opts?: { skipPersist?: boolean }) => void;
+  togglePharmacyPartner: (id: string) => void;
   applyScrapedOverrides: (overrides: Record<string, Partial<Pharmacy>>) => void;
   wipeAllPharmacyDetails: () => void;
   removePharmacy: (id: string) => void;
-  removePharmacies: (ids: string[]) => void;
+  removePharmacies: (ids: string[], opts?: { skipPersist?: boolean }) => void;
   setPharmacies: (pharmacies: Pharmacy[]) => void;
+  upsertFromRealtime: (pharmacy: Pharmacy) => void;
+  initSupabaseSync: () => Promise<() => void>;
+  supabaseSyncStatus: 'idle' | 'loading' | 'ready' | 'error';
   selectPharmacy: (id: string | null) => void;
   hoverPharmacy: (id: string | null) => void;
   convertAllNewToExisting: () => void;
@@ -87,13 +101,13 @@ interface PharmacyStore {
   removeFromSparseFilter: (id: string) => void;
   resetPharmacySparseOverride: (id: string) => void;
   clearSparseManualOverrides: () => void;
-  getSparseFilterMemberStatus: (id: string) => 'pinned' | 'excluded' | 'auto_kept' | 'auto_hidden';
+  getSparseFilterMemberStatus: (id: string) => 'partner_auto' | 'pinned' | 'excluded' | 'auto_kept' | 'auto_hidden';
 
   // ── Actions: UI ──────────────────────────────────────────────
   setActiveView: (view: 'map' | 'scraper') => void;
   setSidebarTab: (tab: PharmacyStore['sidebarTab']) => void;
   setShowPharmacyDetail: (val: boolean) => void;
-  setCoverageMode: (mode: 'all' | '247_only') => void;
+  setCoverageMode: (mode: 'all' | '247_only' | 'partners_only') => void;
 
   // ── Computed helpers ─────────────────────────────────────────
   getFilteredPharmacies: () => Pharmacy[];
@@ -113,6 +127,7 @@ const DEFAULT_FILTER: PharmacyFilter = {
   searchQuery: '',
   showOnlyCurrentlyOpen: false,
   showOnlyCurrentlyClosed: false,
+  partnerFilter: 'all',
   sparseCoverageFilter: true,
   sparseRadiusKm: 1.5,
   sparseSeed: 0,
@@ -174,12 +189,14 @@ export const usePharmacyStore = create<PharmacyStore>()(
       sparsePinnedIds: [],
       sparseExcludedIds: [],
       editRequestedPharmacyId: null,
+      supabaseSyncStatus: 'idle',
       activeView: 'map',
       sidebarTab: 'filters',
       showPharmacyDetail: false,
       coverageMode: 'all',
 
-      addPharmacies: (incoming) =>
+      addPharmacies: (incoming, opts) => {
+        let addedRows: Pharmacy[] = [];
         set((state) => {
           const validIncoming = incoming
             .filter((p) => isValidPharmacyPlace(p.name))
@@ -207,17 +224,42 @@ export const usePharmacyStore = create<PharmacyStore>()(
             });
             return !isDuplicate;
           });
+          addedRows = deduped;
           return { pharmacies: [...state.pharmacies, ...deduped] };
-        }),
+        });
+        if (!opts?.skipPersist && isSupabaseConfigured && addedRows.length > 0) {
+          upsertPharmaciesInSupabase(addedRows).catch(() => {});
+        }
+      },
 
-      updatePharmacy: (id, updates) =>
+      updatePharmacy: (id, updates, opts) => {
+        let updatedRow: Pharmacy | null = null;
         set((state) => ({
           pharmacies: state.pharmacies.map((p) => {
             if (p.id !== id) return p;
-            const updated = { ...p, ...updates, lastUpdated: new Date().toISOString() };
-            return enrichPharmacyWithOperatingHours(updated);
+            const updated = enrichPharmacyWithOperatingHours({
+              ...p,
+              ...updates,
+              lastUpdated: new Date().toISOString(),
+            });
+            updatedRow = updated;
+            return updated;
           }),
-        })),
+        }));
+        if (!opts?.skipPersist && isSupabaseConfigured && updatedRow) {
+          upsertPharmaciesInSupabase([updatedRow]).catch(() => {});
+        }
+      },
+
+      togglePharmacyPartner: (id) => {
+        const target = get().pharmacies.find((p) => p.id === id);
+        if (!target) return;
+        const nextIsPartner = !target.isPartner;
+        get().updatePharmacy(id, {
+          isPartner: nextIsPartner,
+          partnerSince: nextIsPartner ? (target.partnerSince || new Date().toISOString()) : undefined,
+        });
+      },
 
       applyScrapedOverrides: (overrides) =>
         set((state) => {
@@ -287,16 +329,21 @@ export const usePharmacyStore = create<PharmacyStore>()(
           sparsePinnedIds: state.sparsePinnedIds.filter((x) => x !== id),
           sparseExcludedIds: state.sparseExcludedIds.filter((x) => x !== id),
         }));
-        try {
-          fetch('/api/delete-pharmacies', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ ids: [id], mode: 'remove_pharmacies' }),
-          }).catch(() => {});
-        } catch {}
+        if (isSupabaseConfigured) {
+          deletePharmaciesInSupabase([id]).catch(() => {});
+        }
+        if (isLocalDesktopRuntime()) {
+          try {
+            fetch('/api/delete-pharmacies', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ ids: [id], mode: 'remove_pharmacies' }),
+            }).catch(() => {});
+          } catch {}
+        }
       },
 
-      removePharmacies: (ids) => {
+      removePharmacies: (ids, opts) => {
         if (!ids || ids.length === 0) return;
         const removeSet = new Set(ids);
         set((state) => ({
@@ -308,33 +355,90 @@ export const usePharmacyStore = create<PharmacyStore>()(
           sparsePinnedIds: state.sparsePinnedIds.filter((x) => !removeSet.has(x)),
           sparseExcludedIds: state.sparseExcludedIds.filter((x) => !removeSet.has(x)),
         }));
+        if (!opts?.skipPersist && isSupabaseConfigured) {
+          deletePharmaciesInSupabase(ids).catch(() => {});
+        }
       },
 
       convertAllNewToExisting: () => {
+        const updatedRecent: Pharmacy[] = [];
         set((state) => ({
-          pharmacies: state.pharmacies.map((p) =>
-            p.isRecentlyAdded ? { ...p, isRecentlyAdded: false } : p
-          ),
+          pharmacies: state.pharmacies.map((p) => {
+            if (!p.isRecentlyAdded) return p;
+            const next = { ...p, isRecentlyAdded: false, lastUpdated: new Date().toISOString() };
+            updatedRecent.push(next);
+            return next;
+          }),
           filter: {
             ...state.filter,
             showRecentlyAddedOnly: false,
           },
         }));
 
-        try {
-          fetch('/api/convert-new-to-existing', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-          }).catch(() => {
-            fetch('http://localhost:3001/api/convert-new-to-existing', {
+        if (isSupabaseConfigured && updatedRecent.length > 0) {
+          upsertPharmaciesInSupabase(updatedRecent).catch(() => {});
+        }
+        if (isLocalDesktopRuntime()) {
+          try {
+            fetch('/api/convert-new-to-existing', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-            }).catch(() => {});
-          });
-        } catch {}
+            }).catch(() => {
+              fetch('http://localhost:3001/api/convert-new-to-existing', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+              }).catch(() => {});
+            });
+          } catch {}
+        }
       },
 
       setPharmacies: (pharmacies) => set({ pharmacies }),
+
+      upsertFromRealtime: (incoming) =>
+        set((state) => {
+          const enriched = enrichPharmacyWithOperatingHours(incoming);
+          const idx = state.pharmacies.findIndex((p) => p.id === enriched.id);
+          if (idx >= 0) {
+            const next = state.pharmacies.slice();
+            next[idx] = enriched;
+            return { pharmacies: next };
+          }
+          return { pharmacies: [...state.pharmacies, enriched] };
+        }),
+
+      initSupabaseSync: async () => {
+        if (!isSupabaseConfigured) return () => {};
+        set({ supabaseSyncStatus: 'loading' });
+        try {
+          const [remotePharmacies, remoteSettings] = await Promise.all([
+            fetchAllPharmaciesFromSupabase(),
+            fetchAppSettingsFromSupabase(),
+          ]);
+          set((state) => ({
+            pharmacies: remotePharmacies.length > 0 ? remotePharmacies : state.pharmacies,
+            sparsePinnedIds: remoteSettings ? remoteSettings.sparsePinnedIds : state.sparsePinnedIds,
+            sparseExcludedIds: remoteSettings ? remoteSettings.sparseExcludedIds : state.sparseExcludedIds,
+            supabaseSyncStatus: 'ready',
+          }));
+        } catch (err) {
+          console.warn('Supabase sync notice:', err);
+          set({ supabaseSyncStatus: 'error' });
+        }
+
+        const unsub = subscribeToSupabaseRealtime({
+          onPharmacyUpsert: (pharmacy) => {
+            get().upsertFromRealtime(pharmacy);
+          },
+          onPharmacyDelete: (id) => {
+            get().removePharmacies([id], { skipPersist: true });
+          },
+          onSettingsUpdate: (pinned, excluded) => {
+            set({ sparsePinnedIds: pinned, sparseExcludedIds: excluded });
+          },
+        });
+        return unsub;
+      },
 
       selectPharmacy: (id) =>
         set((state) => {
@@ -495,33 +599,54 @@ export const usePharmacyStore = create<PharmacyStore>()(
           },
         })),
 
-      addToSparseFilter: (id) =>
-        set((state) => ({
-          sparseExcludedIds: state.sparseExcludedIds.filter((x) => x !== id),
-          sparsePinnedIds: state.sparsePinnedIds.includes(id)
+      addToSparseFilter: (id) => {
+        set((state) => {
+          const nextExcluded = state.sparseExcludedIds.filter((x) => x !== id);
+          const nextPinned = state.sparsePinnedIds.includes(id)
             ? state.sparsePinnedIds
-            : [...state.sparsePinnedIds, id],
-        })),
+            : [...state.sparsePinnedIds, id];
+          if (isSupabaseConfigured) {
+            saveSparseOverridesInSupabase(nextPinned, nextExcluded).catch(() => {});
+          }
+          return { sparseExcludedIds: nextExcluded, sparsePinnedIds: nextPinned };
+        });
+      },
 
-      removeFromSparseFilter: (id) =>
-        set((state) => ({
-          sparsePinnedIds: state.sparsePinnedIds.filter((x) => x !== id),
-          sparseExcludedIds: state.sparseExcludedIds.includes(id)
+      removeFromSparseFilter: (id) => {
+        set((state) => {
+          const nextPinned = state.sparsePinnedIds.filter((x) => x !== id);
+          const nextExcluded = state.sparseExcludedIds.includes(id)
             ? state.sparseExcludedIds
-            : [...state.sparseExcludedIds, id],
-        })),
+            : [...state.sparseExcludedIds, id];
+          if (isSupabaseConfigured) {
+            saveSparseOverridesInSupabase(nextPinned, nextExcluded).catch(() => {});
+          }
+          return { sparsePinnedIds: nextPinned, sparseExcludedIds: nextExcluded };
+        });
+      },
 
-      resetPharmacySparseOverride: (id) =>
-        set((state) => ({
-          sparsePinnedIds: state.sparsePinnedIds.filter((x) => x !== id),
-          sparseExcludedIds: state.sparseExcludedIds.filter((x) => x !== id),
-        })),
+      resetPharmacySparseOverride: (id) => {
+        set((state) => {
+          const nextPinned = state.sparsePinnedIds.filter((x) => x !== id);
+          const nextExcluded = state.sparseExcludedIds.filter((x) => x !== id);
+          if (isSupabaseConfigured) {
+            saveSparseOverridesInSupabase(nextPinned, nextExcluded).catch(() => {});
+          }
+          return { sparsePinnedIds: nextPinned, sparseExcludedIds: nextExcluded };
+        });
+      },
 
-      clearSparseManualOverrides: () =>
-        set({ sparsePinnedIds: [], sparseExcludedIds: [] }),
+      clearSparseManualOverrides: () => {
+        set({ sparsePinnedIds: [], sparseExcludedIds: [] });
+        if (isSupabaseConfigured) {
+          saveSparseOverridesInSupabase([], []).catch(() => {});
+        }
+      },
 
       getSparseFilterMemberStatus: (id) => {
         const { pharmacies, filter, sparsePinnedIds, sparseExcludedIds } = get();
+        const target = pharmacies.find((p) => p.id === id);
+        if (target?.isPartner) return 'partner_auto';
         if (sparseExcludedIds.includes(id)) return 'excluded';
         if (sparsePinnedIds.includes(id)) return 'pinned';
         const base = pharmacies.filter((p) => matchesPharmacyBaseFilter(p, filter));
@@ -558,10 +683,18 @@ export const usePharmacyStore = create<PharmacyStore>()(
             filter.sparseTierSeeds
           );
 
-          const combined = autoKept.filter((p) => !excludedSet.has(p.id));
+          const combined = autoKept.filter((p) => p.isPartner || !excludedSet.has(p.id));
+          const presentIds = new Set(combined.map((p) => p.id));
+
+          // Partner pharmacies always bypass 1.5 km spacing and manual exclusion restrictions
+          for (const p of sorted) {
+            if (p.isPartner && !presentIds.has(p.id)) {
+              combined.push(p);
+              presentIds.add(p.id);
+            }
+          }
 
           if (pinnedSet.size > 0) {
-            const presentIds = new Set(combined.map((p) => p.id));
             const activeZones = getActiveZones(filter);
             const q = filter.searchQuery?.trim().toLowerCase() || '';
             for (const p of pharmacies) {
@@ -569,6 +702,7 @@ export const usePharmacyStore = create<PharmacyStore>()(
               if (activeZones.length > 0 && !activeZones.includes(p.zone)) continue;
               if (q && !p.name.toLowerCase().includes(q) && !p.address.toLowerCase().includes(q)) continue;
               combined.push(p);
+              presentIds.add(p.id);
             }
           }
 

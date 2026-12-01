@@ -1,12 +1,13 @@
 // Header component — stats bar at the top of the dashboard
 
 import { useMemo } from 'react';
-import { Activity, Clock, HelpCircle, CheckCircle, Map, Zap } from 'lucide-react';
+import { Activity, Clock, HelpCircle, CheckCircle, Map, Zap, LogOut, Award } from 'lucide-react';
 import { usePharmacyStore } from '../store/pharmacyStore';
 import { useScraperStore } from '../store/scraperStore';
 import { computeCoverageStats } from '../utils/geoUtils';
+import { isLocalDesktopRuntime, isSupabaseConfigured } from '../lib/supabaseClient';
 
-export function Header() {
+export function Header({ onSignOut }: { onSignOut?: () => void }) {
   const pharmacies = usePharmacyStore((s) => s.pharmacies);
   const coverageMode = usePharmacyStore((s) => s.coverageMode);
   const mapkitStatus = usePharmacyStore((s) => s.mapkitStatus);
@@ -15,6 +16,8 @@ export function Header() {
   const setShowAppleKeyModal = usePharmacyStore((s) => s.setShowAppleKeyModal);
   const activeView = usePharmacyStore((s) => s.activeView);
   const setActiveView = usePharmacyStore((s) => s.setActiveView);
+  const filter = usePharmacyStore((s) => s.filter);
+  const setFilter = usePharmacyStore((s) => s.setFilter);
 
   const scraperStatus = useScraperStore((s) => s.status);
   const scraperStats = useScraperStore((s) => s.stats);
@@ -22,6 +25,10 @@ export function Header() {
   const stats = useMemo(
     () => computeCoverageStats(pharmacies, coverageMode),
     [pharmacies, coverageMode]
+  );
+  const partnerCount = useMemo(
+    () => pharmacies.filter((p) => Boolean(p.isPartner)).length,
+    [pharmacies]
   );
 
   return (
@@ -69,6 +76,20 @@ export function Header() {
           color="text-green-400"
         />
         <StatPill
+          icon={<Award size={12} />}
+          label="Partners"
+          value={partnerCount}
+          color="text-amber-400"
+          sub={filter.partnerFilter === 'partners_only' ? 'Filtered ✓' : 'Partners'}
+          active={filter.partnerFilter === 'partners_only'}
+          onClick={() =>
+            setFilter({
+              partnerFilter: filter.partnerFilter === 'partners_only' ? 'all' : 'partners_only',
+            })
+          }
+          title="Click to filter map to Partner pharmacies only"
+        />
+        <StatPill
           icon={<Map size={12} />}
           label="Coverage"
           value={`${stats.coveragePercentage}%`}
@@ -86,44 +107,46 @@ export function Header() {
           </div>
         )}
 
-        {/* View Switcher: Map Explorer <-> Batch Scraper Center */}
-        <div className="flex items-center bg-gis-bg border border-gis-border rounded-lg p-0.5">
-          <button
-            type="button"
-            onClick={() => setActiveView('map')}
-            className={`px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-              activeView === 'map'
-                ? 'bg-[#147efb] text-white shadow'
-                : 'text-gis-muted hover:text-white'
-            }`}
-          >
-            <Map size={12} />
-            <span>Map</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveView('scraper')}
-            className={`px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-              activeView === 'scraper'
-                ? 'bg-emerald-600 text-white shadow'
-                : scraperStatus === 'running'
-                ? 'text-emerald-300 bg-emerald-500/15 hover:bg-emerald-500/25'
-                : scraperStatus === 'paused'
-                ? 'text-amber-300 bg-amber-500/15 hover:bg-amber-500/25'
-                : 'text-gis-muted hover:text-white'
-            }`}
-            title="Open Dedicated Apple Maps Scraper Workspace"
-          >
-            <Zap size={12} className={scraperStatus === 'running' ? 'text-amber-300 animate-pulse' : ''} />
-            <span>
-              {scraperStatus === 'running'
-                ? `Scraping ${scraperStats.done}/${scraperStats.totalInQueue}`
-                : scraperStatus === 'paused'
-                ? `Paused ${scraperStats.done}/${scraperStats.totalInQueue}`
-                : 'Batch Scraper'}
-            </span>
-          </button>
-        </div>
+        {/* View Switcher: Map Explorer <-> Batch Scraper Center (local desktop only) */}
+        {isLocalDesktopRuntime() && (
+          <div className="flex items-center bg-gis-bg border border-gis-border rounded-lg p-0.5">
+            <button
+              type="button"
+              onClick={() => setActiveView('map')}
+              className={`px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                activeView === 'map'
+                  ? 'bg-[#147efb] text-white shadow'
+                  : 'text-gis-muted hover:text-white'
+              }`}
+            >
+              <Map size={12} />
+              <span>Map</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveView('scraper')}
+              className={`px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                activeView === 'scraper'
+                  ? 'bg-emerald-600 text-white shadow'
+                  : scraperStatus === 'running'
+                  ? 'text-emerald-300 bg-emerald-500/15 hover:bg-emerald-500/25'
+                  : scraperStatus === 'paused'
+                  ? 'text-amber-300 bg-amber-500/15 hover:bg-amber-500/25'
+                  : 'text-gis-muted hover:text-white'
+              }`}
+              title="Open Dedicated Apple Maps Scraper Workspace"
+            >
+              <Zap size={12} className={scraperStatus === 'running' ? 'text-amber-300 animate-pulse' : ''} />
+              <span>
+                {scraperStatus === 'running'
+                  ? `Scraping ${scraperStats.done}/${scraperStats.totalInQueue}`
+                  : scraperStatus === 'paused'
+                  ? `Paused ${scraperStats.done}/${scraperStats.totalInQueue}`
+                  : 'Batch Scraper'}
+              </span>
+            </button>
+          </div>
+        )}
 
         <button
           onClick={() => setShowAppleKeyModal(true)}
@@ -141,6 +164,18 @@ export function Header() {
           />
           {mapkitStatus.mode === 'live' ? 'Apple Maps Connected' : 'Apple MapKit Setup'}
         </button>
+
+        {isSupabaseConfigured && onSignOut && (
+          <button
+            type="button"
+            onClick={onSignOut}
+            className="flex items-center gap-1 px-2.5 py-1 rounded text-xs border border-gis-border bg-gis-bg text-gis-muted hover:text-white hover:border-red-400/60 transition-colors cursor-pointer"
+            title="Sign out from admin session"
+          >
+            <LogOut size={12} />
+            <span>Sign Out</span>
+          </button>
+        )}
       </div>
     </header>
   );
@@ -152,20 +187,45 @@ function StatPill({
   value,
   color,
   sub,
+  onClick,
+  active,
+  title,
 }: {
   icon: React.ReactNode;
   label: string;
   value: string | number;
   color: string;
   sub?: string;
+  onClick?: () => void;
+  active?: boolean;
+  title?: string;
 }) {
-  return (
-    <div className="flex items-center gap-1.5 bg-gis-bg border border-gis-border rounded px-2.5 py-1.5 min-w-fit">
+  const baseClass = `flex items-center gap-1.5 rounded px-2.5 py-1.5 min-w-fit border transition-colors ${
+    active
+      ? 'bg-orange-500/20 border-amber-400 shadow-sm'
+      : 'bg-gis-bg border-gis-border'
+  } ${onClick ? 'cursor-pointer hover:border-amber-400/70' : ''}`;
+
+  const content = (
+    <>
       <span className={`${color} flex-shrink-0`}>{icon}</span>
-      <div>
+      <div className="text-left">
         <div className={`text-sm font-mono font-bold ${color} leading-tight`}>{value}</div>
         <div className="text-[10px] text-gis-muted leading-tight">{sub ?? label}</div>
       </div>
+    </>
+  );
+
+  if (onClick) {
+    return (
+      <button type="button" onClick={onClick} title={title} className={baseClass}>
+        {content}
+      </button>
+    );
+  }
+  return (
+    <div title={title} className={baseClass}>
+      {content}
     </div>
   );
 }

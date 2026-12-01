@@ -6,6 +6,7 @@ import {
   RefreshCw, Layers, Eye, EyeOff, Sliders, Target, Shuffle, CheckCheck, Zap, MapPin
 } from 'lucide-react';
 import { usePharmacyStore } from '../store/pharmacyStore';
+import { isLocalDesktopRuntime } from '../lib/supabaseClient';
 import { usePharmacySearch } from '../hooks/usePharmacySearch';
 import { LAHORE_ZONES } from '../data/lahoreZones';
 import {
@@ -366,6 +367,46 @@ export function Sidebar() {
               </div>
             </div>
 
+            {/* Partner Network Filter */}
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <SectionLabel>Partner Network</SectionLabel>
+                <span className="text-[9px] font-mono text-amber-300 font-semibold">Auto on 1.5 km</span>
+              </div>
+              <div className="grid grid-cols-3 gap-1">
+                <button
+                  onClick={() => setFilter({ partnerFilter: 'all' })}
+                  className={`py-1.5 px-1.5 rounded-lg text-[11px] font-medium border text-center transition-all ${
+                    !filter.partnerFilter || filter.partnerFilter === 'all'
+                      ? 'bg-gis-accent text-white border-gis-accent font-semibold shadow-sm'
+                      : 'bg-gis-bg border-gis-border text-gis-muted hover:text-white'
+                  }`}
+                >
+                  All ({pharmacies.length})
+                </button>
+                <button
+                  onClick={() => setFilter({ partnerFilter: 'partners_only' })}
+                  className={`py-1.5 px-1.5 rounded-lg text-[11px] font-medium border text-center transition-all ${
+                    filter.partnerFilter === 'partners_only'
+                      ? 'bg-orange-600 text-white border-amber-400 font-bold shadow-sm'
+                      : 'bg-orange-950/30 border-amber-500/35 text-amber-300 hover:text-white'
+                  }`}
+                >
+                  ✓ Partners ({pharmacies.filter((p) => Boolean(p.isPartner)).length})
+                </button>
+                <button
+                  onClick={() => setFilter({ partnerFilter: 'non_partners' })}
+                  className={`py-1.5 px-1.5 rounded-lg text-[11px] font-medium border text-center transition-all ${
+                    filter.partnerFilter === 'non_partners'
+                      ? 'bg-slate-600 text-white border-slate-400 font-semibold shadow-sm'
+                      : 'bg-gis-bg border-gis-border text-gis-muted hover:text-white'
+                  }`}
+                >
+                  Non-Partner
+                </button>
+              </div>
+            </div>
+
             {/* Operating Duration Categories (24h, 20h+, 15h+, 12h+, <12h, Unknown) */}
             <div>
               <div className="flex items-center justify-between">
@@ -715,6 +756,7 @@ export function Sidebar() {
             {(filter.hoursStatus.length > 0 ||
               (filter.operatingCategories && filter.operatingCategories.length < OPERATING_CATEGORIES.length) ||
               (filter.openStatusFilter && filter.openStatusFilter !== 'all') ||
+              (filter.partnerFilter && filter.partnerFilter !== 'all') ||
               filter.verificationStatus.length > 0 ||
               (activeZones.length > 0 || filter.zoneMode) ||
               filter.searchQuery ||
@@ -753,9 +795,10 @@ export function Sidebar() {
                         <select
                           className="w-full bg-gis-bg border border-gis-border rounded px-2 py-1 text-xs text-gis-text mt-1 focus:border-gis-accent outline-none"
                           value={mapSettings.coverageCircleMode}
-                          onChange={(e) => setMapSettings({ coverageCircleMode: e.target.value as 'all' | 'verified_247' | 'selected' })}
+                          onChange={(e) => setMapSettings({ coverageCircleMode: e.target.value as 'all' | 'verified_247' | 'partners' | 'selected' })}
                         >
                           <option value="all">All Pharmacies</option>
+                          <option value="partners">Partners Only (Gold Ring)</option>
                           <option value="verified_247">24/7 Only</option>
                           <option value="selected">Selected Only</option>
                         </select>
@@ -788,26 +831,36 @@ export function Sidebar() {
                   {/* Coverage Mode */}
                   <div className="border-t border-gis-border pt-2">
                     <span className="text-[10px] text-gis-muted">Coverage Analysis Mode</span>
-                    <div className="flex gap-1 mt-1">
+                    <div className="grid grid-cols-3 gap-1 mt-1">
                       <button
                         onClick={() => setCoverageMode('all')}
-                        className={`flex-1 py-1 rounded text-[10px] border transition-colors ${
+                        className={`py-1 rounded text-[10px] border transition-colors ${
                           coverageMode === 'all'
                             ? 'bg-gis-accent border-gis-accent text-white'
                             : 'border-gis-border text-gis-muted'
                         }`}
                       >
-                        All Pharmacies
+                        All
                       </button>
                       <button
                         onClick={() => setCoverageMode('247_only')}
-                        className={`flex-1 py-1 rounded text-[10px] border transition-colors ${
+                        className={`py-1 rounded text-[10px] border transition-colors ${
                           coverageMode === '247_only'
                             ? 'bg-green-700 border-green-600 text-white'
                             : 'border-gis-border text-gis-muted'
                         }`}
                       >
-                        24/7 Only
+                        24/7
+                      </button>
+                      <button
+                        onClick={() => setCoverageMode('partners_only')}
+                        className={`py-1 rounded text-[10px] border transition-colors ${
+                          coverageMode === 'partners_only'
+                            ? 'bg-orange-600 border-amber-400 text-white font-semibold'
+                            : 'border-amber-500/40 text-amber-300'
+                        }`}
+                      >
+                        Partners
                       </button>
                     </div>
                   </div>
@@ -843,14 +896,16 @@ export function Sidebar() {
                 <RefreshCw size={12} className={isSearching ? 'animate-spin' : ''} />
                 {isSearching ? 'Searching…' : 'Discover All Lahore'}
               </button>
-              <button
-                type="button"
-                onClick={() => setActiveView('scraper')}
-                className="w-full mt-1.5 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 transition-colors cursor-pointer"
-              >
-                <Zap size={12} className="text-amber-400" />
-                <span>Open Batch Scraper Center</span>
-              </button>
+              {isLocalDesktopRuntime() && (
+                <button
+                  type="button"
+                  onClick={() => setActiveView('scraper')}
+                  className="w-full mt-1.5 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 transition-colors cursor-pointer"
+                >
+                  <Zap size={12} className="text-amber-400" />
+                  <span>Open Batch Scraper Center</span>
+                </button>
+              )}
               {mapkitStatus.mode !== 'live' && (
                 <p className="text-[10px] text-gis-muted text-center mt-1.5">
                   Requires Apple Maps credentials

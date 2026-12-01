@@ -6,9 +6,10 @@ import {
   ChevronLeft, X, Phone, Navigation, MoreHorizontal, Clock, ThumbsUp,
   MapPin, CheckCircle, ShieldCheck, Share2, Sparkles, Loader2,
   Edit3, Save, XCircle, Trash2, Star, Check, ExternalLink, Link2,
-  Copy, AlertCircle, Layers, Globe, Target, Plus, Minus, RotateCcw
+  Copy, AlertCircle, Layers, Globe, Target, Plus, Minus, RotateCcw, Award
 } from 'lucide-react';
 import { usePharmacyStore } from '../store/pharmacyStore';
+import { isLocalDesktopRuntime } from '../lib/supabaseClient';
 import { LAHORE_ZONES } from '../data/lahoreZones';
 import {
   MARKER_COLORS,
@@ -98,6 +99,7 @@ export function PharmacyDetail() {
     getSelectedPharmacy,
     selectPharmacy,
     updatePharmacy,
+    togglePharmacyPartner,
     removePharmacy,
     mapSettings,
     togglePharmacyCircle,
@@ -167,6 +169,8 @@ export function PharmacyDetail() {
         notes: pharmacy.notes,
         verificationStatus: pharmacy.verificationStatus,
         isBestPharmacy: pharmacy.isBestPharmacy,
+        isPartner: Boolean(pharmacy.isPartner),
+        partnerNotes: pharmacy.partnerNotes,
         rating: pharmacy.rating,
         ratingCount: pharmacy.ratingCount,
         zone: pharmacy.zone,
@@ -236,12 +240,14 @@ export function PharmacyDetail() {
     mapSettings.showCoverageCircles &&
     (isGlobalOn ||
       isIndividuallyOn ||
+      (mapSettings.coverageCircleMode === 'partners' && Boolean(pharmacy.isPartner)) ||
       (mapSettings.coverageCircleMode === 'verified_247' &&
         (pharmacy.hoursStatus === 'VERIFIED_24_7' || pharmacy.hoursStatus === 'REPORTED_24_7')));
 
   // Manual 1.5 km Radius Filter membership state
   const sparseStatus = getSparseFilterMemberStatus(pharmacy.id);
-  const isIncludedInSparse = sparseStatus === 'pinned' || sparseStatus === 'auto_kept';
+  const isPartnerAuto = sparseStatus === 'partner_auto';
+  const isIncludedInSparse = isPartnerAuto || sparseStatus === 'pinned' || sparseStatus === 'auto_kept';
   const isManualSparse = sparseStatus === 'pinned' || sparseStatus === 'excluded';
 
   // Handle Share button click
@@ -513,13 +519,15 @@ export function PharmacyDetail() {
         setCustomPhoneInput('');
         setShowPasteModal(false);
 
-        try {
-          fetch('http://localhost:3001/api/save-discovered-pharmacies', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ pharmacies: [{ ...pharmacy, ...updates }] }),
-          }).catch(() => {});
-        } catch {}
+        if (isLocalDesktopRuntime()) {
+          try {
+            fetch('http://localhost:3001/api/save-discovered-pharmacies', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ pharmacies: [{ ...pharmacy, ...updates }] }),
+            }).catch(() => {});
+          } catch {}
+        }
       } else {
         setSyncStatus('No details could be extracted.');
       }
@@ -542,6 +550,8 @@ export function PharmacyDetail() {
       notes: pharmacy.notes,
       verificationStatus: pharmacy.verificationStatus,
       isBestPharmacy: pharmacy.isBestPharmacy,
+      isPartner: Boolean(pharmacy.isPartner),
+      partnerNotes: pharmacy.partnerNotes,
       rating: pharmacy.rating,
       ratingCount: pharmacy.ratingCount,
     });
@@ -653,6 +663,12 @@ export function PharmacyDetail() {
               <span className="text-[11px] text-slate-400 font-mono">
                 {pharmacy.appleMapPlaceId ? `ID: ${pharmacy.appleMapPlaceId}` : getZoneName(pharmacy.zone)}
               </span>
+              {pharmacy.isPartner && (
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-orange-500/25 text-amber-300 border border-amber-400/60">
+                  <Award size={9} className="text-amber-300" />
+                  ✓ Partner
+                </span>
+              )}
               {pharmacy.isBestPharmacy && (
                 <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/50">
                   <Star size={9} className="fill-amber-400 text-amber-400" />
@@ -765,41 +781,101 @@ export function PharmacyDetail() {
             </div>
           </div>
 
-          {/* Real Apple Maps Scraper Button (opens Apple Maps, scrapes real info, closes & updates) */}
-          <div className="bg-[#161f30] border border-[#2a3754] rounded-2xl p-2.5 flex items-center justify-between gap-2">
-            <button
-              type="button"
-              onClick={handleScrapeRealAppleMaps}
-              disabled={isScrapingApple}
-              className="flex-1 bg-gradient-to-r from-[#147efb] to-[#0a66d1] hover:from-[#1f88ff] hover:to-[#147efb] active:scale-[0.99] disabled:opacity-70 text-white font-semibold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-2 shadow-md shadow-blue-900/25 transition-all cursor-pointer"
-              title="Auto-open Apple Maps for this pharmacy, wait for details to load, scrape real hours/phone/rating, close Apple Maps & update"
-            >
-              {isScrapingApple ? (
-                <>
-                  <Loader2 size={14} className="animate-spin" />
-                  <span>Scraping Apple Maps…</span>
-                </>
-              ) : (
-                <>
-                  <Globe size={14} />
-                  <span>Scrape Real Info from Apple Maps</span>
-                </>
-              )}
-            </button>
-
-            <label
-              className="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-[#121620] border border-[#232d42] text-[10px] text-slate-300 cursor-pointer select-none flex-shrink-0"
-              title="Show the Chrome window while Apple Maps loads and scrapes"
-            >
-              <input
-                type="checkbox"
-                checked={showAppleBrowser}
-                onChange={(e) => setShowAppleBrowser(e.target.checked)}
+          {/* Real Apple Maps Scraper Button (local desktop Chromium automation only) */}
+          {isLocalDesktopRuntime() && (
+            <div className="bg-[#161f30] border border-[#2a3754] rounded-2xl p-2.5 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={handleScrapeRealAppleMaps}
                 disabled={isScrapingApple}
-                className="accent-[#147efb] rounded cursor-pointer"
-              />
-              <span>Show Chrome</span>
-            </label>
+                className="flex-1 bg-gradient-to-r from-[#147efb] to-[#0a66d1] hover:from-[#1f88ff] hover:to-[#147efb] active:scale-[0.99] disabled:opacity-70 text-white font-semibold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-2 shadow-md shadow-blue-900/25 transition-all cursor-pointer"
+                title="Auto-open Apple Maps for this pharmacy, wait for details to load, scrape real hours/phone/rating, close Apple Maps & update"
+              >
+                {isScrapingApple ? (
+                  <>
+                    <Loader2 size={14} className="animate-spin" />
+                    <span>Scraping Apple Maps…</span>
+                  </>
+                ) : (
+                  <>
+                    <Globe size={14} />
+                    <span>Scrape Real Info from Apple Maps</span>
+                  </>
+                )}
+              </button>
+
+              <label
+                className="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-[#121620] border border-[#232d42] text-[10px] text-slate-300 cursor-pointer select-none flex-shrink-0"
+                title="Show the Chrome window while Apple Maps loads and scrapes"
+              >
+                <input
+                  type="checkbox"
+                  checked={showAppleBrowser}
+                  onChange={(e) => setShowAppleBrowser(e.target.checked)}
+                  disabled={isScrapingApple}
+                  className="accent-[#147efb] rounded cursor-pointer"
+                />
+                <span>Show Chrome</span>
+              </label>
+            </div>
+          )}
+
+          {/* Partner Network Membership Control */}
+          <div
+            className={`rounded-2xl p-3 space-y-2 border transition-colors ${
+              pharmacy.isPartner
+                ? 'bg-gradient-to-br from-orange-500/15 to-amber-500/10 border-amber-400/55'
+                : 'bg-[#161f30] border-[#2a3754]'
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <span
+                  className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-extrabold shrink-0 ${
+                    pharmacy.isPartner
+                      ? 'bg-[#f97316] text-white ring-2 ring-amber-300/60'
+                      : 'bg-[#1c2438] text-slate-400 border border-[#2a3754]'
+                  }`}
+                >
+                  {pharmacy.isPartner ? '✓P' : <Award size={12} />}
+                </span>
+                <div className="min-w-0">
+                  <span className="text-xs font-bold text-white block truncate">
+                    {pharmacy.isPartner ? 'Active Partner Pharmacy' : 'Partner Network'}
+                  </span>
+                  <span className="text-[10px] text-slate-400 block truncate">
+                    {pharmacy.isPartner
+                      ? 'Gold 1.5km ring • Bypasses cluster restriction'
+                      : 'Tag as our partner for priority map display'}
+                  </span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  const willBePartner = !pharmacy.isPartner;
+                  togglePharmacyPartner(pharmacy.id);
+                  setSyncStatus(
+                    willBePartner
+                      ? '✓ Marked as Partner — auto-shown with Gold 1.5 km circle.'
+                      : 'Removed from Partner Network.'
+                  );
+                  setTimeout(() => setSyncStatus(null), 2600);
+                }}
+                className={`px-2.5 py-1.5 rounded-xl font-semibold text-xs shrink-0 border transition-all cursor-pointer active:scale-[0.98] ${
+                  pharmacy.isPartner
+                    ? 'bg-rose-500/15 hover:bg-rose-500/30 border-rose-400/50 text-rose-200'
+                    : 'bg-orange-500/20 hover:bg-orange-500/35 border-amber-400/60 text-amber-200'
+                }`}
+              >
+                {pharmacy.isPartner ? 'Remove Partner' : 'Mark as Partner'}
+              </button>
+            </div>
+            {pharmacy.isPartner && pharmacy.partnerNotes && (
+              <p className="text-[10.5px] text-amber-200/90 bg-black/25 rounded-lg px-2.5 py-1.5 border border-amber-400/25">
+                {pharmacy.partnerNotes}
+              </p>
+            )}
           </div>
 
           {/* Manual 1.5 km Radius Filter Add-on / Removal Control (bypasses overlap & verification) */}
@@ -808,7 +884,11 @@ export function PharmacyDetail() {
               <div className="flex items-center gap-1.5 min-w-0">
                 <Target size={14} className="text-cyan-400 shrink-0" />
                 <span className="text-xs font-bold text-white truncate">1.5 km Radius Filter</span>
-                {sparseStatus === 'pinned' ? (
+                {isPartnerAuto ? (
+                  <span className="px-1.5 py-0.5 rounded bg-orange-500/25 border border-amber-400/55 text-[9.5px] font-bold text-amber-300 shrink-0">
+                    Partner (Auto-On)
+                  </span>
+                ) : sparseStatus === 'pinned' ? (
                   <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-[9.5px] font-semibold text-emerald-300 shrink-0">
                     Manual Add-on
                   </span>
@@ -826,7 +906,7 @@ export function PharmacyDetail() {
                   </span>
                 )}
               </div>
-              {isManualSparse && (
+              {isManualSparse && !isPartnerAuto && (
                 <button
                   type="button"
                   onClick={() => resetPharmacySparseOverride(pharmacy.id)}
@@ -839,44 +919,52 @@ export function PharmacyDetail() {
               )}
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                if (isIncludedInSparse) {
-                  removeFromSparseFilter(pharmacy.id);
-                  setSyncStatus('Removed from 1.5 km radius filter.');
-                } else {
-                  addToSparseFilter(pharmacy.id);
-                  setSyncStatus('✅ Added to 1.5 km radius filter (manual add-on).');
-                }
-                setTimeout(() => setSyncStatus(null), 2500);
-              }}
-              className={`w-full py-2 px-3 rounded-xl font-semibold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.99] border ${
-                isIncludedInSparse
-                  ? 'bg-rose-500/15 hover:bg-rose-500/30 border-rose-500/45 text-rose-200'
-                  : 'bg-cyan-500/20 hover:bg-cyan-500/35 border-cyan-400/60 text-cyan-200'
-              }`}
-            >
-              {isIncludedInSparse ? (
-                <>
-                  <Minus size={13} />
-                  <span>Remove from 1.5 km Filter</span>
-                </>
-              ) : (
-                <>
-                  <Plus size={13} />
-                  <span>Add to 1.5 km Radius Filter</span>
-                </>
-              )}
-            </button>
+            {isPartnerAuto ? (
+              <p className="text-[10px] text-amber-200/90 leading-snug bg-orange-500/10 border border-amber-400/30 rounded-xl px-2.5 py-2">
+                ✓ Partner pharmacies automatically appear on the 1.5 km filter without overlap or spacing limits.
+              </p>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (isIncludedInSparse) {
+                      removeFromSparseFilter(pharmacy.id);
+                      setSyncStatus('Removed from 1.5 km radius filter.');
+                    } else {
+                      addToSparseFilter(pharmacy.id);
+                      setSyncStatus('✅ Added to 1.5 km radius filter (manual add-on).');
+                    }
+                    setTimeout(() => setSyncStatus(null), 2500);
+                  }}
+                  className={`w-full py-2 px-3 rounded-xl font-semibold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.99] border ${
+                    isIncludedInSparse
+                      ? 'bg-rose-500/15 hover:bg-rose-500/30 border-rose-500/45 text-rose-200'
+                      : 'bg-cyan-500/20 hover:bg-cyan-500/35 border-cyan-400/60 text-cyan-200'
+                  }`}
+                >
+                  {isIncludedInSparse ? (
+                    <>
+                      <Minus size={13} />
+                      <span>Remove from 1.5 km Filter</span>
+                    </>
+                  ) : (
+                    <>
+                      <Plus size={13} />
+                      <span>Add to 1.5 km Radius Filter</span>
+                    </>
+                  )}
+                </button>
 
-            <p className="text-[10px] text-slate-400 leading-snug">
-              {isIncludedInSparse
-                ? filter.sparseCoverageFilter
-                  ? 'Included in the 1.5 km filter with its radius circle. All other hubs remain unchanged.'
-                  : 'Pinned for 1.5 km Circle Filter — turn 3 km Grid ON to view together with active hubs.'
-                : 'Add manually to the 1.5 km filter as an add-on without overlap or verification checks.'}
-            </p>
+                <p className="text-[10px] text-slate-400 leading-snug">
+                  {isIncludedInSparse
+                    ? filter.sparseCoverageFilter
+                      ? 'Included in the 1.5 km filter with its radius circle. All other hubs remain unchanged.'
+                      : 'Pinned for 1.5 km Circle Filter — turn 3 km Grid ON to view together with active hubs.'
+                    : 'Add manually to the 1.5 km filter as an add-on without overlap or verification checks.'}
+                </p>
+              </>
+            )}
           </div>
 
           {/* Quick Stats Cards Row (HOURS & RATINGS side by side) */}
@@ -1118,6 +1206,38 @@ export function PharmacyDetail() {
                   <option value="unknown">Other / Outer Lahore</option>
                 </select>
               </label>
+
+              <label className="flex items-center gap-2 bg-orange-500/10 border border-amber-400/40 rounded-lg px-2.5 py-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={Boolean(draft.isPartner)}
+                  onChange={(e) =>
+                    setDraft((d) => ({
+                      ...d,
+                      isPartner: e.target.checked,
+                      partnerSince: e.target.checked
+                        ? d.partnerSince || pharmacy.partnerSince || new Date().toISOString()
+                        : undefined,
+                    }))
+                  }
+                  className="accent-orange-500 rounded"
+                />
+                <span className="text-xs font-semibold text-amber-200">
+                  Partner Pharmacy (✓P Marker &amp; Gold Ring)
+                </span>
+              </label>
+
+              {draft.isPartner && (
+                <label className="block">
+                  <span className="text-[11px] text-amber-300">Partner Agreement / Notes</span>
+                  <input
+                    className="w-full bg-[#121620] border border-amber-400/40 rounded-lg px-2.5 py-1.5 text-xs text-white mt-1 focus:border-amber-400 outline-none"
+                    value={draft.partnerNotes || ''}
+                    onChange={(e) => setDraft((d) => ({ ...d, partnerNotes: e.target.value }))}
+                    placeholder="e.g. Commission rate, dispatch contact, priority hours…"
+                  />
+                </label>
+              )}
 
               <div className="flex gap-2 pt-1">
                 <button

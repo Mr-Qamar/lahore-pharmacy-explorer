@@ -7,6 +7,8 @@ import { LAHORE_CENTER, LAHORE_ZONES, LAHORE_SPAN, LAHORE_BOUNDARY } from '../da
 import {
   MARKER_COLORS,
   MARKER_LABELS,
+  PARTNER_MARKER_COLOR,
+  PARTNER_CIRCLE_STROKE,
   getPharmacyMarkerColor,
   computeMultiZoneCoverageSummary,
   getActiveZones,
@@ -150,6 +152,11 @@ export function MapView() {
     return counts;
   }, [pharmacies]);
 
+  const partnerHudCount = useMemo(
+    () => filtered.filter((p) => Boolean(p.isPartner)).length,
+    [filtered]
+  );
+
   const showToastNotice = (msg: string, durationMs = 3400) => {
     if (zoneToastTimerRef.current) clearTimeout(zoneToastTimerRef.current);
     setScanResultToast(msg);
@@ -232,6 +239,10 @@ export function MapView() {
     const visibleIds = new Set(visiblePharmacies.map((p) => p.id));
     const base = filtered.filter((p) => visibleIds.has(p.id));
 
+    if (mapSettings.coverageCircleMode === 'partners') {
+      return base.filter((p) => Boolean(p.isPartner));
+    }
+
     if (mapSettings.coverageCircleMode === 'verified_247') {
       return base.filter(
         (p) =>
@@ -285,26 +296,67 @@ export function MapView() {
     : null;
 
   // ── Helper to retrieve or create cached Circle Styles (eliminates GPU & JS churn) ──
-  const getCircleStyle = (isDark: boolean, color: string, opacity: number, is247: boolean) => {
-    const key = `${isDark ? 'd' : 'l'}_${color}_${opacity}_${is247}`;
+  const getCircleStyle = (
+    isDark: boolean,
+    color: string,
+    opacity: number,
+    is247: boolean,
+    isPartner = false
+  ) => {
+    const key = `${isDark ? 'd' : 'l'}_${color}_${opacity}_${is247}_${isPartner ? 'p' : 'n'}`;
     let s = circleStyleCache.current.get(key);
     if (!s && window.mapkit?.Style) {
-      s = new window.mapkit.Style({
-        strokeColor: isDark ? '#ffffff' : color,
-        strokeOpacity: isDark ? 0.95 : 0.65,
-        lineWidth: isDark ? 2.5 : (is247 ? 2 : 1.2),
-        fillColor: color,
-        fillOpacity: opacity,
-      });
+      s = new window.mapkit.Style(
+        isPartner
+          ? {
+              strokeColor: PARTNER_CIRCLE_STROKE,
+              strokeOpacity: 0.98,
+              lineWidth: 3,
+              fillColor: PARTNER_MARKER_COLOR,
+              fillOpacity: Math.min(0.42, Math.max(opacity + 0.08, 0.24)),
+            }
+          : {
+              strokeColor: isDark ? '#ffffff' : color,
+              strokeOpacity: isDark ? 0.95 : 0.65,
+              lineWidth: isDark ? 2.5 : (is247 ? 2 : 1.2),
+              fillColor: color,
+              fillOpacity: opacity,
+            }
+      );
       circleStyleCache.current.set(key, s);
     }
     return s;
   };
 
   // ── Apple MapKit JS Setup ──────────────────────────────────────────────────
+  // Unmount-only cleanup so mode transitions never destroy & recreate Map mid-auth on reload.
   useEffect(() => {
+    return () => {
+      const existingMap = appleMapRef.current;
+      if (existingMap) {
+        try {
+          (existingMap as unknown as { __cleanupListeners?: () => void }).__cleanupListeners?.();
+          if (typeof (existingMap as any).destroy === 'function') {
+            (existingMap as any).destroy();
+          }
+        } catch {}
+      }
+      appleAnnotationsRef.current.clear();
+      appleZoneAnnotsRef.current.clear();
+      appleCirclesRef.current.clear();
+      applePolygonsRef.current.clear();
+      appleGapOverlaysRef.current = [];
+      setIsAppleMapReady(false);
+      appleMapRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    // Wait until useMapkitInit finishes authenticating so window.mapkit.Map instantiates once with live tiles.
+    if (mapkitStatus.mode === 'loading') return;
+
     let unmounted = false;
-    let timer: NodeJS.Timeout | null = null;
+    let timer: ReturnType<typeof setInterval> | null = null;
 
     const tryInitAppleMap = () => {
       if (unmounted || !appleContainerRef.current) return;
@@ -484,28 +536,12 @@ export function MapView() {
           return;
         }
         tryInitAppleMap();
-      }, 150);
+      }, 120);
     }
 
     return () => {
       unmounted = true;
       if (timer) clearInterval(timer);
-      const existingMap = appleMapRef.current;
-      if (existingMap) {
-        try {
-          (existingMap as unknown as { __cleanupListeners?: () => void }).__cleanupListeners?.();
-          if (typeof (existingMap as any).destroy === 'function') {
-            (existingMap as any).destroy();
-          }
-        } catch {}
-      }
-      appleAnnotationsRef.current.clear();
-      appleZoneAnnotsRef.current.clear();
-      appleCirclesRef.current.clear();
-      applePolygonsRef.current.clear();
-      appleGapOverlaysRef.current = [];
-      setIsAppleMapReady(false);
-      appleMapRef.current = null;
     };
   }, [mapkitStatus.mode]);
 
@@ -745,12 +781,21 @@ export function MapView() {
       } catch {}
     }
 
-    // 2. Add or update in-scope circles with prominent white edges in dark mode
+    // 2. Add or update in-scope circles with prominent white edges in dark mode (or Warm Gold edge for Partners)
+    const orderedCircleTargets = [...circleTargets].sort(
+      (a, b) => Number(Boolean(a.isPartner)) - Number(Boolean(b.isPartner))
+    );
     const circlesToAdd: mapkit.CircleOverlay[] = [];
-    for (const p of circleTargets) {
+    for (const p of orderedCircleTargets) {
       const color = getPharmacyMarkerColor(p, false);
       const is247 = p.hoursStatus === 'VERIFIED_24_7';
-      const targetStyle = getCircleStyle(isDarkMode, color, mapSettings.coverageOpacity, is247);
+      const targetStyle = getCircleStyle(
+        isDarkMode,
+        color,
+        mapSettings.coverageOpacity,
+        is247,
+        Boolean(p.isPartner)
+      );
 
       if (circlesMap.has(p.id)) {
         const circle = circlesMap.get(p.id)!;
@@ -801,14 +846,16 @@ export function MapView() {
         : LAHORE_BOUNDARY;
 
     const activePharmacies =
-      coverageMode === '247_only'
-        ? filtered.filter(
-            (p) =>
-              p.hoursStatus === 'VERIFIED_24_7' ||
-              p.hoursStatus === 'REPORTED_24_7' ||
-              p.operatingCategory === '24_hours'
-          )
-        : filtered;
+      coverageMode === 'partners_only'
+        ? filtered.filter((p) => Boolean(p.isPartner))
+        : coverageMode === '247_only'
+          ? filtered.filter(
+              (p) =>
+                p.hoursStatus === 'VERIFIED_24_7' ||
+                p.hoursStatus === 'REPORTED_24_7' ||
+                p.operatingCategory === '24_hours'
+            )
+          : filtered;
 
     const cells = computeUncoveredGapCells(
       activePharmacies,
@@ -891,9 +938,12 @@ export function MapView() {
     const annotsToAdd: mapkit.MarkerAnnotation[] = [];
     for (const p of targetPharmacies) {
       const isSelected = p.id === selectedPharmacyId;
+      const isPartner = Boolean(p.isPartner);
       const isRecent = Boolean(p.isRecentlyAdded);
       const glyph = isSelected
         ? '📍'
+        : isPartner
+        ? '✓P'
         : isRecent
         ? '⚡'
         : p.isBestPharmacy
@@ -910,6 +960,8 @@ export function MapView() {
       const zName = LAHORE_ZONES.find((z) => z.id === p.zone)?.name || 'Lahore';
       const pinColor = isSelected
         ? '#ec4899'
+        : isPartner
+        ? PARTNER_MARKER_COLOR
         : isRecent
         ? '#06b6d4'
         : isSearchActive
@@ -922,14 +974,19 @@ export function MapView() {
         normalizedPin === '#22d3ee';
       const glyphColor = useDarkGlyph ? '#0f172a' : '#ffffff';
 
+      const expectedTitle = isPartner
+        ? `★ Partner: ${p.name}`
+        : isRecent
+        ? `⚡ NEW: ${p.name}`
+        : p.name;
+
       if (annotsMap.has(p.id)) {
         const annot = annotsMap.get(p.id)!;
         if (annot.color !== pinColor) annot.color = pinColor;
         if (annot.glyphColor !== glyphColor) annot.glyphColor = glyphColor;
         if (annot.glyphText !== glyph) annot.glyphText = glyph;
-        const expectedTitle = isRecent ? `⚡ NEW: ${p.name}` : p.name;
         if (annot.title !== expectedTitle) annot.title = expectedTitle;
-        const expectedVisibility = (showSearchTitles || isRecent || isSelected)
+        const expectedVisibility = (showSearchTitles || isRecent || isSelected || isPartner)
           ? window.mapkit.FeatureVisibility.Visible
           : window.mapkit.FeatureVisibility.Hidden;
         if (annot.titleVisibility !== expectedVisibility) annot.titleVisibility = expectedVisibility;
@@ -939,12 +996,12 @@ export function MapView() {
       } else {
         const coord = new window.mapkit.Coordinate(p.lat, p.lng);
         const annot = new window.mapkit.MarkerAnnotation(coord, {
-          title: isRecent ? `⚡ NEW: ${p.name}` : p.name,
+          title: expectedTitle,
           subtitle: isSearchActive ? `${zName} • ${p.address}` : p.address,
           color: pinColor,
           glyphColor: glyphColor,
           glyphText: glyph,
-          titleVisibility: (showSearchTitles || isRecent || isSelected) ? window.mapkit.FeatureVisibility.Visible : window.mapkit.FeatureVisibility.Hidden,
+          titleVisibility: (showSearchTitles || isRecent || isSelected || isPartner) ? window.mapkit.FeatureVisibility.Visible : window.mapkit.FeatureVisibility.Hidden,
           subtitleVisibility: window.mapkit.FeatureVisibility.Hidden,
           calloutEnabled: true,
           animates: false,
@@ -1192,9 +1249,25 @@ export function MapView() {
                   <div className="text-[11px] font-bold text-cyan-400 flex items-center gap-1.5 truncate">
                     <span>🎯 1.5 km Radius Filter (3 km Grid)</span>
                   </div>
-                  <div className="text-[10px] text-gis-muted mt-0.5">
-                    <span className="text-white font-semibold">{filtered.length}</span> Hubs shown •{' '}
-                    <span className="text-cyan-300 font-semibold">{sparseHiddenCount}</span> clustered hidden
+                  <div className="text-[10px] text-gis-muted mt-0.5 flex flex-wrap items-center gap-x-1.5">
+                    <span>
+                      <span className="text-white font-semibold">{filtered.length}</span> Hubs shown
+                    </span>
+                    <span>•</span>
+                    <span>
+                      <span className="text-cyan-300 font-semibold">{sparseHiddenCount}</span> clustered hidden
+                    </span>
+                    {partnerHudCount > 0 && (
+                      <>
+                        <span>•</span>
+                        <span
+                          className="text-amber-300 font-semibold"
+                          title="Partner pharmacies automatically show on the map without any 1.5 km overlap restriction"
+                        >
+                          ✓ {partnerHudCount} Partner{partnerHudCount === 1 ? '' : 's'} (No Limit)
+                        </span>
+                      </>
+                    )}
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5 flex-shrink-0">

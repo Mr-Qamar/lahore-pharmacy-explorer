@@ -25,6 +25,7 @@ import {
   OPERATING_CATEGORY_CONFIG,
 } from '../utils/geoUtils';
 import { LAHORE_ZONES } from '../data/lahoreZones';
+import { isLocalDesktopRuntime } from '../lib/supabaseClient';
 import type { HoursStatus, ContactStatus, Pharmacy } from '../types';
 
 interface AddPharmacyModalProps {
@@ -65,6 +66,8 @@ export function AddPharmacyModal({ lat, lng, onClose }: AddPharmacyModalProps) {
     hoursStatus: 'UNKNOWN' as HoursStatus,
     hoursRaw: '',
     notes: '',
+    isPartner: false,
+    partnerNotes: '',
   });
 
   // Handle Search Submission
@@ -109,14 +112,16 @@ export function AddPharmacyModal({ lat, lng, onClose }: AddPharmacyModalProps) {
     addPharmacies([place]);
     setAddedIds((prev) => new Set([...prev, place.id]));
 
-    // Persist discovered pharmacy to backend safely
-    try {
-      fetch('http://localhost:3001/api/save-discovered-pharmacies', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ pharmacies: [place] }),
-      }).catch(() => {});
-    } catch {}
+    // Persist discovered pharmacy to local desktop server when running locally
+    if (isLocalDesktopRuntime()) {
+      try {
+        fetch('http://localhost:3001/api/save-discovered-pharmacies', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pharmacies: [place] }),
+        }).catch(() => {});
+      } catch {}
+    }
   };
 
   // Fly to pharmacy on map
@@ -145,6 +150,9 @@ export function AddPharmacyModal({ lat, lng, onClose }: AddPharmacyModalProps) {
       dataSource: 'MANUAL_ENTRY',
       zone: assignZone(lat, lng),
       notes: form.notes.trim() || undefined,
+      isPartner: form.isPartner,
+      partnerSince: form.isPartner ? new Date().toISOString() : undefined,
+      partnerNotes: form.isPartner ? form.partnerNotes.trim() || undefined : undefined,
       discoveredAt: new Date().toISOString(),
       lastUpdated: new Date().toISOString(),
       isRecentlyAdded: true,
@@ -152,13 +160,15 @@ export function AddPharmacyModal({ lat, lng, onClose }: AddPharmacyModalProps) {
 
     addPharmacies([newPharmacy]);
 
-    try {
-      fetch('http://localhost:3001/api/save-discovered-pharmacies', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ pharmacies: [newPharmacy] }),
-      }).catch(() => {});
-    } catch {}
+    if (isLocalDesktopRuntime()) {
+      try {
+        fetch('http://localhost:3001/api/save-discovered-pharmacies', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pharmacies: [newPharmacy] }),
+        }).catch(() => {});
+      } catch {}
+    }
 
     onClose();
   };
@@ -487,6 +497,34 @@ export function AddPharmacyModal({ lat, lng, onClose }: AddPharmacyModalProps) {
                   onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))}
                 />
               </Field>
+
+              <label className="flex items-center gap-2.5 bg-orange-500/10 border border-amber-400/40 rounded-xl px-3 py-2.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={form.isPartner}
+                  onChange={(e) => setForm((f) => ({ ...f, isPartner: e.target.checked }))}
+                  className="accent-orange-500 rounded"
+                />
+                <div className="min-w-0">
+                  <span className="text-xs font-bold text-amber-200 block">
+                    Mark as Partner Pharmacy (✓P)
+                  </span>
+                  <span className="text-[10px] text-amber-200/75 block">
+                    Tangerine-gold pin + Gold 1.5 km circle, auto-shown regardless of radius filters
+                  </span>
+                </div>
+              </label>
+
+              {form.isPartner && (
+                <Field label="Partner Agreement / Notes (Optional)">
+                  <input
+                    className="field-input"
+                    placeholder="e.g. Primary DHA partner, 24/7 dispatch…"
+                    value={form.partnerNotes}
+                    onChange={(e) => setForm((f) => ({ ...f, partnerNotes: e.target.value }))}
+                  />
+                </Field>
+              )}
 
               <div className="flex gap-2 pt-2">
                 <button

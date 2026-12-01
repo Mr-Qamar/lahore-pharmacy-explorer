@@ -2,6 +2,7 @@
 
 import { useCallback } from 'react';
 import { usePharmacyStore } from '../store/pharmacyStore';
+import { isLocalDesktopRuntime } from '../lib/supabaseClient';
 import {
   LAHORE_CENTER,
   LAHORE_SPAN,
@@ -239,13 +240,15 @@ export function usePharmacySearch() {
 
     const unique = deduplicate(allFound);
     addPharmacies(unique);
-    try {
-      fetch('http://localhost:3001/api/save-discovered-pharmacies', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ pharmacies: unique }),
-      }).catch(() => {});
-    } catch {}
+    if (isLocalDesktopRuntime()) {
+      try {
+        fetch('http://localhost:3001/api/save-discovered-pharmacies', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pharmacies: unique }),
+        }).catch(() => {});
+      } catch {}
+    }
     setIsSearching(false, `Discovered ${unique.length} unique pharmacies across Lahore!`);
   }, [mapkitStatus.mode, searchPOICategory, searchSingleRegion, deduplicate, addPharmacies, setIsSearching]);
 
@@ -298,13 +301,15 @@ export function usePharmacySearch() {
 
     const unique = deduplicate(allFound);
     addPharmacies(unique);
-    try {
-      fetch('http://localhost:3001/api/save-discovered-pharmacies', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ pharmacies: unique }),
-      }).catch(() => {});
-    } catch {}
+    if (isLocalDesktopRuntime()) {
+      try {
+        fetch('http://localhost:3001/api/save-discovered-pharmacies', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pharmacies: unique }),
+        }).catch(() => {});
+      } catch {}
+    }
     setIsSearching(false, `Added ${unique.length} live places near ${zone.name}`);
   }, [mapkitStatus.mode, searchPOICategory, searchSingleRegion, deduplicate, addPharmacies, setIsSearching]);
 
@@ -463,7 +468,7 @@ export function usePharmacySearch() {
       const afterCount = usePharmacyStore.getState().pharmacies.length;
       const added = afterCount - beforeCount;
 
-      if (unique.length > 0) {
+      if (unique.length > 0 && isLocalDesktopRuntime()) {
         try {
           fetch('http://localhost:3001/api/save-discovered-pharmacies', {
             method: 'POST',

@@ -115,6 +115,9 @@ export interface Pharmacy {
 
   // Classification
   zone: LahoreZone;
+  isPartner?: boolean;                 // Working partner pharmacy (auto-included in 1.5km filter)
+  partnerSince?: string;               // ISO timestamp when marked as partner
+  partnerNotes?: string;               // Partnership agreement / commission notes
   isBestPharmacy?: boolean;            // Best Pharmacy status (e.g. top 24/7 landmark)
   isRecentlyAdded?: boolean;           // Highlighted for newly discovered pharmacies
 
@@ -140,11 +143,12 @@ export interface PharmacyFilter {
   sparseSeed: number;            // Global random seed (shuffles all tiers at once)
   sparseTierSeeds?: Partial<Record<OperatingCategory, number>>; // Independent per-tier shuffle seeds
   showRecentlyAddedOnly?: boolean; // Highlight newly discovered pharmacies
+  partnerFilter?: 'all' | 'partners_only' | 'non_partners'; // Filter by Partner Network status
 }
 
 export interface MapSettings {
   showCoverageCircles: boolean;
-  coverageCircleMode: 'all' | 'verified_247' | 'selected';
+  coverageCircleMode: 'all' | 'verified_247' | 'partners' | 'selected';
   coverageOpacity: number;             // 0–1
   showHeatmap: boolean;
   showMarkers: boolean;

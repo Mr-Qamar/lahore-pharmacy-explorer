@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { usePharmacyStore } from '../store/pharmacyStore';
-import { OPERATING_CATEGORY_CONFIG } from '../utils/geoUtils';
+import { OPERATING_CATEGORY_CONFIG, PARTNER_MARKER_COLOR, PARTNER_CIRCLE_STROKE } from '../utils/geoUtils';
 
 export function Legend() {
   const [open, setOpen] = useState(true);
@@ -11,18 +11,29 @@ export function Legend() {
   const isDarkMode = mapSettings.appleColorScheme !== 'light';
 
   return (
-    <div className="absolute bottom-4 left-4 z-20 bg-gis-panel/95 backdrop-blur-sm border border-gis-border rounded-lg shadow-xl min-w-[160px]">
+    <div className="absolute bottom-14 left-4 z-20 bg-gis-panel/95 backdrop-blur-sm border border-gis-border rounded-lg shadow-xl min-w-[168px]">
       <button
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-3 py-2 text-xs font-semibold text-gis-muted hover:text-gis-text transition-colors"
+        className="w-full flex items-center justify-between px-3 py-1.5 text-xs font-semibold text-gis-muted hover:text-gis-text transition-colors"
       >
         <span>Legend</span>
         {open ? <ChevronDown size={11} /> : <ChevronUp size={11} />}
       </button>
 
       {open && (
-        <div className="px-3 pb-3 space-y-1.5 border-t border-gis-border">
-          <p className="text-[9px] text-gis-border uppercase tracking-widest pt-2 mb-2">Operating Tier</p>
+        <div className="px-3 pb-2.5 space-y-1 border-t border-gis-border">
+          <p className="text-[9px] text-gis-border uppercase tracking-widest pt-1.5 mb-1">Network &amp; Operating Tier</p>
+          <div className="flex items-center gap-2 pb-1 border-b border-gis-border/50">
+            <span
+              className="w-4 h-4 rounded-full flex-shrink-0 shadow text-[8px] font-extrabold text-white flex items-center justify-center ring-1 ring-amber-300/70"
+              style={{ background: PARTNER_MARKER_COLOR }}
+            >
+              ✓P
+            </span>
+            <span className="text-[10px] font-semibold text-amber-300">
+              Partner <span className="text-[9px] font-normal text-amber-200/80">(No 1.5km Limit)</span>
+            </span>
+          </div>
           {[
             { label: '24 Hours Open', color: OPERATING_CATEGORY_CONFIG['24_hours'].color },
             { label: OPERATING_CATEGORY_CONFIG['20_hours'].shortLabel, color: OPERATING_CATEGORY_CONFIG['20_hours'].color },
@@ -55,6 +66,18 @@ export function Legend() {
               />
               <span className="text-[10px] text-gis-muted">
                 1.5 km radius {isDarkMode && <span className="text-white text-[9px] font-medium">(White Edge)</span>}
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div
+                className="w-6 h-3 rounded flex-shrink-0 border-2"
+                style={{
+                  borderColor: PARTNER_CIRCLE_STROKE,
+                  backgroundColor: 'rgba(249, 115, 22, 0.30)',
+                }}
+              />
+              <span className="text-[10px] text-amber-300 font-medium">
+                Partner Circle <span className="text-[9px] text-amber-200/80">(Gold Edge)</span>
               </span>
             </div>
             {mapSettings.showUncoveredAreas && (

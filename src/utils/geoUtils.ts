@@ -32,8 +32,12 @@ export const VERIFICATION_LABELS: Record<VerificationStatus, string> = {
   NEEDS_REVIEW: 'Needs Review',
 };
 
-/** Resolves marker pin color based on Operating Hours tier, status tag, and dark mode */
+export const PARTNER_MARKER_COLOR = '#f97316';  // Vibrant Tangerine-Gold (Partner Pharmacies)
+export const PARTNER_CIRCLE_STROKE = '#fbbf24'; // Warm Gold 1.5km coverage ring edge for Partners
+
+/** Resolves marker pin color based on Partner status, Operating Hours tier, status tag, and dark mode */
 export function getPharmacyMarkerColor(p: Pharmacy, isDarkMode = false): string {
+  if (p.isPartner) return PARTNER_MARKER_COLOR;
   if (p.isRecentlyAdded) return '#14b8a6'; // Distinct glowing Teal-Mint for newly discovered pharmacies
   if (p.hoursStatus === 'CLOSED') return '#ef4444';
   if (p.hoursStatus === 'VERIFIED_24_7' || p.operatingCategory === '24_hours') {
@@ -192,6 +196,8 @@ export function matchesPharmacyBaseFilter(p: Pharmacy, filter: PharmacyFilter): 
   if (filter.contactStatus.length > 0 && !filter.contactStatus.includes(p.contactStatus)) {
     return false;
   }
+  if (filter.partnerFilter === 'partners_only' && !p.isPartner) return false;
+  if (filter.partnerFilter === 'non_partners' && p.isPartner) return false;
   const activeZones = getActiveZones(filter);
   if (activeZones.length > 0 && !activeZones.includes(p.zone)) return false;
   if (filter.showRecentlyAddedOnly && !p.isRecentlyAdded) return false;
@@ -358,10 +364,16 @@ export function estimateCoverageAreaKm2(pharmacies: Pharmacy[], radiusKm = 1.5):
   return coveredCells * cellAreaKm2;
 }
 
-export function computeCoverageStats(pharmacies: Pharmacy[], coverageMode: 'all' | '247_only'): CoverageStats {
-  const pharmaciesForCoverage = coverageMode === '247_only'
-    ? pharmacies.filter((p) => p.hoursStatus === 'VERIFIED_24_7' || p.hoursStatus === 'REPORTED_24_7')
-    : pharmacies;
+export function computeCoverageStats(
+  pharmacies: Pharmacy[],
+  coverageMode: 'all' | '247_only' | 'partners_only'
+): CoverageStats {
+  const pharmaciesForCoverage =
+    coverageMode === 'partners_only'
+      ? pharmacies.filter((p) => Boolean(p.isPartner))
+      : coverageMode === '247_only'
+        ? pharmacies.filter((p) => p.hoursStatus === 'VERIFIED_24_7' || p.hoursStatus === 'REPORTED_24_7')
+        : pharmacies;
 
   const coverageAreaKm2 = estimateCoverageAreaKm2(pharmaciesForCoverage);
   const coveragePercentage = Math.min(100, (coverageAreaKm2 / LAHORE_AREA_KM2) * 100);
@@ -411,7 +423,7 @@ export function calculatePolygonAreaKm2(polygon: [number, number][]): number {
 export function computeMultiZoneCoverageSummary(
   zoneIds: LahoreZone[],
   allPharmacies: Pharmacy[],
-  coverageMode: 'all' | '247_only' = 'all',
+  coverageMode: 'all' | '247_only' | 'partners_only' = 'all',
   radiusKm = 1.5
 ): ZoneCoverageSummary | null {
   if (!zoneIds || zoneIds.length === 0) return null;
@@ -439,14 +451,16 @@ export function computeMultiZoneCoverageSummary(
   }
 
   const candidatesForCoverage =
-    coverageMode === '247_only'
-      ? allPharmacies.filter(
-          (p) =>
-            p.hoursStatus === 'VERIFIED_24_7' ||
-            p.hoursStatus === 'REPORTED_24_7' ||
-            p.operatingCategory === '24_hours'
-        )
-      : allPharmacies;
+    coverageMode === 'partners_only'
+      ? allPharmacies.filter((p) => Boolean(p.isPartner))
+      : coverageMode === '247_only'
+        ? allPharmacies.filter(
+            (p) =>
+              p.hoursStatus === 'VERIFIED_24_7' ||
+              p.hoursStatus === 'REPORTED_24_7' ||
+              p.operatingCategory === '24_hours'
+          )
+        : allPharmacies;
 
   let minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
   for (const zone of selectedZones) {
@@ -518,10 +532,100 @@ export function computeMultiZoneCoverageSummary(
 export function computeZoneCoverageSummary(
   zoneId: LahoreZone,
   allPharmacies: Pharmacy[],
-  coverageMode: 'all' | '247_only' = 'all',
+  coverageMode: 'all' | '247_only' | 'partners_only' = 'all',
   radiusKm = 1.5
 ): ZoneCoverageSummary | null {
   return computeMultiZoneCoverageSummary([zoneId], allPharmacies, coverageMode, radiusKm);
+}
+
+export interface PartnerCoverageSummary {
+  totalPartners: number;
+  partnerSharePct: number;
+  coveredAreaKm2: number;
+  coveragePct: number;
+  uncoveredPct: number;
+  zonesWithPartners: number;
+  totalZones: number;
+  tierCounts: Record<OperatingCategory, number>;
+  zoneBreakdown: Array<{
+    zoneId: LahoreZone;
+    zoneName: string;
+    partnerCount: number;
+    totalCount: number;
+    partnerSharePct: number;
+  }>;
+  zeroPartnerZones: Array<{
+    zoneId: LahoreZone;
+    zoneName: string;
+    totalCount: number;
+    hours24Count: number;
+  }>;
+}
+
+/**
+ * Computes dedicated Partner Network coverage metrics, operating tier mix,
+ * and expansion gap zones (zones with zero active Partner pharmacies).
+ */
+export function computePartnerCoverageSummary(allPharmacies: Pharmacy[]): PartnerCoverageSummary {
+  const partners = allPharmacies.filter((p) => Boolean(p.isPartner));
+  const stats = computeCoverageStats(allPharmacies, 'partners_only');
+  const tierCounts = countPharmaciesByOperatingTier(partners);
+
+  const byZone = new Map<LahoreZone, { total: number; partners: number; hours24: number }>();
+  for (const z of LAHORE_ZONES) {
+    byZone.set(z.id, { total: 0, partners: 0, hours24: 0 });
+  }
+  for (const p of allPharmacies) {
+    const bucket = byZone.get(p.zone);
+    if (!bucket) continue;
+    bucket.total++;
+    if (p.isPartner) bucket.partners++;
+    if (p.hoursStatus === 'VERIFIED_24_7' || p.operatingCategory === '24_hours') {
+      bucket.hours24++;
+    }
+  }
+
+  const zoneBreakdown: PartnerCoverageSummary['zoneBreakdown'] = [];
+  const zeroPartnerZones: PartnerCoverageSummary['zeroPartnerZones'] = [];
+
+  for (const z of LAHORE_ZONES) {
+    const b = byZone.get(z.id)!;
+    if (b.partners > 0) {
+      zoneBreakdown.push({
+        zoneId: z.id,
+        zoneName: z.name,
+        partnerCount: b.partners,
+        totalCount: b.total,
+        partnerSharePct: b.total > 0 ? Math.round((b.partners / b.total) * 1000) / 10 : 0,
+      });
+    } else if (b.total > 0) {
+      zeroPartnerZones.push({
+        zoneId: z.id,
+        zoneName: z.name,
+        totalCount: b.total,
+        hours24Count: b.hours24,
+      });
+    }
+  }
+
+  zoneBreakdown.sort((a, b) => b.partnerCount - a.partnerCount || b.totalCount - a.totalCount);
+  zeroPartnerZones.sort((a, b) => b.hours24Count - a.hours24Count || b.totalCount - a.totalCount);
+
+  return {
+    totalPartners: partners.length,
+    partnerSharePct:
+      allPharmacies.length > 0
+        ? Math.round((partners.length / allPharmacies.length) * 1000) / 10
+        : 0,
+    coveredAreaKm2: stats.coverageAreaKm2,
+    coveragePct: stats.coveragePercentage,
+    uncoveredPct: Math.max(0, Math.round((100 - stats.coveragePercentage) * 10) / 10),
+    zonesWithPartners: zoneBreakdown.length,
+    totalZones: LAHORE_ZONES.filter((z) => (byZone.get(z.id)?.total ?? 0) > 0).length,
+    tierCounts,
+    zoneBreakdown,
+    zeroPartnerZones,
+  };
 }
 
 // ── ID Generation ──────────────────────────────────────────────────────────

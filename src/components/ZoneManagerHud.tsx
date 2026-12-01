@@ -1,9 +1,14 @@
 import { useMemo, useState } from 'react';
 import {
-  Map, Plus, Minus, Edit3, Trash2, Search, Radar, Maximize2, X, List, Loader2
+  Map, Plus, Minus, Edit3, Trash2, Search, Radar, Maximize2, X, List, Loader2, Award
 } from 'lucide-react';
 import { usePharmacyStore } from '../store/pharmacyStore';
-import { getEffectiveOperatingCategory, getZoneName, OPERATING_CATEGORY_CONFIG } from '../utils/geoUtils';
+import {
+  getEffectiveOperatingCategory,
+  getZoneName,
+  OPERATING_CATEGORY_CONFIG,
+  PARTNER_MARKER_COLOR,
+} from '../utils/geoUtils';
 import type { LahoreZone, MapSettings, Pharmacy, ZoneCoverageSummary } from '../types';
 
 interface ZoneManagerHudProps {
@@ -50,6 +55,7 @@ export function ZoneManagerHud({
   const {
     selectPharmacy,
     openEditPharmacy,
+    togglePharmacyPartner,
     removePharmacy,
     addToSparseFilter,
     removeFromSparseFilter,
@@ -59,7 +65,7 @@ export function ZoneManagerHud({
 
   const [manageOpen, setManageOpen] = useState(false);
   const [zoneSearch, setZoneSearch] = useState('');
-  const [scopeTab, setScopeTab] = useState<'all' | 'active' | 'hidden'>('all');
+  const [scopeTab, setScopeTab] = useState<'all' | 'active' | 'partners' | 'hidden'>('all');
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   const activeZoneSet = useMemo(() => new Set(activeZones), [activeZones]);
@@ -74,11 +80,15 @@ export function ZoneManagerHud({
       .filter((p) => activeZoneSet.has(p.zone))
       .filter((p) => {
         if (scopeTab === 'active' && !filteredIdSet.has(p.id)) return false;
+        if (scopeTab === 'partners' && !p.isPartner) return false;
         if (scopeTab === 'hidden' && filteredIdSet.has(p.id)) return false;
         if (q && !p.name.toLowerCase().includes(q) && !p.address.toLowerCase().includes(q)) return false;
         return true;
       })
       .sort((a, b) => {
+        const aP = a.isPartner ? 1 : 0;
+        const bP = b.isPartner ? 1 : 0;
+        if (bP !== aP) return bP - aP;
         const aIn = filteredIdSet.has(a.id) ? 1 : 0;
         const bIn = filteredIdSet.has(b.id) ? 1 : 0;
         if (bIn !== aIn) return bIn - aIn;
@@ -89,6 +99,10 @@ export function ZoneManagerHud({
   const zoneActiveHubsCount = useMemo(
     () => filtered.filter((p) => activeZoneSet.has(p.zone)).length,
     [filtered, activeZoneSet]
+  );
+  const zonePartnerCount = useMemo(
+    () => pharmacies.filter((p) => activeZoneSet.has(p.zone) && Boolean(p.isPartner)).length,
+    [pharmacies, activeZoneSet]
   );
 
   // Prompt banner when Zone Mode is ON but user hasn't picked a zone yet
@@ -271,11 +285,12 @@ export function ZoneManagerHud({
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-1 text-[9.5px]">
+          <div className="grid grid-cols-4 gap-1 text-[9.5px]">
             {(
               [
                 ['all', `All (${zoneSummary.totalPharmacies})`],
-                ['active', `In Filter (${zoneActiveHubsCount})`],
+                ['active', `Filter (${zoneActiveHubsCount})`],
+                ['partners', `Partners (${zonePartnerCount})`],
                 ['hidden', `Hidden (${Math.max(0, zoneSummary.totalPharmacies - zoneActiveHubsCount)})`],
               ] as const
             ).map(([k, lbl]) => (
@@ -317,23 +332,36 @@ export function ZoneManagerHud({
                       title={`View ${p.name}`}
                     >
                       <span
-                        className="w-2 h-2 rounded-full shrink-0"
-                        style={{ backgroundColor: cfg.color }}
+                        className={`w-2 h-2 rounded-full shrink-0 ${p.isPartner ? 'ring-2 ring-amber-400/70' : ''}`}
+                        style={{ backgroundColor: p.isPartner ? PARTNER_MARKER_COLOR : cfg.color }}
                       />
                       <div className="min-w-0">
                         <div className="text-[10.5px] font-semibold text-white truncate">
+                          {p.isPartner && <span className="text-amber-300 mr-1">✓</span>}
                           {p.name}
                         </div>
                         <div className="text-[9px] text-gis-muted truncate flex items-center gap-1">
                           <span>{cfg.shortLabel}</span>
-                          {isPinned && <span className="text-emerald-400 font-semibold">• Manual</span>}
-                          {isExcluded && <span className="text-rose-400 font-semibold">• Removed</span>}
+                          {p.isPartner && <span className="text-amber-300 font-bold">• Partner</span>}
+                          {isPinned && !p.isPartner && <span className="text-emerald-400 font-semibold">• Manual</span>}
+                          {isExcluded && !p.isPartner && <span className="text-rose-400 font-semibold">• Removed</span>}
                         </div>
                       </div>
                     </button>
 
                     <div className="flex items-center gap-1 shrink-0">
-                      {sparseCoverageFilter && (
+                      <button
+                        onClick={() => togglePharmacyPartner(p.id)}
+                        className={`p-1 rounded border transition-colors ${
+                          p.isPartner
+                            ? 'bg-orange-500/30 border-amber-400 text-amber-300'
+                            : 'bg-gis-panel hover:bg-orange-500/20 border-gis-border text-gis-muted hover:text-amber-300'
+                        }`}
+                        title={p.isPartner ? 'Remove Partner tag' : 'Mark as Partner Pharmacy'}
+                      >
+                        <Award size={10} />
+                      </button>
+                      {sparseCoverageFilter && !p.isPartner && (
                         <button
                           onClick={() =>
                             isShown ? removeFromSparseFilter(p.id) : addToSparseFilter(p.id)
