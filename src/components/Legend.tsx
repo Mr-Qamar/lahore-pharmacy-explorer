@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { usePharmacyStore } from '../store/pharmacyStore';
+import { OPERATING_CATEGORY_CONFIG } from '../utils/geoUtils';
 
 export function Legend() {
   const [open, setOpen] = useState(true);
@@ -23,11 +24,11 @@ export function Legend() {
         <div className="px-3 pb-3 space-y-1.5 border-t border-gis-border">
           <p className="text-[9px] text-gis-border uppercase tracking-widest pt-2 mb-2">Operating Tier</p>
           {[
-            { label: '24 Hours Open', color: '#22c55e' },
-            { label: '20h+ Daily', color: '#06b6d4' },
-            { label: '15h+ Daily', color: '#3b82f6' },
-            { label: '12h+ Daily', color: '#a855f7' },
-            { label: '< 12h Daily', color: '#eab308' },
+            { label: '24 Hours Open', color: OPERATING_CATEGORY_CONFIG['24_hours'].color },
+            { label: OPERATING_CATEGORY_CONFIG['20_hours'].shortLabel, color: OPERATING_CATEGORY_CONFIG['20_hours'].color },
+            { label: OPERATING_CATEGORY_CONFIG['15_hours'].shortLabel, color: OPERATING_CATEGORY_CONFIG['15_hours'].color },
+            { label: OPERATING_CATEGORY_CONFIG['12_hours'].shortLabel, color: OPERATING_CATEGORY_CONFIG['12_hours'].color },
+            { label: OPERATING_CATEGORY_CONFIG.under_12.shortLabel, color: OPERATING_CATEGORY_CONFIG.under_12.color },
             { label: 'Hours Unknown', color: isDarkMode ? '#ffffff' : '#6b7280', isWhite: isDarkMode },
             { label: 'Closed', color: '#ef4444' },
           ].map((item) => (

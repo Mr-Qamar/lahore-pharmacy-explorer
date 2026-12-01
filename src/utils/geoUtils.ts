@@ -34,15 +34,17 @@ export const VERIFICATION_LABELS: Record<VerificationStatus, string> = {
 
 /** Resolves marker pin color based on Operating Hours tier, status tag, and dark mode */
 export function getPharmacyMarkerColor(p: Pharmacy, isDarkMode = false): string {
-  if (p.isRecentlyAdded) return '#06b6d4'; // Glowing Cyan for newly discovered pharmacies
+  if (p.isRecentlyAdded) return '#14b8a6'; // Distinct glowing Teal-Mint for newly discovered pharmacies
   if (p.hoursStatus === 'CLOSED') return '#ef4444';
-  if (p.hoursStatus === 'VERIFIED_24_7' || p.operatingCategory === '24_hours') return '#22c55e'; // Emerald Green (24h)
+  if (p.hoursStatus === 'VERIFIED_24_7' || p.operatingCategory === '24_hours') {
+    return OPERATING_CATEGORY_CONFIG['24_hours'].color;
+  }
   if (p.hoursStatus === 'REPORTED_24_7') return '#f97316'; // Orange
-  if (p.operatingCategory === '20_hours') return '#06b6d4'; // Cyan/Teal (20h+)
-  if (p.operatingCategory === '15_hours') return '#3b82f6'; // Blue (15h+)
-  if (p.operatingCategory === '12_hours') return '#a855f7'; // Purple (12h+)
-  if (p.operatingCategory === 'under_12') return '#eab308'; // Amber (<12h)
-  if (p.hoursStatus === 'REGULAR_HOURS') return '#eab308';
+  if (p.operatingCategory === '20_hours') return OPERATING_CATEGORY_CONFIG['20_hours'].color;
+  if (p.operatingCategory === '15_hours') return OPERATING_CATEGORY_CONFIG['15_hours'].color;
+  if (p.operatingCategory === '12_hours') return OPERATING_CATEGORY_CONFIG['12_hours'].color;
+  if (p.operatingCategory === 'under_12') return OPERATING_CATEGORY_CONFIG.under_12.color;
+  if (p.hoursStatus === 'REGULAR_HOURS') return OPERATING_CATEGORY_CONFIG.under_12.color;
   if (isDarkMode) return '#ffffff'; // Crisp white in dark mode for Hours Unknown
   return MARKER_COLORS[p.hoursStatus] || '#6b7280';
 }
@@ -708,10 +710,10 @@ export const OPERATING_CATEGORY_CONFIG: Record<
     label: '20+ Hours (20–23.9 hrs/day)',
     shortLabel: '20h+ Daily',
     badge: '20h+ Daily',
-    color: '#06b6d4', // Cyan
-    bgClass: 'bg-cyan-500/15',
-    textClass: 'text-cyan-400',
-    borderClass: 'border-cyan-500/40',
+    color: '#22d3ee', // Luminous Aqua Cyan
+    bgClass: 'bg-cyan-400/15',
+    textClass: 'text-cyan-300',
+    borderClass: 'border-cyan-400/50',
     description: 'Open 20–23.9 hrs/day (e.g. 6:00 AM – 2:00 AM)',
     minHours: 20,
     sortOrder: 2,
@@ -720,10 +722,10 @@ export const OPERATING_CATEGORY_CONFIG: Record<
     label: '15+ Hours (15–19.9 hrs/day)',
     shortLabel: '15h+ Daily',
     badge: '15h+ Daily',
-    color: '#3b82f6', // Blue
-    bgClass: 'bg-blue-500/15',
-    textClass: 'text-blue-400',
-    borderClass: 'border-blue-500/40',
+    color: '#6366f1', // Royal Indigo-Blue
+    bgClass: 'bg-indigo-500/20',
+    textClass: 'text-indigo-300',
+    borderClass: 'border-indigo-400/50',
     description: 'Open 15–19.9 hrs/day (e.g. 7:00 AM – 2:00 AM)',
     minHours: 15,
     sortOrder: 3,
@@ -732,10 +734,10 @@ export const OPERATING_CATEGORY_CONFIG: Record<
     label: '12+ Hours (12–14.9 hrs/day)',
     shortLabel: '12h+ Daily',
     badge: '12h+ Daily',
-    color: '#a855f7', // Purple
-    bgClass: 'bg-purple-500/15',
-    textClass: 'text-purple-400',
-    borderClass: 'border-purple-500/40',
+    color: '#d946ef', // Orchid / Fuchsia Purple
+    bgClass: 'bg-fuchsia-500/15',
+    textClass: 'text-fuchsia-300',
+    borderClass: 'border-fuchsia-400/45',
     description: 'Open 12–14.9 hrs/day (e.g. 9:00 AM – 11:00 PM)',
     minHours: 12,
     sortOrder: 4,

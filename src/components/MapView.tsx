@@ -915,8 +915,12 @@ export function MapView() {
         : isSearchActive
         ? '#f59e0b'
         : getPharmacyMarkerColor(p, isDarkMode);
-      const isWhitePin = pinColor === '#ffffff' || pinColor.toLowerCase() === '#fff';
-      const glyphColor = isWhitePin ? '#0f172a' : '#ffffff';
+      const normalizedPin = pinColor.toLowerCase();
+      const useDarkGlyph =
+        normalizedPin === '#ffffff' ||
+        normalizedPin === '#fff' ||
+        normalizedPin === '#22d3ee';
+      const glyphColor = useDarkGlyph ? '#0f172a' : '#ffffff';
 
       if (annotsMap.has(p.id)) {
         const annot = annotsMap.get(p.id)!;
