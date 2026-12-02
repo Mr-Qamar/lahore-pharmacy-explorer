@@ -1,7 +1,7 @@
 // Header component — stats bar at the top of the dashboard
 
 import { useMemo } from 'react';
-import { Activity, Clock, HelpCircle, CheckCircle, Map, Zap, LogOut, Award } from 'lucide-react';
+import { Activity, Clock, HelpCircle, CheckCircle, Map, Zap, LogOut, Award, Menu } from 'lucide-react';
 import { usePharmacyStore } from '../store/pharmacyStore';
 import { useScraperStore } from '../store/scraperStore';
 import { computeCoverageStats } from '../utils/geoUtils';
@@ -18,6 +18,8 @@ export function Header({ onSignOut }: { onSignOut?: () => void }) {
   const setActiveView = usePharmacyStore((s) => s.setActiveView);
   const filter = usePharmacyStore((s) => s.filter);
   const setFilter = usePharmacyStore((s) => s.setFilter);
+  const mobileDrawerOpen = usePharmacyStore((s) => s.mobileDrawerOpen);
+  const toggleMobileDrawer = usePharmacyStore((s) => s.toggleMobileDrawer);
 
   const scraperStatus = useScraperStore((s) => s.status);
   const scraperStats = useScraperStore((s) => s.stats);
@@ -33,8 +35,19 @@ export function Header({ onSignOut }: { onSignOut?: () => void }) {
 
   return (
     <header className="bg-gis-panel border-b border-gis-border px-2.5 md:px-4 py-1.5 md:py-2 flex items-center justify-between gap-2 flex-shrink-0 z-20 safe-pt">
-      {/* Title */}
+      {/* Hamburger Menu (Mobile Drawer Trigger) + Brand Title */}
       <div className="flex items-center gap-2 md:gap-3 min-w-0">
+        <button
+          type="button"
+          onClick={toggleMobileDrawer}
+          className="md:hidden w-8 h-8 rounded-lg bg-gis-bg border border-gis-border hover:border-gis-accent flex items-center justify-center text-gis-text hover:text-white active:scale-95 transition-all shrink-0"
+          aria-label={mobileDrawerOpen ? 'Close filters drawer' : 'Open filters and menu drawer'}
+          aria-expanded={mobileDrawerOpen}
+          aria-controls="mobile-nav-drawer"
+          title="Filters & Pharmacy List"
+        >
+          <Menu size={17} />
+        </button>
         <div className="w-7 h-7 rounded bg-gis-accent flex items-center justify-center flex-shrink-0">
           <Map size={15} className="text-white" />
         </div>

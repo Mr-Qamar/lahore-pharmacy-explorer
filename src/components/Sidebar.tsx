@@ -1,9 +1,9 @@
 // Left sidebar: filters, pharmacy list, settings
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Search, Filter, List, BarChart2, Upload, ChevronDown, ChevronUp,
-  RefreshCw, Layers, Eye, EyeOff, Sliders, Target, Shuffle, CheckCheck, Zap, MapPin
+  RefreshCw, Layers, Eye, EyeOff, Sliders, Target, Shuffle, CheckCheck, Zap, MapPin, X
 } from 'lucide-react';
 import { usePharmacyStore } from '../store/pharmacyStore';
 import { isLocalDesktopRuntime } from '../lib/supabaseClient';
@@ -39,8 +39,7 @@ export function Sidebar() {
   const {
     pharmacies,
     sidebarTab, setSidebarTab,
-    mobileSheetDetent, setMobileSheetDetent,
-    selectedPharmacyId,
+    mobileDrawerOpen, setMobileDrawerOpen,
     filter, setFilter, resetFilter,
     mapSettings, setMapSettings,
     mapkitStatus, isSearching,
@@ -60,7 +59,8 @@ export function Sidebar() {
   } = usePharmacyStore();
   const { runCityWideSearch, runZoneSearch } = usePharmacySearch();
   const [mapControlsOpen, setMapControlsOpen] = useState(true);
-  const dragStartYRef = useRef<number | null>(null);
+  const [drawerDragOffsetX, setDrawerDragOffsetX] = useState(0);
+  const dragStartXRef = useRef<number | null>(null);
 
   const activeZones = useMemo(
     () => getActiveZones(filter),
@@ -173,151 +173,106 @@ export function Sidebar() {
     [pharmacies]
   );
 
-  const cycleDetent = () => {
-    setMobileSheetDetent(
-      mobileSheetDetent === 'peek'
-        ? 'half'
-        : mobileSheetDetent === 'half'
-          ? 'full'
-          : 'peek'
-    );
+  // Close mobile drawer on Escape key
+  useEffect(() => {
+    if (!mobileDrawerOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileDrawerOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileDrawerOpen, setMobileDrawerOpen]);
+
+  const handleDrawerTouchStart = (e: React.TouchEvent) => {
+    dragStartXRef.current = e.touches[0]?.clientX ?? null;
+    setDrawerDragOffsetX(0);
   };
 
-  const handleGrabberTouchStart = (e: React.TouchEvent) => {
-    dragStartYRef.current = e.touches[0]?.clientY ?? null;
-  };
-
-  const handleGrabberTouchEnd = (e: React.TouchEvent) => {
-    const startY = dragStartYRef.current;
-    dragStartYRef.current = null;
-    if (startY == null) return;
-    const endY = e.changedTouches[0]?.clientY;
-    if (endY == null) return;
-    const dy = endY - startY;
-    if (dy < -28) {
-      // Swiped up -> expand sheet
-      setMobileSheetDetent(mobileSheetDetent === 'peek' ? 'half' : 'full');
-    } else if (dy > 28) {
-      // Swiped down -> collapse sheet
-      setMobileSheetDetent(mobileSheetDetent === 'full' ? 'half' : 'peek');
+  const handleDrawerTouchMove = (e: React.TouchEvent) => {
+    const startX = dragStartXRef.current;
+    if (startX == null) return;
+    const curX = e.touches[0]?.clientX;
+    if (curX == null) return;
+    const dx = curX - startX;
+    // Allow dragging leftward to close drawer cleanly
+    if (dx < 0) {
+      setDrawerDragOffsetX(Math.max(dx, -320));
     }
   };
 
-  const mobileHeightClass =
-    mobileSheetDetent === 'full'
-      ? 'h-[84dvh] md:h-auto'
-      : mobileSheetDetent === 'half'
-        ? 'h-[55dvh] md:h-auto'
-        : 'h-auto md:h-auto';
+  const handleDrawerTouchEnd = () => {
+    const startX = dragStartXRef.current;
+    dragStartXRef.current = null;
+    if (startX != null && drawerDragOffsetX < -55) {
+      setMobileDrawerOpen(false);
+    }
+    setDrawerDragOffsetX(0);
+  };
 
   return (
     <>
-      {/* Dimmed tap-to-dismiss backdrop when mobile bottom sheet is fully expanded */}
-      {mobileSheetDetent === 'full' && !selectedPharmacyId && (
+      {/* Interactive tap-outside backdrop: clicking anywhere outside collapses drawer back to Map */}
+      {mobileDrawerOpen && (
         <div
-          className="fixed inset-0 bg-black/50 backdrop-blur-[1px] z-[1035] md:hidden"
-          onClick={() => setMobileSheetDetent('peek')}
+          className="fixed inset-0 bg-black/60 backdrop-blur-[2px] z-[1075] md:hidden animate-fadeIn"
+          onClick={() => setMobileDrawerOpen(false)}
           aria-hidden="true"
         />
       )}
 
       <aside
+        id="mobile-nav-drawer"
+        aria-label="Filters and Explorer Drawer"
+        onTouchStart={handleDrawerTouchStart}
+        onTouchMove={handleDrawerTouchMove}
+        onTouchEnd={handleDrawerTouchEnd}
+        style={
+          mobileDrawerOpen && drawerDragOffsetX < 0
+            ? { transform: `translateX(${drawerDragOffsetX}px)` }
+            : undefined
+        }
         className={`${
-          selectedPharmacyId ? 'hidden md:flex' : 'flex'
-        } fixed inset-x-0 bottom-0 z-[1040] md:static md:z-auto w-full md:w-72 flex-shrink-0 bg-gis-panel/95 md:bg-gis-panel backdrop-blur-xl md:backdrop-blur-none border-t md:border-t-0 md:border-r border-gis-border rounded-t-3xl md:rounded-none shadow-[0_-10px_36px_rgba(0,0,0,0.65)] md:shadow-none flex-col overflow-hidden transition-[height] duration-300 ease-out safe-pb md:pb-0 ${mobileHeightClass}`}
+          mobileDrawerOpen
+            ? 'translate-x-0 pointer-events-auto'
+            : '-translate-x-full pointer-events-none md:translate-x-0 md:pointer-events-auto'
+        } fixed inset-y-0 left-0 z-[1080] md:static md:z-auto w-[84dvw] max-w-[325px] md:w-72 flex-shrink-0 bg-gis-panel border-r border-gis-border shadow-[12px_0_40px_rgba(0,0,0,0.75)] md:shadow-none flex flex-col overflow-hidden ${
+          drawerDragOffsetX < 0 ? '' : 'transition-transform duration-300 ease-out'
+        } safe-pb md:pb-0`}
       >
-        {/* Mobile Apple Maps Sheet Grabber + Search Row */}
-        <div
-          className="md:hidden flex-shrink-0 px-3 pt-1.5 pb-1.5 border-b border-gis-border/70 select-none"
-          onTouchStart={handleGrabberTouchStart}
-          onTouchEnd={handleGrabberTouchEnd}
-        >
-          <div className="flex items-center justify-between mb-1">
-            <div className="text-[10px] font-mono text-gis-muted">
-              <span className="text-emerald-400 font-bold">{filteredPharmacies.length}</span> hubs
-              {partnerCount > 0 && (
-                <span className="text-amber-300 font-bold ml-1.5">• ✓{partnerCount}P</span>
-              )}
-            </div>
-            <button
-              type="button"
-              onClick={cycleDetent}
-              className="py-0.5 px-4 flex items-center justify-center touch-none"
-              aria-label={mobileSheetDetent === 'peek' ? 'Expand Explorer Sheet' : 'Collapse Explorer Sheet'}
-            >
-              <span className="w-9 h-1 rounded-full bg-slate-500/80 block" />
-            </button>
-            <div className="w-14 flex justify-end">
-              {mobileSheetDetent !== 'peek' && (
-                <button
-                  type="button"
-                  onClick={() => setMobileSheetDetent('peek')}
-                  className="text-[10px] font-semibold text-gis-accent px-1.5 py-0.5 rounded bg-gis-accent/10 border border-gis-accent/30"
-                >
-                  Map ▾
-                </button>
-              )}
-            </div>
+        {/* Mobile Slide-Out Drawer Top Header */}
+        <div className="md:hidden flex items-center justify-between px-3.5 py-2.5 border-b border-gis-border bg-gis-bg/70 flex-shrink-0 safe-pt">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="text-xs font-bold text-white truncate">Filters &amp; Explorer</span>
+            <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-mono font-bold text-emerald-300">
+              {filteredPharmacies.length}
+            </span>
+            {partnerCount > 0 && (
+              <span className="px-1.5 py-0.5 rounded bg-orange-500/20 border border-amber-400/50 text-[10px] font-mono font-bold text-amber-300">
+                ✓{partnerCount}P
+              </span>
+            )}
           </div>
-
-          <div className="relative flex items-center gap-1.5">
-            <div className="relative flex-1">
-              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gis-muted pointer-events-none" />
-              <input
-                type="search"
-                className="w-full bg-gis-bg/90 border border-gis-border rounded-xl pl-8 pr-7 py-1.5 text-xs text-gis-text placeholder:text-gis-muted focus:border-gis-accent outline-none"
-                placeholder="Search pharmacies, chains, or areas…"
-                value={filter.searchQuery}
-                onFocus={() => {
-                  setSidebarTab('filters');
-                  if (mobileSheetDetent === 'peek') setMobileSheetDetent('half');
-                }}
-                onChange={(e) => {
-                  setFilter({ searchQuery: e.target.value });
-                  if (e.target.value.trim() && mobileSheetDetent === 'peek') {
-                    setSidebarTab('filters');
-                    setMobileSheetDetent('half');
-                  }
-                }}
-              />
-              {filter.searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setFilter({ searchQuery: '' })}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-gis-muted hover:text-white text-xs p-1"
-                  aria-label="Clear search"
-                >
-                  ✕
-                </button>
-              )}
-            </div>
-          </div>
+          <button
+            type="button"
+            onClick={() => setMobileDrawerOpen(false)}
+            className="w-8 h-8 rounded-full bg-gis-panel border border-gis-border hover:border-gis-accent flex items-center justify-center text-gis-muted hover:text-white transition-colors"
+            aria-label="Close drawer"
+          >
+            <X size={15} />
+          </button>
         </div>
 
         {/* Navigation Tab Bar */}
-        <div className="flex border-b border-gis-border flex-shrink-0 order-last md:order-none border-t md:border-t-0 bg-gis-panel">
+        <div className="flex border-b border-gis-border flex-shrink-0 bg-gis-panel">
           {tabs.map((tab) => {
             const isActive = sidebarTab === tab.id;
             return (
               <button
                 key={tab.id}
-                onClick={() => {
-                  if (window.innerWidth < 768) {
-                    if (mobileSheetDetent === 'peek') {
-                      setSidebarTab(tab.id);
-                      setMobileSheetDetent('half');
-                    } else if (isActive) {
-                      setMobileSheetDetent('peek');
-                    } else {
-                      setSidebarTab(tab.id);
-                    }
-                  } else {
-                    setSidebarTab(tab.id);
-                  }
-                }}
-                className={`flex-1 flex flex-col items-center gap-0.5 py-2 md:py-2 min-h-[44px] md:min-h-0 justify-center text-[10px] transition-colors ${
+                onClick={() => setSidebarTab(tab.id)}
+                className={`flex-1 flex flex-col items-center gap-0.5 py-2 min-h-[44px] md:min-h-0 justify-center text-[10px] transition-colors ${
                   isActive
-                    ? 'text-gis-accent md:border-b-2 border-t-2 md:border-t-0 border-gis-accent bg-gis-accent/10 md:bg-gis-accent/5 font-semibold'
+                    ? 'text-gis-accent border-b-2 border-gis-accent bg-gis-accent/10 md:bg-gis-accent/5 font-semibold'
                     : 'text-gis-muted hover:text-gis-text'
                 }`}
               >
@@ -330,12 +285,8 @@ export function Sidebar() {
           })}
         </div>
 
-        {/* Tab content (hidden while in peek mode on mobile so map stays wide open) */}
-        <div
-          className={`flex-1 overflow-y-auto mobile-sheet-scroll ${
-            mobileSheetDetent === 'peek' ? 'hidden md:block' : 'block'
-          }`}
-        >
+        {/* Scrollable Tab Content */}
+        <div className="flex-1 overflow-y-auto mobile-sheet-scroll">
         {sidebarTab === 'filters' && (
           <div className="p-3 space-y-4">
             {/* Newly Discovered Pharmacies Action Card */}
@@ -377,7 +328,7 @@ export function Sidebar() {
 
             {/* Search */}
             <div className="space-y-2">
-              <div className="relative hidden md:block">
+              <div className="relative">
                 <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gis-muted" />
                 <input
                   className="w-full bg-gis-bg border border-gis-border rounded pl-8 pr-7 py-1.5 text-xs text-gis-text placeholder:text-gis-muted focus:border-gis-accent outline-none"

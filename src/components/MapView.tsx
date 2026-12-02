@@ -553,7 +553,7 @@ export function MapView() {
           }
           selectPharmacy(null);
           if (window.innerWidth < 768) {
-            usePharmacyStore.getState().setMobileSheetDetent('peek');
+            usePharmacyStore.getState().setMobileDrawerOpen(false);
           }
         });
 
@@ -1713,6 +1713,17 @@ export function MapView() {
                     ))}
                   </div>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileToolsOpen(false);
+                    usePharmacyStore.getState().setMobileDrawerOpen(true);
+                  }}
+                  className="w-full py-2 px-2.5 rounded-xl bg-gis-accent/15 hover:bg-gis-accent/25 border border-gis-accent/40 text-gis-accent font-semibold text-xs flex items-center justify-center gap-1.5"
+                >
+                  <span>Open Filters, List &amp; Analytics Drawer</span>
+                </button>
               </div>
             )}
           </div>
@@ -1959,7 +1970,7 @@ export function MapView() {
 
       {/* ── Distance Measurement HUD ── */}
       {isMeasuring && (
-        <div className="fixed md:absolute bottom-[134px] md:bottom-6 left-1/2 -translate-x-1/2 z-[1050] md:z-[1000] bg-gis-panel/95 backdrop-blur-md border border-cyan-500/50 rounded-xl p-3.5 shadow-2xl text-gis-text w-[calc(100vw-24px)] md:w-auto md:min-w-[330px] max-w-[440px]">
+        <div className="fixed md:absolute bottom-5 md:bottom-6 left-1/2 -translate-x-1/2 z-[1050] md:z-[1000] bg-gis-panel/95 backdrop-blur-md border border-cyan-500/50 rounded-xl p-3.5 shadow-2xl text-gis-text w-[calc(100vw-24px)] md:w-auto md:min-w-[330px] max-w-[440px]">
           <div className="flex items-center justify-between pb-2 mb-2 border-b border-gis-border/60">
             <div className="flex items-center gap-2 text-cyan-400 font-bold text-xs">
               <Ruler size={14} />

@@ -55,7 +55,7 @@ interface PharmacyStore {
   // ── UI ───────────────────────────────────────────────────────
   activeView: 'map' | 'scraper';
   sidebarTab: 'filters' | 'list' | 'analysis' | 'import';
-  mobileSheetDetent: 'peek' | 'half' | 'full';
+  mobileDrawerOpen: boolean;
   showPharmacyDetail: boolean;
   coverageMode: 'all' | '247_only' | 'partners_only';
 
@@ -107,8 +107,8 @@ interface PharmacyStore {
   // ── Actions: UI ──────────────────────────────────────────────
   setActiveView: (view: 'map' | 'scraper') => void;
   setSidebarTab: (tab: PharmacyStore['sidebarTab']) => void;
-  setMobileSheetDetent: (detent: 'peek' | 'half' | 'full') => void;
-  openMobileSheet: (tab?: PharmacyStore['sidebarTab'], detent?: 'half' | 'full') => void;
+  setMobileDrawerOpen: (open: boolean) => void;
+  toggleMobileDrawer: () => void;
   setShowPharmacyDetail: (val: boolean) => void;
   setCoverageMode: (mode: 'all' | '247_only' | 'partners_only') => void;
 
@@ -195,7 +195,7 @@ export const usePharmacyStore = create<PharmacyStore>()(
       supabaseSyncStatus: 'idle',
       activeView: 'map',
       sidebarTab: 'filters',
-      mobileSheetDetent: 'peek',
+      mobileDrawerOpen: false,
       showPharmacyDetail: false,
       coverageMode: 'all',
 
@@ -452,14 +452,14 @@ export const usePharmacyStore = create<PharmacyStore>()(
             return {
               selectedPharmacyId: id,
               showPharmacyDetail: true,
-              mobileSheetDetent: 'peek',
+              mobileDrawerOpen: false,
               mapSettings: { ...state.mapSettings, selectedPharmacyIds: nextIds },
             };
           }
           return {
             selectedPharmacyId: id,
             showPharmacyDetail: id !== null,
-            mobileSheetDetent: id !== null ? 'peek' : state.mobileSheetDetent,
+            mobileDrawerOpen: id !== null ? false : state.mobileDrawerOpen,
           };
         }),
 
@@ -671,14 +671,8 @@ export const usePharmacyStore = create<PharmacyStore>()(
       },
 
       setSidebarTab: (tab) => set({ sidebarTab: tab }),
-      setMobileSheetDetent: (detent) => set({ mobileSheetDetent: detent }),
-      openMobileSheet: (tab, detent = 'half') =>
-        set((state) => ({
-          sidebarTab: tab ?? state.sidebarTab,
-          mobileSheetDetent: detent,
-          selectedPharmacyId: null,
-          showPharmacyDetail: false,
-        })),
+      setMobileDrawerOpen: (open) => set({ mobileDrawerOpen: open }),
+      toggleMobileDrawer: () => set((state) => ({ mobileDrawerOpen: !state.mobileDrawerOpen })),
       setActiveView: (view) => set({ activeView: view }),
       setShowPharmacyDetail: (val) => set({ showPharmacyDetail: val }),
       setCoverageMode: (mode) => set({ coverageMode: mode }),
