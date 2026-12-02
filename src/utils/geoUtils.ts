@@ -772,6 +772,71 @@ export function getOpenInAppleMapsUrl(
   return `https://maps.apple.com/?q=${encoded}&ll=${lat},${lng}&z=17`;
 }
 
+export function getMobileOs(): 'ios' | 'android' | 'desktop' {
+  if (typeof navigator === 'undefined') return 'desktop';
+  const ua = navigator.userAgent || '';
+  if (/android/i.test(ua)) return 'android';
+  if (
+    /iPad|iPhone|iPod/i.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  ) {
+    return 'ios';
+  }
+  return 'desktop';
+}
+
+/**
+ * Returns native-app-first Directions & Place URLs:
+ * - iOS phones/iPads: `maps://` URL scheme opens the native Apple Maps app directly.
+ * - Android phones/tablets: `https://www.google.com/maps/dir/` & `geo:` URIs launch native Google Maps app.
+ * - Desktop: uses official `https://maps.apple.com/...` web URLs.
+ */
+export function getNativeMapLinks(
+  lat: number,
+  lng: number,
+  name: string,
+  appleMapPlaceId?: string,
+  address?: string,
+  appleMapUrl?: string
+): {
+  platform: 'ios' | 'android' | 'desktop';
+  openNativeApp: boolean;
+  directionsUrl: string;
+  placeUrl: string;
+  openPlaceLabel: string;
+} {
+  const platform = getMobileOs();
+  const encodedName = encodeURIComponent(name);
+
+  if (platform === 'ios') {
+    return {
+      platform,
+      openNativeApp: true,
+      directionsUrl: `maps://?daddr=${lat},${lng}&dirflg=d&q=${encodedName}`,
+      placeUrl: `maps://?q=${encodedName}&ll=${lat},${lng}`,
+      openPlaceLabel: 'Open in Apple Maps App',
+    };
+  }
+
+  if (platform === 'android') {
+    return {
+      platform,
+      openNativeApp: true,
+      directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`,
+      placeUrl: `geo:${lat},${lng}?q=${lat},${lng}(${encodedName})`,
+      openPlaceLabel: 'Open in Google Maps App',
+    };
+  }
+
+  return {
+    platform,
+    openNativeApp: false,
+    directionsUrl: `https://maps.apple.com/?daddr=${lat},${lng}&dirflg=d`,
+    placeUrl: getOpenInAppleMapsUrl(lat, lng, name, appleMapPlaceId, address, appleMapUrl),
+    openPlaceLabel: 'Open in Official Apple Maps',
+  };
+}
+
 // ── Operating Hours Categories & Real-Time Open/Closed Engine ──────────────
 
 export const OPERATING_CATEGORIES: OperatingCategory[] = [

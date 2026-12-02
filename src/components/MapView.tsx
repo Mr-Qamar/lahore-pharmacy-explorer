@@ -1464,7 +1464,7 @@ export function MapView() {
         </div>
 
         {/* ── Mobile Native maps.apple.com Top Overlay (hidden on md+) ── */}
-        <div className="order-1 flex md:hidden items-start justify-between gap-2 w-full pointer-events-none safe-pt">
+        <div className="order-1 flex md:hidden items-start justify-between gap-2 w-full pointer-events-none pt-1">
           {/* Top-Left: Clean empty map by default; shows slim dismissible chip only when active zone/partner/new filter is applied */}
           <div className="flex flex-wrap items-center gap-1.5 max-w-[calc(100%-52px)] pointer-events-auto">
             {activeZones.length > 0 && (

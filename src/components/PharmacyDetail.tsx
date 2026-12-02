@@ -18,6 +18,7 @@ import {
   VERIFICATION_LABELS,
   getZoneName,
   getOpenInAppleMapsUrl,
+  getNativeMapLinks,
   getPharmacyOperatingInfo,
   OPERATING_CATEGORY_CONFIG,
   parseOperatingHours,
@@ -231,7 +232,14 @@ export function PharmacyDetail() {
     pharmacy.appleMapUrl
   );
 
-  const appleMapsDirectionsUrl = `https://maps.apple.com/?daddr=${pharmacy.lat},${pharmacy.lng}&dirflg=d`;
+  const nativeMapLinks = getNativeMapLinks(
+    pharmacy.lat,
+    pharmacy.lng,
+    pharmacy.name,
+    pharmacy.appleMapPlaceId,
+    pharmacy.address,
+    pharmacy.appleMapUrl
+  );
 
   // Operating status calculation
   const opInfo = getPharmacyOperatingInfo(pharmacy);
@@ -721,13 +729,13 @@ export function PharmacyDetail() {
 
           {/* 3 Apple Maps Primary Action Buttons: Directions, Call, More */}
           <div className="flex items-center gap-2.5">
-            {/* Directions Button (Apple Blue) */}
+            {/* Directions Button (opens native iOS Apple Maps / Android Google Maps on mobile, Apple Maps web on desktop) */}
             <a
-              href={appleMapsDirectionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={nativeMapLinks.directionsUrl}
+              target={nativeMapLinks.openNativeApp ? undefined : '_blank'}
+              rel={nativeMapLinks.openNativeApp ? undefined : 'noopener noreferrer'}
               className="flex-1 bg-[#147efb] hover:bg-[#006ee6] active:scale-95 text-white font-semibold text-sm py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-blue-900/30 transition-all text-center"
-              title="Get directions in Apple Maps"
+              title={nativeMapLinks.platform === 'android' ? 'Get directions in Google Maps' : 'Get directions in Apple Maps'}
             >
               <Navigation size={16} className="fill-white" />
               <span>Directions</span>
@@ -1135,11 +1143,11 @@ export function PharmacyDetail() {
 
                 {/* Circular Blue Navigation Icon */}
                 <a
-                  href={appleMapsDirectionsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={nativeMapLinks.directionsUrl}
+                  target={nativeMapLinks.openNativeApp ? undefined : '_blank'}
+                  rel={nativeMapLinks.openNativeApp ? undefined : 'noopener noreferrer'}
                   className="w-10 h-10 rounded-full bg-[#147efb] hover:bg-[#006ee6] active:scale-95 text-white flex items-center justify-center shadow-md flex-shrink-0 transition-transform"
-                  title="Navigate to this address in Apple Maps"
+                  title={nativeMapLinks.platform === 'android' ? 'Navigate in Google Maps app' : 'Navigate in Apple Maps app'}
                 >
                   <Navigation size={18} className="fill-white" />
                 </a>
@@ -1300,13 +1308,13 @@ export function PharmacyDetail() {
           ) : (
             <div className="pt-2 border-t border-[#232d42] flex items-center justify-between text-xs">
               <a
-                href={appleMapsPlaceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={nativeMapLinks.placeUrl}
+                target={nativeMapLinks.openNativeApp ? undefined : '_blank'}
+                rel={nativeMapLinks.openNativeApp ? undefined : 'noopener noreferrer'}
                 className="text-slate-400 hover:text-[#147efb] flex items-center gap-1 transition-colors text-[11px]"
               >
                 <ExternalLink size={12} />
-                <span>Open in Official Apple Maps</span>
+                <span>{nativeMapLinks.openPlaceLabel}</span>
               </a>
 
               {showDeleteConfirm ? (

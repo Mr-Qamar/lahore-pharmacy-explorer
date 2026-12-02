@@ -18,6 +18,9 @@ export function Header({ onSignOut }: { onSignOut?: () => void }) {
   const setActiveView = usePharmacyStore((s) => s.setActiveView);
   const filter = usePharmacyStore((s) => s.filter);
   const setFilter = usePharmacyStore((s) => s.setFilter);
+  const getFilteredPharmacies = usePharmacyStore((s) => s.getFilteredPharmacies);
+  const sparsePinnedIds = usePharmacyStore((s) => s.sparsePinnedIds);
+  const sparseExcludedIds = usePharmacyStore((s) => s.sparseExcludedIds);
   const mobileDrawerOpen = usePharmacyStore((s) => s.mobileDrawerOpen);
   const toggleMobileDrawer = usePharmacyStore((s) => s.toggleMobileDrawer);
 
@@ -32,9 +35,148 @@ export function Header({ onSignOut }: { onSignOut?: () => void }) {
     () => pharmacies.filter((p) => Boolean(p.isPartner)).length,
     [pharmacies]
   );
+  const filteredCount = useMemo(
+    () => getFilteredPharmacies().length,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [pharmacies, filter, sparsePinnedIds, sparseExcludedIds]
+  );
 
   return (
-    <header className="hidden md:flex bg-gis-panel border-b border-gis-border px-4 py-2 items-center justify-between gap-2 flex-shrink-0 z-20">
+    <>
+      {/* ── Miniature Mobile App Bar (mirrors laptop KPI bar; desktop header stays hidden below md) ── */}
+      <div
+        className="md:hidden w-full bg-[#121620]/95 backdrop-blur-xl border-b border-gis-border px-1.5 pb-1 safe-pt flex items-center justify-between gap-1 flex-shrink-0 z-30"
+        aria-label="Mobile coverage statistics bar"
+      >
+        <div className="flex items-center gap-[3px] overflow-x-auto scrollbar-hide min-w-0 flex-1">
+          {/* Selected / Shown vs Total Places */}
+          <div
+            className="flex items-center gap-0.5 bg-gis-bg/90 border border-gis-border rounded px-1 py-0.5 flex-shrink-0"
+            title={`${filteredCount} places shown/selected out of ${stats.totalPharmacies} total pharmacies`}
+          >
+            <Activity size={9} className="text-gis-accent flex-shrink-0" />
+            <div className="text-left leading-none">
+              <div className="text-[10px] font-mono font-bold text-gis-accent leading-none">
+                {filteredCount}
+                <span className="text-[8.5px] text-gis-muted font-normal">/{stats.totalPharmacies}</span>
+              </div>
+              <div className="text-[7.5px] text-gis-muted leading-none mt-0.5">Shown/Tot</div>
+            </div>
+          </div>
+
+          {/* 24/7 Hours */}
+          <div
+            className="flex items-center gap-0.5 bg-gis-bg/90 border border-gis-border rounded px-1 py-0.5 flex-shrink-0"
+            title={`${stats.verified247 + stats.reported247} 24/7 pharmacies (${stats.verified247} verified)`}
+          >
+            <Clock size={9} className="text-gis-green flex-shrink-0" />
+            <div className="text-left leading-none">
+              <div className="text-[10px] font-mono font-bold text-gis-green leading-none">
+                {stats.verified247 + stats.reported247}
+              </div>
+              <div className="text-[7.5px] text-gis-muted leading-none mt-0.5">24/7</div>
+            </div>
+          </div>
+
+          {/* Unknown Hours */}
+          <div
+            className="flex items-center gap-0.5 bg-gis-bg/90 border border-gis-border rounded px-1 py-0.5 flex-shrink-0"
+            title={`${stats.unknownHours} pharmacies with unknown operating hours`}
+          >
+            <HelpCircle size={9} className="text-gis-gray flex-shrink-0" />
+            <div className="text-left leading-none">
+              <div className="text-[10px] font-mono font-bold text-gis-gray leading-none">
+                {stats.unknownHours}
+              </div>
+              <div className="text-[7.5px] text-gis-muted leading-none mt-0.5">Unk</div>
+            </div>
+          </div>
+
+          {/* Verified */}
+          <div
+            className="flex items-center gap-0.5 bg-gis-bg/90 border border-gis-border rounded px-1 py-0.5 flex-shrink-0"
+            title={`${stats.verified} verified pharmacies`}
+          >
+            <CheckCircle size={9} className="text-green-400 flex-shrink-0" />
+            <div className="text-left leading-none">
+              <div className="text-[10px] font-mono font-bold text-green-400 leading-none">
+                {stats.verified}
+              </div>
+              <div className="text-[7.5px] text-gis-muted leading-none mt-0.5">Verified</div>
+            </div>
+          </div>
+
+          {/* Clickable Partners Toggle */}
+          <button
+            type="button"
+            onClick={() =>
+              setFilter({
+                partnerFilter: filter.partnerFilter === 'partners_only' ? 'all' : 'partners_only',
+              })
+            }
+            className={`flex items-center gap-0.5 rounded px-1 py-0.5 border flex-shrink-0 transition-colors cursor-pointer ${
+              filter.partnerFilter === 'partners_only'
+                ? 'bg-orange-500/25 border-amber-400 text-amber-300'
+                : 'bg-gis-bg/90 border-gis-border text-amber-400'
+            }`}
+            title="Tap to filter Partner pharmacies only"
+          >
+            <Award size={9} className="flex-shrink-0" />
+            <div className="text-left leading-none">
+              <div className="text-[10px] font-mono font-bold leading-none">{partnerCount}</div>
+              <div className="text-[7.5px] text-gis-muted leading-none mt-0.5">Partners</div>
+            </div>
+          </button>
+
+          {/* Coverage % */}
+          <div
+            className="flex items-center gap-0.5 bg-gis-bg/90 border border-gis-border rounded px-1 py-0.5 flex-shrink-0"
+            title={`Lahore city coverage: ${stats.coveragePercentage}% (${stats.coverageAreaKm2} km²)`}
+          >
+            <Map size={9} className="text-gis-orange flex-shrink-0" />
+            <div className="text-left leading-none">
+              <div className="text-[10px] font-mono font-bold text-gis-orange leading-none">
+                {stats.coveragePercentage}%
+              </div>
+              <div className="text-[7.5px] text-gis-muted leading-none mt-0.5">Cov</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right: Apple Maps Connection Status + Sign Out (compact) */}
+        <div className="flex items-center gap-1 flex-shrink-0">
+          <button
+            type="button"
+            onClick={() => setShowAppleKeyModal(true)}
+            className={`flex items-center gap-1 px-1.5 py-0.5 rounded text-[9.5px] font-semibold border whitespace-nowrap cursor-pointer ${
+              mapkitStatus.mode === 'live'
+                ? 'bg-green-900/35 border-green-700 text-green-400'
+                : 'bg-gis-bg border-gis-border text-gis-muted'
+            }`}
+            title="Apple Maps connection status"
+          >
+            <span
+              className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
+                mapkitStatus.mode === 'live' ? 'bg-green-400 animate-pulse' : 'bg-gis-muted'
+              }`}
+            />
+            <span>{mapkitStatus.mode === 'live' ? 'Live' : 'Setup'}</span>
+          </button>
+          {isSupabaseConfigured && onSignOut && (
+            <button
+              type="button"
+              onClick={onSignOut}
+              className="p-1 rounded border border-gis-border bg-gis-bg text-gis-muted hover:text-white cursor-pointer"
+              title="Sign out"
+              aria-label="Sign out"
+            >
+              <LogOut size={10} />
+            </button>
+          )}
+        </div>
+      </div>
+
+      <header className="hidden md:flex bg-gis-panel border-b border-gis-border px-4 py-2 items-center justify-between gap-2 flex-shrink-0 z-20">
       {/* Hamburger Menu (Mobile Drawer Trigger) + Brand Title */}
       <div className="flex items-center gap-2 md:gap-3 min-w-0">
         <button
@@ -219,6 +361,7 @@ export function Header({ onSignOut }: { onSignOut?: () => void }) {
         )}
       </div>
     </header>
+    </>
   );
 }
 
