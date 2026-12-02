@@ -20,10 +20,10 @@ PORT=3001`;
   };
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-[9999] flex items-center justify-center p-4">
-      <div className="bg-gis-panel border border-gis-border rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div className="bg-gis-panel border-t sm:border border-gis-border rounded-t-3xl sm:rounded-xl shadow-2xl w-full max-w-2xl max-h-[92dvh] sm:max-h-[90vh] overflow-y-auto mobile-sheet-scroll safe-pb sm:pb-0">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gis-border sticky top-0 bg-gis-panel z-10">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-gis-border sticky top-0 bg-gis-panel z-10">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400">
               <Key size={16} />
@@ -55,7 +55,7 @@ PORT=3001`;
                   In iOS app development, Xcode uses a <strong className="text-gis-text">Bundle ID</strong> (e.g. <code className="text-blue-300">com.company.meddelivery</code>). 
                   However, for web browsers (<strong className="text-gis-text">Apple MapKit JS</strong>), Apple uses a web-specific credential set:
                 </p>
-                <div className="grid grid-cols-2 gap-2 mt-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2.5">
                   <div className="bg-gis-bg/60 p-2.5 rounded border border-blue-900/40">
                     <span className="font-mono text-blue-300 font-bold block">1. Maps Identifier</span>
                     <span className="text-[11px] text-gis-muted">Starts with <code className="text-amber-300">maps.</code> (e.g. <code className="text-amber-300">maps.com.company.meddelivery</code>)</span>

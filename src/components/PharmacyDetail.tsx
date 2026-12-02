@@ -127,12 +127,19 @@ export function PharmacyDetail() {
   const [customPhoneInput, setCustomPhoneInput] = useState('');
   const [shareCopied, setShareCopied] = useState(false);
   const [claimStatus, setClaimStatus] = useState<string | null>(null);
+  const [mobileDetent, setMobileDetent] = useState<'half' | 'full'>('half');
 
   const moreMenuRef = useRef<HTMLDivElement>(null);
   const editFormRef = useRef<HTMLDivElement>(null);
+  const sheetTouchYRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    setMobileDetent('half');
+  }, [pharmacy?.id]);
 
   useEffect(() => {
     if (!editing) return;
+    setMobileDetent('full');
     const t = setTimeout(() => {
       editFormRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }, 60);
@@ -599,10 +606,40 @@ export function PharmacyDetail() {
 
   return (
     <>
-      <div className="absolute bottom-4 right-4 z-30 w-[380px] max-w-[calc(100vw-32px)] bg-[#121620]/95 backdrop-blur-xl border border-[#232d42] rounded-3xl shadow-2xl overflow-hidden flex flex-col font-sans transition-all duration-200">
-        
+      {mobileDetent === 'full' && (
+        <div
+          className="fixed inset-0 bg-black/50 backdrop-blur-[1px] z-[1055] md:hidden"
+          onClick={() => setMobileDetent('half')}
+          aria-hidden="true"
+        />
+      )}
+      <div className="fixed md:absolute inset-x-0 bottom-0 md:inset-x-auto md:bottom-4 md:right-4 z-[1060] md:z-30 w-full md:w-[380px] max-w-none md:max-w-[calc(100vw-32px)] bg-[#121620]/95 backdrop-blur-xl border-t md:border border-[#232d42] rounded-t-3xl md:rounded-3xl shadow-2xl overflow-hidden flex flex-col font-sans transition-all duration-300 safe-pb md:pb-0">
+        {/* Mobile Apple Maps Sheet Grabber */}
+        <div
+          className="md:hidden pt-2 pb-1 flex items-center justify-center touch-none select-none cursor-pointer"
+          onTouchStart={(e) => {
+            sheetTouchYRef.current = e.touches[0]?.clientY ?? null;
+          }}
+          onTouchEnd={(e) => {
+            const startY = sheetTouchYRef.current;
+            sheetTouchYRef.current = null;
+            if (startY == null) return;
+            const endY = e.changedTouches[0]?.clientY;
+            if (endY == null) return;
+            if (endY - startY < -28) setMobileDetent('full');
+            else if (endY - startY > 45) {
+              if (mobileDetent === 'full') setMobileDetent('half');
+              else selectPharmacy(null);
+            }
+          }}
+          onClick={() => setMobileDetent((d) => (d === 'half' ? 'full' : 'half'))}
+          aria-label="Resize place sheet"
+        >
+          <span className="w-10 h-1 rounded-full bg-slate-500/80 block" />
+        </div>
+
         {/* Top Header Navigation Strip */}
-        <div className="px-5 pt-4 pb-2 flex items-center justify-between border-b border-[#1c2438]/50">
+        <div className="px-4 sm:px-5 pt-2 md:pt-4 pb-2 flex items-center justify-between border-b border-[#1c2438]/50">
           <button
             onClick={() => selectPharmacy(null)}
             className="w-8 h-8 rounded-full bg-[#1c2438] hover:bg-[#25304a] text-slate-300 hover:text-white flex items-center justify-center transition-colors active:scale-95"
@@ -650,7 +687,11 @@ export function PharmacyDetail() {
           </div>
         )}
 
-        <div className="px-5 pb-5 pt-3 space-y-4 max-h-[75vh] overflow-y-auto scrollbar-thin scrollbar-thumb-[#232d42]">
+        <div
+          className={`px-4 sm:px-5 pb-5 pt-3 space-y-4 mobile-sheet-scroll overflow-y-auto scrollbar-thin scrollbar-thumb-[#232d42] transition-[max-height] duration-300 ${
+            mobileDetent === 'full' ? 'max-h-[78dvh] md:max-h-[75vh]' : 'max-h-[42dvh] md:max-h-[75vh]'
+          }`}
+        >
           
           {/* Pharmacy Title & Category Subtitle */}
           <div>
@@ -1336,7 +1377,7 @@ export function PharmacyDetail() {
                 />
               </label>
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <label className="block">
                   <span className="text-[10px] text-slate-400 block mb-1">
                     Branch Hours (from Apple Maps)

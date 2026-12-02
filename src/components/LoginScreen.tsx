@@ -47,7 +47,7 @@ export function LoginScreen() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-gis-bg text-gis-text flex items-center justify-center p-4 relative overflow-hidden">
+    <div className="min-h-screen supports-[min-height:100dvh]:min-h-[100dvh] w-full bg-gis-bg text-gis-text flex items-center justify-center p-4 safe-pb relative overflow-hidden">
       {/* Subtle radial backdrop glow */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(59,130,246,0.14),transparent_55%)]" />
 

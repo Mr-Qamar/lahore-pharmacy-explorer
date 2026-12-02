@@ -174,8 +174,8 @@ export function AddPharmacyModal({ lat, lng, onClose }: AddPharmacyModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-[9999] flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-gis-panel border border-gis-border rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh] relative z-10">
+    <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div className="bg-gis-panel border-t sm:border border-gis-border rounded-t-3xl sm:rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[92dvh] sm:max-h-[90vh] relative z-10 safe-pb sm:pb-0">
         
         {/* Modal Header */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-gis-border bg-gis-bg/60">

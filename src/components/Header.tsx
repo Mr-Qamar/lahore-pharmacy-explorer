@@ -32,24 +32,25 @@ export function Header({ onSignOut }: { onSignOut?: () => void }) {
   );
 
   return (
-    <header className="bg-gis-panel border-b border-gis-border px-4 py-2 flex items-center justify-between flex-shrink-0 z-10">
+    <header className="bg-gis-panel border-b border-gis-border px-2.5 md:px-4 py-1.5 md:py-2 flex items-center justify-between gap-2 flex-shrink-0 z-20 safe-pt">
       {/* Title */}
-      <div className="flex items-center gap-3 min-w-0">
+      <div className="flex items-center gap-2 md:gap-3 min-w-0">
         <div className="w-7 h-7 rounded bg-gis-accent flex items-center justify-center flex-shrink-0">
           <Map size={15} className="text-white" />
         </div>
         <div className="min-w-0">
-          <h1 className="text-sm font-bold text-gis-text leading-tight truncate">
-            Lahore Pharmacy Coverage Explorer
+          <h1 className="text-xs sm:text-sm font-bold text-gis-text leading-tight truncate">
+            <span className="md:hidden">Lahore Pharmacy</span>
+            <span className="hidden md:inline">Lahore Pharmacy Coverage Explorer</span>
           </h1>
-          <p className="text-xs text-gis-muted leading-tight">
+          <p className="hidden md:block text-xs text-gis-muted leading-tight">
             Pharmacy Distribution &amp; 24/7 Coverage Analysis
           </p>
         </div>
       </div>
 
-      {/* Stats */}
-      <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-hide">
+      {/* Desktop KPI Stats (hidden on narrow phones; mobile summary lives cleanly in bottom sheet & header chips) */}
+      <div className="hidden md:flex items-center gap-1.5 overflow-x-auto scrollbar-hide">
         <StatPill
           icon={<Activity size={12} />}
           label="Total"
@@ -98,8 +99,30 @@ export function Header({ onSignOut }: { onSignOut?: () => void }) {
         />
       </div>
 
-      {/* Mode Badge & Setup Trigger */}
-      <div className="flex items-center gap-2 flex-shrink-0">
+      {/* Mode Badge & Compact Mobile Quick Chips */}
+      <div className="flex items-center gap-1.5 md:gap-2 flex-shrink-0">
+        {/* Compact Mobile-Only Coverage & Partner Toggle Chips */}
+        <button
+          type="button"
+          onClick={() =>
+            setFilter({
+              partnerFilter: filter.partnerFilter === 'partners_only' ? 'all' : 'partners_only',
+            })
+          }
+          className={`md:hidden flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-bold border transition-colors ${
+            filter.partnerFilter === 'partners_only'
+              ? 'bg-orange-600 border-amber-400 text-white'
+              : 'bg-gis-bg border-amber-500/40 text-amber-300'
+          }`}
+          title="Toggle Partner pharmacies filter"
+        >
+          <Award size={11} />
+          <span>{partnerCount}</span>
+        </button>
+
+        <span className="md:hidden px-2 py-1 rounded-full bg-gis-bg border border-gis-border text-[11px] font-mono font-semibold text-gis-accent">
+          {stats.totalPharmacies}
+        </span>
         {isSearching && (
           <div className="flex items-center gap-1.5 text-xs text-gis-muted bg-gis-bg px-2 py-1 rounded border border-gis-border max-w-xs truncate">
             <div className="w-1.5 h-1.5 rounded-full bg-gis-orange animate-pulse flex-shrink-0" />
@@ -109,7 +132,7 @@ export function Header({ onSignOut }: { onSignOut?: () => void }) {
 
         {/* View Switcher: Map Explorer <-> Batch Scraper Center (local desktop only) */}
         {isLocalDesktopRuntime() && (
-          <div className="flex items-center bg-gis-bg border border-gis-border rounded-lg p-0.5">
+          <div className="hidden md:flex items-center bg-gis-bg border border-gis-border rounded-lg p-0.5">
             <button
               type="button"
               onClick={() => setActiveView('map')}
@@ -150,30 +173,35 @@ export function Header({ onSignOut }: { onSignOut?: () => void }) {
 
         <button
           onClick={() => setShowAppleKeyModal(true)}
-          className={`flex items-center gap-1.5 px-2.5 py-1 rounded text-xs border transition-colors cursor-pointer ${
+          className={`flex items-center gap-1.5 px-2 md:px-2.5 py-1 rounded-full md:rounded text-[11px] md:text-xs border transition-colors cursor-pointer whitespace-nowrap ${
             mapkitStatus.mode === 'live'
               ? 'bg-green-900/30 border-green-700 text-green-400 hover:bg-green-900/50'
               : 'bg-gis-bg border-gis-border text-gis-muted hover:border-gis-accent hover:text-white'
           }`}
           title="Click to view Apple Maps connection guide"
+          aria-label={mapkitStatus.mode === 'live' ? 'Apple Maps Connected' : 'Apple MapKit Setup'}
         >
           <div
             className={`w-1.5 h-1.5 rounded-full ${
               mapkitStatus.mode === 'live' ? 'bg-green-400' : 'bg-gis-accent'
             }`}
           />
-          {mapkitStatus.mode === 'live' ? 'Apple Maps Connected' : 'Apple MapKit Setup'}
+          <span className="md:hidden">{mapkitStatus.mode === 'live' ? 'Live' : 'Setup'}</span>
+          <span className="hidden md:inline">
+            {mapkitStatus.mode === 'live' ? 'Apple Maps Connected' : 'Apple MapKit Setup'}
+          </span>
         </button>
 
         {isSupabaseConfigured && onSignOut && (
           <button
             type="button"
             onClick={onSignOut}
-            className="flex items-center gap-1 px-2.5 py-1 rounded text-xs border border-gis-border bg-gis-bg text-gis-muted hover:text-white hover:border-red-400/60 transition-colors cursor-pointer"
+            className="flex items-center gap-1 px-2 md:px-2.5 py-1.5 md:py-1 rounded-full md:rounded text-xs border border-gis-border bg-gis-bg text-gis-muted hover:text-white hover:border-red-400/60 transition-colors cursor-pointer whitespace-nowrap"
             title="Sign out from admin session"
+            aria-label="Sign out"
           >
-            <LogOut size={12} />
-            <span>Sign Out</span>
+            <LogOut size={13} />
+            <span className="hidden sm:inline">Sign Out</span>
           </button>
         )}
       </div>

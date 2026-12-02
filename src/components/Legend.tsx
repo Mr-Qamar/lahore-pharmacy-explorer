@@ -6,22 +6,30 @@ import { usePharmacyStore } from '../store/pharmacyStore';
 import { OPERATING_CATEGORY_CONFIG, PARTNER_MARKER_COLOR, PARTNER_CIRCLE_STROKE } from '../utils/geoUtils';
 
 export function Legend() {
-  const [open, setOpen] = useState(true);
-  const { mapSettings } = usePharmacyStore();
+  const [open, setOpen] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+  );
+  const { mapSettings, selectedPharmacyId, mobileSheetDetent } = usePharmacyStore();
   const isDarkMode = mapSettings.appleColorScheme !== 'light';
+  const hideOnMobileSheet = Boolean(selectedPharmacyId) || mobileSheetDetent !== 'peek';
 
   return (
-    <div className="absolute bottom-4 left-4 z-20 bg-gis-panel/95 backdrop-blur-sm border border-gis-border rounded-lg shadow-xl min-w-[160px]">
+    <div
+      className={`${
+        hideOnMobileSheet ? 'hidden md:block' : 'block'
+      } fixed md:absolute bottom-[138px] right-2.5 md:bottom-14 md:left-4 md:right-auto md:top-auto z-[990] md:z-20 bg-gis-panel/95 backdrop-blur-md border border-gis-border rounded-2xl md:rounded-lg shadow-xl md:min-w-[168px] max-w-[calc(100vw-20px)]`}
+    >
       <button
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-3 py-2 text-xs font-semibold text-gis-muted hover:text-gis-text transition-colors"
+        className="w-full flex items-center justify-between gap-2 px-3 py-1.5 md:py-2 text-xs font-semibold text-gis-muted hover:text-gis-text transition-colors"
+        aria-expanded={open}
       >
         <span>Legend</span>
-        {open ? <ChevronDown size={11} /> : <ChevronUp size={11} />}
+        {open ? <ChevronDown size={12} /> : <ChevronUp size={12} />}
       </button>
 
       {open && (
-        <div className="px-3 pb-3 space-y-1.5 border-t border-gis-border">
+        <div className="px-3 pb-3 space-y-1.5 border-t border-gis-border max-h-[46dvh] md:max-h-none overflow-y-auto">
           <p className="text-[9px] text-gis-border uppercase tracking-widest pt-2 mb-2">Network &amp; Operating Tier</p>
           <div className="flex items-center gap-2 pb-1 border-b border-gis-border/50">
             <span

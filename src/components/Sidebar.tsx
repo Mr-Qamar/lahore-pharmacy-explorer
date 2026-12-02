@@ -1,6 +1,6 @@
 // Left sidebar: filters, pharmacy list, settings
 
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import {
   Search, Filter, List, BarChart2, Upload, ChevronDown, ChevronUp,
   RefreshCw, Layers, Eye, EyeOff, Sliders, Target, Shuffle, CheckCheck, Zap, MapPin
@@ -39,6 +39,8 @@ export function Sidebar() {
   const {
     pharmacies,
     sidebarTab, setSidebarTab,
+    mobileSheetDetent, setMobileSheetDetent,
+    selectedPharmacyId,
     filter, setFilter, resetFilter,
     mapSettings, setMapSettings,
     mapkitStatus, isSearching,
@@ -58,6 +60,7 @@ export function Sidebar() {
   } = usePharmacyStore();
   const { runCityWideSearch, runZoneSearch } = usePharmacySearch();
   const [mapControlsOpen, setMapControlsOpen] = useState(true);
+  const dragStartYRef = useRef<number | null>(null);
 
   const activeZones = useMemo(
     () => getActiveZones(filter),
@@ -165,28 +168,177 @@ export function Sidebar() {
     }
   };
 
-  return (
-    <aside className="w-72 flex-shrink-0 bg-gis-panel border-r border-gis-border flex flex-col overflow-hidden">
-      {/* Tab bar */}
-      <div className="flex border-b border-gis-border flex-shrink-0">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => setSidebarTab(tab.id)}
-            className={`flex-1 flex flex-col items-center gap-0.5 py-2 text-[10px] transition-colors ${
-              sidebarTab === tab.id
-                ? 'text-gis-accent border-b-2 border-gis-accent bg-gis-accent/5'
-                : 'text-gis-muted hover:text-gis-text'
-            }`}
-          >
-            {tab.icon}
-            {tab.label}
-          </button>
-        ))}
-      </div>
+  const partnerCount = useMemo(
+    () => pharmacies.filter((p) => Boolean(p.isPartner)).length,
+    [pharmacies]
+  );
 
-      {/* Tab content */}
-      <div className="flex-1 overflow-y-auto">
+  const cycleDetent = () => {
+    setMobileSheetDetent(
+      mobileSheetDetent === 'peek'
+        ? 'half'
+        : mobileSheetDetent === 'half'
+          ? 'full'
+          : 'peek'
+    );
+  };
+
+  const handleGrabberTouchStart = (e: React.TouchEvent) => {
+    dragStartYRef.current = e.touches[0]?.clientY ?? null;
+  };
+
+  const handleGrabberTouchEnd = (e: React.TouchEvent) => {
+    const startY = dragStartYRef.current;
+    dragStartYRef.current = null;
+    if (startY == null) return;
+    const endY = e.changedTouches[0]?.clientY;
+    if (endY == null) return;
+    const dy = endY - startY;
+    if (dy < -28) {
+      // Swiped up -> expand sheet
+      setMobileSheetDetent(mobileSheetDetent === 'peek' ? 'half' : 'full');
+    } else if (dy > 28) {
+      // Swiped down -> collapse sheet
+      setMobileSheetDetent(mobileSheetDetent === 'full' ? 'half' : 'peek');
+    }
+  };
+
+  const mobileHeightClass =
+    mobileSheetDetent === 'full'
+      ? 'h-[84dvh] md:h-auto'
+      : mobileSheetDetent === 'half'
+        ? 'h-[55dvh] md:h-auto'
+        : 'h-auto md:h-auto';
+
+  return (
+    <>
+      {/* Dimmed tap-to-dismiss backdrop when mobile bottom sheet is fully expanded */}
+      {mobileSheetDetent === 'full' && !selectedPharmacyId && (
+        <div
+          className="fixed inset-0 bg-black/50 backdrop-blur-[1px] z-[1035] md:hidden"
+          onClick={() => setMobileSheetDetent('peek')}
+          aria-hidden="true"
+        />
+      )}
+
+      <aside
+        className={`${
+          selectedPharmacyId ? 'hidden md:flex' : 'flex'
+        } fixed inset-x-0 bottom-0 z-[1040] md:static md:z-auto w-full md:w-72 flex-shrink-0 bg-gis-panel/95 md:bg-gis-panel backdrop-blur-xl md:backdrop-blur-none border-t md:border-t-0 md:border-r border-gis-border rounded-t-3xl md:rounded-none shadow-[0_-10px_36px_rgba(0,0,0,0.65)] md:shadow-none flex-col overflow-hidden transition-[height] duration-300 ease-out safe-pb md:pb-0 ${mobileHeightClass}`}
+      >
+        {/* Mobile Apple Maps Sheet Grabber + Search Row */}
+        <div
+          className="md:hidden flex-shrink-0 px-3 pt-2 pb-2 border-b border-gis-border/70 select-none"
+          onTouchStart={handleGrabberTouchStart}
+          onTouchEnd={handleGrabberTouchEnd}
+        >
+          <div className="flex items-center justify-between mb-1.5">
+            <div className="w-14 text-[10px] font-mono text-gis-muted truncate">
+              <span className="text-emerald-400 font-bold">{filteredPharmacies.length}</span> hubs
+            </div>
+            <button
+              type="button"
+              onClick={cycleDetent}
+              className="py-1 px-4 flex items-center justify-center touch-none"
+              aria-label={mobileSheetDetent === 'peek' ? 'Expand Explorer Sheet' : 'Collapse Explorer Sheet'}
+            >
+              <span className="w-10 h-1 rounded-full bg-slate-500/80 block" />
+            </button>
+            <div className="w-14 flex justify-end">
+              {mobileSheetDetent !== 'peek' ? (
+                <button
+                  type="button"
+                  onClick={() => setMobileSheetDetent('peek')}
+                  className="text-[10px] font-semibold text-gis-accent px-1.5 py-0.5 rounded bg-gis-accent/10 border border-gis-accent/30"
+                >
+                  Map ▾
+                </button>
+              ) : (
+                partnerCount > 0 && (
+                  <span className="text-[10px] font-bold text-amber-300 font-mono">
+                    ✓{partnerCount}P
+                  </span>
+                )
+              )}
+            </div>
+          </div>
+
+          <div className="relative flex items-center gap-1.5">
+            <div className="relative flex-1">
+              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gis-muted pointer-events-none" />
+              <input
+                type="search"
+                className="w-full bg-gis-bg/90 border border-gis-border rounded-xl pl-8 pr-7 py-2 text-xs text-gis-text placeholder:text-gis-muted focus:border-gis-accent outline-none"
+                placeholder="Search pharmacies, chains, or areas…"
+                value={filter.searchQuery}
+                onFocus={() => {
+                  setSidebarTab('filters');
+                  if (mobileSheetDetent === 'peek') setMobileSheetDetent('half');
+                }}
+                onChange={(e) => {
+                  setFilter({ searchQuery: e.target.value });
+                  if (e.target.value.trim() && mobileSheetDetent === 'peek') {
+                    setSidebarTab('filters');
+                    setMobileSheetDetent('half');
+                  }
+                }}
+              />
+              {filter.searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setFilter({ searchQuery: '' })}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-gis-muted hover:text-white text-xs p-1"
+                  aria-label="Clear search"
+                >
+                  ✕
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Navigation Tab Bar */}
+        <div className="flex border-b border-gis-border flex-shrink-0 order-last md:order-none border-t md:border-t-0 bg-gis-panel">
+          {tabs.map((tab) => {
+            const isActive = sidebarTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => {
+                  if (window.innerWidth < 768) {
+                    if (mobileSheetDetent === 'peek') {
+                      setSidebarTab(tab.id);
+                      setMobileSheetDetent('half');
+                    } else if (isActive) {
+                      setMobileSheetDetent('peek');
+                    } else {
+                      setSidebarTab(tab.id);
+                    }
+                  } else {
+                    setSidebarTab(tab.id);
+                  }
+                }}
+                className={`flex-1 flex flex-col items-center gap-0.5 py-2 md:py-2 min-h-[44px] md:min-h-0 justify-center text-[10px] transition-colors ${
+                  isActive
+                    ? 'text-gis-accent md:border-b-2 border-t-2 md:border-t-0 border-gis-accent bg-gis-accent/10 md:bg-gis-accent/5 font-semibold'
+                    : 'text-gis-muted hover:text-gis-text'
+                }`}
+              >
+                {tab.icon}
+                <span>
+                  {tab.id === 'list' ? `List (${filteredPharmacies.length})` : tab.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Tab content (hidden while in peek mode on mobile so map stays wide open) */}
+        <div
+          className={`flex-1 overflow-y-auto mobile-sheet-scroll ${
+            mobileSheetDetent === 'peek' ? 'hidden md:block' : 'block'
+          }`}
+        >
         {sidebarTab === 'filters' && (
           <div className="p-3 space-y-4">
             {/* Newly Discovered Pharmacies Action Card */}
@@ -228,7 +380,7 @@ export function Sidebar() {
 
             {/* Search */}
             <div className="space-y-2">
-              <div className="relative">
+              <div className="relative hidden md:block">
                 <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gis-muted" />
                 <input
                   className="w-full bg-gis-bg border border-gis-border rounded pl-8 pr-7 py-1.5 text-xs text-gis-text placeholder:text-gis-muted focus:border-gis-accent outline-none"
@@ -919,7 +1071,8 @@ export function Sidebar() {
         {sidebarTab === 'analysis' && <CoverageAnalysis />}
         {sidebarTab === 'import' && <ImportExport />}
       </div>
-    </aside>
+      </aside>
+    </>
   );
 }
 

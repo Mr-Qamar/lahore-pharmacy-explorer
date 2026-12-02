@@ -20,6 +20,25 @@
 @layer utilities {
   .scrollbar-hide::-webkit-scrollbar { display: none; }
   .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  .safe-pb { padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px)); }
+  .safe-pt { padding-top: max(0.35rem, env(safe-area-inset-top, 0px)); }
+  .mobile-sheet-scroll { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+}
+
+@media (pointer: coarse) {
+  .touch-target {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+}
+
+/* Prevent Safari/iOS pinch-zoom on mobile inputs while keeping compact text on desktop */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }
 
 /* MapKit map container & annotations */

@@ -50,7 +50,7 @@ function AuthenticatedWorkspace({ onSignOut }: { onSignOut: () => void }) {
   const showScraperWorkspace = activeView === 'scraper' && isLocalDesktopRuntime();
 
   return (
-    <div className="flex flex-col h-screen bg-gis-bg overflow-hidden">
+    <div className="flex flex-col h-screen supports-[height:100dvh]:h-[100dvh] w-full bg-gis-bg overflow-hidden">
       {/* Top header */}
       <Header onSignOut={onSignOut} />
 
@@ -64,12 +64,12 @@ function AuthenticatedWorkspace({ onSignOut }: { onSignOut: () => void }) {
       {showScraperWorkspace ? (
         <ScraperWorkspace />
       ) : (
-        <div className="flex flex-1 overflow-hidden">
-          {/* Left sidebar */}
+        <div className="flex flex-1 flex-col md:flex-row relative overflow-hidden">
+          {/* Left sidebar on desktop; Apple Maps bottom sheet on mobile */}
           <Sidebar />
 
           {/* Map area */}
-          <main className="flex-1 relative overflow-hidden">
+          <main className="flex-1 relative overflow-hidden w-full h-full">
             <MapView />
             <Legend />
             <PharmacyDetail />
@@ -131,7 +131,7 @@ export default function App() {
 
   if (isSupabaseConfigured && !authReady) {
     return (
-      <div className="min-h-screen w-full bg-gis-bg text-gis-muted flex items-center justify-center text-sm">
+      <div className="min-h-screen supports-[min-height:100dvh]:min-h-[100dvh] w-full bg-gis-bg text-gis-muted flex items-center justify-center text-sm">
         Checking authentication…
       </div>
     );

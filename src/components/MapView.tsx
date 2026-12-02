@@ -30,6 +30,7 @@ export function MapView() {
   const appleContainerRef = useRef<HTMLDivElement>(null);
   const appleMapRef = useRef<mapkit.Map | null>(null);
   const [isAppleMapReady, setIsAppleMapReady] = useState(false);
+  const [mobileHudExpanded, setMobileHudExpanded] = useState(false);
 
   const appleAnnotationsRef = useRef<Map<string, mapkit.MarkerAnnotation>>(new Map());
   const appleZoneAnnotsRef = useRef<
@@ -470,9 +471,65 @@ export function MapView() {
           }
         };
         container?.addEventListener('dblclick', handleAppleDblClick, true);
+
+        // Mobile long-press (>600ms without pan) opens Add Pharmacy modal at touch coordinates
+        let longPressTimer: ReturnType<typeof setTimeout> | null = null;
+        let touchStartPos: { x: number; y: number } | null = null;
+        const clearLongPress = () => {
+          if (longPressTimer) {
+            clearTimeout(longPressTimer);
+            longPressTimer = null;
+          }
+        };
+        const handleTouchStart = (e: TouchEvent) => {
+          const target = e.target as HTMLElement | null;
+          if (
+            e.touches.length !== 1 ||
+            isMeasuringRef.current ||
+            target?.closest('button') ||
+            target?.closest('select') ||
+            target?.closest('input')
+          ) {
+            clearLongPress();
+            return;
+          }
+          const t = e.touches[0];
+          touchStartPos = { x: t.clientX, y: t.clientY };
+          clearLongPress();
+          longPressTimer = setTimeout(() => {
+            if (typeof appleMap.convertPointOnPageToCoordinate === 'function') {
+              try {
+                const coord = appleMap.convertPointOnPageToCoordinate(new DOMPoint(t.pageX, t.pageY));
+                if (coord) {
+                  setAddModalCoords({ lat: coord.latitude, lng: coord.longitude });
+                }
+              } catch {}
+            }
+          }, 600);
+        };
+        const handleTouchMove = (e: TouchEvent) => {
+          if (!touchStartPos || e.touches.length !== 1) {
+            clearLongPress();
+            return;
+          }
+          const t = e.touches[0];
+          if (Math.hypot(t.clientX - touchStartPos.x, t.clientY - touchStartPos.y) > 10) {
+            clearLongPress();
+          }
+        };
+        container?.addEventListener('touchstart', handleTouchStart, { passive: true });
+        container?.addEventListener('touchmove', handleTouchMove, { passive: true });
+        container?.addEventListener('touchend', clearLongPress, { passive: true });
+        container?.addEventListener('touchcancel', clearLongPress, { passive: true });
+
         (appleMap as unknown as { __cleanupListeners?: () => void }).__cleanupListeners = () => {
+          clearLongPress();
           container?.removeEventListener('contextmenu', handleAppleContextMenu);
           container?.removeEventListener('dblclick', handleAppleDblClick, true);
+          container?.removeEventListener('touchstart', handleTouchStart);
+          container?.removeEventListener('touchmove', handleTouchMove);
+          container?.removeEventListener('touchend', clearLongPress);
+          container?.removeEventListener('touchcancel', clearLongPress);
         };
 
         appleMap.addEventListener('single-tap', (e: unknown) => {
@@ -491,6 +548,9 @@ export function MapView() {
             return;
           }
           selectPharmacy(null);
+          if (window.innerWidth < 768) {
+            usePharmacyStore.getState().setMobileSheetDetent('peek');
+          }
         });
 
         // ── Viewport tracking: dynamically render only the area in focus ──
@@ -1238,12 +1298,56 @@ export function MapView() {
       )}
 
       {/* ── Non-overlapping Top Toolbar + Left HUD Stack ── */}
-      <div className="absolute inset-x-3 top-3 z-[1000] flex flex-col gap-2.5 pointer-events-none">
-        {/* Left HUD Column (always stacked cleanly below the Top Map Action Toolbar via order-2) */}
-        <div className="order-2 self-start flex flex-col gap-2 w-[385px] max-w-full">
+      <div className="absolute inset-x-2.5 md:inset-x-3 top-2.5 md:top-3 z-[1000] flex flex-col gap-2 md:gap-2.5 pointer-events-none">
+        {/* Left HUD Column (desktop full stack; mobile collapsible pills below toolbar) */}
+        <div className="order-2 self-start flex flex-col gap-2 w-full md:w-[385px] max-w-full">
           {/* ── Floating Sparse 1.5 km Grid HUD ── */}
           {filter.sparseCoverageFilter && (
-            <div className="order-1 pointer-events-auto bg-gis-panel/95 backdrop-blur-md border border-cyan-500/60 rounded-xl px-3.5 py-2.5 shadow-2xl text-gis-text flex flex-col gap-2">
+            <>
+              {/* Compact Mobile 1.5km Filter Pill */}
+              <div className="order-1 flex md:hidden items-center justify-between gap-2 pointer-events-auto bg-gis-panel/95 backdrop-blur-md border border-cyan-500/60 rounded-xl px-3 py-1.5 shadow-xl w-full">
+                <button
+                  type="button"
+                  onClick={() => setMobileHudExpanded((v) => !v)}
+                  className="flex items-center gap-1.5 min-w-0 text-left"
+                >
+                  <span className="text-[11px] font-bold text-cyan-400 truncate">
+                    🎯 1.5km: <span className="text-white">{filtered.length}</span> Hubs
+                  </span>
+                  {partnerHudCount > 0 && (
+                    <span className="text-[10px] font-bold text-amber-300 shrink-0">
+                      ✓{partnerHudCount}P
+                    </span>
+                  )}
+                  <span className="text-[10px] text-gis-muted">{mobileHudExpanded ? '▴' : '▾'}</span>
+                </button>
+                <div className="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => shuffleSparseTier()}
+                    className="p-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400/50 text-cyan-300"
+                    title="Shuffle 1.5 km hubs"
+                    aria-label="Shuffle 1.5 km hubs"
+                  >
+                    <Shuffle size={12} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setFilter({ sparseCoverageFilter: false })}
+                    className="px-1.5 py-1 rounded-lg bg-gis-bg border border-gis-border text-[10px] text-gis-muted hover:text-white"
+                    aria-label="Turn off 1.5 km radius filter"
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+
+              {/* Full HUD Card (always visible on md+, expandable on mobile) */}
+              <div
+                className={`order-1 ${
+                  mobileHudExpanded ? 'flex' : 'hidden md:flex'
+                } pointer-events-auto bg-gis-panel/95 backdrop-blur-md border border-cyan-500/60 rounded-xl px-3.5 py-2.5 shadow-2xl text-gis-text flex-col gap-2 max-h-[45dvh] md:max-h-none overflow-y-auto`}
+              >
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <div className="text-[11px] font-bold text-cyan-400 flex items-center gap-1.5 truncate">
@@ -1328,11 +1432,12 @@ export function MapView() {
                     className="px-1.5 py-0.5 rounded bg-gis-bg hover:bg-gis-border border border-gis-border text-[9px] text-gis-muted hover:text-white transition-colors"
                     title="Clear all manually added/removed points from 1.5 km filter"
                   >
-                    Clear Manual
+                    <span>Clear Manual</span>
                   </button>
                 </div>
               )}
-            </div>
+              </div>
+            </>
           )}
 
           {/* ── Floating Multi-Branch Search HUD ── */}
@@ -1392,8 +1497,8 @@ export function MapView() {
           />
         </div>
 
-        {/* ── Top Map Action Toolbar (Rendered first visually via order-1, right-aligned) ── */}
-        <div className="order-1 self-end flex flex-wrap justify-end items-center gap-2 max-w-full pointer-events-auto">
+        {/* ── Top Map Action Toolbar (Swipeable single row on mobile; wrapped on md+) ── */}
+        <div className="order-1 self-stretch md:self-end flex flex-nowrap md:flex-wrap justify-start md:justify-end items-center gap-1.5 md:gap-2 max-w-full overflow-x-auto md:overflow-visible scrollbar-hide pb-0.5 md:pb-0 pointer-events-auto [&>*]:shrink-0 [&>*]:whitespace-nowrap">
         {/* Apple Maps Dark / Light Theme Toggle */}
         <div className="bg-gis-panel/90 backdrop-blur-md border border-gis-border rounded-lg shadow-lg flex items-center p-0.5">
           <button
@@ -1592,16 +1697,16 @@ export function MapView() {
         </div>
       </div>
 
-      {/* Floating Instructions Banner (bottom-right so top toolbar never overlaps) */}
+      {/* Floating Instructions Banner (desktop bottom-right; hidden on mobile touch devices) */}
       {!zoneSummary && !isMeasuring && (
-        <div className="absolute bottom-3 right-3 z-[1000] bg-gis-panel/85 backdrop-blur-md border border-gis-border/70 rounded-lg px-2.5 py-1.5 text-[11px] text-gis-muted shadow-md flex items-center gap-2 pointer-events-none">
+        <div className="hidden md:flex absolute bottom-3 right-3 z-[1000] bg-gis-panel/85 backdrop-blur-md border border-gis-border/70 rounded-lg px-2.5 py-1.5 text-[11px] text-gis-muted shadow-md items-center gap-2 pointer-events-none">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
           <span>Right-click anywhere to add pharmacy • Click pin to inspect</span>
         </div>
       )}
 
-      {/* Loaded Count Pill */}
-      <div className="absolute bottom-3 left-4 z-[990] bg-gis-panel/90 backdrop-blur-md border border-gis-border px-3 py-1.5 rounded-lg text-xs font-mono shadow-lg flex flex-wrap items-center gap-2 max-w-[calc(100%-320px)]">
+      {/* Loaded Count Pill (desktop bottom-left; mobile summary is in the bottom sheet header) */}
+      <div className="hidden md:flex absolute bottom-3 left-4 z-[990] bg-gis-panel/90 backdrop-blur-md border border-gis-border px-3 py-1.5 rounded-lg text-xs font-mono shadow-lg flex-wrap items-center gap-2 max-w-[calc(100%-320px)]">
         <span className="relative flex h-2 w-2">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
           <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -1633,7 +1738,7 @@ export function MapView() {
 
       {/* ── Distance Measurement HUD ── */}
       {isMeasuring && (
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-[1000] bg-gis-panel/95 backdrop-blur-md border border-cyan-500/50 rounded-xl p-3.5 shadow-2xl text-gis-text min-w-[330px] max-w-[440px]">
+        <div className="fixed md:absolute bottom-[134px] md:bottom-6 left-1/2 -translate-x-1/2 z-[1050] md:z-[1000] bg-gis-panel/95 backdrop-blur-md border border-cyan-500/50 rounded-xl p-3.5 shadow-2xl text-gis-text w-[calc(100vw-24px)] md:w-auto md:min-w-[330px] max-w-[440px]">
           <div className="flex items-center justify-between pb-2 mb-2 border-b border-gis-border/60">
             <div className="flex items-center gap-2 text-cyan-400 font-bold text-xs">
               <Ruler size={14} />

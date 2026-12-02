@@ -64,6 +64,7 @@ export function ZoneManagerHud({
   } = usePharmacyStore();
 
   const [manageOpen, setManageOpen] = useState(false);
+  const [mobileExpanded, setMobileExpanded] = useState(false);
   const [zoneSearch, setZoneSearch] = useState('');
   const [scopeTab, setScopeTab] = useState<'all' | 'active' | 'partners' | 'hidden'>('all');
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
@@ -135,11 +136,56 @@ export function ZoneManagerHud({
   const selectedDefs = zoneSummary.selectedZones || [];
 
   return (
-    <div
-      className={`order-3 pointer-events-auto bg-gis-panel/95 backdrop-blur-md border border-indigo-500/50 rounded-xl p-3 shadow-2xl text-gis-text transition-all flex flex-col gap-2 overflow-y-auto ${
-        sparseCoverageFilter ? 'max-h-[340px]' : 'max-h-[460px]'
-      }`}
-    >
+    <>
+      {/* Mobile Compact Zone Summary Pill */}
+      <div className="order-3 flex md:hidden items-center justify-between gap-2 pointer-events-auto bg-gis-panel/95 backdrop-blur-md border border-indigo-500/60 rounded-xl px-2.5 py-1.5 shadow-xl">
+        <button
+          type="button"
+          onClick={() => setMobileExpanded((v) => !v)}
+          className="flex items-center gap-1.5 min-w-0 flex-1 text-left"
+        >
+          <span
+            className="w-2 h-2 rounded-full shrink-0"
+            style={{ backgroundColor: zoneSummary.color }}
+          />
+          <span className="text-[11px] font-bold text-white truncate">
+            {activeZones.length === 1 ? zoneSummary.zoneName : `${activeZones.length} Zones`}
+          </span>
+          <span className="text-[10px] font-mono text-cyan-300 shrink-0">
+            {zoneActiveHubsCount}/{zoneSummary.totalPharmacies}
+          </span>
+          <span className="text-[10px] font-mono text-emerald-400 shrink-0">
+            {zoneSummary.coveragePercentage}%
+          </span>
+          <span className="text-[10px] text-gis-muted">{mobileExpanded ? '▴' : '▾'}</span>
+        </button>
+        <div className="flex items-center gap-1 shrink-0">
+          <button
+            type="button"
+            onClick={onFitZones}
+            className="px-1.5 py-1 rounded bg-indigo-500/20 border border-indigo-400/50 text-[10px] font-semibold text-indigo-200"
+          >
+            Fit
+          </button>
+          <button
+            type="button"
+            onClick={onClearZones}
+            className="px-1.5 py-1 rounded bg-gis-bg border border-gis-border text-[10px] text-gis-muted hover:text-white"
+            aria-label="Reset zones"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      {/* Full Zone HUD Card (always visible on md+, expandable on mobile) */}
+      <div
+        className={`order-3 pointer-events-auto bg-gis-panel/95 backdrop-blur-md border border-indigo-500/50 rounded-xl p-3 shadow-2xl text-gis-text transition-all ${
+          mobileExpanded ? 'flex' : 'hidden md:flex'
+        } flex-col gap-2 overflow-y-auto ${
+          sparseCoverageFilter ? 'max-h-[42dvh] md:max-h-[340px]' : 'max-h-[52dvh] md:max-h-[460px]'
+        }`}
+      >
       {/* Header + Action Buttons */}
       <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-gis-border/60">
         <div className="flex items-center gap-1.5 min-w-0">
@@ -438,6 +484,7 @@ export function ZoneManagerHud({
           )}
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 }
