@@ -19,7 +19,7 @@ import {
   computeUncoveredGapCells,
 } from '../utils/geoUtils';
 import { TierBreakdownBadges } from './TierBreakdownBadges';
-import { ZoneManagerHud } from './ZoneManagerHud';
+import { ZoneManagerHud, ZoneModeActiveBanner } from './ZoneManagerHud';
 import { usePharmacySearch } from '../hooks/usePharmacySearch';
 import type { Pharmacy, LahoreZone, MeasurePoint } from '../types';
 import {
@@ -1303,6 +1303,16 @@ export function MapView() {
 
       {/* ── Non-overlapping Top Toolbar + Left HUD Stack ── */}
       <div className="absolute inset-x-2.5 md:inset-x-3 top-2.5 md:top-3 z-[1000] flex flex-col gap-2 md:gap-2.5 pointer-events-none">
+        {/* Compact Top Banner when Interactive Zone Mode is active before zone selection */}
+        {filter.zoneMode && activeZones.length === 0 && (
+          <ZoneModeActiveBanner
+            onExitZoneMode={() => {
+              setZoneMode(false);
+              clearZones();
+            }}
+          />
+        )}
+
         {/* Left HUD Column (desktop full stack; mobile clean expandable popovers) */}
         <div className="order-2 self-start flex flex-col gap-2 w-[calc(100%-52px)] md:w-[385px] max-w-full">
           {/* ── Floating Sparse 1.5 km Grid HUD ── */}
@@ -1442,7 +1452,6 @@ export function MapView() {
           {/* ── Interactive Multi-Zone Mode HUD (Metrics + View / Edit / Add / Remove) ── */}
           <ZoneManagerHud
             activeZones={activeZones}
-            zoneMode={Boolean(filter.zoneMode)}
             zoneSummary={zoneSummary}
             pharmacies={pharmacies}
             filtered={filtered}
@@ -1451,10 +1460,6 @@ export function MapView() {
             isScanningApple={isScanningApple}
             onToggleZone={handleInteractiveZoneToggle}
             onClearZones={clearZones}
-            onExitZoneMode={() => {
-              setZoneMode(false);
-              clearZones();
-            }}
             onFitZones={() => fitZonesRegion(activeZones)}
             onAddPharmacyInZone={handleAddPharmacyInZone}
             onScanZone={handleScanAppleViewport}
@@ -1464,7 +1469,7 @@ export function MapView() {
         </div>
 
         {/* ── Mobile Native maps.apple.com Top Overlay (hidden on md+) ── */}
-        <div className="order-1 flex md:hidden items-start justify-between gap-2 w-full pointer-events-none pt-1">
+        <div className="order-1 md:hidden w-full pointer-events-none">
           {/* Top-Left: Clean empty map by default; shows slim dismissible chip only when active zone/partner/new filter is applied */}
           <div className="flex flex-wrap items-center gap-1.5 max-w-[calc(100%-52px)] pointer-events-auto">
             {activeZones.length > 0 && (
@@ -1502,8 +1507,8 @@ export function MapView() {
             )}
           </div>
 
-          {/* Top-Right Apple Maps Vertical Glass Control Capsule (exact Screenshot 3 pattern) */}
-          <div className="relative pointer-events-auto flex flex-col items-end shrink-0">
+          {/* Top-Right Apple Maps Vertical Glass Control Capsule (anchored top-right so it never pushes left chips/pills down) */}
+          <div className="absolute right-0 top-0 pointer-events-auto flex flex-col items-end z-20">
             <div className="bg-[#1c1f2b]/90 backdrop-blur-xl border border-white/15 rounded-2xl shadow-2xl divide-y divide-white/10 flex flex-col overflow-hidden w-10">
               <button
                 type="button"

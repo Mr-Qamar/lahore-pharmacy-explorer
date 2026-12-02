@@ -13,7 +13,6 @@ import type { LahoreZone, MapSettings, Pharmacy, ZoneCoverageSummary } from '../
 
 interface ZoneManagerHudProps {
   activeZones: LahoreZone[];
-  zoneMode: boolean;
   zoneSummary: ZoneCoverageSummary | null;
   pharmacies: Pharmacy[];
   filtered: Pharmacy[];
@@ -22,7 +21,6 @@ interface ZoneManagerHudProps {
   isScanningApple: boolean;
   onToggleZone: (zoneId: LahoreZone) => void;
   onClearZones: () => void;
-  onExitZoneMode: () => void;
   onFitZones: () => void;
   onAddPharmacyInZone: () => void;
   onScanZone: () => void;
@@ -31,12 +29,44 @@ interface ZoneManagerHudProps {
 }
 
 /**
+ * Compact top banner shown when Interactive Zone Mode is active before any zone
+ * is selected, keeping the map center, Filter HUD, and Legend unobstructed.
+ */
+export function ZoneModeActiveBanner({ onExitZoneMode }: { onExitZoneMode: () => void }) {
+  return (
+    <div
+      className="order-0 w-[calc(100%-52px)] md:w-fit md:max-w-full md:self-center pointer-events-auto bg-indigo-950/95 backdrop-blur-xl border border-indigo-400/70 rounded-xl md:rounded-full px-3 py-1.5 md:py-1 shadow-xl text-gis-text flex items-center justify-between md:justify-center gap-2"
+      role="status"
+      aria-label="Interactive Zone Mode Active"
+    >
+      <div className="flex items-center gap-1.5 min-w-0">
+        <span className="w-2 h-2 rounded-full bg-indigo-400 animate-pulse shrink-0" />
+        <Map size={12} className="text-indigo-300 shrink-0" />
+        <span className="text-[11px] font-bold text-indigo-200 whitespace-nowrap">
+          Interactive Zone Mode Active
+        </span>
+        <span className="hidden sm:inline text-[10px] text-slate-300 truncate">
+          — Double-click map or click any zone label to filter/combine
+        </span>
+      </div>
+      <button
+        type="button"
+        onClick={onExitZoneMode}
+        className="px-2 py-0.5 rounded-full bg-indigo-500/20 hover:bg-indigo-500/40 border border-indigo-400/50 text-[10px] font-semibold text-indigo-100 hover:text-white transition-colors shrink-0 cursor-pointer"
+        title="Exit Zone Mode"
+      >
+        ✕ Exit
+      </button>
+    </div>
+  );
+}
+
+/**
  * Floating HUD panel for Interactive Multi-Zone Mode: displays combined area stats,
  * selected zone chips, and an inline View / Edit / Add / Remove pharmacy manager.
  */
 export function ZoneManagerHud({
   activeZones,
-  zoneMode,
   zoneSummary,
   pharmacies,
   filtered,
@@ -45,7 +75,6 @@ export function ZoneManagerHud({
   isScanningApple,
   onToggleZone,
   onClearZones,
-  onExitZoneMode,
   onFitZones,
   onAddPharmacyInZone,
   onScanZone,
@@ -106,32 +135,7 @@ export function ZoneManagerHud({
     [pharmacies, activeZoneSet]
   );
 
-  // Prompt banner when Zone Mode is ON but user hasn't picked a zone yet
-  if (activeZones.length === 0) {
-    if (!zoneMode) return null;
-    return (
-      <div className="order-3 pointer-events-auto bg-gis-panel/95 backdrop-blur-md border border-indigo-400/60 rounded-xl px-3.5 py-2.5 shadow-2xl text-gis-text space-y-1.5">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold text-indigo-300">
-            <Map size={13} />
-            <span>Interactive Zone Mode Active</span>
-          </div>
-          <button
-            onClick={onExitZoneMode}
-            className="px-1.5 py-0.5 rounded bg-gis-bg hover:bg-gis-border border border-gis-border text-[10px] text-gis-muted hover:text-white transition-colors"
-            title="Exit Zone Mode"
-          >
-            ✕ Exit
-          </button>
-        </div>
-        <p className="text-[10px] text-gis-muted leading-snug">
-          <span className="text-white font-semibold">Double-click any area on the map</span> (or click a zone name label) to view its pharmacies. Double-click nearby zones to open multiple zones together.
-        </p>
-      </div>
-    );
-  }
-
-  if (!zoneSummary) return null;
+  if (activeZones.length === 0 || !zoneSummary) return null;
 
   const selectedDefs = zoneSummary.selectedZones || [];
 
