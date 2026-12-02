@@ -228,24 +228,27 @@ export function Sidebar() {
       >
         {/* Mobile Apple Maps Sheet Grabber + Search Row */}
         <div
-          className="md:hidden flex-shrink-0 px-3 pt-2 pb-2 border-b border-gis-border/70 select-none"
+          className="md:hidden flex-shrink-0 px-3 pt-1.5 pb-1.5 border-b border-gis-border/70 select-none"
           onTouchStart={handleGrabberTouchStart}
           onTouchEnd={handleGrabberTouchEnd}
         >
-          <div className="flex items-center justify-between mb-1.5">
-            <div className="w-14 text-[10px] font-mono text-gis-muted truncate">
+          <div className="flex items-center justify-between mb-1">
+            <div className="text-[10px] font-mono text-gis-muted">
               <span className="text-emerald-400 font-bold">{filteredPharmacies.length}</span> hubs
+              {partnerCount > 0 && (
+                <span className="text-amber-300 font-bold ml-1.5">• ✓{partnerCount}P</span>
+              )}
             </div>
             <button
               type="button"
               onClick={cycleDetent}
-              className="py-1 px-4 flex items-center justify-center touch-none"
+              className="py-0.5 px-4 flex items-center justify-center touch-none"
               aria-label={mobileSheetDetent === 'peek' ? 'Expand Explorer Sheet' : 'Collapse Explorer Sheet'}
             >
-              <span className="w-10 h-1 rounded-full bg-slate-500/80 block" />
+              <span className="w-9 h-1 rounded-full bg-slate-500/80 block" />
             </button>
             <div className="w-14 flex justify-end">
-              {mobileSheetDetent !== 'peek' ? (
+              {mobileSheetDetent !== 'peek' && (
                 <button
                   type="button"
                   onClick={() => setMobileSheetDetent('peek')}
@@ -253,12 +256,6 @@ export function Sidebar() {
                 >
                   Map ▾
                 </button>
-              ) : (
-                partnerCount > 0 && (
-                  <span className="text-[10px] font-bold text-amber-300 font-mono">
-                    ✓{partnerCount}P
-                  </span>
-                )
               )}
             </div>
           </div>
@@ -268,7 +265,7 @@ export function Sidebar() {
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gis-muted pointer-events-none" />
               <input
                 type="search"
-                className="w-full bg-gis-bg/90 border border-gis-border rounded-xl pl-8 pr-7 py-2 text-xs text-gis-text placeholder:text-gis-muted focus:border-gis-accent outline-none"
+                className="w-full bg-gis-bg/90 border border-gis-border rounded-xl pl-8 pr-7 py-1.5 text-xs text-gis-text placeholder:text-gis-muted focus:border-gis-accent outline-none"
                 placeholder="Search pharmacies, chains, or areas…"
                 value={filter.searchQuery}
                 onFocus={() => {

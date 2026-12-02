@@ -17,7 +17,7 @@ export function Legend() {
     <div
       className={`${
         hideOnMobileSheet ? 'hidden md:block' : 'block'
-      } fixed md:absolute bottom-[138px] right-2.5 md:bottom-14 md:left-4 md:right-auto md:top-auto z-[990] md:z-20 bg-gis-panel/95 backdrop-blur-md border border-gis-border rounded-2xl md:rounded-lg shadow-xl md:min-w-[168px] max-w-[calc(100vw-20px)]`}
+      } fixed md:absolute bottom-[132px] right-2.5 md:bottom-14 md:left-4 md:right-auto md:top-auto z-[990] md:z-20 bg-gis-panel/90 md:bg-gis-panel/95 backdrop-blur-xl md:backdrop-blur-sm border border-gis-border rounded-2xl md:rounded-lg shadow-xl md:min-w-[168px] max-w-[calc(100vw-20px)]`}
     >
       <button
         onClick={() => setOpen(!open)}

@@ -22,7 +22,10 @@ import { TierBreakdownBadges } from './TierBreakdownBadges';
 import { ZoneManagerHud } from './ZoneManagerHud';
 import { usePharmacySearch } from '../hooks/usePharmacySearch';
 import type { Pharmacy, LahoreZone, MeasurePoint } from '../types';
-import { MapPin, Plus, Ruler, X, Target, Shuffle, Radar, Loader2, CheckCheck, Map as MapIcon } from 'lucide-react';
+import {
+  MapPin, Plus, Ruler, X, Target, Shuffle, Radar, Loader2, CheckCheck, Map as MapIcon,
+  Sun, Moon, SlidersHorizontal, LocateFixed
+} from 'lucide-react';
 
 const COVERAGE_RADIUS_M = 1500; // 1.5 km geodesic radius
 
@@ -31,6 +34,7 @@ export function MapView() {
   const appleMapRef = useRef<mapkit.Map | null>(null);
   const [isAppleMapReady, setIsAppleMapReady] = useState(false);
   const [mobileHudExpanded, setMobileHudExpanded] = useState(false);
+  const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
 
   const appleAnnotationsRef = useRef<Map<string, mapkit.MarkerAnnotation>>(new Map());
   const appleZoneAnnotsRef = useRef<
@@ -1299,54 +1303,16 @@ export function MapView() {
 
       {/* ── Non-overlapping Top Toolbar + Left HUD Stack ── */}
       <div className="absolute inset-x-2.5 md:inset-x-3 top-2.5 md:top-3 z-[1000] flex flex-col gap-2 md:gap-2.5 pointer-events-none">
-        {/* Left HUD Column (desktop full stack; mobile collapsible pills below toolbar) */}
-        <div className="order-2 self-start flex flex-col gap-2 w-full md:w-[385px] max-w-full">
+        {/* Left HUD Column (desktop full stack; mobile clean expandable popovers) */}
+        <div className="order-2 self-start flex flex-col gap-2 w-[calc(100%-52px)] md:w-[385px] max-w-full">
           {/* ── Floating Sparse 1.5 km Grid HUD ── */}
           {filter.sparseCoverageFilter && (
             <>
-              {/* Compact Mobile 1.5km Filter Pill */}
-              <div className="order-1 flex md:hidden items-center justify-between gap-2 pointer-events-auto bg-gis-panel/95 backdrop-blur-md border border-cyan-500/60 rounded-xl px-3 py-1.5 shadow-xl w-full">
-                <button
-                  type="button"
-                  onClick={() => setMobileHudExpanded((v) => !v)}
-                  className="flex items-center gap-1.5 min-w-0 text-left"
-                >
-                  <span className="text-[11px] font-bold text-cyan-400 truncate">
-                    🎯 1.5km: <span className="text-white">{filtered.length}</span> Hubs
-                  </span>
-                  {partnerHudCount > 0 && (
-                    <span className="text-[10px] font-bold text-amber-300 shrink-0">
-                      ✓{partnerHudCount}P
-                    </span>
-                  )}
-                  <span className="text-[10px] text-gis-muted">{mobileHudExpanded ? '▴' : '▾'}</span>
-                </button>
-                <div className="flex items-center gap-1 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => shuffleSparseTier()}
-                    className="p-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400/50 text-cyan-300"
-                    title="Shuffle 1.5 km hubs"
-                    aria-label="Shuffle 1.5 km hubs"
-                  >
-                    <Shuffle size={12} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setFilter({ sparseCoverageFilter: false })}
-                    className="px-1.5 py-1 rounded-lg bg-gis-bg border border-gis-border text-[10px] text-gis-muted hover:text-white"
-                    aria-label="Turn off 1.5 km radius filter"
-                  >
-                    ✕
-                  </button>
-                </div>
-              </div>
-
-              {/* Full HUD Card (always visible on md+, expandable on mobile) */}
+              {/* Full HUD Card (always visible on md+, toggled via mobile top-left pill on < md) */}
               <div
                 className={`order-1 ${
                   mobileHudExpanded ? 'flex' : 'hidden md:flex'
-                } pointer-events-auto bg-gis-panel/95 backdrop-blur-md border border-cyan-500/60 rounded-xl px-3.5 py-2.5 shadow-2xl text-gis-text flex-col gap-2 max-h-[45dvh] md:max-h-none overflow-y-auto`}
+                } pointer-events-auto bg-gis-panel/95 backdrop-blur-xl border border-cyan-500/60 rounded-2xl md:rounded-xl px-3.5 py-2.5 shadow-2xl text-gis-text flex-col gap-2 max-h-[44dvh] md:max-h-none overflow-y-auto`}
               >
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0">
@@ -1497,8 +1463,263 @@ export function MapView() {
           />
         </div>
 
-        {/* ── Top Map Action Toolbar (Swipeable single row on mobile; wrapped on md+) ── */}
-        <div className="order-1 self-stretch md:self-end flex flex-nowrap md:flex-wrap justify-start md:justify-end items-center gap-1.5 md:gap-2 max-w-full overflow-x-auto md:overflow-visible scrollbar-hide pb-0.5 md:pb-0 pointer-events-auto [&>*]:shrink-0 [&>*]:whitespace-nowrap">
+        {/* ── Mobile Native Apple Maps Top Overlay (hidden on md+) ── */}
+        <div className="order-1 flex md:hidden items-start justify-between gap-2 w-full pointer-events-none">
+          {/* Top-Left Compact Pills: Zone Filter + 1.5km Filter Trigger */}
+          <div className="flex flex-wrap items-center gap-1.5 max-w-[calc(100%-52px)] pointer-events-auto">
+            <div className="bg-gis-panel/90 backdrop-blur-xl border border-gis-border/80 rounded-full shadow-lg flex items-center px-2.5 py-1.5">
+              <MapPin size={13} className="text-gis-accent mr-1 shrink-0" />
+              <select
+                aria-label="Select Lahore zone"
+                className="bg-transparent text-xs font-medium text-gis-text outline-none max-w-[132px] truncate"
+                value={activeZones.length === 0 ? '' : activeZones.length === 1 ? activeZones[0] : '__multi__'}
+                onChange={(e) => {
+                  if (e.target.value !== '__multi__') {
+                    jumpToZone(e.target.value || 'all');
+                  }
+                }}
+              >
+                <option value="" className="bg-gis-panel text-gis-text">All Zones</option>
+                {activeZones.length > 1 && (
+                  <option value="__multi__" disabled className="bg-gis-panel text-indigo-300">
+                    {activeZones.length} Zones
+                  </option>
+                )}
+                {LAHORE_ZONES.map((z) => (
+                  <option key={z.id} value={z.id} className="bg-gis-panel text-gis-text">
+                    {z.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (filter.sparseCoverageFilter) {
+                  setMobileHudExpanded((v) => !v);
+                  setMobileToolsOpen(false);
+                } else {
+                  setFilter({ sparseCoverageFilter: true });
+                }
+              }}
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-xs font-semibold shadow-lg backdrop-blur-xl transition-all ${
+                filter.sparseCoverageFilter
+                  ? 'bg-cyan-600/90 border-cyan-400 text-white'
+                  : 'bg-gis-panel/90 border-gis-border/80 text-gis-muted'
+              }`}
+              title="Toggle or configure 1.5 km grid filter"
+            >
+              <Target size={13} />
+              <span>1.5km: {filtered.length}</span>
+              {partnerHudCount > 0 && (
+                <span className="text-amber-200 font-bold">✓{partnerHudCount}P</span>
+              )}
+              {filter.sparseCoverageFilter && (
+                <span className="text-[10px] opacity-80">{mobileHudExpanded ? '▴' : '▾'}</span>
+              )}
+            </button>
+
+            {recentPharmaciesCount > 0 && (
+              <button
+                type="button"
+                onClick={() => setFilter({ showRecentlyAddedOnly: !filter.showRecentlyAddedOnly })}
+                className={`px-2.5 py-1.5 rounded-full text-xs font-semibold border shadow-lg backdrop-blur-xl ${
+                  filter.showRecentlyAddedOnly
+                    ? 'bg-cyan-500 text-black border-cyan-300'
+                    : 'bg-gis-panel/90 text-cyan-300 border-cyan-500/50'
+                }`}
+              >
+                ⚡ {recentPharmaciesCount} New
+              </button>
+            )}
+          </div>
+
+          {/* Top-Right Apple Maps Vertical Glass Control Capsule */}
+          <div className="relative pointer-events-auto flex flex-col items-end shrink-0">
+            <div className="bg-gis-panel/90 backdrop-blur-xl border border-gis-border/80 rounded-2xl shadow-2xl divide-y divide-gis-border/60 flex flex-col overflow-hidden w-10">
+              <button
+                type="button"
+                onClick={() =>
+                  setMapSettings({
+                    appleColorScheme: mapSettings.appleColorScheme === 'light' ? 'dark' : 'light',
+                  })
+                }
+                className="h-10 flex items-center justify-center text-gis-text hover:text-amber-300 active:bg-gis-bg transition-colors"
+                aria-label="Toggle Dark or Light map theme"
+              >
+                {mapSettings.appleColorScheme === 'light' ? (
+                  <Moon size={17} className="text-cyan-300" />
+                ) : (
+                  <Sun size={17} className="text-amber-300" />
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  let cLat = LAHORE_CENTER.lat;
+                  let cLng = LAHORE_CENTER.lng;
+                  if (appleMapRef.current?.region) {
+                    cLat = appleMapRef.current.region.center.latitude;
+                    cLng = appleMapRef.current.region.center.longitude;
+                  }
+                  setAddModalCoords({ lat: cLat, lng: cLng });
+                }}
+                className="h-10 flex items-center justify-center text-blue-400 hover:text-white active:bg-gis-bg transition-colors"
+                aria-label="Add Pharmacy"
+              >
+                <Plus size={18} />
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileToolsOpen((v) => !v);
+                  setMobileHudExpanded(false);
+                }}
+                className={`h-10 flex items-center justify-center transition-colors ${
+                  mobileToolsOpen
+                    ? 'bg-gis-accent text-white'
+                    : 'text-gis-text hover:text-cyan-300 active:bg-gis-bg'
+                }`}
+                aria-label="Map Layers and Tools"
+                aria-expanded={mobileToolsOpen}
+              >
+                <SlidersHorizontal size={16} />
+              </button>
+              <button
+                type="button"
+                onClick={() => fitZonesRegion(activeZones)}
+                className="h-10 flex items-center justify-center text-gis-text hover:text-emerald-400 active:bg-gis-bg transition-colors"
+                aria-label="Recenter map"
+              >
+                <LocateFixed size={16} />
+              </button>
+            </div>
+
+            {/* Popover Tools Sheet anchored neatly to the left of the capsule */}
+            {mobileToolsOpen && (
+              <div className="absolute right-12 top-0 w-64 max-w-[calc(100vw-68px)] bg-gis-panel/95 backdrop-blur-xl border border-gis-border rounded-2xl shadow-2xl p-3 space-y-2 text-xs text-gis-text z-20">
+                <div className="flex items-center justify-between pb-1.5 border-b border-gis-border/70">
+                  <span className="font-bold text-[11px] uppercase tracking-wider text-gis-muted">
+                    Map Controls
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setMobileToolsOpen(false)}
+                    className="p-1 text-gis-muted hover:text-white"
+                    aria-label="Close map controls"
+                  >
+                    <X size={13} />
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-2 gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setFilter({ sparseCoverageFilter: !filter.sparseCoverageFilter })}
+                    className={`py-2 px-2 rounded-xl border font-semibold flex items-center justify-center gap-1 ${
+                      filter.sparseCoverageFilter
+                        ? 'bg-cyan-600/30 border-cyan-400 text-cyan-200'
+                        : 'bg-gis-bg border-gis-border text-gis-muted'
+                    }`}
+                  >
+                    <Target size={12} />
+                    <span>3km Grid</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const next = !filter.zoneMode;
+                      setZoneMode(next);
+                      setMobileToolsOpen(false);
+                    }}
+                    className={`py-2 px-2 rounded-xl border font-semibold flex items-center justify-center gap-1 ${
+                      filter.zoneMode
+                        ? 'bg-indigo-600/40 border-indigo-400 text-white'
+                        : 'bg-gis-bg border-gis-border text-gis-muted'
+                    }`}
+                  >
+                    <MapIcon size={12} />
+                    <span>Zone Mode</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileToolsOpen(false);
+                      handleScanAppleViewport();
+                    }}
+                    disabled={isScanningApple}
+                    className="py-2 px-2 rounded-xl border border-gis-border bg-gis-bg text-emerald-300 font-semibold flex items-center justify-center gap-1 disabled:opacity-60"
+                  >
+                    <Radar size={12} />
+                    <span>{isScanningApple ? 'Scanning…' : 'Scan Area'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const next = !isMeasuring;
+                      setIsMeasuring(next);
+                      if (!next) setMeasurePoints([]);
+                      setMobileToolsOpen(false);
+                    }}
+                    className={`py-2 px-2 rounded-xl border font-semibold flex items-center justify-center gap-1 ${
+                      isMeasuring
+                        ? 'bg-cyan-600 border-cyan-400 text-white'
+                        : 'bg-gis-bg border-gis-border text-gis-text'
+                    }`}
+                  >
+                    <Ruler size={12} />
+                    <span>{isMeasuring ? 'Measuring' : 'Measure'}</span>
+                  </button>
+                </div>
+
+                <div className="pt-1 border-t border-gis-border/70 space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] text-gis-muted">1.5 km Circles</span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setMapSettings({ showCoverageCircles: !mapSettings.showCoverageCircles })
+                      }
+                      className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border ${
+                        mapSettings.showCoverageCircles
+                          ? 'bg-gis-accent border-gis-accent text-white'
+                          : 'bg-gis-bg border-gis-border text-gis-muted'
+                      }`}
+                    >
+                      {mapSettings.showCoverageCircles ? 'ON' : 'OFF'}
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-3 gap-1">
+                    {(
+                      [
+                        ['all', 'All'],
+                        ['partners', 'Partners'],
+                        ['verified_247', '24/7'],
+                      ] as const
+                    ).map(([mode, lbl]) => (
+                      <button
+                        key={mode}
+                        type="button"
+                        onClick={() => setMapSettings({ coverageCircleMode: mode })}
+                        className={`py-1 rounded-lg border text-[10px] font-semibold ${
+                          mapSettings.coverageCircleMode === mode
+                            ? 'bg-orange-500/25 border-amber-400 text-amber-200'
+                            : 'bg-gis-bg border-gis-border text-gis-muted'
+                        }`}
+                      >
+                        {lbl}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* ── Desktop Top Map Action Toolbar (preserved verbatim on md+) ── */}
+        <div className="order-1 hidden md:flex flex-wrap justify-end items-center gap-2 max-w-full pointer-events-auto">
         {/* Apple Maps Dark / Light Theme Toggle */}
         <div className="bg-gis-panel/90 backdrop-blur-md border border-gis-border rounded-lg shadow-lg flex items-center p-0.5">
           <button
