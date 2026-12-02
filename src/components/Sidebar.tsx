@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Search, Filter, List, BarChart2, Upload, ChevronDown, ChevronUp,
+  Search, Filter, List, BarChart2, Upload, ChevronDown, ChevronUp, ChevronLeft, ChevronRight,
   RefreshCw, Layers, Eye, EyeOff, Sliders, Target, Shuffle, CheckCheck, Zap, MapPin, X
 } from 'lucide-react';
 import { usePharmacyStore } from '../store/pharmacyStore';
@@ -39,7 +39,8 @@ export function Sidebar() {
   const {
     pharmacies,
     sidebarTab, setSidebarTab,
-    mobileDrawerOpen, setMobileDrawerOpen,
+    mobileDrawerOpen, setMobileDrawerOpen, toggleMobileDrawer,
+    selectedPharmacyId,
     filter, setFilter, resetFilter,
     mapSettings, setMapSettings,
     mapkitStatus, isSearching,
@@ -218,6 +219,33 @@ export function Sidebar() {
           onClick={() => setMobileDrawerOpen(false)}
           aria-hidden="true"
         />
+      )}
+
+      {/* Floating Left-Side Collapse On/Off Pull-Tab (Mobile Only) */}
+      {(!selectedPharmacyId || mobileDrawerOpen) && (
+        <button
+          id="mobile-drawer-edge-toggle"
+          type="button"
+          onClick={toggleMobileDrawer}
+          style={
+            mobileDrawerOpen && drawerDragOffsetX < 0
+              ? { transform: `translate(${drawerDragOffsetX}px, -50%)` }
+              : undefined
+          }
+          className={`md:hidden fixed top-1/2 -translate-y-1/2 z-[1082] bg-gis-panel/95 backdrop-blur-xl border-y border-r border-gis-border/90 rounded-r-xl px-1 py-3.5 shadow-[4px_0_20px_rgba(0,0,0,0.6)] flex flex-col items-center justify-center gap-1 text-gis-text hover:text-white active:scale-95 ${
+            drawerDragOffsetX < 0 ? '' : 'transition-all duration-300 ease-out'
+          } ${mobileDrawerOpen ? 'left-[min(84dvw,325px)]' : 'left-0'}`}
+          aria-label={mobileDrawerOpen ? 'Collapse sidebar drawer' : 'Expand sidebar drawer'}
+          aria-expanded={mobileDrawerOpen}
+          aria-controls="mobile-nav-drawer"
+          title={mobileDrawerOpen ? 'Collapse Filters & Explorer' : 'Expand Filters & Explorer'}
+        >
+          {mobileDrawerOpen ? (
+            <ChevronLeft size={16} className="text-amber-300" />
+          ) : (
+            <ChevronRight size={16} className="text-gis-accent" />
+          )}
+        </button>
       )}
 
       <aside
