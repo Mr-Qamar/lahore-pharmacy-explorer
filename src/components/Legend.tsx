@@ -11,18 +11,18 @@ export function Legend() {
   const isDarkMode = mapSettings.appleColorScheme !== 'light';
 
   return (
-    <div className="absolute bottom-14 left-4 z-20 bg-gis-panel/95 backdrop-blur-sm border border-gis-border rounded-lg shadow-xl min-w-[168px]">
+    <div className="absolute bottom-4 left-4 z-20 bg-gis-panel/95 backdrop-blur-sm border border-gis-border rounded-lg shadow-xl min-w-[160px]">
       <button
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-3 py-1.5 text-xs font-semibold text-gis-muted hover:text-gis-text transition-colors"
+        className="w-full flex items-center justify-between px-3 py-2 text-xs font-semibold text-gis-muted hover:text-gis-text transition-colors"
       >
         <span>Legend</span>
         {open ? <ChevronDown size={11} /> : <ChevronUp size={11} />}
       </button>
 
       {open && (
-        <div className="px-3 pb-2.5 space-y-1 border-t border-gis-border">
-          <p className="text-[9px] text-gis-border uppercase tracking-widest pt-1.5 mb-1">Network &amp; Operating Tier</p>
+        <div className="px-3 pb-3 space-y-1.5 border-t border-gis-border">
+          <p className="text-[9px] text-gis-border uppercase tracking-widest pt-2 mb-2">Network &amp; Operating Tier</p>
           <div className="flex items-center gap-2 pb-1 border-b border-gis-border/50">
             <span
               className="w-4 h-4 rounded-full flex-shrink-0 shadow text-[8px] font-extrabold text-white flex items-center justify-center ring-1 ring-amber-300/70"
@@ -58,11 +58,10 @@ export function Legend() {
             <p className="text-[9px] text-gis-border uppercase tracking-widest mb-1.5">Coverage</p>
             <div className="flex items-center gap-2">
               <div
-                className={`w-6 h-3 rounded flex-shrink-0 ${
-                  isDarkMode
-                    ? 'border-2 border-white bg-white/20 shadow-[0_0_8px_rgba(255,255,255,0.4)]'
-                    : 'border border-blue-400 bg-blue-400/15'
-                }`}
+                className={`w-6 h-3 rounded flex-shrink-0 ${isDarkMode
+                  ? 'border-2 border-white bg-white/20 shadow-[0_0_8px_rgba(255,255,255,0.4)]'
+                  : 'border border-blue-400 bg-blue-400/15'
+                  }`}
               />
               <span className="text-[10px] text-gis-muted">
                 1.5 km radius {isDarkMode && <span className="text-white text-[9px] font-medium">(White Edge)</span>}
