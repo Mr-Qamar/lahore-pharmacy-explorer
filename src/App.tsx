@@ -65,8 +65,8 @@ function AuthenticatedWorkspace({ onSignOut }: { onSignOut: () => void }) {
         <ScraperWorkspace />
       ) : (
         <div className="flex flex-1 flex-col md:flex-row relative overflow-hidden">
-          {/* Left sidebar on desktop; Apple Maps bottom sheet on mobile */}
-          <Sidebar />
+          {/* Left sidebar on desktop; maps.apple.com dock + bottom sheet on mobile */}
+          <Sidebar onSignOut={onSignOut} />
 
           {/* Map area */}
           <main className="flex-1 relative overflow-hidden w-full h-full">

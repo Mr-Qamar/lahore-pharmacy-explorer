@@ -9,16 +9,11 @@ export function Legend() {
   const [open, setOpen] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 768 : true
   );
-  const { mapSettings, selectedPharmacyId } = usePharmacyStore();
+  const { mapSettings } = usePharmacyStore();
   const isDarkMode = mapSettings.appleColorScheme !== 'light';
-  const hideOnMobileSheet = Boolean(selectedPharmacyId);
 
   return (
-    <div
-      className={`${
-        hideOnMobileSheet ? 'hidden md:block' : 'block'
-      } fixed md:absolute bottom-4 right-2.5 md:bottom-14 md:left-4 md:right-auto md:top-auto z-[990] md:z-20 bg-gis-panel/90 md:bg-gis-panel/95 backdrop-blur-xl md:backdrop-blur-sm border border-gis-border rounded-2xl md:rounded-lg shadow-xl md:min-w-[168px] max-w-[calc(100vw-20px)] safe-pb md:pb-0`}
-    >
+    <div className="hidden md:block absolute bottom-14 left-4 z-20 bg-gis-panel/95 backdrop-blur-sm border border-gis-border rounded-lg shadow-xl min-w-[168px]">
       <button
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between gap-2 px-3 py-1.5 md:py-2 text-xs font-semibold text-gis-muted hover:text-gis-text transition-colors"

@@ -34,7 +34,7 @@ export function Header({ onSignOut }: { onSignOut?: () => void }) {
   );
 
   return (
-    <header className="bg-gis-panel border-b border-gis-border px-2.5 md:px-4 py-1.5 md:py-2 flex items-center justify-between gap-2 flex-shrink-0 z-20 safe-pt">
+    <header className="hidden md:flex bg-gis-panel border-b border-gis-border px-4 py-2 items-center justify-between gap-2 flex-shrink-0 z-20">
       {/* Hamburger Menu (Mobile Drawer Trigger) + Brand Title */}
       <div className="flex items-center gap-2 md:gap-3 min-w-0">
         <button
