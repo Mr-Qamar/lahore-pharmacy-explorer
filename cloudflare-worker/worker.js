@@ -31,6 +31,15 @@ export default {
     const url = new URL(request.url);
     const target = new URL(url.pathname + url.search, upstreamBase);
 
+    // Pass WebSocket upgrades (Supabase Realtime) straight through without wrapping Response
+    if (request.headers.get('Upgrade')?.toLowerCase() === 'websocket') {
+      const wsHeaders = new Headers(request.headers);
+      wsHeaders.set('Host', target.host);
+      return fetch(target.toString(), {
+        headers: wsHeaders,
+      });
+    }
+
     const headers = new Headers(request.headers);
     headers.set('Host', target.host);
     headers.delete('cf-connecting-ip');
@@ -49,6 +58,7 @@ export default {
     for (const [k, v] of Object.entries(corsHeaders)) {
       respHeaders.set(k, v);
     }
+    respHeaders.set('Cache-Control', 'no-store');
 
     return new Response(upstreamResp.body, {
       status: upstreamResp.status,
