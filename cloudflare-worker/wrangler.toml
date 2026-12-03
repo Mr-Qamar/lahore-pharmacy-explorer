@@ -1,0 +1,7 @@
+name = "lahore-pharmacy-supabase-proxy"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+[vars]
+# Set your Supabase project URL below (e.g. "https://xxxxxxxxxxxx.supabase.co")
+SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co"
