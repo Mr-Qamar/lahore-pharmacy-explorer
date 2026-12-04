@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { Session } from '@supabase/supabase-js';
+import type { Models } from 'appwrite';
 import { useMapkitInit, clearCachedMapkitToken } from './hooks/useMapkitInit';
 import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
@@ -13,9 +13,9 @@ import { LoginScreen } from './components/LoginScreen';
 import { usePharmacyStore } from './store/pharmacyStore';
 import { useScraperStore } from './store/scraperStore';
 import {
+  appwriteAccount,
   isLocalDesktopRuntime,
   isSupabaseConfigured,
-  supabase,
 } from './lib/supabaseClient';
 
 function AuthenticatedWorkspace({ onSignOut }: { onSignOut: () => void }) {
@@ -93,28 +93,28 @@ function AuthenticatedWorkspace({ onSignOut }: { onSignOut: () => void }) {
 }
 
 export default function App() {
-  const [session, setSession] = useState<Session | null>(null);
+  const [session, setSession] = useState<Models.User<Models.Preferences> | null>(null);
   const [authReady, setAuthReady] = useState(!isSupabaseConfigured);
 
   useEffect(() => {
-    if (!isSupabaseConfigured || !supabase) return;
+    if (!isSupabaseConfigured) return;
     let active = true;
 
-    supabase.auth.getSession().then(({ data }) => {
-      if (!active) return;
-      setSession(data.session ?? null);
-      setAuthReady(true);
-    });
-
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      if (!active) return;
-      setSession(nextSession);
-      setAuthReady(true);
-    });
+    appwriteAccount
+      .get()
+      .then((user) => {
+        if (!active) return;
+        setSession(user);
+        setAuthReady(true);
+      })
+      .catch(() => {
+        if (!active) return;
+        setSession(null);
+        setAuthReady(true);
+      });
 
     return () => {
       active = false;
-      sub.subscription.unsubscribe();
     };
   }, []);
 
@@ -126,7 +126,7 @@ export default function App() {
     try {
       localStorage.removeItem('lahore-pharmacy-store-v22');
     } catch {}
-    supabase?.auth.signOut().catch(() => {});
+    void appwriteAccount.deleteSession({ sessionId: 'current' }).catch(() => {});
   };
 
   if (isSupabaseConfigured && !authReady) {
@@ -138,7 +138,13 @@ export default function App() {
   }
 
   if (isSupabaseConfigured && !session) {
-    return <LoginScreen />;
+    return (
+      <LoginScreen
+        onAuthenticated={() => {
+          appwriteAccount.get().then(setSession).catch(() => {});
+        }}
+      />
+    );
   }
 
   return <AuthenticatedWorkspace onSignOut={handleSignOut} />;

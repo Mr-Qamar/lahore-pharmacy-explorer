@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Eye, EyeOff, Lock, Map, User } from 'lucide-react';
-import { supabase, usernameToAdminEmail } from '../lib/supabaseClient';
+import { appwriteAccount, usernameToAdminEmail } from '../lib/supabaseClient';
 
 /**
- * Full-screen main-page authentication gate backed by Supabase Auth.
+ * Full-screen main-page authentication gate backed by Appwrite Auth.
  */
-export function LoginScreen() {
+export function LoginScreen({ onAuthenticated }: { onAuthenticated?: () => void }) {
   const [username, setUsername] = useState('admin');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -14,7 +14,6 @@ export function LoginScreen() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!supabase) return;
     setError(null);
 
     const email = usernameToAdminEmail(username);
@@ -25,22 +24,15 @@ export function LoginScreen() {
 
     setLoading(true);
     try {
-      const { data, error: signInErr } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      });
-
-      if (signInErr) {
+      await appwriteAccount.createEmailPasswordSession({ email, password });
+      onAuthenticated?.();
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : '';
+      if (/invalid credentials|unauthorized|401/i.test(msg)) {
         setError('Invalid username or password.');
-        return;
+      } else {
+        setError(msg || 'Unable to reach authentication service.');
       }
-
-      if (data.user?.app_metadata?.role !== 'admin') {
-        await supabase.auth.signOut();
-        setError('Access denied for this account.');
-      }
-    } catch {
-      setError('Unable to reach authentication service.');
     } finally {
       setLoading(false);
     }
