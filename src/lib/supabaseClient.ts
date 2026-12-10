@@ -191,6 +191,31 @@ export async function fetchMapkitTokenFromSupabase(): Promise<{
   mode: 'live' | 'demo';
   message?: string;
 }> {
+  const supaKey = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined)?.trim();
+  const endpoints = [
+    'https://mhslqdxuvmzzjscuphtr.supabase.co/functions/v1/map-token',
+    'https://lahore-pharmacy-supabase-proxy.qamarzaman-dev1.workers.dev/functions/v1/map-token',
+  ];
+
+  for (const url of endpoints) {
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: supaKey
+          ? { apikey: supaKey, Authorization: `Bearer ${supaKey}` }
+          : undefined,
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { token?: string; mode?: string };
+        if (data.token) {
+          return { token: data.token, mode: 'live' };
+        }
+      }
+    } catch {
+      // Try next endpoint
+    }
+  }
+
   const staticToken = (import.meta.env.VITE_MAPKIT_TOKEN as string | undefined)?.trim();
   if (staticToken) {
     return { token: staticToken, mode: 'live' };
